@@ -18,6 +18,9 @@
     "the-batman-wide.webp": ["assets/films/the-batman-wide.webp",[1920,1080],[["assets/gallery/2020-2026/thumbs/the-batman-489b6b5fa63a-320w.webp",320],["assets/films/the-batman-wide.webp",1920]]],
     "matchup-llewyn-davis": ["assets/films/responsive/screening-matchup-llewyn-davis-960w.webp",[960,540],[["assets/films/responsive/screening-matchup-llewyn-davis-320w.webp",320],["assets/films/responsive/screening-matchup-llewyn-davis-640w.webp",640],["assets/films/responsive/screening-matchup-llewyn-davis-960w.webp",960]]],
     "anna-karenina-production-design-curator.webp": ["assets/films/anna-karenina-production-design-curator.webp",[1280,536],[["assets/gallery/2010-2019/thumbs/anna-karenina-2012-bcd130d69534-320w.webp",320],["assets/films/responsive/anna-karenina-production-design-curator-640w.webp",640],["assets/films/responsive/anna-karenina-production-design-curator-960w.webp",960],["assets/films/anna-karenina-production-design-curator.webp",1280]]],
+    "lab-atlas": ["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0.webp",[1920,1033],[["assets/gallery/2020-2026/thumbs/nightmare-alley-2021-c982028b7ab0-320w.webp",320],["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0-768w.webp",768],["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0.webp",1920]]],
+    "lab-threads": ["assets/gallery/2020-2026/past-lives/ce9babcac378.webp",[1920,1038],[["assets/gallery/2020-2026/thumbs/past-lives-ce9babcac378-320w.webp",320],["assets/gallery/2020-2026/past-lives/ce9babcac378-768w.webp",768],["assets/gallery/2020-2026/past-lives/ce9babcac378.webp",1920]]],
+    "lab-reel": ["assets/gallery/2010-2019/her/5b65ceb780f1.webp",[1280,688],[["assets/gallery/2010-2019/thumbs/her-5b65ceb780f1-320w.webp",320],["assets/gallery/2010-2019/her/5b65ceb780f1-768w.webp",768],["assets/gallery/2010-2019/her/5b65ceb780f1.webp",1280]]],
   };
   const cover={ref:'babylon-2022-wide.webp',film:'Babylon',year:2022,slug:'babylon-2022',edition:'2020-2026',position:'58% 45%'};
   const games=[
@@ -33,6 +36,11 @@
     ['matchup','This or That','Choose between two cinematic moments.','matchup-llewyn-davis'],
     ['ballot','My Ballot','Make your own selections across the decades.','tenet-alt-01.webp'],
     ['journeys','Film Journeys','Follow visual and thematic threads.','anna-karenina-production-design-curator.webp']
+  ];
+  const research=[
+    ['atlas','Frame Atlas','Follow colours and themes from still to still.','lab-atlas'],
+    ['threads','Archive Threads','Trace the people and ideas that connect films.','lab-threads'],
+    ['reel','My Reel','Keep the fragments of cinema that stay with you.','lab-reel']
   ];
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const href=mode=>'screening-room.html?mode='+mode;
@@ -60,6 +68,8 @@
     <div class="sr-land-grid">${[daily,...games].map(card).join('')}</div>
     <div class="sr-land-section-heading sr-land-explore-heading"><h2>Beyond the quiz.</h2><p>No right answer. Just your cinema.</p></div>
     <div class="sr-land-explore-grid">${explore.map(card).join('')}</div>
+    <div class="sr-land-section-heading sr-land-explore-heading"><h2>Look closer.</h2><p>Follow an image, a credit, a thought.</p></div>
+    <div class="sr-land-explore-grid sr-land-research-grid">${research.map(card).join('')}</div>
   </section>`;
   document.body.classList.add('sr-landing-page');
   root.hidden=false;

@@ -9,8 +9,9 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
-  const nameOfMode = {frame:'Guess the Frame',memory:'Cinema Memory',signature:'Visual Signature',winner:'Guess the Winner',editor:'The Editor',connections:'Connections',daily:'Daily Challenge',matchup:'This or That',ballot:'My Alternate Ballot',journeys:'Film Journeys'};
+  const nameOfMode = {frame:'Guess the Frame',memory:'Cinema Memory',signature:'Visual Signature',winner:'Guess the Winner',editor:'The Editor',connections:'Connections',daily:'Daily Challenge',matchup:'This or That',ballot:'My Alternate Ballot',journeys:'Film Journeys',...(window.ArchiveLabResearch?.modeLabels||{})};
   const quizModes = new Set(['frame','memory','signature','winner','editor','connections','daily']);
+  const researchModes = new Set(window.ArchiveLabResearch?.modes||[]);
   const storageKey = 'ts-archive-screening-ballot-v1';
   const quizHistoryStorageKey = 'ts-archive-screening-quiz-history-v2';
   const dailyStorageKey = 'ts-archive-screening-daily-quiz-v1';
@@ -22,7 +23,7 @@
   const getContext = () => contextPromise ??= site.catalog().then(async catalog => {
     const models=await explore.createEngine(catalog).load('all');
     imageMedia={sizes:Object.assign({},catalog.media?.sizes,...models.map(m=>m.media.sizes)),variants:Object.assign({},catalog.media?.variants,...models.map(m=>m.media.variants))};
-    return {catalog,archive:data.makeArchive(models)};
+    return {catalog,models,archive:data.makeArchive(models)};
   }).catch(error => { contextPromise = null; throw error; });
 
   function poster(film, className = '') {
@@ -95,7 +96,7 @@
     }
   }
 
-  function initRoom({catalog, archive}) {
+  function initRoom({catalog, archive, models}) {
     site.displayProfile(catalog);
     const activity = $('#screening-activity');
     const status = $('#content-status');
@@ -112,7 +113,8 @@
     const sessions = new Map(), quizHistory = Object.create(null);
     let activeQuizKey = '';
     let dailySession=null;
-    const games=window.ArchiveScreeningGames?.make({archive,activity,data,esc,poster,imageAttrs,focusHeading});
+    const research=window.ArchiveLabResearch?.create({archive,models,activity,data,esc,poster,imageAttrs,focusHeading,read:site.read});
+    const games=window.ArchiveScreeningGames?.make({archive,activity,data,esc,poster,imageAttrs,focusHeading,research});
     function getDailySession(){
       if(dailySession)return dailySession;
       const date=data.dailyDateKey();
@@ -178,6 +180,8 @@
       if (archive.ballotEditions.has(value?.lastEdition) && !new URLSearchParams(location.search).has('edition')) ballotEditionId = value.lastEdition;
     } catch { storageAvailable = false; }
     const records = Object.fromEntries([...archive.ballotEditions].map(([id, edition]) => [id, data.cleanBallot(edition, stored[id])]));
+    if(mode==='ballot'&&archive.ballotEditions.get(ballotEditionId)?.awards.some(award=>award.id===initialParams.get('award')))
+      records[ballotEditionId].cursor=initialParams.get('award');
 
     function persistBallot() {
       try {
@@ -202,7 +206,7 @@
       mode = next;
       if (quizModes.has(mode)) lastQuiz = mode;
       for (const link of $$('[data-screening-mode]', nav)) {
-        if (link.dataset.screeningGroup === 'quizzes' ? quizModes.has(mode) : link.dataset.screeningMode === mode) link.setAttribute('aria-current','page');
+        if (link.dataset.screeningGroup === 'quizzes' ? quizModes.has(mode) : link.dataset.screeningGroup==='research' ? researchModes.has(mode) : link.dataset.screeningMode === mode) link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       }
       quizNav.hidden = !quizModes.has(mode);
@@ -240,7 +244,8 @@
           url.searchParams.set('mode',mode);
           if(mode==='memory'&&settings.memory.category!=='all')url.searchParams.set('category',settings.memory.category);
           else url.searchParams.delete('category');
-          if (mode !== 'ballot') url.searchParams.delete('edition');
+          if (mode !== 'ballot') {url.searchParams.delete('edition');url.searchParams.delete('award');}
+          if (!researchModes.has(mode)) for(const key of ['film','frame','with','with-frame','lens','credit'])url.searchParams.delete(key);
           if (mode === 'journeys' && journeyId) url.searchParams.set('journey',journeyId);
           else url.searchParams.delete('journey');
           if (editorialJourneys?.enabled()) {
@@ -257,7 +262,7 @@
       const link = event.target.closest('[data-screening-mode]');
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const next = link.dataset.screeningGroup === 'quizzes' ? lastQuiz : link.dataset.screeningMode;
+      const next = link.dataset.screeningGroup === 'quizzes' ? lastQuiz : link.dataset.screeningGroup==='research'&&researchModes.has(mode)?mode:link.dataset.screeningMode;
       if (mode !== next) switchMode(next);
     }
     nav.addEventListener('click',handleNav);
@@ -348,7 +353,7 @@
       activity.innerHTML = `${mode === 'memory'||mode==='daily' ? quizToolbar() : ''}
         <div class="sr-quiz-heading"><h2 tabindex="-1" id="sr-question-title">${esc(question.prompt)}</h2><div class="sr-quiz-heading-tools">${['frame','signature'].includes(mode) ? `<div class="sr-frame-tools">${quizFilters(settings[mode].scope)}</div>` : ''}${progress(session)}</div></div>
         <div class="sr-question-grid" aria-labelledby="sr-question-title">
-          ${clueMarkup(question)}
+          ${mode==='frame'&&research?`<div class="lab-frame-question">${clueMarkup(question)}${research.secondLookMarkup(question,session)}</div>`:clueMarkup(question)}
           <div>${question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list" role="group" aria-label="Choose an answer">${question.choices.map(choice => `<button type="button" class="sr-answer" data-answer="${esc(choice.key)}"><span>${esc(choice.label)}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`).join('')}</div>
             <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-quiz-skip>Skip</button><button type="button" class="sr-primary" data-quiz-next hidden>${session.index === session.questions.length-1 ? 'See results' : 'Next'}</button></div>
             <div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div>
@@ -364,6 +369,7 @@
       for (const button of $$('[data-answer]', activity)) button.addEventListener('click', () => answerQuestion(button.dataset.answer));
       $('[data-quiz-skip]', activity).addEventListener('click', () => answerQuestion(null));
       $('[data-quiz-next]', activity).addEventListener('click', nextQuestion);
+      if(mode==='frame')research?.bindSecondLook(session.questions[session.index],session);
       if (session.index < session.answers.length) showFeedback(session);
     }
 
@@ -416,6 +422,10 @@
       } else if(question.answerKind==='pair') {
         feedback.innerHTML=`<p class="sr-feedback-kicker">${label} · ${esc(question.correct.label)}</p><p class="sr-pair-explanation">${esc(question.explanation)}</p><div class="sr-feedback-links">${question.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join('')}</div>`;
       } else feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${references.length ? `<p>${film.wins.length && !question.award ? 'Awards: ' : ''}${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film</a>${question.award ? `<a href="${esc(question.award.href)}">The award</a>` : ''}${question.listening ? `<a href="${esc(question.listening.url)}" target="_blank" rel="noopener noreferrer">${esc(question.listening.label || 'Listen')}</a>` : ''}</div></div></div>`;
+      if(research){
+        feedback.insertAdjacentHTML('beforeend',research.answerBridge(question,mode));
+        if(mode==='frame')research.afterAnswer(question,session);
+      }
       if (moveFocus) next.focus({preventScroll:true});
     }
 
@@ -439,13 +449,20 @@
         if(question.answerKind==='pair')return `<li>${poster(question.film)}<div><strong>${question.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join(' &amp; ')}</strong><p>${esc(question.correct.label)}${!match&&picked?` · You chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
         return `<li>${poster(question.film)}<div><strong><a href="${esc(question.film.href)}">${esc(question.film.title)}</a></strong><p>${['composer','detail','credit'].includes(question.answerKind) ? `${esc(question.correct.label)}${!match && picked ? ` · You chose ${esc(picked.label)}` : ''}` : !match && picked ? `You chose ${esc(picked.label)}` : `${esc(question.film.year)}`}</p></div><span class="sr-result-status${match ? ' is-match' : ''}">${match ? 'Correct' : picked ? 'Missed' : 'Skipped'}</span></li>`;
       }).join('')}</ol>`;
+      if(research){
+        const hint=mode==='frame'&&research.hintResult(session);
+        if(hint)$('.sr-results-header > div > p',activity)?.append(' '+hint);
+        activity.insertAdjacentHTML('beforeend',research.resultBridge(session,mode));
+      }
       bindQuizToolbar();
       $('[data-quiz-replay]',activity)?.addEventListener('click', () => { currentSession(true); renderQuiz(); focusHeading(activity); });
       $('[data-quiz-download]',activity)?.addEventListener('click',async event=>{
         const button=event.currentTarget,status=$('#sr-result-save-status',activity), quizName=nameOfMode[mode];
         button.disabled=true;status.textContent='Preparing image…';
         try{
-          const blob=await createQuizResultCard(session,quizName,daily?'Daily Challenge':difficulty==='challenge'?'Challenge':'Classic');
+          const level=daily?'Daily Challenge':difficulty==='challenge'?'Challenge':'Classic';
+          const assisted=mode==='frame'&&research?.hintResult(session);
+          const blob=await createQuizResultCard(session,quizName,assisted?level+' · Second look':level);
           const url=URL.createObjectURL(blob);
           const anchor=document.createElement('a');anchor.href=url;anchor.download=daily?`TS-Archive-Daily-${session.date}.png`:`TS-Archive-${quizName.replace(/\s+/g,'-')}-Result.png`;document.body.append(anchor);anchor.click();anchor.remove();
           setTimeout(()=>URL.revokeObjectURL(url),3000);status.textContent='Image ready.';
@@ -535,6 +552,7 @@
         <div class="sr-results-header"><div><p class="screening-kicker">${esc(current.period)} · The alternate ballot</p><h2 tabindex="-1">Your ballot.</h2><p>${summary.total ? `${summary.total} ${summary.total === 1 ? 'choice' : 'choices'} · ${summary.matches} shared with the archive` : 'You haven’t made any choices yet.'}</p></div><button type="button" class="sr-secondary" data-ballot-edit>${summary.total ? 'Edit choices' : 'Start choosing'}</button></div>
         ${summary.total ? `<div class="sr-ballot-summary" aria-label="Your choices compared with the archive"><div class="sr-summary-heading"><span>Category</span><span>Your choice</span><span>Archive choice</span></div>${summary.rows.map(({award,picked,archive:original,match}) => `<div class="sr-summary-row"><a class="sr-summary-category" href="${esc(award.href)}">${esc(award.name)}${match ? '<span class="sr-summary-match">Same choice</span>' : ''}</a>${summaryPick(picked,'Your choice')}${summaryPick(original,'Archive choice')}</div>`).join('')}</div>
         <div class="sr-summary-actions"><button type="button" class="sr-primary" data-ballot-download title="Save only your picks with film posters">Save my ballot</button><button type="button" class="sr-text-action" data-ballot-reset>${confirmClear ? 'Keep choices' : 'Clear choices'}</button><p class="sr-download-status" role="status" hidden></p></div>${confirmClear ? `<div class="sr-reset-confirm"><span>Clear your picks for ${esc(current.period)}?</span><button type="button" class="sr-secondary" data-ballot-confirm-clear>Clear this ballot</button></div>` : ''}` : ''}</div>`;
+      if(summary.total&&research)activity.insertAdjacentHTML('beforeend',research.bulkBridge(summary.rows.flatMap(row=>row.picked.films),'My Ballot','Keep my ballot films'));
       bindEditionButtons();
       $('[data-ballot-edit]',activity).addEventListener('click',() => { ballotView = 'vote'; confirmClear = false; renderBallot(); focusHeading(activity); });
       $('[data-ballot-reset]',activity)?.addEventListener('click',() => { confirmClear = !confirmClear; renderBallot(); $('[data-ballot-reset]',activity)?.focus({preventScroll:true}); });
@@ -618,6 +636,7 @@
           <details class="sr-taste-picks"${total<=4?' open':''}><summary><span>Your selections <small>${total}</small></span>${chevron(1)}</summary><div class="sr-taste-picked-grid">${picks.map(pick=>`<a href="${esc(pick.film.href)}" class="sr-taste-pick">${poster(pick.film)}<div><strong>${esc(pick.film.title)}</strong><small>${esc(pick.film.year)} · ${esc(pick.pair.theme)}</small></div></a>`).join('')}</div></details>
           <p class="sr-match-note">A playful reading of ${total} ${total===1?'selection':'selections'} from ${eligible} pairings — not a personality test. Your choices stay on this device.</p></article>`;
       }
+      if(profile&&research)activity.insertAdjacentHTML('beforeend',research.bulkBridge(picks,'This or That','Keep my choices'));
       $('[data-taste-review]',activity)?.addEventListener('click',()=>{releaseTasteCard();matchupRound.complete=false;matchupRound.index=0;persistMatchup();renderMatchup();focusHeading(activity);});
       $('[data-taste-restart]',activity)?.addEventListener('click',()=>{releaseTasteCard();matchupRound=data.cleanMatchupRound(archive,null,Math.random,false);persistMatchup();renderMatchup();focusHeading(activity);});
       const save=$('[data-taste-download]',activity);
@@ -681,6 +700,7 @@
         <div class="sr-journey-stage${fade?' sr-journey-fade':''}" aria-label="${esc(entry.film.title)} still">${namedFrame(entry)}</div>
         <div class="sr-journey-caption"><div><strong>${esc(entry.film.title)}</strong><small>${esc(entry.film.year)}</small><a href="${esc(entry.film.href)}">Open film</a></div>${controls}</div>
         <div class="sr-journey-reel" role="group" aria-label="Films in this journey">${journey.entries.map((item,index)=>`<button type="button" data-journey-frame="${index}" aria-label="${esc(item.film.title)}" title="${esc(item.film.title)}" aria-pressed="${journeyIndex===index}">${namedFrame(item,'',true)}</button>`).join('')}</div></div>`;
+      if(research)activity.insertAdjacentHTML('beforeend',research.entryBridge(entry,'Film Journeys',{other:journey.entries[journeyIndex+1]||journey.entries[journeyIndex-1],threads:true}));
       $('[data-journey-back]',activity).addEventListener('click',()=>{const previous=journeyId;journeyId='';journeyIndex=0;updateJourneyLocation();renderJourneys(false,curated?`[data-open-journey="${previous}"]`:'');if(!curated)focusHeading(activity);});
       for(const button of $$('[data-journey-step]',activity)) button.addEventListener('click',()=>stepJourney(Number(button.dataset.journeyStep),`[data-journey-step="${button.dataset.journeyStep}"]`));
       for(const button of $$('[data-journey-frame]',activity)) button.addEventListener('click',()=>{
@@ -713,6 +733,8 @@
 
     function renderActivity() {
       if(mode!=='journeys')document.body.classList.remove('ts-journey-active');
+      research?.enter(mode);
+      if(researchModes.has(mode)&&research){research.render(mode);return;}
       if (mode === 'ballot') renderBallot();
       else if (mode === 'matchup') renderMatchup();
       else if (mode === 'journeys') renderJourneys();

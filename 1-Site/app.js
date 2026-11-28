@@ -1392,6 +1392,8 @@
       }).join('')}</ul>` : '<p class="file-connection-status">No related selections yet.</p>';
       const journeys=window.ArchiveJourneyEditorial?.related(connected,`${editionId}/${slug}`)||[];
       if(journeys.length) content.insertAdjacentHTML('beforeend',`<div class="ts-file-journeys"><span>Part of a film journey</span>${journeys.map(journey=>`<a href="${esc(window.ArchiveJourneyEditorial.href(journey.id,slug))}">${esc(journey.title)}</a>`).join('')}</div>`);
+      const labFilm=connected.films.get(editionId+'/'+slug);
+      if(labFilm)content.insertAdjacentHTML('beforeend',`<div class="ts-file-journeys"><span>Continue in Cinema Lab</span>${labFilm.frames.length?`<a href="screening-room.html?mode=atlas&amp;film=${encodeURIComponent(labFilm.key)}">Frame Atlas</a>`:''}<a href="screening-room.html?mode=threads&amp;film=${encodeURIComponent(labFilm.key)}">Archive Threads</a></div>`);
       details.dataset.connectionLoaded = 'true';
     } catch {
       if (details.isConnected) content.innerHTML = '<p class="file-connection-status">Related films could not be loaded. Close and reopen this section to try again.</p>';
