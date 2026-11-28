@@ -239,6 +239,13 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       await page.clock.setFixedTime(new Date('2026-11-28T13:00:00+03:00'));
       await page.goto(base+'/index.html');
       await page.locator('#edition-cards .archive-card').first().waitFor();
+      const descriptions=page.locator('.archive-directory .archive-card-copy > p:not(.eyebrow), .home-lab-copy > p');
+      assert.ok(await descriptions.count()>5);
+      for(const description of await descriptions.all())assert.equal(await description.isVisible(),!mobile);
+      assert.equal(await page.locator('.archive-hero .hero-foot > a').isVisible(),!mobile);
+      assert.ok(await page.locator('.hero-caption').isVisible());
+      assert.ok(await page.locator('.home-discover').isVisible());
+      assert.ok(await page.locator('#edition-cards .archive-card h3').first().isVisible());
       if(mobile){
         const phoneHome=await page.evaluate(()=>{
           const grid=document.querySelector('#edition-cards'),hero=document.querySelector('.archive-hero'),title=hero.querySelector('h1');

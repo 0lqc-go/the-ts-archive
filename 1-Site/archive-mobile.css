@@ -26,6 +26,13 @@
   .archive-directory .section-heading { margin-bottom: var(--m-s3); }
   .archive-card-grid { gap: var(--m-s5) var(--m-s3); }
   .section-aside { line-height: 1.35; text-wrap: pretty; }
+  /* Let the still and title introduce each home destination on a phone. */
+  body[data-page="home"] .archive-hero .hero-foot > a,
+  body[data-page="home"] .archive-directory .archive-card-copy > p:not(.eyebrow),
+  body[data-page="home"] .home-lab-copy > p { display: none; }
+  body[data-page="home"] .archive-hero .hero-title { padding-bottom: 44px; }
+  body[data-page="home"] .archive-hero .hero-foot { justify-content: flex-start; }
+  body[data-page="home"] .archive-directory .archive-card-copy > h3 { margin-bottom: 0; }
 }
 
 @media (max-width: 680px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px) {
@@ -80,7 +87,6 @@
   body[data-page="home"] .archive-directory .archive-card { min-width:0; }
   body[data-page="home"] .archive-directory .archive-card > img { aspect-ratio: 1.65; }
   body[data-page="home"] .archive-directory .archive-card h3 { font-size: var(--m-card); text-wrap: pretty; }
-  body[data-page="home"] .archive-directory .archive-card-copy p:last-of-type { font-size: var(--m-label); overflow-wrap:anywhere; }
   body[data-page="home"] .archive-directory .archive-card-copy .eyebrow { font-size: .72rem; }
 
   /* Awards and lists: a readable hierarchy, compact chapter rhythm, unchanged art. */
