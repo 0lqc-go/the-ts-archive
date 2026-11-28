@@ -338,19 +338,18 @@ body[data-page="screening"] main { flex: 1 0 auto; }
 
 /* Film journeys — cinematic editorial covers and a quiet, manually stepped
    reel. The large still is never cropped or automatically advanced. */
-.sr-journey-intro { display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:19px; }
+.sr-journey-intro { margin-bottom:clamp(16px,1.6vw,24px); }
 .sr-journey-intro h2,.sr-journey-heading h2 { font:400 clamp(2.2rem,4vw,3.25rem)/1.05 var(--serif); }
 .sr-journey-intro p,.sr-journey-heading p { color:var(--muted); font-size:.9rem; }
-.sr-journey-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(19px,3vw,32px) 19px; }
-.sr-journey-tile { padding:0; display:flex; flex-direction:column; text-align:left; border:0; border-bottom:1px solid var(--hairline); background:none; min-width:0; overflow:visible; }
+.sr-journey-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,38px) clamp(13px,1.5vw,22px); align-items:start; }
+.sr-journey-tile { padding:0; display:flex; flex-direction:column; text-align:left; border:0; background:none; min-width:0; overflow:visible; }
 .sr-journey-cover { position:relative; width:100%; aspect-ratio:2.23; background:var(--image-matte); border-radius:4px; overflow:hidden; }
 .sr-journey-cover img { width:100%; height:100%; object-fit:cover; }
 .sr-journey-tile:hover .sr-journey-cover { outline:1px solid var(--paper-accent); }
 .sr-journey-tile:hover strong { color:var(--paper-accent); }
-.sr-journey-tile-copy { display:grid; gap:6px; padding-block:13px 14px; }
-.sr-journey-tile-copy strong { font:400 clamp(1.48rem,2.4vw,1.92rem)/1.1 var(--serif); }
-.sr-journey-tile-copy small { color:var(--muted); font:400 .85rem/1.4 var(--body); }
-.sr-journey-tile-copy > span { color:var(--paper-accent); font-size:.77rem; }
+.sr-journey-tile-copy { display:grid; gap:5px; padding-block:10px 0; }
+.sr-journey-tile-copy strong { font:400 clamp(1.4rem,1.65vw,1.75rem)/1.12 var(--serif); }
+.sr-journey-tile-copy small { color:var(--muted); font:400 .84rem/1.5 var(--body); max-width:48ch; }
 .sr-journey-heading { margin-bottom:17px; }
 .sr-journey-heading h2 { margin:7px 0 8px; }
 .sr-journey-stage { width:100%; background:var(--image-matte); border-radius:4px; display:grid; place-items:center; overflow:hidden; touch-action:pan-y pinch-zoom; }

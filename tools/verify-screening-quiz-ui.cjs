@@ -210,6 +210,9 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
         assert.ok(await page.locator('#screening-play').isHidden());
         assert.equal(await page.locator('.sr-land-card[href*="mode=signature"]').count(),1);
         assert.equal(await page.locator('.sr-land-card[href*="mode=double"]').count(),0);
+        assert.equal(await page.locator('.sr-land-card[href*="mode=daily"]').count(),0);
+        assert.equal(await page.locator('.sr-land-grid .sr-land-card').count(),6);
+        assert.equal(await page.locator('.sr-land-hero-actions a[href*="mode=daily"]').count(),1);
         assert.match(await page.locator('.sr-land-card[href*="mode=ballot"] img').getAttribute('src'),/tenet-alt-01\.webp$/);
         assert.match(await page.locator('.sr-land-card[href*="mode=memory"] img').getAttribute('src'),/screening-memory-her-640w\.webp$/);
         assert.match(await page.locator('.sr-land-card[href*="mode=connections"] img').getAttribute('src'),/screening-connections-burning-640w\.webp$/);

@@ -60,7 +60,6 @@ body[data-page="screening"].sr-landing-page.sr-landing-scrolled .masthead::befor
 #screening-landing[data-layout="programme"] .sr-land-grid .sr-land-card {display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--hairline);}
 #screening-landing[data-layout="programme"] .sr-land-grid .sr-land-art {aspect-ratio:1.95;}
 #screening-landing[data-layout="programme"] .sr-land-grid .sr-land-card-title strong {font:400 clamp(1.35rem,1.8vw,1.9rem)/1.1 var(--serif);}
-#screening-landing[data-layout="programme"] .sr-land-grid .is-feature .sr-land-art {border-color:var(--paper-accent);}
 
 @media(max-width:680px) {
   .sr-land-hero,#screening-landing[data-layout="programme"] .sr-land-hero {height:clamp(340px,91vw,435px);}

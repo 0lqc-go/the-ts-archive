@@ -68,7 +68,10 @@ const capture=async(page,name,fullPage=true)=>{
   try {
     const c=await context({width:1440,height:900}),{p,requests}=await page(c);
     await open(p,'');
-    assert.equal(await p.locator('.sr-land-card').count(),13);
+    assert.equal(await p.locator('.sr-land-card').count(),12);
+    assert.equal(await p.locator('.sr-land-grid .sr-land-card').count(),6);
+    assert.equal(await p.locator('.sr-land-card[href*="mode=daily"]').count(),0);
+    assert.equal(await p.locator('.sr-land-hero-actions a[href*="mode=daily"]').count(),1);
     assert.equal(await p.locator('.sr-land-research-grid a').count(),3);
     assert.ok(!requests.some(url=>url.includes('lab-atlas.json')||/content\/20\d\d-20\d\d\.json/.test(url)),'Landing remains lightweight');
     await capture(p,'after-landing');await capture(p,'after-landing-viewport',false);
@@ -259,8 +262,14 @@ const capture=async(page,name,fullPage=true)=>{
     assert.equal(await p.locator('.sr-connection-group a,.sr-connection-group .lab-bridge').count(),0);
     await capture(p,'connections-after');
 
-    await open(p,'journeys');await current(p,'[data-open-journey]').click();await visible(p,'.sr-journey-stage');
+    await open(p,'journeys');await visible(p,'.sr-journey-grid');
+    assert.equal(await p.locator('[data-open-journey]').count(),6);
+    assert.equal(await p.locator('.ts-journey-lens,.sr-journey-tile-copy > span,.sr-journey-intro > p').count(),0);
+    assert.ok(await p.locator('.sr-journey-tile').evaluateAll(cards=>cards.every(card=>getComputedStyle(card).borderBottomWidth==='0px'&&getComputedStyle(card.querySelector('.sr-journey-cover'),'::after').content==='none')));
+    await capture(p,'journeys-directory');
+    await current(p,'[data-open-journey]').click();await visible(p,'.sr-journey-stage');
     assert.equal(await p.locator('.sr-journey-stage .lab-bridge').count(),0);
+    assert.equal(await p.locator('.ts-journey-foot > span,.ts-journey-topic').count(),0);
     await capture(p,'journey-after');
 
     await open(p,'daily');await visible(p,'.sr-answer');

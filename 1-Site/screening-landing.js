@@ -15,7 +15,6 @@
     "inception-curator-frame-14.webp": ["assets/films/inception-curator-frame-14.webp",[3840,1600],[["assets/gallery/2010-2019/thumbs/inception-curator-frame-14-320w.webp",320],["assets/films/responsive/inception-curator-frame-14-640w.webp",640],["assets/films/responsive/inception-curator-frame-14-960w.webp",960],["assets/films/responsive/inception-curator-frame-14-1280w.webp",1280],["assets/films/responsive/screen-7110d0aa98a7-2560w.webp",2560],["assets/films/responsive/screen-7110d0aa98a7-3840w.webp",3840]]],
     "connections-burning": ["assets/films/responsive/screening-connections-burning-960w.webp",[960,540],[["assets/films/responsive/screening-connections-burning-320w.webp",320],["assets/films/responsive/screening-connections-burning-640w.webp",640],["assets/films/responsive/screening-connections-burning-960w.webp",960]]],
     "9503aa1ca9e8.webp": ["assets/gallery/2020-2026/dune-part-two/9503aa1ca9e8.webp",[1920,801],[["assets/gallery/2020-2026/thumbs/dune-part-two-9503aa1ca9e8-320w.webp",320],["assets/gallery/2020-2026/dune-part-two/9503aa1ca9e8-768w.webp",768],["assets/gallery/2020-2026/dune-part-two/9503aa1ca9e8-1280w.webp",1280],["assets/gallery/2020-2026/dune-part-two/9503aa1ca9e8.webp",1920]]],
-    "the-batman-wide.webp": ["assets/films/the-batman-wide.webp",[1920,1080],[["assets/gallery/2020-2026/thumbs/the-batman-489b6b5fa63a-320w.webp",320],["assets/films/the-batman-wide.webp",1920]]],
     "matchup-llewyn-davis": ["assets/films/responsive/screening-matchup-llewyn-davis-960w.webp",[960,540],[["assets/films/responsive/screening-matchup-llewyn-davis-320w.webp",320],["assets/films/responsive/screening-matchup-llewyn-davis-640w.webp",640],["assets/films/responsive/screening-matchup-llewyn-davis-960w.webp",960]]],
     "anna-karenina-production-design-curator.webp": ["assets/films/anna-karenina-production-design-curator.webp",[1280,536],[["assets/gallery/2010-2019/thumbs/anna-karenina-2012-bcd130d69534-320w.webp",320],["assets/films/responsive/anna-karenina-production-design-curator-640w.webp",640],["assets/films/responsive/anna-karenina-production-design-curator-960w.webp",960],["assets/films/anna-karenina-production-design-curator.webp",1280]]],
     "lab-atlas": ["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0.webp",[1920,1033],[["assets/gallery/2020-2026/thumbs/nightmare-alley-2021-c982028b7ab0-320w.webp",320],["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0-768w.webp",768],["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0.webp",1920]]],
@@ -31,7 +30,6 @@
     ['editor','The Editor','Put the frames back in screen order.','inception-curator-frame-14.webp','Sequence puzzles'],
     ['connections','Connections','Discover the credits linking nine films.','connections-burning','Credit connections']
   ];
-  const daily=['daily','Daily Challenge','Five shared questions. A new round each day.','the-batman-wide.webp','Daily · 5 questions'];
   const explore=[
     ['matchup','This or That','Choose between two cinematic moments.','matchup-llewyn-davis'],
     ['ballot','My Ballot','Make your own selections across the decades.','tenet-alt-01.webp'],
@@ -50,7 +48,7 @@
     const preferred=variants.find(item=>item[1]>=(hero?960:640))?.[0]||path;
     return `<img src="${esc(preferred)}"${variants.length>1?` srcset="${variants.map(([src,w])=>esc(src)+' '+w+'w').join(', ')}" sizes="${hero?'100vw':sizes}"`:''} width="${width}" height="${height}" alt="" ${hero?'fetchpriority="high" loading="eager"':'loading="lazy"'} decoding="async">`;
   };
-  const card=([mode,title,desc,ref,meta])=>`<a class="sr-land-card${mode==='daily'?' is-feature':''}" href="${href(mode)}"><span class="sr-land-art">${img(ref)}</span><span class="sr-land-card-copy"><span class="sr-land-card-title"><strong>${title}</strong></span>${desc?`<small>${desc}</small>`:''}${meta?`<span class="sr-land-card-meta">${meta}</span>`:''}</span></a>`;
+  const card=([mode,title,desc,ref,meta])=>`<a class="sr-land-card" href="${href(mode)}"><span class="sr-land-art">${img(ref)}</span><span class="sr-land-card-copy"><span class="sr-land-card-title"><strong>${title}</strong></span>${desc?`<small>${desc}</small>`:''}${meta?`<span class="sr-land-card-meta">${meta}</span>`:''}</span></a>`;
   root.dataset.layout='programme';root.dataset.cover='babylon';
   root.innerHTML=`<section class="sr-land-hero" aria-labelledby="sr-landing-title" style="--sr-cover-position:${cover.position}">
     <div class="sr-land-hero-art">${img(cover.ref,{hero:true})}</div>
@@ -65,7 +63,7 @@
   </section>
   <section class="section-shell sr-land-content" id="sr-game-directory">
     <div class="sr-land-section-heading"><h2>The programme.</h2><p>A collection of cinematic challenges.</p></div>
-    <div class="sr-land-grid">${[daily,...games].map(card).join('')}</div>
+    <div class="sr-land-grid">${games.map(card).join('')}</div>
     <div class="sr-land-section-heading sr-land-explore-heading"><h2>Beyond the quiz.</h2><p>No right answer. Just your cinema.</p></div>
     <div class="sr-land-explore-grid">${explore.map(card).join('')}</div>
     <div class="sr-land-section-heading sr-land-explore-heading"><h2>Look closer.</h2></div>
