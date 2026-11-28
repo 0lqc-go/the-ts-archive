@@ -216,7 +216,13 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
         assert.match(await page.locator('.sr-land-card[href*="mode=matchup"] img').getAttribute('src'),/screening-matchup-llewyn-davis-640w\.webp$/);
         assert.equal(await page.locator('.sr-land-card-title > span').count(),0);
         const heroHeight=(await page.locator('.sr-land-hero').boundingBox()).height;
-        assert.ok(mobile?heroHeight>=300&&heroHeight<=375:heroHeight>=680);
+        assert.ok(mobile?heroHeight>=260&&heroHeight<=320:heroHeight>=680);
+        for(const note of await page.locator('.sr-land-hero-copy :is(.sr-land-eyebrow,.sr-land-subtitle,.sr-land-framework), .sr-land-section-heading > p, .sr-land-card-copy :is(small,.sr-land-card-meta)').all())assert.equal(await note.isVisible(),!mobile);
+        if(mobile){
+          assert.equal(await page.locator('.sr-land-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2);
+          assert.ok(await page.locator('.sr-land-hero h1').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)<=32));
+          assert.ok(await page.locator('.sr-land-card-title strong').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)<=17));
+        }
         assert.equal(await page.locator('.sr-land-hero-actions a').count(),1);
         const copy=await page.locator('.sr-land-hero-copy').boundingBox();
         const credit=await page.locator('.sr-land-hero-credit').boundingBox();
@@ -243,6 +249,8 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       assert.ok(await descriptions.count()>5);
       for(const description of await descriptions.all())assert.equal(await description.isVisible(),!mobile);
       assert.equal(await page.locator('.archive-hero .hero-foot > a').isVisible(),!mobile);
+      assert.equal(await page.locator('.archive-hero .hero-bottom').isVisible(),!mobile);
+      assert.equal(await page.locator('#edition-cards .archive-card-copy .eyebrow').first().isVisible(),!mobile);
       assert.ok(await page.locator('.hero-caption').isVisible());
       assert.ok(await page.locator('.home-discover').isVisible());
       assert.ok(await page.locator('#edition-cards .archive-card h3').first().isVisible());
@@ -253,7 +261,7 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
             oneLine:getComputedStyle(title.querySelector('br')).display==='none',sizes:grid.querySelector('img').sizes};
         });
         assert.equal(phoneHome.columns,2);
-        assert.ok(phoneHome.heroHeight<=425&&phoneHome.oneLine);
+        assert.ok(phoneHome.heroHeight<=365&&phoneHome.oneLine);
         assert.match(phoneHome.sizes,/45vw/);
       }
       const lab=page.locator('#cinema-profile .home-lab-card');
@@ -270,7 +278,7 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       assert.ok(Math.abs(lb.x-pb.x)<2&&Math.abs(lb.x+lb.width-jb.x-jb.width)<2,'Lab must span the discovery grid');
       if(!mobile) assert.ok(Math.abs(lb.x-1920*.072)<3,'The homepage must use the slightly wider desktop gutters');
       assert.ok((await page.locator('#lists').boundingBox()).y>lb.y+lb.height);
-      assert.ok(await lab.locator('h3').evaluate((el,mobile)=>{const size=parseFloat(getComputedStyle(el).fontSize);return mobile?size>=21&&size<=26:size>=28&&size<=44;},mobile));
+      assert.ok(await lab.locator('h3').evaluate((el,mobile)=>{const size=parseFloat(getComputedStyle(el).fontSize);return mobile?size>=18&&size<=22:size>=28&&size<=44;},mobile));
       const artBox=await lab.locator('.home-lab-art').boundingBox();
       assert.ok(Math.abs(lb.width-artBox.width)<3&&Math.abs(lb.height-artBox.height)<3,'The still must fill the framed card');
       await lab.scrollIntoViewIfNeeded();
@@ -289,7 +297,10 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       await page.locator('#screening-daily').scrollIntoViewIfNeeded();
       await page.locator('.screening-daily-card').waitFor();
       assert.equal(await page.locator('.screening-daily-heading span').innerText(),'Frame of the day');
-      assert.ok(await page.locator('.screening-daily-card').evaluate(el=>getComputedStyle(el,'::after').backgroundImage.includes('linear-gradient')));
+      assert.ok(await page.locator('.screening-daily-card').evaluate((el,mobile)=>{
+        const image=el.querySelector('img'),caption=el.querySelector('.screening-daily-caption'),shade=getComputedStyle(el,'::after');
+        return mobile?shade.display==='none'&&getComputedStyle(caption).position==='static'&&caption.getBoundingClientRect().top>=image.getBoundingClientRect().bottom&&parseFloat(getComputedStyle(caption.querySelector('strong')).fontSize)<=12:shade.backgroundImage.includes('linear-gradient')&&getComputedStyle(caption).position==='absolute';
+      },mobile));
       for(const [date,title,slug] of [
         ['2026-11-28','Chungking Express','chungking-express'],
         ['2026-11-29','Dark City','dark-city'],

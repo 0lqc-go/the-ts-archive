@@ -37,7 +37,7 @@
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const href=mode=>'screening-room.html?mode='+mode;
   const movieHref='awards.html?edition='+cover.edition+'&film='+cover.slug;
-  const img=(ref,{hero=false,sizes='(max-width: 680px) 94vw, (max-width: 1050px) 45vw, 32vw'}={})=>{
+  const img=(ref,{hero=false,sizes='(max-width: 680px) 45vw, (max-width: 1050px) 45vw, 32vw'}={})=>{
     const [path,[width,height],variants]=art[ref];
     const preferred=variants.find(item=>item[1]>=(hero?960:640))?.[0]||path;
     return `<img src="${esc(preferred)}"${variants.length>1?` srcset="${variants.map(([src,w])=>esc(src)+' '+w+'w').join(', ')}" sizes="${hero?'100vw':sizes}"`:''} width="${width}" height="${height}" alt="" ${hero?'fetchpriority="high" loading="eager"':'loading="lazy"'} decoding="async">`;

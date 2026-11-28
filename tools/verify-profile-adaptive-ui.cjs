@@ -319,12 +319,15 @@ async function chooseNext(page,slot,index){
     assert.equal(await action(m,"classic-edition").getAttribute("aria-pressed"),"false");
     const mobileIntro=await m.evaluate(()=>({theme:document.body.classList.contains("cp-intro-page"),overlay:Math.abs(document.querySelector(".cp-masthead").getBoundingClientRect().top-document.querySelector(".cp-intro-cover").getBoundingClientRect().top)<2}));
     assert(mobileIntro.theme&&mobileIntro.overlay);
+    for(const note of await m.locator('.cp-intro-cover-copy :is(.cp-eyebrow,.cp-intro-subtitle,.cp-intro-framework), .cp-edition-description,.cp-edition-note').all())assert(await note.isHidden());
+    assert(await m.locator('.cp-intro-title').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)<=28));
     await assertFit(m);await shot(m,"mobile-edition-picker");
     assert.match(await m.locator(".cp-start-guidance").innerText(),/لا الفيلم المفضّل لديك/);
     assert(await m.evaluate(async()=>{await document.fonts.ready;return getComputedStyle(document.querySelector('.cp-intro-title')).fontFamily.includes('Cairo')&&[...document.fonts].some(f=>f.family==='Cairo'&&f.status==='loaded')&&document.fonts.check('500 16px "Cairo"','بصمتك السينمائية');}));
     await action(m,"start").click();
     await loadedArt(m);await assertFit(m);
     assert.match(await m.locator('.cp-question-title').evaluate(el=>getComputedStyle(el).fontFamily),/Cairo/);
+    assert(await m.locator('.cp-question-title').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)<=20));
     assert.match(await m.locator('.cp-cinema-answer strong').first().evaluate(el=>getComputedStyle(el).fontFamily),/Cairo/);
     assert.equal(await m.locator(".cp-visual-select").count(),2);
     assert.equal(await m.locator(".cp-visual-heading .cp-small").count(),0);
