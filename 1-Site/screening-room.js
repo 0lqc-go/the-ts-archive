@@ -180,8 +180,6 @@
       if (archive.ballotEditions.has(value?.lastEdition) && !new URLSearchParams(location.search).has('edition')) ballotEditionId = value.lastEdition;
     } catch { storageAvailable = false; }
     const records = Object.fromEntries([...archive.ballotEditions].map(([id, edition]) => [id, data.cleanBallot(edition, stored[id])]));
-    if(mode==='ballot'&&archive.ballotEditions.get(ballotEditionId)?.awards.some(award=>award.id===initialParams.get('award')))
-      records[ballotEditionId].cursor=initialParams.get('award');
 
     function persistBallot() {
       try {
@@ -245,7 +243,8 @@
           if(mode==='memory'&&settings.memory.category!=='all')url.searchParams.set('category',settings.memory.category);
           else url.searchParams.delete('category');
           if (mode !== 'ballot') {url.searchParams.delete('edition');url.searchParams.delete('award');}
-          if (!researchModes.has(mode)) for(const key of ['film','frame','with','with-frame','lens','credit'])url.searchParams.delete(key);
+          if (!researchModes.has(mode)) for(const key of ['film','frame','with','with-frame','lens','credit','person','role'])url.searchParams.delete(key);
+          if(mode!=='threads')for(const key of ['person','role','credit'])url.searchParams.delete(key);
           if (mode === 'journeys' && journeyId) url.searchParams.set('journey',journeyId);
           else url.searchParams.delete('journey');
           if (editorialJourneys?.enabled()) {
@@ -418,13 +417,13 @@
       feedback.hidden = false;
       if (question.answerKind === 'winner') {
         const candidate = question.candidate;
-        feedback.innerHTML = `<p class="sr-feedback-kicker">${label}</p><div class="sr-winner-feedback"><div><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<p>${esc(candidate.detail)}</p>` : ''}<div class="sr-feedback-links"><a href="${esc(question.award.href)}">Open award</a>${candidate.films.length===1?`<a href="${esc(film.href)}">Open film</a>`:''}</div></div></div>`;
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${label}</p><div class="sr-winner-feedback"><div><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<p>${esc(candidate.detail)}</p>` : ''}</div></div>`;
       } else if(question.answerKind==='pair') {
-        feedback.innerHTML=`<p class="sr-feedback-kicker">${label} · ${esc(question.correct.label)}</p><p class="sr-pair-explanation">${esc(question.explanation)}</p><div class="sr-feedback-links">${question.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join('')}</div>`;
-      } else feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${references.length ? `<p>${film.wins.length && !question.award ? 'Awards: ' : ''}${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film</a>${question.award ? `<a href="${esc(question.award.href)}">The award</a>` : ''}${question.listening ? `<a href="${esc(question.listening.url)}" target="_blank" rel="noopener noreferrer">${esc(question.listening.label || 'Listen')}</a>` : ''}</div></div></div>`;
-      if(research){
+        feedback.innerHTML=`<p class="sr-feedback-kicker">${label} · ${esc(question.correct.label)}</p><p class="sr-pair-explanation">${esc(question.explanation)}</p>`;
+      } else feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${references.length ? `<p>${film.wins.length && !question.award ? 'Awards: ' : ''}${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}</div></div>`;
+      if(research&&mode==='frame'){
         feedback.insertAdjacentHTML('beforeend',research.answerBridge(question,mode));
-        if(mode==='frame')research.afterAnswer(question,session);
+        research.afterAnswer(question,session);
       }
       if (moveFocus) next.focus({preventScroll:true});
     }
@@ -452,7 +451,7 @@
       if(research){
         const hint=mode==='frame'&&research.hintResult(session);
         if(hint)$('.sr-results-header > div > p',activity)?.append(' '+hint);
-        activity.insertAdjacentHTML('beforeend',research.resultBridge(session,mode));
+        if(daily)activity.insertAdjacentHTML('beforeend',research.resultBridge(session,mode));
       }
       bindQuizToolbar();
       $('[data-quiz-replay]',activity)?.addEventListener('click', () => { currentSession(true); renderQuiz(); focusHeading(activity); });
@@ -552,7 +551,6 @@
         <div class="sr-results-header"><div><p class="screening-kicker">${esc(current.period)} · The alternate ballot</p><h2 tabindex="-1">Your ballot.</h2><p>${summary.total ? `${summary.total} ${summary.total === 1 ? 'choice' : 'choices'} · ${summary.matches} shared with the archive` : 'You haven’t made any choices yet.'}</p></div><button type="button" class="sr-secondary" data-ballot-edit>${summary.total ? 'Edit choices' : 'Start choosing'}</button></div>
         ${summary.total ? `<div class="sr-ballot-summary" aria-label="Your choices compared with the archive"><div class="sr-summary-heading"><span>Category</span><span>Your choice</span><span>Archive choice</span></div>${summary.rows.map(({award,picked,archive:original,match}) => `<div class="sr-summary-row"><a class="sr-summary-category" href="${esc(award.href)}">${esc(award.name)}${match ? '<span class="sr-summary-match">Same choice</span>' : ''}</a>${summaryPick(picked,'Your choice')}${summaryPick(original,'Archive choice')}</div>`).join('')}</div>
         <div class="sr-summary-actions"><button type="button" class="sr-primary" data-ballot-download title="Save only your picks with film posters">Save my ballot</button><button type="button" class="sr-text-action" data-ballot-reset>${confirmClear ? 'Keep choices' : 'Clear choices'}</button><p class="sr-download-status" role="status" hidden></p></div>${confirmClear ? `<div class="sr-reset-confirm"><span>Clear your picks for ${esc(current.period)}?</span><button type="button" class="sr-secondary" data-ballot-confirm-clear>Clear this ballot</button></div>` : ''}` : ''}</div>`;
-      if(summary.total&&research)activity.insertAdjacentHTML('beforeend',research.bulkBridge(summary.rows.flatMap(row=>row.picked.films),'My Ballot','Keep my ballot films'));
       bindEditionButtons();
       $('[data-ballot-edit]',activity).addEventListener('click',() => { ballotView = 'vote'; confirmClear = false; renderBallot(); focusHeading(activity); });
       $('[data-ballot-reset]',activity)?.addEventListener('click',() => { confirmClear = !confirmClear; renderBallot(); $('[data-ballot-reset]',activity)?.focus({preventScroll:true}); });
@@ -590,15 +588,11 @@
       const last=index===order.length-1;
       activity.innerHTML = `<div class="sr-matchup"><div class="sr-matchup-heading"><div><p class="screening-kicker">${esc(pair.theme)}</p><h2 tabindex="-1">${esc(pair.prompt)}</h2></div><div class="sr-matchup-meta"><span>${refinedQuestions?'No right answer.':'No right answer. Just your cinema.'}</span><div class="sr-matchup-progress" role="progressbar" aria-label="Matchup progress" aria-valuemin="1" aria-valuemax="${order.length}" aria-valuenow="${index+1}"><span>Pair ${index+1} of ${order.length}</span><span class="sr-matchup-progress-track" aria-hidden="true"><span style="--progress:${100*(index+1)/order.length}%"></span></span></div></div></div>
         <div class="sr-match-grid" role="group" aria-label="Choose between two films">${pair.entries.map(entry=>`<button type="button" class="sr-match-choice" data-match-choice="${esc(entry.film.key)}" aria-pressed="${chosen===entry.film.key}"><span class="sr-match-image">${namedFrame(entry,'',false,'(max-width: 680px) 94vw, 45vw')}</span><span class="sr-match-copy"><span><strong>${esc(entry.film.title)}</strong><small>${esc(entry.film.year)}</small></span><span class="sr-match-mark" aria-hidden="true"></span></span></button>`).join('')}</div>
-        <div class="sr-match-footer"><button type="button" class="sr-secondary" data-match-prev${index===0?' disabled':''}>Previous</button><div class="sr-match-response" aria-live="polite" hidden></div><div class="sr-match-buttons"><button type="button" class="sr-text-action" data-match-finish hidden>Finish round</button><button type="button" class="sr-primary" data-match-next>${last?'See my results':'Skip'}</button></div></div>
-        <p class="sr-match-note">${refinedQuestions?'Skip any pair if you prefer.':'Your choices shape a cinematic taste profile. Skip any pair if you prefer.'}</p></div>`;
+        <div class="sr-match-footer"><button type="button" class="sr-secondary" data-match-prev${index===0?' disabled':''}>Previous</button><div class="sr-match-buttons"><button type="button" class="sr-text-action" data-match-finish hidden>Finish round</button><button type="button" class="sr-primary" data-match-next>${last?'See my results':'Skip'}</button></div></div></div>`;
       function updateChoice() {
         const selected = choices[pair.id];
         for (const button of $$('[data-match-choice]',activity)) button.setAttribute('aria-pressed',String(button.dataset.matchChoice===selected));
-        const response = $('.sr-match-response',activity);
         const film = pair.entries.find(entry=>entry.film.key===selected)?.film;
-        response.hidden = !film;
-        if (film) response.innerHTML = refinedQuestions ? `<span>Selected · <strong>${esc(film.title)}</strong></span><div class="sr-feedback-links"><a href="${esc(film.href)}">Open film</a></div>` : `<span>Your choice: <strong>${esc(film.title)}</strong></span><div class="sr-feedback-links">${pair.entries.map(entry=>`<a href="${esc(entry.film.href)}">${esc(entry.film.title)}</a>`).join('')}</div>`;
         $('[data-match-next]',activity).textContent = last ? 'See my results' : film?'Next matchup':'Skip';
         $('[data-match-finish]',activity).hidden = last || Object.keys(choices).length<4;
       }
@@ -700,7 +694,6 @@
         <div class="sr-journey-stage${fade?' sr-journey-fade':''}" aria-label="${esc(entry.film.title)} still">${namedFrame(entry)}</div>
         <div class="sr-journey-caption"><div><strong>${esc(entry.film.title)}</strong><small>${esc(entry.film.year)}</small><a href="${esc(entry.film.href)}">Open film</a></div>${controls}</div>
         <div class="sr-journey-reel" role="group" aria-label="Films in this journey">${journey.entries.map((item,index)=>`<button type="button" data-journey-frame="${index}" aria-label="${esc(item.film.title)}" title="${esc(item.film.title)}" aria-pressed="${journeyIndex===index}">${namedFrame(item,'',true)}</button>`).join('')}</div></div>`;
-      if(research)activity.insertAdjacentHTML('beforeend',research.entryBridge(entry,'Film Journeys',{other:journey.entries[journeyIndex+1]||journey.entries[journeyIndex-1],threads:true}));
       $('[data-journey-back]',activity).addEventListener('click',()=>{const previous=journeyId;journeyId='';journeyIndex=0;updateJourneyLocation();renderJourneys(false,curated?`[data-open-journey="${previous}"]`:'');if(!curated)focusHeading(activity);});
       for(const button of $$('[data-journey-step]',activity)) button.addEventListener('click',()=>stepJourney(Number(button.dataset.journeyStep),`[data-journey-step="${button.dataset.journeyStep}"]`));
       for(const button of $$('[data-journey-frame]',activity)) button.addEventListener('click',()=>{

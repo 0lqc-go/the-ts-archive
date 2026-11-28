@@ -5,16 +5,8 @@
   const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
   const personKey = name => normalize(name).replace(/[^\p{L}\p{N}]/gu,'');
   const fileName = frame => String(frame?.path || '').split('/').at(-1);
-  const roleLabels = {directors:'Director', cinematographers:'Cinematographer', composers:'Composer', actors:'Performer', writers:'Writer', editors:'Editor', designers:'Designer'};
+  const roleLabels = {directors:'Director', actors:'Actor', cinematographers:'Cinematographer', writers:'Writer', editors:'Editor', composers:'Composer', designers:'Designer', 'music-artists':'Music artist', 'source-authors':'Source author'};
   const roleOrder = Object.keys(roleLabels);
-  const verifiedAwards = new Set([
-    'best-director','director-of-the-decade','best-cinematography',
-    'best-original-score','best-original-score-of-the-decade','composer-of-the-decade',
-    'best-actor','best-actress','best-supporting-actor','best-supporting-actress',
-    'best-breakthrough-performance','actor-of-the-decade','best-performances-of-the-decade',
-    'best-original-screenplay','best-adapted-screenplay','best-non-original-screenplay','best-film-editing',
-    'best-production-design','best-costume-design'
-  ]);
   function findFilm(archive, key) {
     return archive.films.get(key) || archive.filmList.find(film=>film.slug===key) || null;
   }
@@ -27,23 +19,53 @@
   const sharedTags=(a,b)=>a.tags.filter(tag=>b.tags.includes(tag));
   const creditName=label=>String(label||'').replace(/^(?:Directed by |Photographed by |Music by |Featuring )/i,'').trim();
   function indexCredits(archive,models=[]) {
-    const groups=new Map(), byFilm=new Map();
+    const groups=new Map(), byFilm=new Map(),people=new Map(),aliases=new Map(),canonicalNames=new Map();
+    for(const model of models)for(const [name,variants] of Object.entries(model.data?.discovery?.personAliases||{})){
+      const id=personKey(name);
+      canonicalNames.set(id,name);
+      for(const variant of variants||[])aliases.set(personKey(variant),id);
+    }
+    const idFor=name=>{
+      const key=personKey(String(name||'').split('/').at(-1));
+      return aliases.get(key)||key;
+    };
+    const addSource=(sources,evidence)=>{
+      if(!sources.some(source=>source.label===evidence.label&&source.href===evidence.href))sources.push(evidence);
+    };
     function add(film,role,name,evidence) {
-      if(!film||!roleLabels[role]||!name||!personKey(name))return;
-      const key=role+'/'+personKey(name);
-      const group=groups.get(key)||{key,role,name,items:new Map()};
+      const id=idFor(name);
+      if(!film||!roleLabels[role]||!id)return;
+      const display=canonicalNames.get(id)||name;
+      const key=role+'/'+id;
+      const group=groups.get(key)||{key,id,role,name:display,items:new Map()};
       const item=group.items.get(film.key)||{film,sources:[]};
-      if(!item.sources.some(source=>source.label===evidence.label&&source.href===evidence.href))item.sources.push(evidence);
+      addSource(item.sources,evidence);
       group.items.set(film.key,item);groups.set(key,group);
       const list=byFilm.get(film.key)||new Set();list.add(key);byFilm.set(film.key,list);
+      const person=people.get(id)||{id,name:display,roles:new Set(),items:new Map()};
+      person.roles.add(role);
+      const work=person.items.get(film.key)||{film,roles:new Map()};
+      const roleSources=work.roles.get(role)||[];
+      addSource(roleSources,evidence);
+      work.roles.set(role,roleSources);person.items.set(film.key,work);people.set(id,person);
     }
-    // Reuse the artist index's explicit award-credit relationships. Avoid
-    // ambiguous details, generic nominees, songs and inferred cast lists.
-    for(const model of models)for(const record of model.records||[]){
-      if(record.kind!=='award'||!record.award||!verifiedAwards.has(record.award.id)||!roleLabels[record.role])continue;
-      const award=archive.awards.get(model.edition.id+'/'+record.award.id);
-      for(const slug of record.films||[])for(const name of record.names||[]){
-        add(archive.films.get(model.edition.id+'/'+slug),record.role,name,{label:record.category,href:award?.href||''});
+    // A person has one archive-wide filmography, even when they only have
+    // one recorded work, or have several roles on the same title.
+    for(const model of models){
+      const edition=model.edition.id;
+      for(const record of model.records||[]){
+        if(!roleLabels[record.role]||!record.names?.length)continue;
+        const award=record.award&&archive.awards.get(edition+'/'+record.award.id);
+        const sourceWork=record.award?.id==='best-non-original-screenplay'&&record.entry?.detail==='Murakami × Chekhov';
+        const role=sourceWork?'source-authors':record.role;
+        const href=award?.href||(record.kind==='snub'&&record.snub?model.snubHref?.(record.snub):'')||(record.kind==='spotlight'?'awards.html?edition='+encodeURIComponent(edition)+'#spotlights':'');
+        const label=sourceWork?'Source work':record.category||'Film credits';
+        for(const slug of record.films||[])for(const name of record.names)
+          add(archive.films.get(edition+'/'+slug),role,name,{label,href:href||''});
+      }
+      for(const [slug,info] of Object.entries(model.data?.films||{}))if(info.director){
+        const film=archive.films.get(edition+'/'+slug);
+        add(film,'directors',info.director,{label:'Film credits',href:film?.href||''});
       }
     }
     for(const board of archive.connections||[]){
@@ -54,9 +76,11 @@
       const role=question.prompt.startsWith('Who directed')?'directors':'cinematographers';
       add(question.film,role,question.correct.label,{label:'Curated Visual Signature',href:''});
     }
-    const forFilm = key => [...(byFilm.get(key)||[])].map(id=>groups.get(id)).filter(group=>group.items.size>1)
+    const forFilm = key => [...(byFilm.get(key)||[])].map(id=>groups.get(id))
       .sort((a,b)=>roleOrder.indexOf(a.role)-roleOrder.indexOf(b.role)||b.items.size-a.items.size||a.name.localeCompare(b.name));
-    return {groups,forFilm,byFilm};
+    const forPerson = value => people.get(idFor(value))||null;
+    const directory = [...people.values()].sort((a,b)=>a.name.localeCompare(b.name));
+    return {groups,forFilm,byFilm,people,forPerson,directory,idFor,aliases};
   }
   const delta=(a,b)=>Math.sqrt((a.lab[0]-b.lab[0])**2+(a.lab[1]-b.lab[1])**2+(a.lab[2]-b.lab[2])**2);
   function paletteDistance(a,b) {

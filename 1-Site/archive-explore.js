@@ -15,6 +15,11 @@
   const normal = value => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const keyFor = value => normal(value).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
   const personKey = name => normal(name).replace(/[^\p{L}\p{N}]/gu, '');
+  const personHref = (name, film='') => {
+    const query=new URLSearchParams({mode:'threads',person:personKey(name)});
+    if(film)query.set('film',film);
+    return 'screening-room.html?'+query;
+  };
   const actingCredits = new Set(['best-actor', 'best-actress', 'best-supporting-actor', 'best-supporting-actress', 'best-breakthrough-performance']);
   const roles = new Map([
     ...[...actingCredits, 'best-antagonist', 'best-villain-antagonist', 'actor-of-the-decade', 'best-performances-of-the-decade'].map(id => [id, 'actors']),
@@ -109,6 +114,21 @@
     (data.performances ?? []).forEach((entry, i) => record(entry, {kind:'spotlight', category:'Best Performances of the Decade', selection:'spotlight'}, 'best-actor'));
     (data.actors ?? []).forEach(entry => record(entry, {kind:'spotlight', category:'Actor of the Decade', selection:'spotlight'}, 'actor-of-the-decade', [entry.name]));
     if (data.watch) record(data.watch, {kind:'watch', category:'Oscar Watch', selection:'watch'}, 'best-supporting-actor');
+    for(const [slug,info] of Object.entries(data.films||{}))
+      if(info.director)record({films:[slug]}, {kind:'credit',category:'Film credits',selection:'credit'},'best-director',[info.director]);
+    // The credited people already verified for the archive's film games also
+    // belong to its film files and artist search, not just the question bank.
+    const bank=window.ArchiveScreeningGamesBank;
+    function curatedCredit(slugs,categoryId,name,category){
+      const films=slugs.filter(slug=>data.films[slug]);
+      if(films.length)record({films}, {kind:'credit',category,selection:'credit'},categoryId,[name]);
+    }
+    for(const [slug,,role,name] of bank?.signatures||[])
+      curatedCredit([slug],role==='director'?'best-director':'best-cinematography',name,'Curated Visual Signature');
+    for(const [id,groups] of bank?.connections||[]){
+      const categoryId=id.startsWith('directors')?'best-director':id.startsWith('cinematographers')?'best-cinematography':id.startsWith('scores')?'best-original-score':'best-actor';
+      for(const [label,slugs] of groups)curatedCredit(slugs,categoryId,label.replace(/^(?:Directed by |Photographed by |Music by |Featuring )/i,''),'Curated Connections board');
+    }
     // Only actual credited people can be selected under a craft filter.
     const media = {films:data.media?.films ?? {}, sizes:{...data.media?.sizes, ...catalog.media?.sizes}, variants:{...data.media?.variants, ...catalog.media?.variants}};
     return {edition, data, discovery, topics, filmText, personText, awards, records, people, media, snubHref};
@@ -330,14 +350,19 @@
         const preview=previewAttr('film/'+slug,model,slug);
         return `<a class="index-row film-index-row" href="${esc(href)}" data-result-edition="${esc(model.edition.id)}" data-result-film="${esc(slug)}"${preview}${attrs}>${indexPoster(model,slug)}<span><strong>${esc(info.title)}</strong><small>${esc(info.year + period(model))}</small></span></a>`;
       }));
-      const artistRows = searched.flatMap(({model,people}) => people.map(person => {
-        const name = `<span><strong>${esc(person.name)}</strong><small>${esc(person.count + (person.count === 1 ? ' film' : ' films') + period(model))}</small></span>`;
+      const indexPeople=new Map();
+      for(const {model,people} of searched)for(const person of people){
+        const entry=indexPeople.get(person.id)||{person,model,count:0};
+        entry.count+=person.count;indexPeople.set(person.id,entry);
+      }
+      const artistRows = [...indexPeople.values()].map(({model,person,count}) => {
+        const name = `<span><strong>${esc(person.name)}</strong><small>${esc(count + (count === 1 ? ' film' : ' films'))}</small></span>`;
         const slugs=[...new Set(person.appearances.flatMap(item=>item.films))];
         const slug=slugs.find(id=>model.data.galleries?.[id]?.length||model.media.films[id]?.backdrop)||slugs[0];
-        const preview=previewAttr('artist/'+person.id,model,slug,{title:person.name,kicker:`Artist · ${model.edition.period}`,meta:person.count+(person.count===1?' film':' films'),credit:model.data.films[slug] ? `From ${model.data.films[slug].title}` : ''});
+        const preview=previewAttr('artist/'+person.id,model,slug,{title:person.name,kicker:'Archive artist',meta:count+(count===1?' film':' films'),credit:model.data.films[slug] ? `From ${model.data.films[slug].title}` : ''});
         const attr = `class="index-row person-index-row" data-result-edition="${esc(model.edition.id)}" data-result-person="${esc(person.id)}"${preview}`;
-        return local(model) ? `<button type="button" ${attr} data-person="${esc(person.id)}" aria-haspopup="dialog">${name}</button>` : `<a ${attr} href="${esc(dossierHref(model.edition,'artist',person.id))}">${name}</a>`;
-      }));
+        return `<a ${attr} href="${esc(personHref(person.id))}" data-archive-person>${name}</a>`;
+      });
       const awardRows = globalBrowse ? [] : searched.flatMap(({model,awards,awardRecords}) => awards.map(award => {
         const display = winnerDisplay(award, model.data);
         const matching = awardRecords.get(award.id) ?? [];
@@ -567,13 +592,21 @@
       if (matches.length < 2) return;
       slot.innerHTML = `<details class="across-decades"><summary>${compareIcon}<span>Across the decades</span>${chevron}</summary><div class="across-decades-grid">${matches.map(({model,award:item}) => {
         const display = winnerDisplay(item,model.data);
-        const content = `<span class="comparison-period">${esc(model.edition.period)}</span><strong>${esc(display.title)}</strong>${display.detail ? `<small>${esc(display.detail)}</small>` : ''}${item.name !== award.name ? `<small class="compare-category">${esc(item.name)}</small>` : ''}`;
-        return model.edition.id === localEdition ? `<div class="comparison-winner is-current" aria-current="true">${content}</div>` : `<a class="comparison-winner" href="${esc(awardHref(model.edition,item.id))}" title="View ${esc(model.edition.period)} ${esc(item.name)}">${content}<span class="comparison-open">View award</span></a>`;
+        const credit=creditFor(item.winner,item.id,model.discovery);
+        const source=item.winner.films.length===1?model.edition.id+'/'+item.winner.films[0]:'';
+        const linked=credit?.names.map(name=>`<a class="person-link" data-archive-person href="${esc(personHref(name,source))}">${esc(name)}</a>`).join(esc(credit.joiner||' & '));
+        const titleCredit=credit&&(portfolio(item)||actingCredits.has(item.id)||item.winner.creditFirst);
+        const title=titleCredit?linked:esc(display.title);
+        const detail=credit&&!titleCredit?esc(credit.prefix)+linked+esc(credit.suffix):esc(display.detail);
+        const content = `<span class="comparison-period">${esc(model.edition.period)}</span><strong>${title}</strong>${detail ? `<small>${detail}</small>` : ''}${item.name !== award.name ? `<small class="compare-category">${esc(item.name)}</small>` : ''}`;
+        if(model.edition.id===localEdition)return `<div class="comparison-winner is-current" aria-current="true">${content}</div>`;
+        const href=esc(awardHref(model.edition,item.id));
+        return credit?`<div class="comparison-winner has-person-credit">${content}<a class="comparison-open" href="${href}">View award</a></div>`:`<a class="comparison-winner" href="${href}" title="View ${esc(model.edition.period)} ${esc(item.name)}">${content}<span class="comparison-open">View award</span></a>`;
       }).join('')}</div></details>`;
     } catch { /* Comparison is optional; the current award remains usable. */ }
   }
 
-  window.ArchiveExplore = {creditFor, actingCredits, winnerDisplay, createEngine, createIndex, renderComparison, searchButton, bindSearchShortcut, dossierHref, homeMoodCards, setPageActions(actions) { pageActions = actions; }};
+  window.ArchiveExplore = {creditFor, actingCredits, winnerDisplay, createEngine, createIndex, renderComparison, searchButton, bindSearchShortcut, dossierHref, personHref, roleNames, homeMoodCards, setPageActions(actions) { pageActions = actions; }};
 
   // The very same search and filters are available from the home and list pages.
   // On an award page its existing Index hosts the controller instead.

@@ -145,6 +145,15 @@
 #film-file-dialog .film-award-row.has-file-frame .file-award-copy { display: block; }
 #film-file-dialog .film-award-row.has-file-frame .file-award-copy small { margin-top: 2px; }
 #film-file-dialog .file-won-award:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
+/* Independent award and person links, without nesting interactive controls. */
+.file-has-credit { position:relative; }
+.file-has-credit .file-award-target::after { content:""; position:absolute; inset:0; }
+.file-has-credit .person-link { position:relative; z-index:1; }
+.file-has-credit:focus-within { outline:1px solid var(--surface-border); outline-offset:3px; }
+.comparison-winner.has-person-credit { position:relative; }
+.comparison-winner.has-person-credit .comparison-open::after { content:"";position:absolute;inset:0; }
+.comparison-winner.has-person-credit .person-link { position:relative;z-index:1; }
+.comparison-winner.has-person-credit:hover { border-color:var(--paper-accent);background:var(--surface-hover); }
 @media (hover: hover) {
   #film-file-dialog .file-won-award:hover strong { color: var(--paper-accent); }
   #film-file-dialog .file-won-award:hover .file-award-image { outline: 1px solid var(--paper-accent); }
@@ -179,6 +188,10 @@
   min-width: 0;
 }
 #film-file-dialog .file-people-list .person-link { overflow-wrap: anywhere; text-decoration-color: var(--surface-border); }
+#film-file-dialog .file-credit-groups { display:grid; gap:9px; min-width:0; }
+#film-file-dialog .file-credit-group { display:grid; grid-template-columns:minmax(0,96px) minmax(0,1fr); gap:5px 10px; align-items:baseline; min-width:0; }
+#film-file-dialog .file-credit-group > small { color:var(--muted); font:400 .74rem/1.35 var(--body); }
+@media(max-width:520px){#film-file-dialog .file-credit-group{grid-template-columns:76px minmax(0,1fr);gap:5px 8px;}}
 #film-file-dialog .file-music li { padding: 0; min-width: 0; overflow-wrap: anywhere; }
 #film-file-dialog .file-music-link { font: inherit; overflow-wrap: anywhere; }
 #film-file-dialog .file-ballot-link { display: inline-block; margin: 9px 0 0; font: 500 .78rem/1.35 var(--body); color: var(--text-subtle); text-decoration-color: var(--surface-border); }

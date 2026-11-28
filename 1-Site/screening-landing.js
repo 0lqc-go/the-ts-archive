@@ -38,9 +38,9 @@
     ['journeys','Film Journeys','Follow visual and thematic threads.','anna-karenina-production-design-curator.webp']
   ];
   const research=[
-    ['atlas','Frame Atlas','Follow colours and themes from still to still.','lab-atlas'],
-    ['threads','Archive Threads','Trace the people and ideas that connect films.','lab-threads'],
-    ['reel','My Reel','Keep the fragments of cinema that stay with you.','lab-reel']
+    ['atlas','Frame Atlas','','lab-atlas'],
+    ['threads','Archive Threads','','lab-threads'],
+    ['reel','My Reel','','lab-reel']
   ];
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const href=mode=>'screening-room.html?mode='+mode;
@@ -50,7 +50,7 @@
     const preferred=variants.find(item=>item[1]>=(hero?960:640))?.[0]||path;
     return `<img src="${esc(preferred)}"${variants.length>1?` srcset="${variants.map(([src,w])=>esc(src)+' '+w+'w').join(', ')}" sizes="${hero?'100vw':sizes}"`:''} width="${width}" height="${height}" alt="" ${hero?'fetchpriority="high" loading="eager"':'loading="lazy"'} decoding="async">`;
   };
-  const card=([mode,title,desc,ref,meta])=>`<a class="sr-land-card${mode==='daily'?' is-feature':''}" href="${href(mode)}"><span class="sr-land-art">${img(ref)}</span><span class="sr-land-card-copy"><span class="sr-land-card-title"><strong>${title}</strong></span><small>${desc}</small>${meta?`<span class="sr-land-card-meta">${meta}</span>`:''}</span></a>`;
+  const card=([mode,title,desc,ref,meta])=>`<a class="sr-land-card${mode==='daily'?' is-feature':''}" href="${href(mode)}"><span class="sr-land-art">${img(ref)}</span><span class="sr-land-card-copy"><span class="sr-land-card-title"><strong>${title}</strong></span>${desc?`<small>${desc}</small>`:''}${meta?`<span class="sr-land-card-meta">${meta}</span>`:''}</span></a>`;
   root.dataset.layout='programme';root.dataset.cover='babylon';
   root.innerHTML=`<section class="sr-land-hero" aria-labelledby="sr-landing-title" style="--sr-cover-position:${cover.position}">
     <div class="sr-land-hero-art">${img(cover.ref,{hero:true})}</div>
@@ -68,7 +68,7 @@
     <div class="sr-land-grid">${[daily,...games].map(card).join('')}</div>
     <div class="sr-land-section-heading sr-land-explore-heading"><h2>Beyond the quiz.</h2><p>No right answer. Just your cinema.</p></div>
     <div class="sr-land-explore-grid">${explore.map(card).join('')}</div>
-    <div class="sr-land-section-heading sr-land-explore-heading"><h2>Look closer.</h2><p>Follow an image, a credit, a thought.</p></div>
+    <div class="sr-land-section-heading sr-land-explore-heading"><h2>Look closer.</h2></div>
     <div class="sr-land-explore-grid sr-land-research-grid">${research.map(card).join('')}</div>
   </section>`;
   document.body.classList.add('sr-landing-page');

@@ -13,7 +13,8 @@
     return 'screening-room.html?'+query;
   };
   const atlasHref=(entry,other=null)=>route('atlas',{film:entry.film.key,frame:M.fileName(entry.frame),with:other?.film.key,'with-frame':M.fileName(other?.frame)});
-  const threadHref=(film,credit='')=>route('threads',{film:film.key,credit});
+  const personHref=(name,film='')=>window.ArchiveExplore?.personHref(name,film)||route('threads',{person:M.personKey(name),film});
+  const threadHref=(film,credit='')=>credit?personHref(credit.split('/').at(-1),film.key):route('threads',{film:film.key});
   const reelHref=route('reel');
   const reelKey='ts-archive-lab-research-reel-v1';
 
@@ -29,9 +30,10 @@
     if(!comparison?.frame||comparison.frame.path===atlasSeed.frame.path)comparison=null;
     let atlasLens=initial.get('lens')==='themes'?'themes':'palette',atlasScope='all',atlasLimit=6;
     let paletteIndex=null,indexPromise=null;
-    const creditIndex=M.indexCredits(archive,models);
-    let threadSeed=validFilm(initial.get('film'))||validFilm('prisoners')||archive.filmList[0];
-    let creditSelection=initial.get('credit')||'',threadTrail=[threadSeed.key];
+    let creditIndex=null;
+    const threadContext=validFilm(initial.get('film'));
+    const requestedPerson=initial.get('person')||initial.get('credit')||'';
+    let threadRole='all',peopleQuery='',peopleLimit=24;
     let reel=readReel(),selectedForCard=null;
     let activeMode='',renderCounter=0;
     let montage={caseId:'nora',context:0,step:0,responses:{},timer:null,playing:false};
@@ -55,7 +57,16 @@
       }catch{}
     }
     const heading=(title,copy='',extra='')=>`<div class="lab-heading"><div><h2 tabindex="-1">${esc(title)}</h2>${copy?`<p>${esc(copy)}</p>`:''}</div>${extra}</div>`;
-    const subnav=mode=>`<nav class="lab-subnav" aria-label="Explore Cinema Lab">${modes.map(item=>`<a href="${route(item)}"${item===mode?' aria-current="page"':''}>${modeLabels[item]}${item==='reel'&&reel.items.length?` <small>${reel.items.length}</small>`:''}</a>`).join('')}</nav>`;
+    const subnav=mode=>{
+      requestAnimationFrame(()=>{
+        const strip=$('.lab-subnav',activity),current=strip?.querySelector('[aria-current="page"]');
+        if(!current||strip.scrollWidth<=strip.clientWidth)return;
+        const bounds=strip.getBoundingClientRect(),tab=current.getBoundingClientRect();
+        if(tab.right>bounds.right)strip.scrollLeft+=tab.right-bounds.right;
+        else if(tab.left<bounds.left)strip.scrollLeft-=bounds.left-tab.left;
+      });
+      return `<nav class="lab-subnav" aria-label="Explore Cinema Lab">${modes.map(item=>`<a href="${route(item)}"${item===mode?' aria-current="page"':''}>${modeLabels[item]}${item==='reel'&&reel.items.length?` <small>${reel.items.length}</small>`:''}</a>`).join('')}</nav>`;
+    };
     const live=()=>'<p class="lab-live" role="status" aria-live="polite"></p>';
     function announce(message){
       let status=$('.lab-live',activity);
@@ -87,31 +98,20 @@
       if(!rows.length)return '';
       return `<button class="lab-link-button" type="button" data-lab-bulk="${esc(JSON.stringify(rows))}" data-lab-origin="${esc(origin)}">${esc(label)}</button>`;
     }
-    function entryBridge(entry,origin,{atlas=true,threads=false,other=null,tail='',keep=true}={}){
-      if(!entry?.film)return '';
-      return `<div class="lab-bridge">${atlas&&entry.frame?`<a href="${esc(atlasHref(entry,other))}">${other?'Compare frames':'Explore the frames'}</a>`:''}${threads?`<a href="${esc(threadHref(entry.film,typeof threads==='string'?threads:''))}">Follow the credit</a>`:''}${tail}${keep?keepButton(entry,origin,'Keep in My Reel'):''}</div>`;
-    }
     function bulkBridge(entries,origin,label,extra=''){
       return selectionRows(entries).length?`<div class="lab-bridge lab-bulk-bridge">${bulkButton(entries,origin,label)}<a href="${reelHref}">My Reel</a>${extra}</div>`:'';
     }
     function answerBridge(question,mode){
+      if(mode!=='frame')return '';
       const entry={film:question.film,frame:question.frame||question.film.frames[0]};
-      if(question.answerKind==='winner'){
-        const award=question.award,editionId=award.key.split('/')[0];
-        return bulkBridge(question.candidate.films,mode==='daily'?'Daily Challenge':'Guess the Winner','Keep the selection',`<a href="${route('ballot',{edition:editionId,award:award.id})}">Make your pick</a>`);
-      }
-      if(question.answerKind==='pair'){
-        const second=withFrame(question.films[1]);
-        return bulkBridge(question.films,'Cinema Memory','Keep both films',entry.frame&&second.frame?`<a href="${atlasHref(entry,second)}">Compare frames</a>`:'');
-      }
-      const origin={frame:'Guess the Frame',memory:'Cinema Memory',signature:'Visual Signature',daily:'Daily Challenge'}[mode]||'Cinema Lab';
-      return entryBridge(entry,origin,{threads:question.subtype==='signature'?question.correct.label:false});
+      return `<div class="lab-bridge lab-answer-keep">${keepButton(entry,'Guess the Frame','Keep in My Reel')}</div>`;
     }
     function resultBridge(session,mode){
+      if(mode!=='daily')return '';
       const missed=session.questions.filter((question,index)=>question.correct.key!==session.answers[index]);
       const chosen=missed.length?missed:session.questions;
       const entries=chosen.flatMap(question=>question.answerKind==='winner'?question.candidate.films:question.answerKind==='pair'?question.films:[{film:question.film,frame:question.frame||question.film.frames[0]}]);
-      return bulkBridge(entries,mode==='daily'?'Daily Challenge · study reel':'Quiz · study reel',missed.length?'Keep films to revisit':'Keep the films from this round');
+      return bulkBridge(entries,'Daily Challenge · study reel',missed.length?'Keep films to revisit':'Keep the films from this round');
     }
     activity.addEventListener('click',event=>{
       const button=event.target.closest('[data-lab-keep-key],[data-lab-bulk]');
@@ -214,14 +214,22 @@
       const list=M.rankFrames(archive,paletteIndex,atlasSeed,{lens:atlasLens,scope:atlasScope,limit:atlasLimit+1});
       const results=list.slice(0,atlasLimit);
       const frameIndex=atlasSeed.film.frames.findIndex(frame=>frame.path===atlasSeed.frame.path);
-      const relatedHeading=atlasLens==='palette'?'Related palettes':'Shared archive themes';
+      const relatedHeading=atlasLens==='palette'?'Related palettes':'Related themes';
       const sameFilm=comparison?.film.key===atlasSeed.film.key;
-      const compareMarkup=comparison?`<section class="lab-compare" aria-labelledby="lab-compare-title"><div class="lab-section-heading"><h3 id="lab-compare-title" tabindex="-1">In dialogue.</h3><button class="lab-link-button" id="lab-compare-close" type="button">Close comparison</button></div><div class="lab-comparison-grid">${[atlasSeed,comparison].map(item=>`<div>${figure(item,{sizes:'(max-width:680px) 94vw, 46vw',eager:true})}${swatches(paletteFor(item))}${noteMarkup(item)}</div>`).join('')}</div><p class="lab-fine">${sameFilm?'Two stills from the same film.':M.sharedTags(atlasSeed.film,comparison.film).length?'Shared editorial themes: '+esc(M.sharedTags(atlasSeed.film,comparison.film).join(' · ')):'No shared editorial theme recorded; compare the visual contrast.'}</p><div class="lab-bridge">${bulkButton([atlasSeed,comparison],'Frame Atlas · comparison',sameFilm?'Keep this film':'Keep both films')}<button type="button" class="lab-link-button" id="lab-compare-seed">${sameFilm?'Explore the second still':'Explore the second film'}</button></div></section>`:'';
-      activity.innerHTML=subnav('atlas')+heading('Frame Atlas','Discover a film through the language of its images.')+
-        `<div class="lab-atlas-controls"><label><span>Choose a film</span><select id="lab-atlas-film">${filmOptions(films,atlasSeed.film.key)}</select></label><div class="lab-switch" role="group" aria-label="Discovery lens"><button type="button" data-lab-lens="palette" aria-pressed="${atlasLens==='palette'}">Colour</button><button type="button" data-lab-lens="themes" aria-pressed="${atlasLens==='themes'}">Theme</button></div></div>
-        <section class="lab-atlas-seed"><div>${figure(atlasSeed,{eager:true})}<div class="lab-frame-steps"><button type="button" class="lab-link-button" data-lab-frame-step="-1"${frameIndex===0?' disabled':''} aria-label="Previous still">←</button><span>${frameIndex+1} / ${atlasSeed.film.frames.length}</span><button type="button" class="lab-link-button" data-lab-frame-step="1"${frameIndex===atlasSeed.film.frames.length-1?' disabled':''} aria-label="Next still">→</button></div></div><div class="lab-seed-copy"><h3 id="lab-atlas-seed-heading" tabindex="-1">${esc(atlasSeed.film.title)}</h3>${swatches(paletteFor(atlasSeed))}${atlasSeed.frame.label&&!/^Film still$/i.test(atlasSeed.frame.label)?`<p>${esc(atlasSeed.frame.label)}</p>`:''}<p class="lab-fine">${esc(atlasSeed.film.tags.slice(0,4).join(' · '))}</p>${noteMarkup(atlasSeed)}<div class="lab-bridge">${keepButton(atlasSeed,'Frame Atlas','Keep in My Reel')}<a href="${threadHref(atlasSeed.film)}">Follow threads</a></div></div></section>
-        ${compareMarkup}<section class="lab-atlas-results" aria-labelledby="lab-related-title"><div class="lab-section-heading"><div><h3 id="lab-related-title">${relatedHeading}.</h3><p class="lab-fine">${atlasLens==='palette'?'The closest colour samples from other films.':'Themes recorded for the films, not inferred from the images.'}</p></div><label class="lab-scope"><span>Decade</span><select id="lab-atlas-scope"><option value="all">All decades</option>${[...archive.ballotEditions.values()].map(ed=>`<option value="${esc(ed.id)}"${atlasScope===ed.id?' selected':''}>${esc(ed.period)}</option>`).join('')}</select></label></div>
-        <div class="lab-frame-grid">${results.map(item=>`<article class="lab-frame-card"><button class="lab-image-button" type="button" data-lab-atlas-seed="${esc(item.film.key)}" data-frame="${esc(item.frame.path)}" aria-label="Explore ${esc(item.film.title)} as the next frame">${frameImage(item,'(max-width:680px) 45vw, 27vw')}</button><div class="lab-card-caption"><strong><a href="${esc(item.film.href)}">${esc(item.film.title)}</a></strong><small>${esc(item.film.year)}</small></div>${swatches(item.palette)}${atlasLens==='themes'?`<p class="lab-fine">${esc(item.tags.slice(0,2).join(' · '))}</p>`:''}<button class="lab-link-button" type="button" data-lab-compare="${esc(item.film.key)}" data-frame="${esc(item.frame.path)}" aria-label="Compare with ${esc(item.film.title)}">Compare</button></article>`).join('')}</div>
+      const common=comparison?M.sharedTags(atlasSeed.film,comparison.film):[];
+      const compareMarkup=comparison?`<section class="lab-compare" aria-labelledby="lab-compare-title"><div class="lab-section-heading"><h3 id="lab-compare-title" tabindex="-1">Compare frames</h3><button class="lab-icon-action" id="lab-compare-close" type="button" aria-label="Close comparison" title="Close comparison">×</button></div><div class="lab-comparison-grid">${[atlasSeed,comparison].map(item=>`<div>${figure(item,{sizes:'(max-width:680px) 94vw, 46vw',eager:true})}${swatches(paletteFor(item))}${noteMarkup(item)}</div>`).join('')}</div>${common.length&&!sameFilm?`<p class="lab-fine">${esc(common.join(' · '))}</p>`:''}<div class="lab-bridge">${bulkButton([atlasSeed,comparison],'Frame Atlas · comparison',sameFilm?'Keep film':'Keep both films')}<button type="button" class="lab-link-button" id="lab-compare-seed">Use second frame</button></div></section>`:'';
+      const compareIcon='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/><rect x="2.5" y="5" width="6.5" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="5" width="6.5" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>';
+      const lens=`<div class="lab-switch lab-atlas-lens" role="group" aria-label="Discovery lens"><button type="button" data-lab-lens="palette" aria-pressed="${atlasLens==='palette'}">Colour</button><button type="button" data-lab-lens="themes" aria-pressed="${atlasLens==='themes'}">Theme</button></div>`;
+      const label=atlasSeed.frame.label&&!/^Film still$/i.test(atlasSeed.frame.label)?atlasSeed.frame.label:'';
+      activity.innerHTML=subnav('atlas')+heading('Frame Atlas')+
+        `<div class="lab-atlas-controls"><label><span>Choose a film</span><select id="lab-atlas-film">${filmOptions(films,atlasSeed.film.key)}</select></label></div>
+        <section class="lab-atlas-seed">
+          <div class="lab-atlas-art lab-frame-art">${frameImage(atlasSeed,'(max-width:760px) 94vw, 59vw',true)}</div>
+          <div class="lab-atlas-frame-footer"><span class="lab-atlas-frame-credit"><a href="${esc(atlasSeed.film.href)}">${esc(atlasSeed.film.title)}</a> <small>${esc(atlasSeed.film.year)}</small></span><div class="lab-frame-steps"><button type="button" class="lab-link-button" data-lab-frame-step="-1"${frameIndex===0?' disabled':''} aria-label="Previous still">←</button><span>${frameIndex+1} / ${atlasSeed.film.frames.length}</span><button type="button" class="lab-link-button" data-lab-frame-step="1"${frameIndex===atlasSeed.film.frames.length-1?' disabled':''} aria-label="Next still">→</button></div></div>
+          <div class="lab-seed-copy"><h3 id="lab-atlas-seed-heading" tabindex="-1"><a href="${esc(atlasSeed.film.href)}">${esc(atlasSeed.film.title)}</a> <small>${esc(atlasSeed.film.year)}</small></h3>${atlasLens==='palette'?swatches(paletteFor(atlasSeed)):`<p class="lab-fine">${esc(atlasSeed.film.tags.slice(0,4).join(' · '))}</p>`}${label?`<p class="lab-seed-frame-label">${esc(label)}</p>`:''}${noteMarkup(atlasSeed)}<div class="lab-atlas-tail"><div class="lab-bridge">${keepButton(atlasSeed,'Frame Atlas','Keep in My Reel')}<a href="${threadHref(atlasSeed.film)}">Cast &amp; crew</a></div>${lens}</div></div>
+        </section>
+        ${compareMarkup}<section class="lab-atlas-results" aria-labelledby="lab-related-title"><div class="lab-section-heading"><h3 id="lab-related-title">${relatedHeading}</h3><div class="lab-atlas-filters"><span class="lab-compare-legend">${compareIcon}<span>Compare</span></span><label class="lab-scope"><span class="lab-sr-only">Decade</span><select id="lab-atlas-scope" aria-label="Filter by decade"><option value="all">All decades</option>${[...archive.ballotEditions.values()].map(ed=>`<option value="${esc(ed.id)}"${atlasScope===ed.id?' selected':''}>${esc(ed.period)}</option>`).join('')}</select></label></div></div>
+        <div class="lab-frame-grid">${results.map(item=>`<article class="lab-frame-card"><button class="lab-image-button" type="button" data-lab-atlas-seed="${esc(item.film.key)}" data-frame="${esc(item.frame.path)}" aria-label="Explore ${esc(item.film.title)} as the next frame">${frameImage(item,'(max-width:760px) 45vw, 27vw')}</button><div class="lab-card-line"><div class="lab-card-caption"><strong><a href="${esc(item.film.href)}">${esc(item.film.title)}</a></strong><small>${esc(item.film.year)}</small></div><button class="lab-icon-action lab-compare-action" type="button" data-lab-compare="${esc(item.film.key)}" data-frame="${esc(item.frame.path)}" aria-label="Compare with ${esc(item.film.title)}" title="Compare with ${esc(item.film.title)}">${compareIcon}</button></div>${atlasLens==='palette'?swatches(item.palette):`<p class="lab-card-themes">${esc(item.tags.slice(0,2).join(' · '))}</p>`}</article>`).join('')}</div>
         ${results.length?'':'<p class="sr-empty">No shared themes in this selection. Try colour or another film.</p>'}${list.length>atlasLimit?`<button class="sr-secondary lab-load-more" id="lab-atlas-more" type="button">Show more frames</button>`:''}</section><details class="lab-method"><summary>About this comparison</summary><p>Five weighted colour clusters are calculated from a small sample of each original archive still. Similarity compares those sampled colours in a perceptual colour space; it is not a measure of cinematography, emotion, or the whole film. Themes come from the archive’s editorial catalogue.</p>${atlasSeed.frame.source?`<p><a href="${esc(atlasSeed.frame.source)}" target="_blank" rel="noopener noreferrer">Source of the selected still</a></p>`:''}</details>${live()}`;
       $('#lab-atlas-film',activity).addEventListener('change',event=>{setAtlasSeed(initialEntry(event.target.value));$('#lab-atlas-film',activity)?.focus({preventScroll:true});});
       $$('[data-lab-lens]',activity).forEach(button=>button.addEventListener('click',()=>{atlasLens=button.dataset.labLens;atlasLimit=6;atlasQuery();drawAtlas();$('[data-lab-lens="'+atlasLens+'"]',activity)?.focus({preventScroll:true});}));
@@ -234,38 +242,63 @@
       $('#lab-atlas-more',activity)?.addEventListener('click',()=>{atlasLimit+=6;drawAtlas();const next=$$('[data-lab-compare]',activity)[atlasLimit-6];next?.focus({preventScroll:true});});
     }
 
-    function selectThread(film,{reset=false}={}){
-      threadSeed=film;creditSelection='';
-      if(reset)threadTrail=[film.key];
-      else if(threadTrail.includes(film.key))threadTrail=threadTrail.slice(0,threadTrail.indexOf(film.key)+1);
-      else threadTrail=[...threadTrail,film.key].slice(-8);
-      updateQuery({film:film.key,credit:''});drawThreads();$('#lab-thread-seed-title',activity)?.focus({preventScroll:true});
+    const roleText=roles=>Object.keys(M.roleLabels).filter(role=>roles.has(role)).map(role=>M.roleLabels[role]).join(' · ');
+    const peopleHome=()=>`<a class="lab-link lab-people-home" href="${route('threads')}">All people</a>`;
+    function editorialEchoes(film,person=null){
+      if(!film)return '';
+      // Echoes refer to the source FILM, not the artist. Never mix them
+      // into the filmography or duplicate the person's credited works.
+      const echoes=data.connectionFilms(archive,film.key,8).filter(item=>!person?.items.has(item.film.key)).slice(0,3);
+      if(!echoes.length)return '';
+      return `<aside class="lab-echoes" aria-label="Editorial echoes for ${esc(film.title)}"><div class="lab-echo-heading"><h3>Editorial echoes</h3><span>Related to ${esc(film.title)}</span></div><div class="lab-echo-grid">${echoes.map(item=>`<a class="lab-echo-card" href="${esc(item.film.href)}"><span class="lab-echo-art">${frameImage(withFrame(item.film),'124px')}</span><span><strong>${esc(item.film.title)}</strong><small>${esc(item.film.year)} · ${esc(item.reason)}</small></span></a>`).join('')}</div></aside>`;
     }
-    function sourceMarkup(item){
-      const source=item.sources.find(s=>s.href);
-      return source?`<a class="lab-evidence" href="${esc(source.href)}">Archive evidence: ${esc(source.label)}</a>`:`<span class="lab-evidence">${esc(item.sources[0]?.label||'Archive credit')}</span>`;
+    function personPoster(film){
+      return film.poster?`<img ${imageAttrs(film.poster,'(max-width:760px) 30vw, 175px',320)} width="160" height="240" loading="lazy" decoding="async" alt="">`:frameImage(withFrame(film),'175px',false,'');
     }
-    function threadCard(entry,reason,source=''){
-      return `<article class="lab-frame-card"><button class="lab-image-button" type="button" data-lab-thread-film="${esc(entry.film.key)}" aria-label="Follow ${esc(entry.film.title)}">${frameImage(entry,'(max-width:680px) 45vw, 24vw')}</button><div class="lab-card-caption"><strong><a href="${esc(entry.film.href)}">${esc(entry.film.title)}</a></strong><small>${esc(entry.film.year)}</small></div>${reason?`<p class="lab-fine">${esc(reason)}</p>`:''}${source}<button class="lab-link-button" data-lab-thread-film="${esc(entry.film.key)}" type="button">Follow</button></article>`;
+    function directoryMarkup(){
+      const key=M.personKey(peopleQuery);
+      const persons=key?creditIndex.directory.filter(person=>person.id.includes(key)||M.personKey(person.name).includes(key)||[...creditIndex.aliases].some(([alias,id])=>id===person.id&&alias.includes(key))):
+        [...creditIndex.directory].sort((a,b)=>b.items.size-a.items.size||a.name.localeCompare(b.name));
+      const visible=persons.slice(0,peopleLimit);
+      return `<div class="lab-people-directory">${visible.map(person=>`<a class="lab-person-index-row" href="${personHref(person.id)}"><span><strong>${esc(person.name)}</strong><small>${esc(roleText(person.roles))}</small></span><small>${person.items.size}</small></a>`).join('')}</div>${visible.length===0?'<p class="sr-empty">No matching name in the archive.</p>':''}${persons.length>visible.length?`<button class="sr-secondary lab-load-more" id="lab-people-more" type="button">Show more people</button>`:''}`;
+    }
+    function drawPeopleDirectory(unavailable=false){
+      activity.innerHTML=subnav('threads')+heading('Archive Threads','')+
+        `<div class="lab-people-search"><label for="lab-people-query">Find a person</label><input type="search" id="lab-people-query" placeholder="Search cast or crew…" value="${esc(peopleQuery)}" autocomplete="off"></div>${unavailable?'<p class="lab-fine">No matching credit was found for this name.</p>':''}<div id="lab-people-results">${directoryMarkup()}</div>${live()}`;
+      const results=$('#lab-people-results',activity);
+      const bindMore=()=>$('#lab-people-more',activity)?.addEventListener('click',()=>{peopleLimit+=24;results.innerHTML=directoryMarkup();bindMore();});
+      $('#lab-people-query',activity).addEventListener('input',event=>{peopleQuery=event.target.value;peopleLimit=24;results.innerHTML=directoryMarkup();bindMore();});
+      bindMore();
+    }
+    function filmCredits(film){
+      const groups=creditIndex.forFilm(film.key),byRole=new Map();
+      for(const group of groups){const list=byRole.get(group.role)||[];list.push(group);byRole.set(group.role,list);}
+      activity.innerHTML=subnav('threads')+heading(film.title,'Cast & crew · '+film.year,peopleHome())+
+        `<div class="lab-film-credits">${[...byRole.entries()].map(([role,items])=>`<div class="lab-film-credit-row"><small>${esc(role==='actors'?'Cast':M.roleLabels[role])}</small><div>${items.map(item=>`<a href="${personHref(item.id,film.key)}">${esc(item.name)}</a>`).join('')}</div></div>`).join('')||'<p class="sr-empty">No named credits are recorded for this film.</p>'}</div><div class="lab-film-credits-return"><a class="lab-link" href="${esc(film.href)}">Film file</a></div>${editorialEchoes(film)}${live()}`;
+    }
+    function creditDetails(works){
+      return `<details class="lab-method lab-credit-sources"><summary>Credit details</summary><p>Recorded credits from the archive’s awards, film files, Oscar Snubs and curated film questions. This list is limited to the archive’s named credits.</p><ul>${works.map(item=>`<li><strong>${esc(item.film.title)}</strong><span>${[...item.roles].flatMap(([role,sources])=>sources.map(source=>source.href?`<a href="${esc(source.href)}">${esc(source.label)}</a>`:`<span>${esc(source.label)}</span>`)).join(' · ')}</span></li>`).join('')}</ul></details>`;
+    }
+    function drawPerson(person){
+      const origin=threadContext&&person.items.has(threadContext.key)?threadContext:null;
+      const works=[...person.items.values()].filter(item=>threadRole==='all'||item.roles.has(threadRole)).sort((a,b)=>b.film.year-a.film.year||filmSort(a.film,b.film));
+      const roles=Object.keys(M.roleLabels).filter(role=>person.roles.has(role));
+      const scopeText=works.length+(works.length===1?' film':' films')+' in the archive';
+      activity.innerHTML=subnav('threads')+
+        heading(person.name,roleText(person.roles),peopleHome())+
+        `<section class="lab-thread-results" aria-labelledby="lab-filmography-title"><div class="lab-filmography-toolbar"><div><h3 id="lab-filmography-title">Filmography</h3><p class="lab-fine">${scopeText}</p></div>${roles.length>1?`<div class="lab-role-filter" role="group" aria-label="Filter roles"><button type="button" data-lab-role="all" aria-pressed="${threadRole==='all'}">All</button>${roles.map(role=>`<button type="button" data-lab-role="${role}" aria-pressed="${threadRole===role}">${esc(M.roleLabels[role])}</button>`).join('')}</div>`:''}</div>
+        <div class="lab-person-works">${works.map(item=>`<article class="lab-person-work" data-lab-person-film="${esc(item.film.key)}"><a class="lab-person-poster" href="${esc(item.film.href)}" aria-label="${esc(item.film.title+' ('+item.film.year+')')}">${personPoster(item.film)}</a><a class="lab-person-film-title" href="${esc(item.film.href)}">${esc(item.film.title)}</a><small>${esc(item.film.year)}${roles.length>1&&threadRole==='all'?' · '+esc(roleText(item.roles)):''}</small></article>`).join('')}</div><div class="lab-person-foot">${bulkButton(works.map(item=>item.film),'Archive Threads · '+person.name,'Keep films')}${origin?`<a class="lab-link" href="${esc(origin.href)}">From ${esc(origin.title)}</a>`:''}</div></section>${creditDetails(works)}${editorialEchoes(origin,person)}${live()}`;
+      $$('[data-lab-role]',activity).forEach(button=>button.addEventListener('click',()=>{threadRole=button.dataset.labRole;drawPerson(person);$$('[data-lab-role]',activity).find(item=>item.dataset.labRole===threadRole)?.focus({preventScroll:true});}));
     }
     function drawThreads(){
-      const entry=withFrame(threadSeed),groups=creditIndex.forFilm(threadSeed.key);
-      const wanted=M.personKey(creditSelection);
-      const group=groups.find(g=>g.key===creditSelection||M.personKey(g.name)===wanted)||groups[0];
-      if(group)creditSelection=group.key;else creditSelection='';
-      const related=group?[...group.items.values()].filter(item=>item.film.key!==threadSeed.key).sort((a,b)=>a.film.year-b.film.year||a.film.title.localeCompare(b.film.title)):[];
-      const echoes=data.connectionFilms(archive,threadSeed.key,6);
-      activity.innerHTML=subnav('threads')+heading('Archive Threads','Trace a connection from one film to the next.')+
-        `<div class="lab-thread-controls"><label><span>Begin with a film</span><select id="lab-thread-film">${filmOptions([...archive.filmList].sort(filmSort),threadSeed.key)}</select></label></div>
-        <nav class="lab-trail" aria-label="Your exploration path">${threadTrail.map((key,i)=>`<button type="button" data-lab-thread-back="${i}"${i===threadTrail.length-1?' aria-current="step"':''}>${esc(validFilm(key)?.title)}${i<threadTrail.length-1?' <span aria-hidden="true">→</span>':''}</button>`).join('')}</nav>
-        <section class="lab-thread-seed"><div>${figure(entry,{eager:true,sizes:'(max-width:680px) 94vw, 42vw'})}</div><div><h3 id="lab-thread-seed-title" tabindex="-1">${esc(threadSeed.title)}</h3><p class="lab-fine">${esc(threadSeed.tags.slice(0,4).join(' · '))}</p>${entryBridge(entry,'Archive Threads',{atlas:true,threads:false})}<div class="lab-credit-picker" role="group" aria-label="Shared film credits">${groups.map(item=>`<button type="button" data-lab-credit="${esc(item.key)}" aria-pressed="${item.key===group?.key}"><small>${esc(M.roleLabels[item.role])}</small><strong>${esc(item.name)}</strong><span>${item.items.size-1} more</span></button>`).join('')}</div>${groups.length?'':'<p class="lab-fine">No shared credited person is recorded for this title in this edition of the archive.</p>'}</div></section>
-        ${group?`<section class="lab-thread-results"><div class="lab-section-heading"><div><h3>${esc(group.name)}.</h3><p class="lab-fine">${esc(M.roleLabels[group.role])} · verified links in this archive</p></div>${bulkButton(related.map(item=>item.film),'Archive Threads · '+group.name,'Keep related films')}</div><div class="lab-frame-grid">${related.map(item=>threadCard(withFrame(item.film),'',sourceMarkup(item))).join('')}</div></section>`:''}
-        ${echoes.length?`<section class="lab-echoes"><div class="lab-section-heading"><div><h3>Editorial echoes.</h3><p class="lab-fine">Curated associations, not necessarily a shared credit.</p></div></div><div class="lab-frame-grid">${echoes.map(item=>threadCard(withFrame(item.film),item.reason)).join('')}</div></section>`:''}
-        <details class="lab-method"><summary>About these connections</summary><p>Credits come from the archive’s awards, curated Connections boards and Visual Signature questions. The selection is not a complete filmography. Editorial echoes use the archive’s existing themes, film journeys, matchups and categories; these are suggested readings, not claims of influence.</p></details>${live()}`;
-      $('#lab-thread-film',activity).addEventListener('change',event=>{selectThread(validFilm(event.target.value),{reset:true});$('#lab-thread-film',activity)?.focus({preventScroll:true});});
-      $$('[data-lab-credit]',activity).forEach(button=>button.addEventListener('click',()=>{creditSelection=button.dataset.labCredit;updateQuery({film:threadSeed.key,credit:creditSelection});drawThreads();$$('[data-lab-credit]',activity).find(el=>el.dataset.labCredit===creditSelection)?.focus({preventScroll:true});}));
-      $$('[data-lab-thread-film]',activity).forEach(button=>button.addEventListener('click',()=>{selectThread(validFilm(button.dataset.labThreadFilm));$('.lab-thread-seed',activity)?.scrollIntoView({block:'start',behavior:'instant'});}));
-      $$('[data-lab-thread-back]',activity).forEach(button=>button.addEventListener('click',()=>selectThread(validFilm(threadTrail[Number(button.dataset.labThreadBack)]))));
+      creditIndex??=M.indexCredits(archive,models);
+      const person=creditIndex.forPerson(requestedPerson);
+      if(person){
+        // Preserve old film+credit links as a direct person page.
+        if(initial.has('credit'))updateQuery({person:person.id,credit:''});
+        drawPerson(person);
+      }else if(!requestedPerson&&threadContext)filmCredits(threadContext);
+      else drawPeopleDirectory(Boolean(requestedPerson));
     }
 
     // The montage is an authored still experiment, not a purported scene edit.
@@ -285,9 +318,9 @@
       if(!stage)return;
       stage.innerHTML=frameImage(entry,'(max-width:680px) 94vw, 58vw',true);
       $$('[data-lab-cut-step]',activity).forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.labCutStep)===montage.step)));
-      const play=$('#lab-play-cut',activity);play.textContent=montage.playing?'Stop cut':'Play the cut';play.setAttribute('aria-pressed',String(montage.playing));
+      const play=$('#lab-play-cut',activity);play.textContent=montage.playing?'Stop':'Play 3 shots';play.setAttribute('aria-pressed',String(montage.playing));
       const label=$('#lab-montage-step-label',activity);label.textContent=`${montage.step+1} of 3 · ${montage.step===1?'Context':montage.step===0?'The face':'The same face'}`;
-      const credit=$('#lab-montage-credit',activity);credit.textContent=`${entry.film.title} · ${entry.film.year}`;credit.href=entry.film.href;
+      const credit=$('#lab-montage-credit',activity);credit.textContent=`${entry.film.title} · ${entry.film.year}`;
     }
     function playMontage(){
       if(montage.playing){stopMontage();drawMontageStage();return;}
@@ -305,13 +338,13 @@
       const item=currentCase(),face=caseFace(item),context=caseContext(item,montage.context);
       const responses=montage.responses[item.id]||{};
       const choice=responses[montage.context]||'';
-      activity.innerHTML=subnav('montage')+heading('Montage Study','The same face. A different meaning.',`<a class="lab-link" href="${route('editor')}">The Editor</a>`)+
-        `<div class="lab-switch lab-cases" role="group" aria-label="Choose a portrait">${M.montageCases.map(c=>`<button type="button" data-lab-case="${esc(c.id)}" aria-pressed="${c.id===item.id}">${esc(c.name)}</button>`).join('')}</div>
-        <div class="lab-montage-grid"><section class="lab-montage-viewer" aria-label="Your three-frame montage"><div id="lab-montage-stage"></div><div class="lab-montage-controls"><div><span id="lab-montage-step-label" aria-live="polite"></span><a id="lab-montage-credit" href="#"></a></div><button type="button" id="lab-play-cut" class="sr-primary" aria-pressed="false">Play the cut</button></div><div class="lab-montage-strip" role="group" aria-label="Select a frame">${[face,context,face].map((entry,i)=>`<button type="button" data-lab-cut-step="${i}" aria-pressed="${i===montage.step}">${frameImage(entry,'(max-width:680px) 28vw, 220px')}<span>${['Face','Context','Face again'][i]}</span></button>`).join('')}</div></section>
-        <section class="lab-montage-tools"><h3>Change the middle frame.</h3><div class="lab-contexts" role="group" aria-label="Choose the context">${item.contexts.map((candidate,i)=>`<button type="button" data-lab-context="${i}" aria-pressed="${i===montage.context}">${frameImage(caseContext(item,i),'128px')}<span><strong>${esc(candidate.label)}</strong><small>${esc(caseContext(item,i).film.title)}</small></span></button>`).join('')}</div><h3>How does the face read now?</h3><div class="lab-feelings" role="group" aria-label="Your reading">${feelings.map(feeling=>`<button type="button" data-lab-feeling="${esc(feeling)}" aria-pressed="${feeling===choice}">${esc(feeling)}</button>`).join('')}</div>${choice?`<div class="lab-montage-reading"><strong>One possible reading</strong><p>${esc(item.contexts[montage.context].reading)}</p></div>`:''}</section></div>
-        ${Object.keys(responses).length?`<section class="lab-montage-record"><h3>Your readings.</h3><dl>${item.contexts.map((ctx,i)=>responses[i]?`<div><dt>${esc(ctx.label)}</dt><dd>${esc(responses[i])}</dd></div>`:'').join('')}</dl><p class="lab-fine">There is no correct interpretation. The face did not change.</p></section>`:''}
+      activity.innerHTML=subnav('montage')+heading('Montage Study','Change the middle shot. Watch how the same face changes meaning.')+
+        `<div class="lab-switch lab-cases" role="group" aria-label="Choose a portrait">${M.montageCases.map(c=>`<button type="button" data-lab-case="${esc(c.id)}" aria-pressed="${c.id===item.id}">${esc(caseFace(c).film.title)}</button>`).join('')}</div>
+        <div class="lab-montage-grid"><section class="lab-montage-viewer" aria-label="Your three-frame montage"><div id="lab-montage-stage"></div><div class="lab-montage-controls"><div><span id="lab-montage-step-label" aria-live="polite"></span><span id="lab-montage-credit"></span></div><button type="button" id="lab-play-cut" class="sr-primary" aria-pressed="false">Play 3 shots</button></div><div class="lab-montage-strip" role="group" aria-label="Select a frame">${[face,context,face].map((entry,i)=>`<button type="button" data-lab-cut-step="${i}" aria-pressed="${i===montage.step}">${frameImage(entry,'(max-width:680px) 28vw, 220px')}<span>${['1 · Face','2 · Context','3 · Same face'][i]}</span></button>`).join('')}</div></section>
+        <section class="lab-montage-tools"><h3>Choose the middle shot</h3><div class="lab-contexts" role="group" aria-label="Choose the context">${item.contexts.map((candidate,i)=>`<button type="button" data-lab-context="${i}" aria-pressed="${i===montage.context}">${frameImage(caseContext(item,i),'128px')}<span><strong>${esc(candidate.label)}</strong><small>${esc(caseContext(item,i).film.title)}</small></span></button>`).join('')}</div><h3>What does the face suggest?</h3><div class="lab-feelings" role="group" aria-label="Your reading">${feelings.map(feeling=>`<button type="button" data-lab-feeling="${esc(feeling)}" aria-pressed="${feeling===choice}">${esc(feeling)}</button>`).join('')}</div>${choice?`<div class="lab-montage-reading"><strong>One possible reading</strong><p>${esc(item.contexts[montage.context].reading)}</p></div>`:''}</section></div>
+        ${Object.keys(responses).length>1?`<section class="lab-montage-record"><h3>Your interpretations</h3><dl>${item.contexts.map((ctx,i)=>responses[i]?`<div><dt>${esc(ctx.label)}</dt><dd>${esc(responses[i])}</dd></div>`:'').join('')}</dl></section>`:''}
         <div class="lab-bridge">${bulkButton([face,context],'Montage Study',face.film.key===context.film.key?'Keep this film':'Keep both films')}<a href="${atlasHref(face,context)}">Compare their colours</a></div>
-        <details class="lab-method"><summary>About this study</summary><p>Inspired by Kuleshov’s experiments with juxtaposition. This is an imagined cut built from stills, not the original screen order or a psychological test. The same portrait is repeated before and after a different context. Your answers are for reflection only; the responses in this study remain in your current visit.</p></details>${live()}`;
+        <details class="lab-method"><summary>How it works</summary><p>First choose a middle image, then play the three shots. Notice that the first and last portrait are identical. Change the middle image and play again: does that unchanged face now seem lonely, curious or uneasy? This is an imagined cut inspired by the Kuleshov effect, not the original film sequence. There is no score or correct answer.</p></details>${live()}`;
       drawMontageStage();
       $$('[data-lab-case]',activity).forEach(button=>button.addEventListener('click',()=>{montage.caseId=button.dataset.labCase;montage.context=0;montage.step=0;drawMontage();$('[data-lab-case="'+montage.caseId+'"]',activity)?.focus({preventScroll:true});}));
       $$('[data-lab-context]',activity).forEach(button=>button.addEventListener('click',()=>{montage.context=Number(button.dataset.labContext);montage.step=1;drawMontage();$('[data-lab-context="'+montage.context+'"]',activity)?.focus({preventScroll:true});}));
@@ -333,12 +366,12 @@
       reloadReel();
       if(selectedForCard===null)selectedForCard=new Set(reel.items.slice(0,4).map(item=>item.key));
       else selectedForCard=new Set([...selectedForCard].filter(key=>reel.items.some(item=>item.key===key)));
-      activity.innerHTML=subnav('reel')+heading('My Reel','A personal selection, remembered from the archive.')+
+      activity.innerHTML=subnav('reel')+heading('My Reel')+
         (reel.items.length?`<div class="lab-reel-tools"><label><span>Name your reel</span><input id="lab-reel-title" value="${esc(reel.title)}" maxlength="60"></label><div><span class="lab-fine" id="lab-reel-count"></span><button type="button" class="sr-primary" id="lab-export-reel">Save image</button><p id="lab-export-status" role="status"></p></div></div><ol class="lab-reel-list">${reel.items.map((item,i)=>{
           const entry=initialEntry(item.key,item.frame);
-          return `<li><div class="lab-reel-number">${String(i+1).padStart(2,'0')}</div><div class="lab-reel-art">${frameImage(entry,'(max-width:760px) 35vw, 220px',i<4)}</div><div class="lab-reel-copy"><h3><a href="${esc(entry.film.href)}">${esc(entry.film.title)}</a> <small>${esc(entry.film.year)}</small></h3><p class="lab-fine">${esc(item.origins.join(' · '))}</p><div class="lab-bridge"><a href="${atlasHref(entry)}">Frames</a><a href="${threadHref(entry.film)}">Threads</a></div><details><summary>Personal note</summary><textarea aria-label="Note for ${esc(entry.film.title)}" data-lab-reel-note="${esc(item.key)}" maxlength="180" placeholder="A scene, a thought, a reason…">${esc(item.note)}</textarea></details></div><div class="lab-reel-item-tools"><label><input type="checkbox" data-lab-reel-check="${esc(item.key)}"${selectedForCard.has(item.key)?' checked':''}> On image</label><div><button type="button" class="lab-link-button" data-lab-move="${esc(item.key)}" data-direction="-1" aria-label="Move ${esc(entry.film.title)} earlier"${i===0?' disabled':''}>↑</button><button type="button" class="lab-link-button" data-lab-move="${esc(item.key)}" data-direction="1" aria-label="Move ${esc(entry.film.title)} later"${i===reel.items.length-1?' disabled':''}>↓</button></div><button type="button" class="lab-link-button" data-lab-remove="${esc(item.key)}" aria-label="Remove ${esc(entry.film.title)}">Remove</button></div></li>`;
-        }).join('')}</ol><p class="lab-fine">Your reel and personal notes remain on this device. Select up to four films to save an image; notes are not included.</p>`:
-        `<div class="lab-reel-empty"><h3>Nothing kept yet.</h3><p>Keep a still or film from a quiz, journey or frame comparison. It will appear here.</p><a class="sr-primary" href="${route('atlas')}">Explore the frames</a></div>`)+live();
+          return `<li><div class="lab-reel-number">${String(i+1).padStart(2,'0')}</div><a class="lab-reel-art" href="${esc(entry.film.href)}">${frameImage(entry,'(max-width:760px) 35vw, 220px',i<4)}</a><div class="lab-reel-copy"><h3><a href="${esc(entry.film.href)}">${esc(entry.film.title)}</a> <small>${esc(entry.film.year)}</small></h3><details><summary>Note &amp; links</summary><textarea aria-label="Note for ${esc(entry.film.title)}" data-lab-reel-note="${esc(item.key)}" maxlength="180" placeholder="Your note…">${esc(item.note)}</textarea><p class="lab-fine">${esc(item.origins.join(' · '))}</p><div class="lab-bridge"><a href="${atlasHref(entry)}">Frames</a><a href="${threadHref(entry.film)}">Cast &amp; crew</a></div></details></div><div class="lab-reel-item-tools"><label title="Include in image"><input type="checkbox" data-lab-reel-check="${esc(item.key)}" aria-label="Include ${esc(entry.film.title)} in image"${selectedForCard.has(item.key)?' checked':''}></label><div><button type="button" class="lab-link-button" data-lab-move="${esc(item.key)}" data-direction="-1" aria-label="Move ${esc(entry.film.title)} earlier"${i===0?' disabled':''}>↑</button><button type="button" class="lab-link-button" data-lab-move="${esc(item.key)}" data-direction="1" aria-label="Move ${esc(entry.film.title)} later"${i===reel.items.length-1?' disabled':''}>↓</button></div><button type="button" class="lab-icon-action" data-lab-remove="${esc(item.key)}" aria-label="Remove ${esc(entry.film.title)}" title="Remove">×</button></div></li>`;
+        }).join('')}</ol><p class="lab-fine lab-reel-privacy">Saved on this device. Notes remain private.</p>`:
+        `<div class="lab-reel-empty"><h3>No films kept yet.</h3><a class="sr-primary" href="${route('atlas')}">Explore frames</a></div>`)+live();
       updateCardSelection();
       $('#lab-reel-title',activity)?.addEventListener('input',event=>{reel.title=event.target.value.slice(0,60);persist();});
       $$('[data-lab-reel-note]',activity).forEach(field=>field.addEventListener('input',()=>{const item=reel.items.find(item=>item.key===field.dataset.labReelNote);if(item){item.note=field.value.slice(0,180);persist();}}));
@@ -395,11 +428,11 @@
     }
     function render(mode){
       if(mode==='atlas')renderAtlas();
-      else if(mode==='threads'){updateQuery({film:threadSeed.key});drawThreads();}
+      else if(mode==='threads')drawThreads();
       else if(mode==='montage'){drawMontage();}
       else if(mode==='reel')drawReel();
     }
-    return {enter,render,entryBridge,bulkBridge,answerBridge,resultBridge,secondLookMarkup,bindSecondLook,hintResult,afterAnswer,threadHref,atlasHref};
+    return {enter,render,bulkBridge,answerBridge,resultBridge,secondLookMarkup,bindSecondLook,hintResult,afterAnswer,threadHref,atlasHref};
   }
   window.ArchiveLabResearch={create,modes,modeLabels,route,atlasHref,threadHref};
 })();

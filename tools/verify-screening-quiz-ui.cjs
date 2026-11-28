@@ -147,7 +147,7 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       await capture(page,label+'-double-quiz');
       await page.locator('[data-answer]').first().click();
       await page.locator('.sr-pair-explanation').waitFor();
-      assert.equal(await page.locator('.sr-feedback-links a').count(),2);
+      assert.equal(await page.locator('.sr-feedback a').count(),0);
       await page.clock.setFixedTime(new Date('2026-11-28T13:00:00+03:00'));
       await page.goto(base+'/screening-room.html?mode=daily');
       await page.locator('[data-answer]').first().waitFor();

@@ -86,11 +86,8 @@
             ${r.done?`<p class="sr-editor-caption">${esc(item.caption)}</p>`:`<div class="sr-editor-moves"><button type="button" class="sr-text-action" aria-label="Move frame ${index+1} earlier" data-editor-move="${esc(id)}" data-step="-1"${index===0?' disabled':''}>← Earlier</button><button type="button" class="sr-text-action" aria-label="Move frame ${index+1} later" data-editor-move="${esc(id)}" data-step="1"${index===keys.length-1?' disabled':''}>Later →</button></div>`}
           </li>`;
         }).join('')}</ol>
-        <div class="sr-game-actions"><p role="status">${esc(note)}</p><div>${r.done?`<a class="sr-secondary" href="${esc(puzzle.film.href)}">Open film</a><button type="button" class="sr-primary" data-editor-next>New sequence</button>`:'<button type="button" class="sr-text-action" data-editor-reveal>Reveal order</button><button type="button" class="sr-primary" data-editor-check>Check order</button>'}</div></div>
+        <div class="sr-game-actions"><p role="status">${esc(note)}</p><div>${r.done?'<button type="button" class="sr-primary" data-editor-next>New sequence</button>':'<button type="button" class="sr-text-action" data-editor-reveal>Reveal order</button><button type="button" class="sr-primary" data-editor-check>Check order</button>'}</div></div>
       </section>`;
-      if(research)activity.insertAdjacentHTML('beforeend',r.done?
-        research.entryBridge({film:puzzle.film,frame:puzzle.frames[0].frame},'The Editor',{tail:'<a href="screening-room.html?mode=montage">Montage Study</a>'}):
-        '<div class="lab-bridge"><a href="screening-room.html?mode=montage">Montage Study</a><span>Explore how a cut changes meaning.</span></div>');
       function swap(a,b){
         const x=r.order.indexOf(a),y=r.order.indexOf(b);
         if (x<0||y<0||x===y) return;
@@ -170,14 +167,13 @@
       const note=r.done?(r.solved.length===3?'All three connections found.':`${r.solved.length} of 3 groups found. The remaining links are revealed.`):connectionMessage||'Select three films that share an intended credit.';
       activity.innerHTML=`<section class="sr-game sr-connections">
         <header class="sr-game-heading"><div><p class="screening-kicker">Connections · ${esc(puzzle.category)}</p><h2 tabindex="-1">Find the threads.</h2><p>Make three groups of three. Each group shares a ${puzzle.category==='Cast'?'performer':puzzle.category==='Directors'?'director':puzzle.category==='Composers'?'composer':'cinematographer'}.</p></div><span class="sr-game-meta">${r.done?`${r.solved.length} of 3 found`:`${4-r.mistakes} mistakes remaining`}</span></header>
-        <div class="sr-connection-revealed" aria-label="Revealed groups">${revealed.map(group=>`<article class="sr-connection-group${r.solved.includes(group.id)?' is-found':''}"><div><strong>${esc(group.label)}</strong><small>${r.solved.includes(group.id)?'Found':'Revealed'}</small></div><div class="sr-connection-links">${group.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join('')}${research?`<a class="lab-credit-follow" href="${esc(research.threadHref(group.films[0],window.ArchiveLabModel.creditName(group.label)))}">Follow the credit</a>`:''}</div></article>`).join('')}</div>
+        <div class="sr-connection-revealed" aria-label="Revealed groups">${revealed.map(group=>`<article class="sr-connection-group${r.solved.includes(group.id)?' is-found':''}"><div><strong>${esc(group.label)}</strong><small>${r.solved.includes(group.id)?'Found':'Revealed'}</small></div><div class="sr-connection-links">${group.films.map(film=>`<span>${esc(film.title)}</span>`).join('')}</div></article>`).join('')}</div>
         ${remaining.length?`<div class="sr-connection-grid" role="group" aria-label="Choose three films">${remaining.map(key=>{
           const film=archive.films.get(key);
           return `<button type="button" class="sr-connection-tile" data-connection-tile="${esc(key)}" aria-pressed="${groupSelection.has(key)}">${poster(film)}<span><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span></button>`;
         }).join('')}</div>`:''}
         <div class="sr-game-actions"><p role="status">${esc(note)}</p><div>${r.done?'<button type="button" class="sr-primary" data-connection-next>New board</button>':`<span class="sr-selection-count">${groupSelection.size} of 3</span><button type="button" class="sr-text-action" data-connection-reveal>Reveal groups</button><button type="button" class="sr-primary" data-connection-check${groupSelection.size===3?'':' disabled'}>Submit group</button>`}</div></div>
       </section>`;
-      if(r.done&&research)activity.insertAdjacentHTML('beforeend',research.bulkBridge(puzzle.groups.flatMap(group=>group.films),'Connections','Keep linked films'));
       for(const tile of $$('[data-connection-tile]',activity))tile.addEventListener('click',()=>{
         const key=tile.dataset.connectionTile;
         if(groupSelection.has(key))groupSelection.delete(key);

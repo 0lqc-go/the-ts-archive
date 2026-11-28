@@ -289,6 +289,7 @@
   function detailTarget(element) {
     const row=element.closest?.('#index-dialog .index-row[data-result-edition]');
     if(row){
+      if(row.matches('a[data-archive-person]'))return {target:row.href,trigger:row};
       const kind=row.dataset.resultFilm?'film':row.dataset.resultAward?'award':row.dataset.resultPerson?'artist':null;
       if(kind){const target=new URL('awards.html',directory);target.searchParams.set('edition',row.dataset.resultEdition);target.searchParams.set(kind,kind==='film'?row.dataset.resultFilm:kind==='award'?row.dataset.resultAward:row.dataset.resultPerson);return {target,trigger:row};}
     }
@@ -342,7 +343,8 @@
   function prepare(destination,trigger) {
     const target = route(features.linkSettings(destination));
     if (!target) return destination;
-    if (!/\bawards\.html$/.test(target.pathname) || !['film','artist','award'].some(key=>target.searchParams.has(key))) return target.href;
+    const personRoute=/\bscreening-room\.html$/.test(target.pathname)&&target.searchParams.get('mode')==='threads'&&target.searchParams.has('person');
+    if (!dossierRoute(target)&&!personRoute) return target.href;
     const id = nextId();
     const source = new URL(location.href);
     source.searchParams.delete('resume');
@@ -395,6 +397,9 @@
     if(canLayer||embedded){
       const row=event.target.closest?.('#index-dialog .index-row[data-result-edition]');
       if(row){
+        if(row.matches('a[data-archive-person]')){
+          event.preventDefault();event.stopImmediatePropagation();navigate(row.href,row);return;
+        }
         const kind=row.dataset.resultFilm?'film':row.dataset.resultAward?'award':row.dataset.resultPerson?'artist':null;
         if(kind){
           const result=kind==='film'?row.dataset.resultFilm:kind==='award'?row.dataset.resultAward:row.dataset.resultPerson;
@@ -408,7 +413,7 @@
     // Dossier links with a local action are handled in the current dialog.
     if (a.matches('[data-film-file],[data-frame-award]')||(!embedded&&a.matches('[data-archive-anchor]'))) return;
     const target = route(a.href);
-    if (!target || (!embedded&&!dossierRoute(target)) || a.getAttribute('href').startsWith('#')) return;
+    if (!target || (!embedded&&!dossierRoute(target)&&!a.hasAttribute('data-archive-person')) || a.getAttribute('href').startsWith('#')) return;
     event.preventDefault();
     if(embedded)event.stopImmediatePropagation();
     navigate(target,a);

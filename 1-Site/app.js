@@ -241,7 +241,8 @@
   // Mood descriptions, dialogue, character names and technical teams do not.
   const actingCredits = explore.actingCredits;
   function creditFor(entry, category) {
-    return explore.creditFor(entry, category, discovery);
+    const credit=explore.creditFor(entry, category, discovery);
+    return credit?{...credit,sourceFilm:entry.films?.length===1?editionId+'/'+entry.films[0]:''}:null;
   }
 
   function snubCredit(item) {
@@ -290,16 +291,13 @@
     watch: true, category: 'Oscar Watch', status: 'Pending nominations', films: archive.watch.films
   });
 
-  function personLink(name, label = name, classes = 'person-link') {
-    const person = people.get(personKey(name));
-    return personDialog && person
-      ? `<button type="button" class="${classes}" data-person="${esc(person.id)}" aria-label="Open artist file for ${esc(person.name)}" aria-haspopup="dialog">${esc(label)}</button>`
-      : esc(label);
+  function personLink(name, label = name, classes = 'person-link', sourceFilm='') {
+    return name? `<a class="${classes}" href="${esc(explore.personHref(name,sourceFilm))}" data-archive-person aria-label="View films by ${esc(name)}">${esc(label)}</a>`:esc(label);
   }
 
   function creditMarkup(credit, fallback) {
     if (!credit) return esc(fallback);
-    const names = credit.names.map(name => personLink(name));
+    const names = credit.names.map(name => personLink(name,name,'person-link',credit.sourceFilm));
     const joined = credit.joiner ? names.join(esc(credit.joiner)) : names.length > 2
       ? names.slice(0, -1).join(', ') + ' &amp; ' + names.at(-1)
       : names.join(' &amp; ');
@@ -403,9 +401,9 @@
     const mentionsToggle = award.nominees.length
       ? `<button type="button" class="compact-mentions-toggle" data-mentions-toggle aria-expanded="false" aria-controls="${esc(mentionsId)}">${award.nominees.length} ${award.nominees.length === 1 ? 'mention' : 'mentions'}<svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '';
     const artistHeading = artist && credit && personDialog
-      ? personLink(credit.names[0], artistName(award.winner), 'artist-name-button person-link')
+      ? `<span class="artist-name-button">${creditMarkup(credit,artistName(award.winner))}</span>`
       : `<button class="artist-name-button" data-award="${award.number - 1}" aria-haspopup="dialog" aria-label="Open ${esc(award.name)}: ${esc(artistName(award.winner))}">${esc(artistName(award.winner))}</button>`;
-    const artistAction = artist && credit && personDialog ? personLink(credit.names[0], 'Artist file', 'person-link artist-file-action') : '';
+    const artistAction = artist && credit && personDialog ? (credit.names.length===1?personLink(credit.names[0],credit.names[0],'person-link artist-file-action',credit.sourceFilm):`<span class="artist-file-action">${creditMarkup(credit,artistName(award.winner))}</span>`) : '';
     const artistContext = artist
       ? `<div class="artist-context">${artistHeading}${artistWorks(award.winner)}${actions ? `<div class="winner-actions">${actions}</div>` : ''}</div>${artistAction || mentionsToggle ? `<div class="winner-actions portfolio-compact-actions">${artistAction}${mentionsToggle}</div>` : ''}`
       : `${caption}${linkedCredit ? `<p class="winner-credit-line">${creditMarkup(credit, detail)}</p>` : ''}${actions || mentionsToggle ? `<div class="winner-actions${actions ? '' : ' compact-only'}">${actions}${mentionsToggle}</div>` : ''}`;
@@ -1297,10 +1295,15 @@
   }
 
   function directorFor(slug) {
-    if (film(slug).director) return film(slug).director;
-    const direction = awardsById.get('director-of-the-decade');
-    const credit = direction && [direction.winner,...direction.nominees].find(entry => entry.films.includes(slug));
-    return credit ? artistName(credit) : '';
+    if (film(slug).director) return [film(slug).director];
+    for(const key of ['best-director','director-of-the-decade']){
+      const direction=awardsById.get(key);
+      const entry=direction&&[direction.winner,...direction.nominees].find(item=>item.films.includes(slug));
+      const names=entry&&creditFor(entry,key)?.names;
+      if(names?.length)return names;
+    }
+    const model=exploreEngine.cached(editionId)?.[0];
+    return [...new Set((model?.records||[]).filter(record=>record.role==='directors'&&record.films.includes(slug)).flatMap(record=>record.names))];
   }
 
   // Prefer the frame chosen for this award and film rather than a random
@@ -1320,15 +1323,16 @@
     for (const award of awards) {
       const winner = award.winner.films.includes(slug);
       const nominated = award.nominees.filter(entry => entry.films.includes(slug));
+      const rowCredit=entry=>{const credit=creditFor(entry,award.id);return credit?{...credit,sourceFilm:editionId+'/'+slug}:null;};
       if (award.honorsPortfolio) {
-        if (winner) portfolios.push({award,detail: `Winning body of work · ${artistName(award.winner)}`,frame: dossierAwardFrame(slug,award)});
-        nominated.forEach(entry => portfolios.push({award,detail: `Honorable mention · ${artistName(entry)}`}));
+        if (winner) portfolios.push({award,detail: `Winning body of work · ${artistName(award.winner)}`,credit:rowCredit(award.winner),creditPrefix:'Winning body of work · ',frame: dossierAwardFrame(slug,award)});
+        nominated.forEach(entry => portfolios.push({award,detail: `Honorable mention · ${artistName(entry)}`,credit:rowCredit(entry),creditPrefix:'Honorable mention · '}));
       } else {
         if (winner) {
           const editorial = negative.has(award.id);
-          (editorial ? selected : wins).push({award,detail: award.winner.detail,frame: dossierAwardFrame(slug,award,!editorial)});
+          (editorial ? selected : wins).push({award,detail: award.winner.detail,credit:rowCredit(award.winner),frame: dossierAwardFrame(slug,award,!editorial)});
         }
-        nominated.forEach(entry => mentions.push({award,detail: entry.detail}));
+        nominated.forEach(entry => mentions.push({award,detail: entry.detail,credit:rowCredit(entry)}));
       }
     }
     return {wins,mentions,portfolios,selected};
@@ -1347,7 +1351,7 @@
 
   function dossierSection(key, label, rows) {
     if (!rows.length) return '';
-    const rowsMarkup = `<ul>${rows.map(({award,detail,frame}) => `<li><button type="button" class="film-award-row${frame ? ' has-file-frame' : ''}" data-jump-award="${esc(award.id)}">${dossierFrameMarkup(frame,'112px')}<span class="file-award-copy"><strong>${esc(award.name)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</span></button></li>`).join('')}</ul>`;
+    const rowsMarkup = `<ul>${rows.map(row=>`<li>${dossierAwardRow(row,false,'112px')}</li>`).join('')}</ul>`;
     return dossierDisclosure(key,label,rows.length,rowsMarkup,false,'film-file-section file-award-group');
   }
 
@@ -1355,8 +1359,20 @@
     if (!rows.length) return '';
     const grid = rows.length > 1 && rows.every(row => row.frame?.path);
     const sizes = grid ? '(max-width: 680px) 44vw, (min-width: 1971px) 320px, 260px' : '160px';
-    const items = `<ul class="file-won-list" data-layout="${grid ? 'grid' : 'rows'}">${rows.map(({award,detail,frame}) => `<li><a class="file-won-award${frame?.path ? ' has-file-frame' : ''}" href="${esc(directAwardHref(award.id))}" data-frame-award="${esc(award.id)}">${dossierFrameMarkup(frame,sizes)}<span class="file-won-copy"><strong>${esc(award.name)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</span></a></li>`).join('')}</ul>`;
+    const items = `<ul class="file-won-list" data-layout="${grid ? 'grid' : 'rows'}">${rows.map(row=>`<li>${dossierAwardRow(row,true,sizes)}</li>`).join('')}</ul>`;
     return dossierDisclosure('awards','Awards won',rows.length,items,false,'file-won-awards');
+  }
+  function dossierAwardRow({award,detail,frame,credit,creditPrefix=''},won,sizes) {
+    const classes=(won?'file-won-award':'film-award-row')+(frame?.path?' has-file-frame':'');
+    const copyClass=won?'file-won-copy':'file-award-copy';
+    const image=dossierFrameMarkup(frame,sizes);
+    const attrs=`href="${esc(directAwardHref(award.id))}" data-frame-award="${esc(award.id)}"`;
+    if(credit){
+      const name=`<a class="file-award-target" ${attrs}>${esc(award.name)}</a>`;
+      return `<div class="${classes} file-has-credit">${image}<span class="${copyClass}"><strong>${name}</strong><small>${esc(creditPrefix)}${creditMarkup(credit,detail)}</small></span></div>`;
+    }
+    const copy=`<span class="${copyClass}"><strong>${esc(award.name)}</strong>${detail?`<small>${esc(detail)}</small>`:''}</span>`;
+    return won?`<a class="${classes}" ${attrs}>${image}${copy}</a>`:`<button type="button" class="${classes}" data-jump-award="${esc(award.id)}">${image}${copy}</button>`;
   }
 
   function dossierFrames(slug, gallery) {
@@ -1393,7 +1409,7 @@
       const journeys=window.ArchiveJourneyEditorial?.related(connected,`${editionId}/${slug}`)||[];
       if(journeys.length) content.insertAdjacentHTML('beforeend',`<div class="ts-file-journeys"><span>Part of a film journey</span>${journeys.map(journey=>`<a href="${esc(window.ArchiveJourneyEditorial.href(journey.id,slug))}">${esc(journey.title)}</a>`).join('')}</div>`);
       const labFilm=connected.films.get(editionId+'/'+slug);
-      if(labFilm)content.insertAdjacentHTML('beforeend',`<div class="ts-file-journeys"><span>Continue in Cinema Lab</span>${labFilm.frames.length?`<a href="screening-room.html?mode=atlas&amp;film=${encodeURIComponent(labFilm.key)}">Frame Atlas</a>`:''}<a href="screening-room.html?mode=threads&amp;film=${encodeURIComponent(labFilm.key)}">Archive Threads</a></div>`);
+      if(labFilm&&labFilm.frames.length)content.insertAdjacentHTML('beforeend',`<div class="ts-file-journeys"><span>Continue in Cinema Lab</span><a href="screening-room.html?mode=atlas&amp;film=${encodeURIComponent(labFilm.key)}">Frame Atlas</a></div>`);
       details.dataset.connectionLoaded = 'true';
     } catch {
       if (details.isConnected) content.innerHTML = '<p class="file-connection-status">Related films could not be loaded. Close and reopen this section to try again.</p>';
@@ -1455,9 +1471,18 @@
     filmDialog.classList.toggle('file-title-scrolled', Boolean(scrolled && heading && heading.getBoundingClientRect().bottom <= bounds.bottom + 6));
   }
   function creditedPeople(slug) {
-    const ids = peopleByFilm.get(slug);
-    if (!ids?.size || !personDialog) return '';
-    return `<section class="film-file-section file-people"><h3>Credits</h3><div class="file-people-list">${[...ids].map(id => personLink(people.get(id).name)).join('')}</div></section>`;
+    const labels={directors:'Director',actors:'Cast',cinematographers:'Cinematography',writers:'Writing',editors:'Editing',composers:'Music',designers:'Design','music-artists':'Music artists','source-authors':'Source work'};
+    const groups=new Map(),seen=new Set(),source=editionId+'/'+slug;
+    for(const record of exploreEngine.cached(editionId)?.[0]?.records||[]){
+      if(!record.films.includes(slug)||!labels[record.role]||!record.names.length)continue;
+      const role=record.award?.id==='best-non-original-screenplay'&&record.entry?.detail==='Murakami × Chekhov'?'source-authors':record.role;
+      const names=groups.get(role)||new Map();
+      for(const name of record.names){const id=personKey(name);names.set(id,name);seen.add(id);}
+      groups.set(role,names);
+    }
+    if(!groups.size)return {markup:'',count:0};
+    const markup=`<section class="film-file-section file-people"><h3>Credits</h3><div class="file-credit-groups">${Object.entries(labels).filter(([role])=>groups.has(role)).map(([role,label])=>`<div class="file-credit-group"><small>${esc(label)}</small><div class="file-people-list">${[...groups.get(role).values()].map(name=>personLink(name,name,'person-link',source)).join('')}</div></div>`).join('')}</div></section>`;
+    return {markup,count:seen.size};
   }
 
   function personAppearanceLink(appearance) {
@@ -1483,7 +1508,7 @@
       }
     }
     $('#person-title').textContent = person.name;
-    $('#person-content').innerHTML = `<p class="person-overview">${esc(selected.period)} <span>·</span> ${grouped.size} ${grouped.size === 1 ? 'film' : 'films'}</p>
+    $('#person-content').innerHTML = `<p class="person-overview">${esc(selected.period)} <span>·</span> ${grouped.size} ${grouped.size === 1 ? 'film' : 'films'} <span>·</span> ${personLink(person.name,'All films in the archive')}</p>
       <div class="person-films">${[...grouped.entries()].map(([slug, appearances]) => {
         const info = film(slug);
         const link = `href="${esc(info.url)}" ${external} ${filmAttributes(slug)}`;
@@ -1506,7 +1531,7 @@
     const listening = awards.flatMap(award => (award.listen ?? []).filter(item => item.film === slug));
     const snubs = (archive.snubs ?? []).filter(item => item.entry.films.includes(slug));
     const winText = `${wins.length} ${wins.length === 1 ? 'award won' : 'awards won'}`;
-    const artists = creditedPeople(slug);
+    const credits = creditedPeople(slug),artists=credits.markup;
     const music = listening.length ? `<section class="film-file-section file-music"><h3>Film music</h3><ul>${listening.map(item => `<li><a href="${esc(item.url)}" class="music-link file-music-link" ${external}>${esc(item.title)}</a></li>`).join('')}</ul></section>` : '';
     // Every film starts with the same quiet, collapsed dossier. Won awards
     // retain their dedicated frames, independently of the film's still gallery.
@@ -1516,7 +1541,7 @@
     const snubSection = snubs.length ? dossierDisclosure('snubs','Oscar Snubs',snubs.length,snubRows,false,'film-file-section file-snubs') : '';
     const bothCredits = Boolean(artists && music);
     const creditLabel = artists ? 'Cast & crew' : 'Film music';
-    const creditCount = artists ? peopleByFilm.get(slug)?.size : listening.length;
+    const creditCount = artists ? credits.count : listening.length;
     const creditSection = artists || music ? dossierDisclosure('credits',creditLabel,creditCount,`<div class="file-credit-content" data-credit-sections="${bothCredits ? 2 : 1}">${artists}${music}</div>`,false,'file-credits') : '';
     const connectionSection = window.ArchiveScreeningData ? dossierDisclosure('connections','Cinematic connections',null,'<p class="file-connection-status">Related films from the archive.</p>',false,'file-connections') : '';
     filmDialog.dataset.film = slug;
@@ -1527,7 +1552,7 @@
       ${dossierStill ? frameDialog
         ? frameButton(dossierStill, info.title, 'film-file-frame', imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true), ` data-film="${esc(slug)}" tabindex="-1"`)
         : `<div class="film-file-frame">${imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true)}</div>` : ''}
-      <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(info.year)}${director ? ` · ${personLink(director)}` : ''}</p><div class="file-meta-bottom"><p class="file-tally"><span class="file-tally-wide">${esc(winText)} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'honorable mention' : 'honorable mentions'}</span></span><span class="file-tally-narrow">${wins.length} ${wins.length === 1 ? 'win' : 'wins'} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'mention' : 'mentions'}</span></span></p>${dossierActions(slug,info,dossierStill)}</div></div></div>
+      <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(info.year)}${director.length ? ` · ${director.map(name=>personLink(name,name,'person-link',editionId+'/'+slug)).join(' &amp; ')}` : ''}</p><div class="file-meta-bottom"><p class="file-tally"><span class="file-tally-wide">${esc(winText)} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'honorable mention' : 'honorable mentions'}</span></span><span class="file-tally-narrow">${wins.length} ${wins.length === 1 ? 'win' : 'wins'} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'mention' : 'mentions'}</span></span></p>${dossierActions(slug,info,dossierStill)}</div></div></div>
       <div class="film-file-sections file-dossier-accordion">
       ${wonAwardsSection(wins)}
       ${mentionsGroup}${dossierFrames(slug,gallery)}${groups.join('')}
