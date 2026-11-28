@@ -101,6 +101,7 @@
     const status = $('#content-status');
     const nav = $('.screening-navigation');
     const quizNav = $('.screening-quiz-navigation');
+    const mobileQuizPicker = $('#sr-mobile-quiz-picker'), mobileQuizMode = $('#sr-mobile-quiz-mode');
     const initialParams = new URLSearchParams(location.search);
     const modeParam = initialParams.get('mode');
     let mode = modeParam==='double'?'memory':Object.hasOwn(nameOfMode, modeParam) ? modeParam : 'frame';
@@ -205,6 +206,10 @@
         else link.removeAttribute('aria-current');
       }
       quizNav.hidden = !quizModes.has(mode);
+      if(mobileQuizPicker&&mobileQuizMode){
+        mobileQuizPicker.hidden=!quizModes.has(mode);
+        if(!mobileQuizPicker.hidden)mobileQuizMode.value=mode;
+      }
       for (const link of $$('[data-screening-mode]',quizNav)) {
         if (link.dataset.screeningMode === mode) link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
@@ -257,6 +262,7 @@
     }
     nav.addEventListener('click',handleNav);
     quizNav.addEventListener('click',handleNav);
+    mobileQuizMode?.addEventListener('change',()=>{if(quizModes.has(mobileQuizMode.value)&&mode!==mobileQuizMode.value)switchMode(mobileQuizMode.value);});
 
     function currentSession(fresh = false) {
       if(mode==='daily')return getDailySession();

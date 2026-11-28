@@ -13,14 +13,14 @@
   <script src="archive-continuity.js?v=performance-lite-20261127" defer></script>
   <script src="archive-interactions.js?v=archive-refined-1" defer></script>
   <link rel="stylesheet" href="archive-core.css?v=performance-20261126">
-  <link rel="stylesheet" href="screening-room.css?v=archive-daily-3">
+  <link rel="stylesheet" href="screening-room.css?v=phone-native-20261128">
   <link rel="stylesheet" href="screening-games.css?v=screening-programme-20261128">
   <link rel="stylesheet" href="screening-landing.css?v=screening-programme-final-20261128">
   <link rel="stylesheet" href="archive-polish.css?v=screening-2">
   <link rel="stylesheet" href="cinematic-experience.css?v=cinematic-2">
   <link rel="stylesheet" href="cinematic-round2.css?v=archive-refined-1">
   <link rel="stylesheet" href="cinematic-round3.css?v=performance-20261126">
-  <link rel="stylesheet" href="archive-mobile.css?v=mobile-editorial-20261128" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
+  <link rel="stylesheet" href="archive-mobile.css?v=phone-native-20261128" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
 
 
   <script src="archive-media.js?v=performance-20261126" defer></script>
@@ -33,7 +33,7 @@
   <script src="screening-games-bank.js?v=screening-programme-20261128" defer></script>
   <script src="screening-data.js?v=daily-curator-20261128" defer></script>
   <script src="screening-games.js?v=screening-programme-20261128" defer></script>
-  <script src="screening-room.js?v=mobile-daily-20261128" defer></script>
+  <script src="screening-room.js?v=phone-native-20261128" defer></script>
 </head>
 <body data-page="screening">
   <a class="skip" href="#screening-content">Skip to Cinema Lab</a>
@@ -64,6 +64,18 @@
       <a href="screening-room.html?mode=connections" data-screening-mode="connections">Connections</a>
       <a href="screening-room.html?mode=daily" data-screening-mode="daily">Daily Challenge</a>
     </nav>
+    <div id="sr-mobile-quiz-picker" hidden>
+      <label for="sr-mobile-quiz-mode">Quiz</label>
+      <select id="sr-mobile-quiz-mode">
+        <option value="frame">Guess the Frame</option>
+        <option value="memory">Cinema Memory</option>
+        <option value="signature">Visual Signature</option>
+        <option value="winner">Guess the Winner</option>
+        <option value="editor">The Editor</option>
+        <option value="connections">Connections</option>
+        <option value="daily">Daily Challenge</option>
+      </select>
+    </div>
     <p id="content-status" class="screening-status" role="status">Loading Cinema Lab…</p>
     <section id="screening-activity" class="screening-activity" aria-label="Cinema Lab" hidden></section>
     </div>

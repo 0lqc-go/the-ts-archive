@@ -87,7 +87,7 @@
   function archiveCard(item, url, label, media) {
     const cover = item.cardImage || item.cover;
     return `<a class="archive-card" href="${escape(url)}">
-      ${cover ? artworkMarkup(cover, media, '(min-width: 681px) 44vw, 88vw') : ''}
+      ${cover ? artworkMarkup(cover, media, '(max-width: 680px) 45vw, 44vw') : ''}
       <div class="archive-card-copy">
         <p class="eyebrow">${escape(label)}</p>
         <h3>${escape(item.title)}</h3>

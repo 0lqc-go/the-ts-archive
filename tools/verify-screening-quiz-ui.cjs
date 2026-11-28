@@ -36,6 +36,10 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
       const page=await context.newPage(),errors=[];
       const label=mobile?'mobile':'desktop';
+      const switchQuiz=async mode=>{
+        if(mobile)await page.locator('#sr-mobile-quiz-mode').selectOption(mode);
+        else await page.locator('.screening-quiz-navigation [data-screening-mode="'+mode+'"]').click();
+      };
       page.on('pageerror',error=>errors.push(error.message));
       await page.goto(base+'/screening-room.html?mode=memory');
       await page.locator('[data-memory-category="details"]').waitFor();
@@ -72,14 +76,14 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       await page.locator('[data-answer]').first().waitFor();
       assert.equal(await page.locator('[data-answer]').count(),4);
       await fit(page);
-      await page.locator('.screening-quiz-navigation [data-screening-mode="signature"]').click();
+      await switchQuiz('signature');
       assert.equal(await page.locator('[data-memory-category="signature"]').count(),0);
       assert.equal(await page.locator('[data-answer]').count(),4);
       await page.waitForFunction(()=>document.querySelector('.sr-question-grid img')?.naturalWidth>0);
       assert.match(await page.locator('#sr-question-title').innerText(),/^Who (directed|photographed) this film\?/);
       await capture(page,label+'-signature');
       await fit(page);
-      await page.locator('.screening-quiz-navigation [data-screening-mode="editor"]').click();
+      await switchQuiz('editor');
       await page.locator('[data-editor-tile]').first().waitFor();
       await page.waitForFunction(()=>[...document.querySelectorAll('.sr-editor-frame img')].every(img=>img.naturalWidth>0));
       const currentEdit=(await stored(page,gameKey)).editor;
@@ -112,7 +116,7 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       assert.equal((await stored(page,gameKey)).editor.id,currentEdit.id);
       await page.locator('[data-editor-next]').click();
       assert.notEqual((await stored(page,gameKey)).editor.id,currentEdit.id);
-      await page.locator('.screening-quiz-navigation [data-screening-mode="connections"]').click();
+      await switchQuiz('connections');
       await page.locator('[data-connection-tile]').first().waitFor();
       const board=(await stored(page,gameKey)).connections;
       const definition=bank.connections.find(([id])=>id===board.id)[1];
@@ -212,7 +216,7 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
         assert.match(await page.locator('.sr-land-card[href*="mode=matchup"] img').getAttribute('src'),/screening-matchup-llewyn-davis-640w\.webp$/);
         assert.equal(await page.locator('.sr-land-card-title > span').count(),0);
         const heroHeight=(await page.locator('.sr-land-hero').boundingBox()).height;
-        assert.ok(mobile?heroHeight>=360&&heroHeight<=440:heroHeight>=680);
+        assert.ok(mobile?heroHeight>=300&&heroHeight<=375:heroHeight>=680);
         assert.equal(await page.locator('.sr-land-hero-actions a').count(),1);
         const copy=await page.locator('.sr-land-hero-copy').boundingBox();
         const credit=await page.locator('.sr-land-hero-credit').boundingBox();
@@ -235,6 +239,16 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       await page.clock.setFixedTime(new Date('2026-11-28T13:00:00+03:00'));
       await page.goto(base+'/index.html');
       await page.locator('#edition-cards .archive-card').first().waitFor();
+      if(mobile){
+        const phoneHome=await page.evaluate(()=>{
+          const grid=document.querySelector('#edition-cards'),hero=document.querySelector('.archive-hero'),title=hero.querySelector('h1');
+          return {columns:getComputedStyle(grid).gridTemplateColumns.split(' ').length,heroHeight:hero.getBoundingClientRect().height,
+            oneLine:getComputedStyle(title.querySelector('br')).display==='none',sizes:grid.querySelector('img').sizes};
+        });
+        assert.equal(phoneHome.columns,2);
+        assert.ok(phoneHome.heroHeight<=425&&phoneHome.oneLine);
+        assert.match(phoneHome.sizes,/45vw/);
+      }
       const lab=page.locator('#cinema-profile .home-lab-card');
       const profile=page.locator('.profile-entry-card'),journeys=page.locator('.journey-entry-card');
       assert.equal(await lab.count(),1);
@@ -249,7 +263,7 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       assert.ok(Math.abs(lb.x-pb.x)<2&&Math.abs(lb.x+lb.width-jb.x-jb.width)<2,'Lab must span the discovery grid');
       if(!mobile) assert.ok(Math.abs(lb.x-1920*.072)<3,'The homepage must use the slightly wider desktop gutters');
       assert.ok((await page.locator('#lists').boundingBox()).y>lb.y+lb.height);
-      assert.ok(await lab.locator('h3').evaluate((el,mobile)=>{const size=parseFloat(getComputedStyle(el).fontSize);return mobile?size>=24&&size<=30:size>=28&&size<=44;},mobile));
+      assert.ok(await lab.locator('h3').evaluate((el,mobile)=>{const size=parseFloat(getComputedStyle(el).fontSize);return mobile?size>=21&&size<=26:size>=28&&size<=44;},mobile));
       const artBox=await lab.locator('.home-lab-art').boundingBox();
       assert.ok(Math.abs(lb.width-artBox.width)<3&&Math.abs(lb.height-artBox.height)<3,'The still must fill the framed card');
       await lab.scrollIntoViewIfNeeded();

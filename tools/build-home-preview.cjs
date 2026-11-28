@@ -54,7 +54,7 @@ async function main() {
   html = html.replace(/<!-- home-cover:start -->[\s\S]*?<!-- home-cover:end -->/, `<!-- home-cover:start -->${coverMarkup}<!-- home-cover:end -->`);
   for (const [marker,file] of [['profile','assets/films/past-lives-film-file.webp'],['journey','assets/films/anna-karenina-production-design-curator.webp']]) {
     const [width,height] = homeMedia.sizes[file];
-    const sizes = '(min-width: 681px) 44vw, 88vw';
+    const sizes = '(max-width: 680px) 45vw, 44vw';
     html = html.replace(new RegExp(`<!-- home-${marker}:start -->[\\s\\S]*?<!-- home-${marker}:end -->`), `<!-- home-${marker}:start --><img ${responsive(file,sizes)} alt="" width="${width}" height="${height}" loading="lazy" decoding="async"><!-- home-${marker}:end -->`);
   }
   fs.writeFileSync(htmlFile,html);

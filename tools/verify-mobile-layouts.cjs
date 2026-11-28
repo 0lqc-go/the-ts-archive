@@ -56,10 +56,13 @@ async function measure(page,label,width,record){
     const mobileTokens=getComputedStyle(root).getPropertyValue('--m-section').trim();
     const compact=matchMedia('(max-width: 680px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)').matches;
     const mobileMedia=matchMedia('(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)').matches;
-    return {viewport:innerWidth,height:innerHeight,scrollWidth:root.scrollWidth,horizontal,outside,mast,headerFit,activeTabs,mobileTokens,compact,mobileMedia,headline};
+    const quizNav=document.querySelector('.screening-quiz-navigation'),picker=document.querySelector('#sr-mobile-quiz-picker');
+    const quizActive=quizNav&&!quizNav.hidden&&visible(document.querySelector('#screening-play'));
+    const pickerFit=!quizActive||Boolean(picker&&visible(picker)===compact&&visible(quizNav)!==compact&&picker.querySelector('select').value===quizNav.querySelector('[aria-current="page"]')?.dataset.screeningMode);
+    return {viewport:innerWidth,height:innerHeight,scrollWidth:root.scrollWidth,horizontal,outside,mast,headerFit,activeTabs,mobileTokens,compact,mobileMedia,pickerFit,headline};
   });
   record.push({label,width,...info});
-  if(!audit){assert.ok(!info.horizontal,`${label} overflows at ${width}px: ${JSON.stringify(info)}`);assert.equal(info.outside.length,0,`${label} has elements outside ${width}px: ${JSON.stringify(info.outside)}`);assert.ok(info.headerFit,`${label} masthead overlaps at ${width}px`);if(info.compact)assert.ok(info.activeTabs,`${label} active tab is out of view at ${width}px`);if(!info.mobileMedia)assert.equal(info.mobileTokens,'','Mobile scale must not affect the desktop');}
+  if(!audit){assert.ok(!info.horizontal,`${label} overflows at ${width}px: ${JSON.stringify(info)}`);assert.equal(info.outside.length,0,`${label} has elements outside ${width}px: ${JSON.stringify(info.outside)}`);assert.ok(info.headerFit,`${label} masthead overlaps at ${width}px`);assert.ok(info.pickerFit,`${label} mobile quiz selector is incorrect at ${width}px`);if(info.compact)assert.ok(info.activeTabs,`${label} active tab is out of view at ${width}px`);if(!info.mobileMedia)assert.equal(info.mobileTokens,'','Mobile scale must not affect the desktop');}
 }
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
