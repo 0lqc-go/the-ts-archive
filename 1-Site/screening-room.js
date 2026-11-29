@@ -53,6 +53,23 @@
     if(rect.top<mast || rect.bottom>innerHeight) heading.scrollIntoView({block:'start',behavior:'instant'});
   }
 
+  function updateJourneyMasthead(){
+    document.body.classList.toggle('sr-journey-scrolled',document.body.classList.contains('sr-journey-directory-page')&&scrollY>36);
+  }
+  function setJourneyDirectoryCover(show){
+    const cover=$('#screening-journey-cover');
+    if(!cover)return;
+    cover.hidden=!show;
+    document.body.classList.toggle('sr-journey-directory-page',show);
+    if(show){
+      const art=$('.sr-journey-hero-art',cover);
+      if(!art.firstElementChild){
+        art.innerHTML='<img src="assets/films/blade-runner-2049-ceremony-cinematography.webp" srcset="assets/films/responsive/blade-runner-2049-ceremony-cinematography-640w.webp 640w, assets/films/responsive/blade-runner-2049-ceremony-cinematography-960w.webp 960w, assets/films/blade-runner-2049-ceremony-cinematography.webp 1280w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1280" height="546" alt="" decoding="async" fetchpriority="high" loading="eager">';
+      }
+    }
+    updateJourneyMasthead();
+  }
+
   async function initDaily() {
     const section = $('#screening-daily');
     if (!section) return;
@@ -199,6 +216,7 @@
 
     function switchMode(next, updateURL = true) {
       if (!Object.hasOwn(nameOfMode, next)) return;
+      const wasJourneyDirectory=document.body.classList.contains('sr-journey-directory-page');
       if(mode==='matchup'&&next!=='matchup') releaseTasteCard();
       if(next==='daily'&&dailySession?.date!==data.dailyDateKey())dailySession=null;
       mode = next;
@@ -255,6 +273,7 @@
         } catch { /* The in-page switch also works from a restricted file URL. */ }
       }
       renderActivity();
+      if(updateURL&&wasJourneyDirectory!==document.body.classList.contains('sr-journey-directory-page'))window.scrollTo({top:0,behavior:'instant'});
     }
 
     function handleNav(event) {
@@ -671,10 +690,15 @@
       const journey = archive.journeys.find(item=>item.id===journeyId);
       const curated=editorialJourneys?.enabled();
       document.body.classList.toggle('ts-journey-active',Boolean(curated&&journey));
+      setJourneyDirectoryCover(!journey);
       if (!journey) {
-        activity.innerHTML = `<div class="sr-journey-intro"><h2 tabindex="-1">Film journeys.</h2></div><div class="sr-journey-grid${curated?' ts-journey-grid':''}" aria-label="Film journeys">${archive.journeys.map(item=>`<button type="button" class="sr-journey-tile" data-open-journey="${esc(item.id)}"><span class="sr-journey-cover">${namedFrame(item.entries[0],'',true,'(max-width: 860px) 46vw, (min-width: 2400px) 600px, 29vw')}</span><span class="sr-journey-tile-copy"><strong>${esc(item.title)}</strong><small>${esc(item.description)}</small></span></button>`).join('')}</div>`;
+        activity.innerHTML = `<div class="sr-journey-grid${curated?' ts-journey-grid':''}" aria-label="Film journeys">${archive.journeys.map(item=>`<button type="button" class="sr-journey-tile" data-open-journey="${esc(item.id)}"><span class="sr-journey-cover">${namedFrame(item.entries[0],'',true,'(max-width: 860px) 46vw, (min-width: 2400px) 600px, 29vw')}</span><span class="sr-journey-tile-copy"><strong>${esc(item.title)}</strong><small>${esc(item.description)}</small></span></button>`).join('')}</div>`;
         for (const button of $$('[data-open-journey]',activity)) button.addEventListener('click',()=>{journeyId=button.dataset.openJourney;journeyIndex=0;updateJourneyLocation();renderJourneys();focusHeading(activity);});
-        if(restoreFocus)$(restoreFocus,activity)?.focus({preventScroll:true});
+        if(restoreFocus){
+          const previous=$(restoreFocus,activity);
+          previous?.focus({preventScroll:true});
+          previous?.scrollIntoView({block:'nearest',behavior:'instant'});
+        }
         return;
       }
       journeyIndex=Math.max(0,Math.min(journey.entries.length-1,journeyIndex));
@@ -725,7 +749,7 @@
     }
 
     function renderActivity() {
-      if(mode!=='journeys')document.body.classList.remove('ts-journey-active');
+      if(mode!=='journeys'){document.body.classList.remove('ts-journey-active');setJourneyDirectoryCover(false);}
       research?.enter(mode);
       if(researchModes.has(mode)&&research){research.render(mode);return;}
       if (mode === 'ballot') renderBallot();
@@ -955,6 +979,9 @@
   } else if (document.body.dataset.page === 'screening') {
     if(!window.ArchiveScreeningLanding?.active){
       $('#screening-play').hidden=false;
+      const params=new URLSearchParams(location.search);
+      setJourneyDirectoryCover(params.get('mode')==='journeys'&&!params.get('journey'));
+      addEventListener('scroll',updateJourneyMasthead,{passive:true});
       getContext().then(initRoom).catch(error => site.showError(error));
     }
   }

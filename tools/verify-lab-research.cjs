@@ -72,6 +72,8 @@ const capture=async(page,name,fullPage=true)=>{
     assert.equal(await p.locator('.sr-land-grid .sr-land-card').count(),6);
     assert.equal(await p.locator('.sr-land-card[href*="mode=daily"]').count(),0);
     assert.equal(await p.locator('.sr-land-hero-actions a[href*="mode=daily"]').count(),1);
+    assert.ok(await p.locator('#screening-journey-cover').isHidden());
+    assert.equal(await p.locator('.sr-journey-hero-art img').count(),0);
     assert.equal(await p.locator('.sr-land-research-grid a').count(),3);
     assert.ok(!requests.some(url=>url.includes('lab-atlas.json')||/content\/20\d\d-20\d\d\.json/.test(url)),'Landing remains lightweight');
     await capture(p,'after-landing');await capture(p,'after-landing-viewport',false);
@@ -263,11 +265,18 @@ const capture=async(page,name,fullPage=true)=>{
     await capture(p,'connections-after');
 
     await open(p,'journeys');await visible(p,'.sr-journey-grid');
+    await visible(p,'#sr-journey-cover-title');
+    assert.equal(await p.locator('#sr-journey-cover-title').innerText(),'Film Journeys');
+    assert.match(await p.locator('.sr-journey-hero-art img').getAttribute('src'),/blade-runner-2049-ceremony-cinematography\.webp$/);
+    assert.ok(await p.locator('.screening-intro').isHidden());
+    const cover=await p.locator('#screening-journey-cover').boundingBox(),grid=await p.locator('.sr-journey-grid').boundingBox();
+    assert.ok(cover.x===0&&cover.y<4&&grid.y-cover.y-cover.height>=65,'Full cover and clear separation before the cards');
     assert.equal(await p.locator('[data-open-journey]').count(),6);
     assert.equal(await p.locator('.ts-journey-lens,.sr-journey-tile-copy > span,.sr-journey-intro > p').count(),0);
     assert.ok(await p.locator('.sr-journey-tile').evaluateAll(cards=>cards.every(card=>getComputedStyle(card).borderBottomWidth==='0px'&&getComputedStyle(card.querySelector('.sr-journey-cover'),'::after').content==='none')));
     await capture(p,'journeys-directory');
     await current(p,'[data-open-journey]').click();await visible(p,'.sr-journey-stage');
+    assert.ok(await p.locator('#screening-journey-cover').isHidden());
     assert.equal(await p.locator('.sr-journey-stage .lab-bridge').count(),0);
     assert.equal(await p.locator('.ts-journey-foot > span,.ts-journey-topic').count(),0);
     await capture(p,'journey-after');
