@@ -13,7 +13,6 @@
   theme.apply(document.body.dataset.page, selected.id);
   const archive = (earlyArchive && await earlyArchive) || await site.read(selected.content);
   const explore = window.ArchiveExplore;
-  const rhythmLeads = new Set(['film-direction','scenes-moments','editorial-picks']);
   const rhythmAwards = new Set(['best-picture','best-scene','best-cinematography']);
   const exploreEngine = explore.createEngine(catalog, {edition: selected, archive});
   document.body.dataset.edition = selected.id;
@@ -420,9 +419,8 @@
       const id = esc(chapter.id);
       const accent = chapterAccent(chapter.id);
       const opener = chapterPreview(chapter);
-      const rhythm = Boolean(opener?.path && rhythmLeads.has(chapter.id));
       return `<section class="chapter section-shell" data-chapter-accent="${accent}" style="--accent:${accent};--chapter-accent:${accent}" id="${id}" aria-labelledby="chapter-title-${id}">
-      <header class="chapter-heading${opener?.path ? ' has-opener' : ''}${rhythm ? ' ts-rhythm-lead' : ''}"><span class="chapter-number" aria-label="Chapter ${i + 1}">${pad(i + 1)}<span>.</span></span><div class="chapter-heading-title"><p class="eyebrow">${chapter.awards.length} ${chapter.awards.length === 1 ? 'award' : 'awards'}</p><h2 id="chapter-title-${id}">${esc(chapter.name)}</h2></div>${opener?.path ? `<span class="chapter-opener" aria-hidden="true"${opener.focal ? ` style="--focal-x:${esc(opener.focal)}"` : ''}>${imageMarkup(opener.path,false,rhythm ? '(max-width: 680px) 59vw, (min-width: 1447px) 810px, 58vw' : '(max-width: 360px) 1px, (max-width: 680px) 36vw, (min-width: 1447px) 560px, 39vw')}</span>` : ''}</header>
+      <header class="chapter-heading${opener?.path ? ' has-opener' : ''}"><span class="chapter-number" aria-label="Chapter ${i + 1}">${pad(i + 1)}<span>.</span></span><div class="chapter-heading-title"><p class="eyebrow">${chapter.awards.length} ${chapter.awards.length === 1 ? 'award' : 'awards'}</p><h2 id="chapter-title-${id}">${esc(chapter.name)}</h2></div>${opener?.path ? `<span class="chapter-opener" aria-hidden="true"${opener.focal ? ` style="--focal-x:${esc(opener.focal)}"` : ''}>${imageMarkup(opener.path,false,'(max-width: 360px) 1px, (max-width: 760px) 36vw, (min-width: 1447px) 500px, 38vw')}</span>` : ''}</header>
       <div class="award-grid">${chapter.awards.map(a => {
         const quote = edition.interludes?.[a.id];
         return awardCard(awardsById.get(a.id)) + (quote ? quotePanel(quote, 'interlude') : '');
@@ -1975,14 +1973,12 @@
   if (window.IntersectionObserver && !reducedMotion.matches) {
     const observer = new IntersectionObserver(entries => {
       entries.filter(entry => entry.isIntersecting).forEach(entry => {
-        entry.target.classList.add(entry.target.matches('.award-card') ? 'in-frame' : 'is-visible');
+        entry.target.classList.add('in-frame');
         observer.unobserve(entry.target);
       });
     }, {threshold:.18});
-    const reveals = $$('.chapter-heading.ts-rhythm-lead');
     const enteredCards = cards.filter(card=>rhythmAwards.has(card.id));
-    reveals.forEach(section => section.classList.add('motion-reveal'));
-    [...enteredCards, ...reveals].forEach(section => observer.observe(section));
+    enteredCards.forEach(card => observer.observe(card));
   }
   const links = $$('.chapter-link');
   const masthead = $('.masthead');

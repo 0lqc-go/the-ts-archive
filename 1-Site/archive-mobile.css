@@ -114,11 +114,10 @@
   body[data-award-view="cinematic"] .chapter { padding-top: 21px; }
   body[data-award-view="cinematic"] .chapter + .chapter { padding-top: 27px; }
   body[data-award-view="cinematic"] .award-grid { row-gap: 23px; }
-  body[data-award-view] .chapter-heading,body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead { min-height: 64px; gap: 7px; padding: 9px 10px; }
-  body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead h2,
+  body[data-award-view] .chapter-heading { min-height: 64px; gap: 7px; padding: 9px 10px; }
   body[data-award-view] .chapter-heading h2,
   body[data-award-view="compact"] .chapter-heading h2 { font-size: var(--m-section); line-height: 1.12; }
-  body[data-award-view="cinematic"] .chapter-heading:not(.ts-rhythm-lead) { margin-bottom: 12px; }
+  body[data-award-view="cinematic"] .chapter-heading { margin-bottom: 12px; }
   body[data-award-view] .award-heading h3,
   body[data-award-view="cinematic"] .featured-award .award-heading h3 { font-size: .875rem; line-height: 1.3; }
   body[data-award-view="cinematic"] .featured-award .winner-title,

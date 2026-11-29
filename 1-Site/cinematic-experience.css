@@ -89,28 +89,19 @@
 }
 @media (pointer:coarse) { #film-file-dialog .ts-contact-sheet .file-frame-thumbnail .ts-frame-zoom { opacity:.76; } }
 
-/* 06 — editorial pacing. Three chapter openings have the breathing room
-   of a proper scene; the other chapters retain their compact blend. */
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead {
-  min-height:clamp(148px,15vw,210px); padding:clamp(20px,2.4vw,34px) clamp(21px,2.5vw,38px);
-  gap:clamp(14px,2vw,28px); margin-bottom:clamp(26px,3vw,44px);
-  --opener-bleed-width:min(64%,810px); border-radius:2px;
-  background:color-mix(in srgb,var(--chapter-accent) 5%,var(--ink));
+/* Chapter headings are quiet dividers, not additional film covers. Use one
+   slim editorial band in every chapter and edition; artwork never sets its height. */
+body[data-award-view="cinematic"] .chapter-heading {
+  min-height:clamp(96px,7.6vw,118px); padding:clamp(12px,1.15vw,18px) clamp(14px,1.4vw,24px);
+  gap:clamp(10px,1.2vw,18px); margin-bottom:clamp(21px,2.25vw,32px);
 }
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead .chapter-opener { width:clamp(100px,30vw,460px); height:0; aspect-ratio:auto; }
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead .chapter-opener img {
-  mask-image:linear-gradient(to right,transparent 0%,rgb(0 0 0 / .24) 16%,rgb(0 0 0 / .85) 44%,#000 65%);
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgb(0 0 0 / .24) 16%,rgb(0 0 0 / .85) 44%,#000 65%);
+body[data-award-view="cinematic"] .chapter-heading.has-opener { --opener-bleed-width:min(40%,500px); }
+body[data-award-view="cinematic"] .chapter-heading.has-opener .chapter-opener { height:0; aspect-ratio:auto; }
+body[data-award-view="cinematic"] .chapter-heading h2 {
+  font:400 clamp(1.9375rem,2.65vw,2.6rem)/1.06 var(--serif); text-wrap:balance;
 }
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead::after {
-  content:""; position:absolute; inset:0 auto 0 0; width:2px; background:var(--chapter-accent); opacity:.65;
-}
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead h2 {
-  font:400 clamp(2.25rem,4vw,3.75rem)/1.02 var(--serif); max-width:15ch; text-wrap:pretty;
-}
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead .eyebrow { margin-bottom:8px; font-size:.82rem; }
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead .chapter-number { opacity:.86; }
-body[data-award-view="cinematic"] .chapter-heading:not(.ts-rhythm-lead) { margin-bottom:clamp(21px,2.25vw,32px); }
+body[data-award-view="cinematic"] .chapter-heading .eyebrow { margin-bottom:4px; font-size:.75rem; }
+body[data-award-view="cinematic"] .chapter-heading .chapter-number { font-size:clamp(1rem,1.35vw,1.25rem); }
 body[data-award-view="cinematic"] .chapter { padding-top:clamp(55px,5.5vw,84px); }
 body[data-award-view="cinematic"] .chapter + .chapter { padding-top:clamp(72px,8vw,122px); }
 body[data-award-view="cinematic"] .edition-quote.interlude {
@@ -124,22 +115,11 @@ body[data-award-view="cinematic"] .edition-quote.interlude blockquote {
   margin-inline:auto; font-size:clamp(1.65rem,2.8vw,2.65rem); max-width:36ch; line-height:1.12;
 }
 body[data-award-view="cinematic"] .edition-quote.interlude figcaption { margin-top:11px; font-size:.74rem; letter-spacing:.045em; }
-body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead.is-visible { animation:ts-rhythm-in .42s ease-out both; }
-@keyframes ts-rhythm-in { from { opacity:.86; } to { opacity:1; } }
 @media(max-width:680px) {
   body[data-award-view="cinematic"] .chapter { padding-top:48px; }
   body[data-award-view="cinematic"] .chapter + .chapter { padding-top:67px; }
-  body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead {
-    min-height:116px; gap:11px; padding:20px 13px; --opener-bleed-width:57%;
-  }
-  body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead h2 { max-width:12ch; font-size:clamp(1.83rem,6.6vw,2.3rem); }
-  body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead .chapter-opener { width:clamp(38px,16vw,82px); }
   body[data-award-view="cinematic"] .edition-quote.interlude { width:100%; padding:16px 8px; }
   body[data-award-view="cinematic"] .edition-quote.interlude::before { margin-bottom:14px; }
-}
-@media(max-width:360px) {
-  body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead .chapter-opener { display:block; width:1px; }
-  body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead { grid-template-columns:max-content minmax(0,1fr); --opener-bleed-width:46%; }
 }
 
 /* 08 — the same six editorial journeys, with a connecting sentence for each
@@ -197,7 +177,6 @@ body.ts-journey-active .screening-activity { padding-top:clamp(15px,1.6vw,21px);
 }
 
 @media(prefers-reduced-motion:reduce) {
-  body[data-award-view="cinematic"] .chapter-heading.ts-rhythm-lead.is-visible { animation:none !important; }
   #frame-dialog :is(.frame-contact-thumb,.ts-frame-zoom) { transition:none !important; }
 }
 
