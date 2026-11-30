@@ -2544,6 +2544,43 @@
           ]
         }
       ]
+    },
+    "a-short-film-about-love": {
+      "title": "A Short Film About Love",
+      "year": 1988,
+      "url": "https://letterboxd.com/film/a-short-film-about-love/",
+      "kind": "Curator archive file",
+      "director": "Krzysztof Kieślowski",
+      "note": "A solitary nineteen-year-old postal clerk in Warsaw watches his older neighbour through a stolen telescope — Kieślowski’s tender, devastating expansion of Dekalog VI on longing, voyeurism, and the vulnerability of love.",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Krzysztof Kieślowski"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "Grażyna Szapołowska",
+            "Olaf Lubaszenko",
+            "Stefania Iwińska",
+            "Piotr Machalica"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Witold Adamek"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Zbigniew Preisner"
+          ]
+        }
+      ]
     }
   },
   "media": {
@@ -2822,6 +2859,11 @@
         "poster": "assets/films/the-blacklist-poster.webp",
         "backdrop": "assets/films/the-blacklist-daily-20261206.jpg",
         "dossierCover": "assets/films/the-blacklist-daily-20261206.jpg"
+      },
+      "a-short-film-about-love": {
+        "poster": "assets/films/a-short-film-about-love-poster.webp",
+        "backdrop": "assets/films/a-short-film-about-love-red-cover.jpg",
+        "dossierCover": "assets/films/a-short-film-about-love-red-cover.jpg"
       }
     },
     "sizes": {
@@ -7848,6 +7890,190 @@
       "assets/films/responsive/phantom-thread-daily-20261202-960w.webp": [
         960,
         540
+      ],
+      "assets/films/a-short-film-about-love-poster.webp": [
+        270,
+        369
+      ],
+      "assets/films/responsive/a-short-film-about-love-poster-176w.webp": [
+        176,
+        241
+      ],
+      "assets/films/a-short-film-about-love-red-cover.jpg": [
+        1024,
+        576
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-red-cover-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/a-short-film-about-love-red-cover-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/a-short-film-about-love-red-cover-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/a-short-film-about-love-still-02.jpg": [
+        1024,
+        618
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-02-320w.webp": [
+        320,
+        193
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-02-640w.webp": [
+        640,
+        386
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-02-960w.webp": [
+        960,
+        579
+      ],
+      "assets/films/a-short-film-about-love-still-03.png": [
+        1024,
+        576
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-03-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-03-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-03-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/a-short-film-about-love-still-04.png": [
+        1024,
+        597
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-04-320w.webp": [
+        320,
+        187
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-04-640w.webp": [
+        640,
+        373
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-04-960w.webp": [
+        960,
+        560
+      ],
+      "assets/films/a-short-film-about-love-still-05.png": [
+        1024,
+        608
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-05-320w.webp": [
+        320,
+        190
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-05-640w.webp": [
+        640,
+        380
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-05-960w.webp": [
+        960,
+        570
+      ],
+      "assets/films/a-short-film-about-love-still-06.jpg": [
+        1024,
+        604
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-06-320w.webp": [
+        320,
+        189
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-06-640w.webp": [
+        640,
+        378
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-06-960w.webp": [
+        960,
+        566
+      ],
+      "assets/films/a-short-film-about-love-still-07.jpg": [
+        1024,
+        672
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-07-320w.webp": [
+        320,
+        210
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-07-640w.webp": [
+        640,
+        420
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-07-960w.webp": [
+        960,
+        630
+      ],
+      "assets/films/a-short-film-about-love-still-08.jpg": [
+        1024,
+        576
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-08-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-08-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-08-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/a-short-film-about-love-still-09.png": [
+        1024,
+        425
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-09-320w.webp": [
+        320,
+        133
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-09-640w.webp": [
+        640,
+        266
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-09-960w.webp": [
+        960,
+        398
+      ],
+      "assets/films/a-short-film-about-love-still-10.jpg": [
+        1024,
+        535
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-10-320w.webp": [
+        320,
+        167
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-10-640w.webp": [
+        640,
+        334
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-10-960w.webp": [
+        960,
+        502
+      ],
+      "assets/films/a-short-film-about-love-still-11.png": [
+        1024,
+        768
+      ],
+      "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-11-320w.webp": [
+        320,
+        240
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-11-640w.webp": [
+        640,
+        480
+      ],
+      "assets/films/responsive/a-short-film-about-love-still-11-960w.webp": [
+        960,
+        720
       ]
     },
     "variants": {
@@ -14056,6 +14282,214 @@
           "src": "assets/films/phantom-thread-daily-20261202.jpg",
           "width": 1024
         }
+      ],
+      "assets/films/a-short-film-about-love-poster.webp": [
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-poster.webp",
+          "width": 270
+        }
+      ],
+      "assets/films/a-short-film-about-love-red-cover.jpg": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-red-cover-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-red-cover-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-red-cover-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-red-cover.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-02.jpg": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-02.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-03.png": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-03.png",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-04.png": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-04-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-04-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-04.png",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-05.png": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-05-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-05-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-05.png",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-06.jpg": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-06-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-06-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-06.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-07.jpg": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-07.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-08.jpg": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-08.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-09.png": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-09-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-09-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-09.png",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-10.jpg": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-10.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/a-short-film-about-love-still-11.png": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-11-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-11-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-11-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-11.png",
+          "width": 1024
+        }
       ]
     }
   },
@@ -16598,6 +17032,63 @@
         "thumbnail": "assets/gallery/2010-2019/thumbs/the-blacklist-still-05-320w.webp",
         "source": "https://www.tvmaze.com/shows/37/the-blacklist",
         "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/319/799997.jpg"
+      }
+    ],
+    "a-short-film-about-love": [
+      {
+        "path": "assets/films/a-short-film-about-love-red-cover.jpg",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-red-cover-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-02.jpg",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-02-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-03.png",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-03-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-04.png",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-04-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-05.png",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-05-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-06.jpg",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-06-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-07.jpg",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-07-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-08.jpg",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-08-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-09.png",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-09-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-10.jpg",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-10-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/a-short-film-about-love-still-11.png",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-11-320w.webp",
+        "credit": "Film still provided by the curator"
       }
     ]
   }

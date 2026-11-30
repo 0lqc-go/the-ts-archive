@@ -133,14 +133,14 @@ const decSchedule=[
   ['2026-12-01','three-colours-red'],['2026-12-02','phantom-thread'],['2026-12-03','succession'],
   ['2026-12-04','le-samourai'],['2026-12-05','succession'],['2026-12-06','the-blacklist'],
   ['2026-12-07','three-colours-red'],['2026-12-08','f1-2025'],['2026-12-09','succession'],
-  ['2026-12-10','nicholas-britell']
+  ['2026-12-10','nicholas-britell'],['2026-12-11','a-short-film-about-love']
 ];
 for(const [d,slug] of decSchedule){
   const item=data.dailyFrame(archive,new Date(d+'T00:00:00+03:00'));
   assert.equal(item.film.slug,slug,d);
   assert.ok(!item.film.external,d);
 }
-assert.ok(!data.dailyFrame(archive,new Date('2026-12-11T00:00:00+03:00')).film.external);
+assert.ok(!data.dailyFrame(archive,new Date('2026-12-12T00:00:00+03:00')).film.external);
 console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history and daily frame.');
 console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes');
 console.log(JSON.stringify(counts,null,2));
