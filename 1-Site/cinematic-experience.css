@@ -337,29 +337,96 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   body[data-award-view] .legacy-awards-hero .hero-title { padding-bottom: 58px; }
 }
 
-/* Editorial v2 — 01: Unified Letterboxd poster framing across The Final Cut, Dossiers & Curator's Shelf */
-.wall-tile .poster,
-.curator-shelf-poster {
+/* Editorial v2 — 01: Unified Minimalist Poster System with quiet warm edge glow across Shelf, Awards, Final Cut, Lists & Dossiers */
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .dialogue-poster .poster,
+  .file-poster-enlarge .poster
+) {
   position: relative;
-  display: block;
   border-radius: 4px;
   overflow: hidden;
   background: var(--deep);
-  box-shadow: 0 6px 20px rgba(0,0,0,.36);
-  transition: transform .22s ease, box-shadow .22s ease;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .34);
+  transition: transform .24s cubic-bezier(.2, .8, .2, 1), box-shadow .24s cubic-bezier(.2, .8, .2, 1);
 }
-.wall-tile .poster::after,
-.curator-shelf-poster::after {
+.curator-shelf-poster,
+.list-poster {
+  display: block;
+}
+.list-poster img {
+  display: block;
+  border-radius: 0;
+  box-shadow: none;
+}
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .dialogue-poster .poster,
+  .file-poster-enlarge .poster
+)::before {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 248, 232, .11) 0%,
+    rgba(255, 248, 232, .025) 34%,
+    transparent 58%
+  );
+  opacity: 0;
   pointer-events: none;
-  transition: box-shadow .22s ease;
+  transition: opacity .28s ease;
 }
-.wall-tile .poster img,
-.curator-shelf-poster img {
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .dialogue-poster .poster,
+  .file-poster-enlarge .poster
+)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .11),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+  pointer-events: none;
+  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
+}
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .file-poster-enlarge .poster
+) img {
   display: block;
   width: 100%;
   height: 100%;
@@ -367,32 +434,135 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   transform: none;
   filter: none;
 }
-.wall-tile:is(:hover,:focus-visible) .poster,
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster {
-  box-shadow: 0 14px 32px rgba(0,0,0,.54);
+/* Showcase posters: gentle -3px lift + warm quiet edge aura */
+html body[data-page] :is(.curator-shelf-card, .wall-tile, .double-feature-film):is(:hover, :focus-visible) :is(.curator-shelf-poster, .poster) {
   transform: translateY(-3px);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, .52),
+    0 0 0 1px color-mix(in srgb, var(--paper-accent) 46%, transparent),
+    0 0 20px color-mix(in srgb, var(--paper-accent) 20%, transparent);
 }
-.wall-tile:is(:hover,:focus-visible) .poster::after,
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster::after {
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.32);
+/* Awards, Lists & Dossier posters: refined -2px lift + matching warm edge aura */
+html body[data-page] :is(
+  .nominee-poster,
+  .artist-film,
+  .list-poster-link,
+  .person-film-poster,
+  .dialogue-poster,
+  .file-poster-enlarge
+):is(:hover, :focus-visible) .poster,
+html body[data-page] .collection-entry:hover .list-poster {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, .48),
+    0 0 0 1px color-mix(in srgb, var(--paper-accent) 44%, transparent),
+    0 0 15px color-mix(in srgb, var(--paper-accent) 18%, transparent);
 }
-.wall-tile:is(:hover,:focus-visible) img {
+/* Shared warm hairline + quiet studio light sheen on hover/focus */
+html body[data-page] :is(
+  .curator-shelf-card,
+  .wall-tile,
+  .nominee-poster,
+  .artist-film,
+  .list-poster-link,
+  .person-film-poster,
+  .double-feature-film,
+  .dialogue-poster,
+  .file-poster-enlarge
+):is(:hover, :focus-visible) :is(.curator-shelf-poster, .poster)::after,
+html body[data-page] .collection-entry:hover .list-poster::after {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 72%, rgba(255, 255, 255, .9)),
+    inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+html body[data-page] :is(
+  .curator-shelf-card,
+  .wall-tile,
+  .nominee-poster,
+  .artist-film,
+  .list-poster-link,
+  .person-film-poster,
+  .double-feature-film,
+  .dialogue-poster,
+  .file-poster-enlarge
+):is(:hover, :focus-visible) :is(.curator-shelf-poster, .poster)::before,
+html body[data-page] .collection-entry:hover .list-poster::before {
+  opacity: 1;
+}
+.film-wall {
+  padding-top: 4px;
+}
+/* Keep poster artwork sharp & undistorted; hand dossier glow cleanly to .poster */
+#film-file-dialog .file-poster-enlarge:is(:hover, :focus-visible) {
+  box-shadow: none;
+}
+#film-file-dialog .file-poster-enlarge:is(:hover, :focus-visible) .poster img,
+:is(.wall-tile, .nominee-poster, .artist-film, .list-poster-link, .person-film-poster, .double-feature-film, .dialogue-poster):is(:hover, :focus-visible) img {
   transform: none;
   filter: none;
 }
 .wall-tile strong,
-.curator-shelf-meta strong {
+.curator-shelf-meta strong,
+.artist-film > span:last-child,
+.nominee strong {
   transition: color .18s ease;
 }
-.wall-tile:is(:hover,:focus-visible) strong,
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-meta strong {
+.wall-tile:is(:hover, :focus-visible) strong,
+.curator-shelf-card:is(:hover, :focus-visible) .curator-shelf-meta strong,
+.artist-film:is(:hover, :focus-visible) > span:last-child,
+.nominee:has(.nominee-poster:is(:hover, :focus-visible)) strong {
   color: var(--paper-accent);
 }
-.file-poster img,
+.spotlight-list li > .poster,
+.index-row .poster {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 4px 12px rgba(0, 0, 0, .3);
+}
 .file-connection-link img,
 .index-row img {
   border-radius: 4px;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 20px rgba(0,0,0,.36);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 6px 20px rgba(0, 0, 0, .36);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .curator-shelf-poster,
+    .wall-tile .poster,
+    .nominee-poster .poster,
+    .artist-film .poster,
+    .list-poster-link .poster,
+    .list-poster,
+    .person-film-poster .poster,
+    .double-feature-film > .poster,
+    .dialogue-poster .poster,
+    #film-file-dialog .file-poster-enlarge .poster
+  ),
+  :is(
+    .curator-shelf-poster,
+    .wall-tile .poster,
+    .nominee-poster .poster,
+    .artist-film .poster,
+    .list-poster-link .poster,
+    .list-poster,
+    .person-film-poster .poster,
+    .double-feature-film > .poster,
+    .dialogue-poster .poster,
+    #film-file-dialog .file-poster-enlarge .poster
+  )::before,
+  :is(
+    .curator-shelf-poster,
+    .wall-tile .poster,
+    .nominee-poster .poster,
+    .artist-film .poster,
+    .list-poster-link .poster,
+    .list-poster,
+    .person-film-poster .poster,
+    .double-feature-film > .poster,
+    .dialogue-poster .poster,
+    #film-file-dialog .file-poster-enlarge .poster
+  )::after {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* Editorial v2 — 04: Smooth blur-up transition inside #frame-dialog */
@@ -404,7 +574,53 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   opacity: .88;
 }
 
-/* Editorial v2 — 05: Interactive Recent Frames dock under Frame of the Day */
+/* Editorial v2 — 05: Original 2-column Frame of the Day + full-width 8-day Editorial Recent Frames filmstrip */
+body[data-page="home"] .screening-entry.daily-frame-entry {
+  row-gap: clamp(18px, 2.2vw, 28px);
+}
+body[data-page="home"] .daily-frame-entry .screening-daily-card {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
+  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
+}
+body[data-page="home"] .daily-frame-entry .screening-daily-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .11),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+  pointer-events: none;
+  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
+}
+body[data-page="home"] .daily-frame-entry .screening-daily-card:is(:hover, :focus-visible) {
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, .52),
+    0 0 0 1px color-mix(in srgb, var(--paper-accent) 42%, transparent),
+    0 0 18px color-mix(in srgb, var(--paper-accent) 16%, transparent);
+}
+body[data-page="home"] .daily-frame-entry .screening-daily-card:is(:hover, :focus-visible)::before {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 70%, rgba(255, 255, 255, .9)),
+    inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.screening-daily-caption-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.screening-daily-arrow {
+  color: var(--muted);
+  font-size: .78rem;
+  opacity: .72;
+  transition: color .18s, transform .18s, opacity .18s;
+}
+.screening-daily-card:is(:hover, :focus-visible) .screening-daily-arrow {
+  color: var(--paper-accent);
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
 .screening-daily-head-left {
   display: inline-flex;
   align-items: center;
@@ -435,9 +651,10 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   animation: ts-daily-swap .28s ease-out both;
 }
 .daily-recent {
-  margin-top: 14px;
+  grid-column: 1 / -1;
+  margin-top: 4px;
   border-top: 1px solid rgba(235,228,216,.09);
-  padding-top: 11px;
+  padding-top: 12px;
 }
 .daily-recent summary {
   list-style: none;
@@ -464,11 +681,17 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
 .daily-recent summary:is(:hover,:focus-visible) { color: var(--text); }
 .daily-recent summary svg { transition: transform .22s ease; flex-shrink: 0; }
 .daily-recent[open] summary svg { transform: rotate(180deg); }
+/* Editorial filmstrip: 8 days in one crisp horizontal row on desktop */
 .daily-recent-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 10px;
-  padding: 13px 1px 4px;
+  padding: 14px 1px 4px;
+}
+@media (max-width: 1040px) {
+  .daily-recent-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .daily-recent-item {
   appearance: none;
@@ -491,7 +714,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   overflow: hidden;
   background: var(--deep);
   box-shadow: 0 4px 14px rgba(0,0,0,.32);
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s cubic-bezier(.2, .8, .2, 1);
 }
 .daily-recent-thumb::after {
   content: '';
@@ -500,7 +723,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.11);
   pointer-events: none;
-  transition: box-shadow .18s ease;
+  transition: box-shadow .2s ease;
 }
 .daily-recent-thumb img {
   display: block;
@@ -515,24 +738,27 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   top: 5px;
   inset-inline-start: 5px;
   z-index: 1;
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 3px;
-  background: rgba(12,11,10,.76);
+  background: rgba(12,11,10,.78);
   backdrop-filter: blur(4px);
   color: rgba(240,236,228,.88);
-  font: 500 .62rem/1.25 var(--body);
+  font: 500 .6rem/1.25 var(--body);
   font-variant-numeric: tabular-nums;
   letter-spacing: .04em;
 }
 .daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb {
   transform: translateY(-2px);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, .46),
+    0 0 12px color-mix(in srgb, var(--paper-accent) 16%, transparent);
 }
 .daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb img,
 .daily-recent-item[aria-pressed="true"] .daily-recent-thumb img {
   opacity: 1;
 }
 .daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb::after {
-  box-shadow: inset 0 0 0 1.25px rgba(255,255,255,.32);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 68%, rgba(255, 255, 255, .85));
 }
 .daily-recent-item[aria-pressed="true"] .daily-recent-thumb::after {
   box-shadow: inset 0 0 0 1.75px var(--paper-accent);
@@ -547,7 +773,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
 }
 .daily-recent-meta strong {
   display: block;
-  font: 500 .74rem/1.25 var(--body);
+  font: 500 .72rem/1.25 var(--body);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -606,6 +832,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
     gap: 11px;
     overflow-x: auto;
     scrollbar-width: none;
+    padding-top: 4px;
     padding-bottom: 4px;
     scroll-snap-type: x proximity;
   }
@@ -615,6 +842,15 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
     scroll-snap-align: start;
   }
   .curator-shelf-meta strong { font-size: .78rem; }
+  body[data-page="home"] .daily-frame-entry .screening-daily-card {
+    box-shadow: none;
+  }
+  body[data-page="home"] .daily-frame-entry .screening-daily-card::before {
+    display: none;
+  }
+  .daily-recent {
+    margin-top: 2px;
+  }
   .daily-recent-strip {
     display: flex;
     gap: 9px;
