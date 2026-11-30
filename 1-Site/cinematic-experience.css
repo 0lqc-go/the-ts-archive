@@ -574,10 +574,10 @@ html body[data-page] .collection-entry:hover .list-poster::before {
   opacity: .88;
 }
 
-/* Editorial v2 — 05: Balanced 2-column spread — Archive Threads card + untouched Frame of the Day with 1-line small Recent frames */
+/* Editorial v2 — 05: Balanced 2-column spread — Archive Threads card + untouched Frame of the Day with collapsible 1-line small Recent frames */
 body[data-page="home"] .screening-entry.daily-frame-entry {
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  align-items: stretch;
+  align-items: start;
   gap: clamp(24px, 3.2vw, 44px);
 }
 body[data-page="home"] .daily-threads-col,
@@ -603,7 +603,6 @@ body[data-page="home"] .daily-frame-entry .screening-daily {
 }
 .home-threads-card {
   position: relative;
-  flex: 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -623,8 +622,8 @@ body[data-page="home"] .daily-frame-entry .screening-daily {
 }
 .home-threads-cover {
   position: relative;
-  flex: 1;
-  min-height: 222px;
+  aspect-ratio: 2.55;
+  min-height: 196px;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -791,27 +790,34 @@ body[data-page="home"] .home-threads-card h2 {
 .screening-daily-card.daily-stage-swap img {
   animation: ts-daily-swap .28s ease-out both;
 }
-/* Compact 1-line small Recent frames directly beneath the Frame of the Day image */
+/* Collapsible 1-line small Recent frames directly beneath the Frame of the Day image */
 .daily-recent {
-  margin-top: 12px;
+  margin-top: 10px;
   min-width: 0;
 }
 .daily-recent-bar {
+  list-style: none;
+  cursor: pointer;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 6px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--muted);
+  user-select: none;
+  transition: color .16s ease;
+}
+.daily-recent-bar::-webkit-details-marker { display: none; }
+.daily-recent-bar:is(:hover, :focus-visible) {
+  color: var(--text);
 }
 .daily-recent-title {
-  font: 500 .64rem/1.2 var(--body);
+  font: 500 .66rem/1.2 var(--body);
   letter-spacing: .11em;
   text-transform: uppercase;
-  color: var(--muted);
-  opacity: .8;
   flex-shrink: 0;
 }
 .daily-recent-active {
+  margin-inline-start: auto;
   font: 400 .7rem/1.2 var(--body);
   color: var(--muted);
   white-space: nowrap;
@@ -819,10 +825,22 @@ body[data-page="home"] .home-threads-card h2 {
   text-overflow: ellipsis;
   text-align: end;
 }
+.daily-recent-chevron {
+  flex-shrink: 0;
+  opacity: .72;
+  transition: transform .2s ease, opacity .16s ease;
+}
+.daily-recent-bar:is(:hover, :focus-visible) .daily-recent-chevron {
+  opacity: 1;
+}
+.daily-recent[open] .daily-recent-chevron {
+  transform: rotate(180deg);
+}
 .daily-recent-strip {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
+  padding-top: 7px;
 }
 .daily-recent-item {
   appearance: none;

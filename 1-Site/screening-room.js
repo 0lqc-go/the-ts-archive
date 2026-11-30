@@ -166,7 +166,7 @@
           </button>`;
         }).join('');
         const recentMarkup = slots.length > 1
-          ? `<div class="daily-recent" aria-label="Recent daily frames"><div class="daily-recent-bar"><span class="daily-recent-title">Recent</span><span class="daily-recent-active"></span></div><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></div>`
+          ? `<details class="daily-recent"><summary class="daily-recent-bar"><span class="daily-recent-title">Recent frames</span><span class="daily-recent-active"></span><svg class="daily-recent-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 4.25 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></details>`
           : '';
         section.innerHTML = `<div class="screening-daily-heading"><div class="screening-daily-head-left"><span class="screening-daily-label">Frame of the day</span><button type="button" class="screening-daily-reset" hidden>Back to today ↺</button></div><time></time></div>
           <a class="screening-daily-card"></a>${recentMarkup}`;
