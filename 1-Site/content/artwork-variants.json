@@ -1624,26 +1624,6 @@
       1280,
       693
     ],
-    "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-02.webp": [
-      1920,
-      1040
-    ],
-    "assets/gallery/2010-2019/thumbs/three-colours-red-still-02-320w.webp": [
-      320,
-      173
-    ],
-    "assets/films/responsive/three-colours-red-still-02-640w.webp": [
-      640,
-      347
-    ],
-    "assets/films/responsive/three-colours-red-still-02-960w.webp": [
-      960,
-      520
-    ],
-    "assets/films/responsive/three-colours-red-still-02-1280w.webp": [
-      1280,
-      693
-    ],
     "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-03.webp": [
       1920,
       1040
@@ -1809,8 +1789,8 @@
       693
     ],
     "assets/films/the-blacklist-poster.webp": [
-      2000,
-      3000
+      520,
+      755
     ],
     "assets/films/responsive/the-blacklist-poster-176w.webp": [
       176,
@@ -1965,8 +1945,8 @@
       240
     ],
     "assets/films/succession-poster.webp": [
-      2160,
-      2880
+      1382,
+      2047
     ],
     "assets/films/responsive/succession-poster-176w.webp": [
       176,
@@ -7110,28 +7090,6 @@
         "width": 1920
       }
     ],
-    "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-02.webp": [
-      {
-        "src": "assets/gallery/2010-2019/thumbs/three-colours-red-still-02-320w.webp",
-        "width": 320
-      },
-      {
-        "src": "assets/films/responsive/three-colours-red-still-02-640w.webp",
-        "width": 640
-      },
-      {
-        "src": "assets/films/responsive/three-colours-red-still-02-960w.webp",
-        "width": 960
-      },
-      {
-        "src": "assets/films/responsive/three-colours-red-still-02-1280w.webp",
-        "width": 1280
-      },
-      {
-        "src": "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-02.webp",
-        "width": 1920
-      }
-    ],
     "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-03.webp": [
       {
         "src": "assets/gallery/2010-2019/thumbs/three-colours-red-still-03-320w.webp",
@@ -7340,12 +7298,8 @@
         "width": 480
       },
       {
-        "src": "assets/films/responsive/the-blacklist-poster-640w.webp",
-        "width": 640
-      },
-      {
         "src": "assets/films/the-blacklist-poster.webp",
-        "width": 2000
+        "width": 520
       }
     ],
     "assets/films/the-blacklist-daily-20261206.jpg": [
@@ -7519,7 +7473,7 @@
       },
       {
         "src": "assets/films/succession-poster.webp",
-        "width": 2160
+        "width": 1382
       }
     ],
     "assets/films/succession-daily-20261203.jpg": [

@@ -6665,8 +6665,8 @@
         536
       ],
       "assets/films/succession-poster.webp": [
-        2160,
-        2880
+        1382,
+        2047
       ],
       "assets/films/responsive/succession-poster-176w.webp": [
         176,
@@ -11607,7 +11607,7 @@
         },
         {
           "src": "assets/films/succession-poster.webp",
-          "width": 2160
+          "width": 1382
         }
       ],
       "assets/films/succession-daily-20261203.jpg": [

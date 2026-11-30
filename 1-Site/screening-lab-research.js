@@ -382,7 +382,8 @@
     }
     function drawPeopleDirectory(unavailable=false){
       const tabs=['top','2020-2026','2010-2019','shelf'].map(scope=>`<button type="button" data-lab-scope="${scope}" aria-pressed="${worksScope===scope}">${worksScopeLabels[scope]}</button>`).join('');
-      activity.innerHTML=subnav('threads')+heading('Archive Threads','Top works, directors, composers and credits across the archive.')+
+      const hasCover=document.body.classList.contains('sr-threads-directory-page');
+      activity.innerHTML=subnav('threads')+(hasCover?'':heading('Archive Threads','Top works, directors, composers and credits across the archive.'))+
         `<div class="lab-threads-toolbar"><div class="lab-artist-tabs" role="group" aria-label="Filter archive works">${tabs}</div><div class="lab-people-search"><label class="lab-sr-only" for="lab-people-query">Find a film or person</label><input type="search" id="lab-people-query" placeholder="Search films or people…" value="${esc(peopleQuery)}" autocomplete="off"></div></div>${unavailable?'<p class="lab-fine">No matching credit was found for this name.</p>':''}<div id="lab-people-results">${directoryMarkup()}</div>${live()}`;
       const results=$('#lab-people-results',activity);
       const bindResults=()=>{
