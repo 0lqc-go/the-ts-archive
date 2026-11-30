@@ -1559,6 +1559,10 @@
     "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-960w.webp": [
       960,
       540
+    ],
+    "assets/gallery/2010-2019/thumbs/anna-karenina-2012-daily-frame-20261130-320w.webp": [
+      320,
+      180
     ]
   },
   "variants": {
@@ -6133,6 +6137,10 @@
       }
     ],
     "assets/films/anna-karenina-2012-daily-frame-20261130.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/anna-karenina-2012-daily-frame-20261130-320w.webp",
+        "width": 320
+      },
       {
         "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-640w.webp",
         "width": 640
