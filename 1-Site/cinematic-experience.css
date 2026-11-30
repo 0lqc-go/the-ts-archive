@@ -602,36 +602,76 @@ body[data-page="home"] .daily-frame-entry .screening-daily {
   white-space: nowrap;
 }
 .home-threads-card {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(18px, 2vw, 24px);
+  overflow: hidden;
   border-radius: 5px;
   border: 1px solid rgba(235, 228, 216, .11);
-  background: linear-gradient(160deg, rgba(255, 255, 255, .032) 0%, rgba(255, 255, 255, .01) 100%);
+  background: #161412;
   text-decoration: none;
   color: inherit;
   min-width: 0;
-  transition: border-color .22s ease, box-shadow .24s cubic-bezier(.2, .8, .2, 1), background .22s ease;
+  transition: border-color .22s ease, box-shadow .24s cubic-bezier(.2, .8, .2, 1);
 }
 .home-threads-card:is(:hover, :focus-visible) {
   border-color: color-mix(in srgb, var(--paper-accent) 46%, transparent);
-  background: linear-gradient(160deg, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, .014) 100%);
   box-shadow:
-    0 14px 30px rgba(0, 0, 0, .4),
+    0 14px 30px rgba(0, 0, 0, .44),
     0 0 18px color-mix(in srgb, var(--paper-accent) 13%, transparent);
+}
+.home-threads-cover {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  background: var(--deep);
+  flex-shrink: 0;
+}
+.home-threads-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  opacity: .76;
+  filter: saturate(.88) contrast(1.04);
+  transition: opacity .28s ease;
+}
+.home-threads-card:is(:hover, :focus-visible) .home-threads-cover img {
+  opacity: .9;
+}
+.home-threads-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(22, 20, 18, .14) 0%, rgba(22, 20, 18, .52) 56%, #161412 100%),
+    linear-gradient(90deg, rgba(22, 20, 18, .52) 0%, transparent 18%, transparent 82%, rgba(22, 20, 18, .52) 100%);
+}
+.home-threads-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin-top: -36px;
+  padding: 0 clamp(16px, 1.9vw, 22px) clamp(14px, 1.6vw, 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  min-width: 0;
 }
 .home-threads-head {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
 body[data-page="home"] .home-threads-card h2 {
   margin: 0;
-  font: 400 clamp(1.5rem, 2.05vw, 1.98rem)/1.06 var(--serif);
+  font: 400 clamp(1.48rem, 1.95vw, 1.9rem)/1.06 var(--serif);
   letter-spacing: -.012em;
   color: var(--text);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .55);
   transition: color .18s ease;
 }
 .home-threads-card:is(:hover, :focus-visible) h2 {
@@ -639,8 +679,8 @@ body[data-page="home"] .home-threads-card h2 {
 }
 .home-threads-head p {
   margin: 0;
-  color: var(--muted);
-  font: 400 .85rem/1.45 var(--body);
+  color: var(--text-subtle);
+  font: 400 .83rem/1.4 var(--body);
   max-width: 44ch;
 }
 .home-threads-posters {
@@ -851,15 +891,15 @@ body[data-page="home"] .home-threads-card h2 {
   box-shadow: 0 0 10px color-mix(in srgb, var(--paper-accent) 18%, transparent);
 }
 
-/* Editorial v2 — 06: The Curator's Shelf — balanced full 6-column row on desktop */
+/* Editorial v2 — 06: The Curator's Shelf & Film Wall — compact Letterboxd poster proportions */
 .curator-shelf-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(14px, 1.7vw, 22px);
+  grid-template-columns: repeat(6, minmax(0, 148px));
+  gap: 13px;
 }
 .curator-shelf-card {
   display: grid;
-  gap: 8px;
+  gap: 7px;
   text-decoration: none;
   color: inherit;
   align-content: start;
@@ -873,7 +913,7 @@ body[data-page="home"] .home-threads-card h2 {
   gap: 2px;
 }
 .curator-shelf-meta strong {
-  font: 500 .84rem/1.25 var(--body);
+  font: 500 .78rem/1.25 var(--body);
   color: var(--text);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -881,8 +921,12 @@ body[data-page="home"] .home-threads-card h2 {
   overflow: hidden;
 }
 .curator-shelf-meta small {
-  font: 400 .74rem/1.2 var(--body);
+  font: 400 .69rem/1.2 var(--body);
   color: var(--muted);
+}
+body[data-page="awards"] .film-wall {
+  grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
+  gap: 18px 12px;
 }
 @media (max-width: 960px) {
   body[data-page="home"] .screening-entry.daily-frame-entry {
@@ -890,7 +934,8 @@ body[data-page="home"] .home-threads-card h2 {
     gap: 28px;
   }
   .curator-shelf-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
   }
 }
 @media (max-width: 680px) {
@@ -904,15 +949,19 @@ body[data-page="home"] .home-threads-card h2 {
   .home-threads-meta {
     font-size: var(--m-meta);
   }
-  .home-threads-card {
-    padding: 16px;
-    gap: 13px;
+  .home-threads-cover {
+    height: 92px;
+  }
+  .home-threads-body {
+    margin-top: -30px;
+    padding: 0 14px 14px;
+    gap: 11px;
   }
   body[data-page="home"] .home-threads-card h2 {
-    font-size: 1.45rem;
+    font-size: 1.42rem;
   }
   .home-threads-head p {
-    font-size: .82rem;
+    font-size: .8rem;
   }
   .home-threads-posters {
     gap: 6px;
@@ -929,7 +978,7 @@ body[data-page="home"] .home-threads-card h2 {
   }
   .curator-shelf-grid {
     display: flex;
-    gap: 11px;
+    gap: 8px;
     overflow-x: auto;
     scrollbar-width: none;
     padding-top: 4px;
@@ -938,10 +987,27 @@ body[data-page="home"] .home-threads-card h2 {
   }
   .curator-shelf-grid::-webkit-scrollbar { display: none; }
   .curator-shelf-card {
-    flex: 0 0 118px;
+    flex: 0 0 84px;
+    gap: 5px;
     scroll-snap-align: start;
   }
-  .curator-shelf-meta strong { font-size: .78rem; }
+  .curator-shelf-meta strong { font-size: .71rem; line-height: 1.2; }
+  .curator-shelf-meta small { font-size: .63rem; }
+  body[data-page="awards"] .film-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 7px;
+  }
+  body[data-page="awards"] .wall-tile {
+    gap: 5px;
+  }
+  body[data-page="awards"] .wall-tile strong {
+    font-size: .71rem;
+    line-height: 1.2;
+  }
+  body[data-page="awards"] .wall-tile small {
+    font-size: .58rem;
+    margin-top: 2px;
+  }
   .daily-recent {
     margin-top: 10px;
   }

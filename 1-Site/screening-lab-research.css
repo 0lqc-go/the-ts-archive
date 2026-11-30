@@ -232,15 +232,16 @@
 .lab-role-filter {display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap;}
 .lab-role-filter button {background:none;border:0;border-bottom:1px solid transparent;padding:6px 0;color:var(--muted);font:500 .82rem/1.25 var(--body);min-height:34px;cursor:pointer;}
 .lab-role-filter button[aria-pressed="true"] {color:var(--text);border-color:var(--paper-accent);}
-.lab-person-works {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px clamp(14px,1.7vw,22px);align-items:start;padding-top:4px;}
-.lab-person-works.is-lb-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:20px clamp(12px,1.5vw,18px);}
+.lab-person-works {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px 12px;align-items:start;padding-top:4px;}
+.lab-person-works.is-lb-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 11px;}
 .lab-person-foot,.lab-film-credits-return {display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-top:18px;}
 @media (max-width:1180px) {
   .lab-artist-strip {grid-template-columns:repeat(3,minmax(0,1fr));}
-  .lab-person-works.is-lb-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+  .lab-person-works {grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 10px;}
+  .lab-person-works.is-lb-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:15px 10px;}
 }
 @media (max-width:960px) {
-  .lab-person-works,.lab-person-works.is-lb-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .lab-person-works,.lab-person-works.is-lb-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 9px;}
   .lab-people-directory {grid-template-columns:repeat(2,minmax(0,1fr));}
   .lab-lb-person-layout {grid-template-columns:minmax(0,1fr);gap:22px;}
   .lab-lb-person-aside {order:-1;grid-template-columns:96px minmax(0,1fr);align-items:start;gap:10px 16px;padding-bottom:16px;border-bottom:1px solid var(--hairline);}
@@ -415,8 +416,11 @@
   .lab-filmography-toolbar h3 {font-size:var(--m-feature,1.2rem);}
   .lab-role-filter {gap:5px 12px;}
   .lab-role-filter button {min-height:41px;font-size:var(--m-label,.75rem);}
-  .lab-person-works,.lab-person-works.is-lb-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 9px;}
-  .lab-person-film-title {font-size:var(--m-control,.8125rem);margin-top:6px;}
+  .lab-person-works,.lab-person-works.is-lb-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 7px;}
+  .lab-person-film-title {font-size:.72rem;line-height:1.22;margin-top:5px;}
+  .lab-work-sub {font-size:.62rem;flex-wrap:nowrap;gap:4px;}
+  .lab-work-badge {display:none;}
+  .lab-work-credits-link {font-size:.61rem;}
   .lab-film-credit-row {grid-template-columns:88px minmax(0,1fr);gap:5px 8px;padding:10px 0;}
   .lab-film-credit-row > small,.lab-film-credit-row a {font-size:var(--m-label,.75rem);}
   .lab-credit-sources li {grid-template-columns:minmax(0,1fr);gap:3px;}

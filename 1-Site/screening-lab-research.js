@@ -33,7 +33,7 @@
     let creditIndex=null,peopleProfiles=null,peopleProfileList=[],profilesPromise=null;
     const threadContext=validFilm(initial.get('film'));
     const requestedPerson=initial.get('person')||initial.get('credit')||'';
-    let threadRole='all',worksScope='top',worksLimit=18,showAllDirectors=false,peopleQuery='',peopleLimit=18;
+    let threadRole='all',worksScope='top',worksLimit=16,showAllDirectors=false,peopleQuery='',peopleLimit=18;
     let reel=readReel(),selectedForCard=null;
     let activeMode='',renderCounter=0;
     let montage={caseId:'nora',context:0,step:0,responses:{},timer:null,playing:false};
@@ -326,7 +326,7 @@
         return `<article class="lab-work-tile">
           <a class="lab-person-poster" href="${esc(f.href)}" aria-label="${esc(f.title+' ('+item.yearLabel+')')}">${personPoster(f)}</a>
           <a class="lab-person-film-title" href="${esc(f.href)}">${esc(f.title)}</a>
-          <div class="lab-work-sub"><small>${esc(item.yearLabel)}${badge?' · '+esc(badge):''}</small><a class="lab-work-credits-link" href="${route('threads',{film:f.key})}" aria-label="Cast and crew for ${esc(f.title)}" title="Cast & crew">Credits</a></div>
+          <div class="lab-work-sub"><small>${esc(item.yearLabel)}${badge?`<span class="lab-work-badge"> · ${esc(badge)}</span>`:''}</small><a class="lab-work-credits-link" href="${route('threads',{film:f.key})}" aria-label="Cast and crew for ${esc(f.title)}" title="Cast & crew">Credits</a></div>
         </article>`;
       }).join('');
       return `<section class="lab-works-section" aria-label="Top works in the archive"><div class="lab-person-works">${cards}</div>${!q&&list.length>visible.length?`<button class="sr-secondary lab-load-more" id="lab-works-more" type="button">Show more works</button>`:''}</section>`;
@@ -386,13 +386,13 @@
         `<div class="lab-threads-toolbar"><div class="lab-artist-tabs" role="group" aria-label="Filter archive works">${tabs}</div><div class="lab-people-search"><label class="lab-sr-only" for="lab-people-query">Find a film or person</label><input type="search" id="lab-people-query" placeholder="Search films or people…" value="${esc(peopleQuery)}" autocomplete="off"></div></div>${unavailable?'<p class="lab-fine">No matching credit was found for this name.</p>':''}<div id="lab-people-results">${directoryMarkup()}</div>${live()}`;
       const results=$('#lab-people-results',activity);
       const bindResults=()=>{
-        $('#lab-works-more',results)?.addEventListener('click',()=>{worksLimit+=18;results.innerHTML=directoryMarkup();bindResults();});
+        $('#lab-works-more',results)?.addEventListener('click',()=>{worksLimit+=16;results.innerHTML=directoryMarkup();bindResults();});
         $('#lab-people-more',results)?.addEventListener('click',()=>{peopleLimit+=24;results.innerHTML=directoryMarkup();const det=results.querySelector('.lab-credits-disclosure');if(det)det.open=true;bindResults();});
         $('[data-lab-toggle-directors]',results)?.addEventListener('click',()=>{showAllDirectors=!showAllDirectors;results.innerHTML=directoryMarkup();bindResults();});
       };
       $('#lab-people-query',activity).addEventListener('input',event=>{peopleQuery=event.target.value;peopleLimit=18;results.innerHTML=directoryMarkup();bindResults();});
       $$('[data-lab-scope]',activity).forEach(btn=>btn.addEventListener('click',()=>{
-        worksScope=btn.dataset.labScope;worksLimit=18;
+        worksScope=btn.dataset.labScope;worksLimit=16;
         $$('[data-lab-scope]',activity).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.labScope===worksScope)));
         results.innerHTML=directoryMarkup();bindResults();
       }));
