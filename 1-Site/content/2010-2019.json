@@ -7740,8 +7740,8 @@
         693
       ],
       "assets/films/the-blacklist-poster.webp": [
-        2000,
-        3000
+        520,
+        755
       ],
       "assets/films/responsive/the-blacklist-poster-176w.webp": [
         176,
@@ -14189,12 +14189,8 @@
           "width": 480
         },
         {
-          "src": "assets/films/responsive/the-blacklist-poster-640w.webp",
-          "width": 640
-        },
-        {
           "src": "assets/films/the-blacklist-poster.webp",
-          "width": 2000
+          "width": 520
         }
       ],
       "assets/films/the-blacklist-daily-20261206.jpg": [

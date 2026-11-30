@@ -1809,8 +1809,8 @@
       693
     ],
     "assets/films/the-blacklist-poster.webp": [
-      2000,
-      3000
+      520,
+      755
     ],
     "assets/films/responsive/the-blacklist-poster-176w.webp": [
       176,
@@ -1965,8 +1965,8 @@
       240
     ],
     "assets/films/succession-poster.webp": [
-      2160,
-      2880
+      1382,
+      2047
     ],
     "assets/films/responsive/succession-poster-176w.webp": [
       176,
@@ -7340,12 +7340,8 @@
         "width": 480
       },
       {
-        "src": "assets/films/responsive/the-blacklist-poster-640w.webp",
-        "width": 640
-      },
-      {
         "src": "assets/films/the-blacklist-poster.webp",
-        "width": 2000
+        "width": 520
       }
     ],
     "assets/films/the-blacklist-daily-20261206.jpg": [
@@ -7519,7 +7515,7 @@
       },
       {
         "src": "assets/films/succession-poster.webp",
-        "width": 2160
+        "width": 1382
       }
     ],
     "assets/films/succession-daily-20261203.jpg": [
