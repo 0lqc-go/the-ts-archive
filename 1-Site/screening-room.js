@@ -54,7 +54,8 @@
   }
 
   function updateJourneyMasthead(){
-    document.body.classList.toggle('sr-journey-scrolled',document.body.classList.contains('sr-journey-directory-page')&&scrollY>36);
+    const hasHero=document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page');
+    document.body.classList.toggle('sr-journey-scrolled',hasHero&&scrollY>36);
   }
   function setJourneyDirectoryCover(show){
     const cover=$('#screening-journey-cover');
@@ -65,6 +66,19 @@
       const art=$('.sr-journey-hero-art',cover);
       if(!art.firstElementChild){
         art.innerHTML='<img src="assets/films/blade-runner-2049-ceremony-cinematography.webp" srcset="assets/films/responsive/blade-runner-2049-ceremony-cinematography-640w.webp 640w, assets/films/responsive/blade-runner-2049-ceremony-cinematography-960w.webp 960w, assets/films/blade-runner-2049-ceremony-cinematography.webp 1280w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1280" height="546" alt="" decoding="async" fetchpriority="high" loading="eager">';
+      }
+    }
+    updateJourneyMasthead();
+  }
+  function setThreadsDirectoryCover(show){
+    const cover=$('#screening-threads-cover');
+    if(!cover)return;
+    cover.hidden=!show;
+    document.body.classList.toggle('sr-threads-directory-page',show);
+    if(show){
+      const art=$('.sr-journey-hero-art',cover);
+      if(!art.firstElementChild){
+        art.innerHTML='<img src="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1920w.webp" srcset="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-640w.webp 640w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-960w.webp 960w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1280w.webp 1280w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1920w.webp 1920w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-2560w.webp 2560w, assets/films/the-brutalist-best-actor-cinematic-r2.webp 3840w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="3840" height="2158" alt="" decoding="async" fetchpriority="high" loading="eager">';
       }
     }
     updateJourneyMasthead();
@@ -310,7 +324,8 @@
 
     function switchMode(next, updateURL = true) {
       if (!Object.hasOwn(nameOfMode, next)) return;
-      const wasJourneyDirectory=document.body.classList.contains('sr-journey-directory-page');
+      const hasSectionHero=()=>document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page');
+      const wasSectionHero=hasSectionHero();
       if(mode==='matchup'&&next!=='matchup') releaseTasteCard();
       if(next==='daily'&&dailySession?.date!==data.dailyDateKey())dailySession=null;
       mode = next;
@@ -367,7 +382,7 @@
         } catch { /* The in-page switch also works from a restricted file URL. */ }
       }
       renderActivity();
-      if(updateURL&&wasJourneyDirectory!==document.body.classList.contains('sr-journey-directory-page'))window.scrollTo({top:0,behavior:'instant'});
+      if(updateURL&&wasSectionHero!==hasSectionHero())window.scrollTo({top:0,behavior:'instant'});
     }
 
     function handleNav(event) {
@@ -844,6 +859,8 @@
 
     function renderActivity() {
       if(mode!=='journeys'){document.body.classList.remove('ts-journey-active');setJourneyDirectoryCover(false);}
+      const sp=new URLSearchParams(location.search);
+      setThreadsDirectoryCover(mode==='threads'&&!sp.get('person')&&!sp.get('credit')&&!sp.get('film'));
       research?.enter(mode);
       if(researchModes.has(mode)&&research){research.render(mode);return;}
       if (mode === 'ballot') renderBallot();
@@ -1076,6 +1093,7 @@
       $('#screening-play').hidden=false;
       const params=new URLSearchParams(location.search);
       setJourneyDirectoryCover(params.get('mode')==='journeys'&&!params.get('journey'));
+      setThreadsDirectoryCover(params.get('mode')==='threads'&&!params.get('person')&&!params.get('credit')&&!params.get('film'));
       addEventListener('scroll',updateJourneyMasthead,{passive:true});
       getContext().then(initRoom).catch(error => site.showError(error));
     }
