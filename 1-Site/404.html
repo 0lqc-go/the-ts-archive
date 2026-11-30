@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- GitHub Pages serves this page at any missing address, at any depth.
+       Resolve the archive's own files from its root, wherever that is. -->
+  <script>(() => {
+    const base = document.createElement('base');
+    base.href = location.pathname.startsWith('/the-ts-archive/') ? '/the-ts-archive/' : '/';
+    document.head.prepend(base);
+  })();</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1b1917">
+  <meta name="robots" content="noindex">
+  <title>Not found — The T.S. Archive</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="archive-core.css?v=f095e147df">
+  <style>
+    .lost{min-height:calc(100svh - 160px);display:grid;align-content:center;gap:1.4rem;padding:6rem 0 4rem}
+    .lost h1{font-size:clamp(3.2rem,11vw,8.5rem);line-height:.86;margin:0}
+    .lost h1 em{font-family:'Instrument Serif',serif;font-weight:400;text-transform:none}
+    .lost p{max-width:34rem;margin:0;opacity:.78;font-size:1.05rem;line-height:1.55}
+    .lost nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:.6rem}
+    .lost nav a{letter-spacing:.12em;font-size:.82rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.2rem}
+  </style>
+</head>
+<body data-page="not-found">
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="The T.S. Archive, home"><b>THE T.S. ARCHIVE</b></a>
+  </header>
+  <main class="section-shell lost" id="top">
+    <p class="eyebrow">404 · Lost reel</p>
+    <h1>THIS FRAME<br><em>was cut.</em></h1>
+    <p>The page you were looking for isn't in the archive. It may have moved, or the address may be mistyped.</p>
+    <nav aria-label="Archive sections">
+      <a href="index.html">THE ARCHIVE →</a>
+      <a href="index.html#decades">THE DECADES</a>
+      <a href="screening-room.html">CINEMA LAB</a>
+      <a href="cinema-profile.html?home=1">CINEMA PROFILE</a>
+    </nav>
+  </main>
+  <footer><a class="wordmark" href="index.html"><b>THE T.S. ARCHIVE</b></a><p>Curated by <a class="curator-link" href="https://letterboxd.com/0lqc/" target="_blank" rel="noopener noreferrer">@0lqc ↗</a></p></footer>
+</body>
+</html>
