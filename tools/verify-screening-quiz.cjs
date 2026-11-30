@@ -129,7 +129,18 @@ assert.equal(today.film.slug,'anna-karenina-2012');assert.equal(today.film.year,
 assert.equal(today.frame.path,'assets/films/anna-karenina-2012-daily-frame-20261130.webp');
 assert.equal(data.dailyFrame(archive,new Date('2026-11-28T20:59:59Z')).film.slug,'chungking-express');
 assert.equal(data.dailyFrame(archive,new Date('2026-11-28T21:00:00Z')).film.slug,'dark-city');
-assert.ok(!data.dailyFrame(archive,new Date('2026-12-01T00:00:00+03:00')).film.external);
+const decSchedule=[
+  ['2026-12-01','three-colours-red'],['2026-12-02','phantom-thread'],['2026-12-03','succession'],
+  ['2026-12-04','le-samourai'],['2026-12-05','succession'],['2026-12-06','the-blacklist'],
+  ['2026-12-07','three-colours-red'],['2026-12-08','f1-2025'],['2026-12-09','succession'],
+  ['2026-12-10','nicholas-britell']
+];
+for(const [d,slug] of decSchedule){
+  const item=data.dailyFrame(archive,new Date(d+'T00:00:00+03:00'));
+  assert.equal(item.film.slug,slug,d);
+  assert.ok(!item.film.external,d);
+}
+assert.ok(!data.dailyFrame(archive,new Date('2026-12-11T00:00:00+03:00')).film.external);
 console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history and daily frame.');
 console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes');
 console.log(JSON.stringify(counts,null,2));

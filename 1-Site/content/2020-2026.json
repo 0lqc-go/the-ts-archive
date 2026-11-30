@@ -1888,6 +1888,77 @@
       "title": "Wuthering Heights",
       "year": 2026,
       "url": "https://letterboxd.com/film/wuthering-heights-2026/"
+    },
+    "succession": {
+      "title": "Succession",
+      "year": 2018,
+      "yearLabel": "2018–2023",
+      "url": "https://www.imdb.com/title/tt7660850/",
+      "kind": "Television series",
+      "director": "Jesse Armstrong",
+      "note": "As media patriarch Logan Roy weighs his legacy at Waystar Royco, his four children circle the throne in a sharp, tragicomic study of power, ambition, and family fracture.",
+      "credits": [
+        {
+          "role": "Creator",
+          "names": [
+            "Jesse Armstrong"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "Jeremy Strong",
+            "Brian Cox",
+            "Kieran Culkin",
+            "Sarah Snook",
+            "Matthew Macfadyen"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Nicholas Britell"
+          ]
+        }
+      ]
+    },
+    "f1-2025": {
+      "title": "F1",
+      "year": 2025,
+      "url": "https://letterboxd.com/film/f1/",
+      "kind": "Curator archive file",
+      "director": "Joseph Kosinski",
+      "note": "Veteran racer Sonny Hayes returns to Formula 1 alongside rookie Joshua Pearce for struggling team APXGP — filmed live across real Grand Prix weekends with the grid, including George Russell.",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Joseph Kosinski"
+          ]
+        },
+        {
+          "role": "Cast & Grid",
+          "names": [
+            "Brad Pitt",
+            "Damson Idris",
+            "Kerry Condon",
+            "Javier Bardem",
+            "George Russell"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Claudio Miranda"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Hans Zimmer"
+          ]
+        }
+      ]
     }
   },
   "media": {
@@ -2174,6 +2245,16 @@
         "source": "https://www.imdb.com/title/tt32897959/",
         "poster": "assets/films/wuthering-heights-2026-poster.webp",
         "backdrop": "assets/films/wuthering-heights-2026-wide.webp"
+      },
+      "succession": {
+        "poster": "assets/films/succession-poster.webp",
+        "backdrop": "assets/films/succession-daily-20261203.jpg",
+        "dossierCover": "assets/films/succession-daily-20261203.jpg"
+      },
+      "f1-2025": {
+        "poster": "assets/films/f1-2025-poster.webp",
+        "backdrop": "assets/films/f1-2025-george-russell-daily-20261208.jpg",
+        "dossierCover": "assets/films/f1-2025-george-russell-daily-20261208.jpg"
       }
     },
     "sizes": {
@@ -6584,6 +6665,214 @@
       "assets/films/responsive/tar-2022-best-scene-cinematic-r2-1280w.webp": [
         1280,
         536
+      ],
+      "assets/films/succession-poster.webp": [
+        2160,
+        2880
+      ],
+      "assets/films/responsive/succession-poster-176w.webp": [
+        176,
+        235
+      ],
+      "assets/films/responsive/succession-poster-320w.webp": [
+        320,
+        427
+      ],
+      "assets/films/responsive/succession-poster-480w.webp": [
+        480,
+        640
+      ],
+      "assets/films/responsive/succession-poster-640w.webp": [
+        640,
+        853
+      ],
+      "assets/films/succession-daily-20261203.jpg": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/thumbs/succession-daily-20261203-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/succession-daily-20261203-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/succession-daily-20261203-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/succession-daily-20261205.jpg": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/thumbs/succession-daily-20261205-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/succession-daily-20261205-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/succession-daily-20261205-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/succession-daily-20261209.jpg": [
+        736,
+        414
+      ],
+      "assets/gallery/2020-2026/thumbs/succession-daily-20261209-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/succession-daily-20261209-640w.webp": [
+        640,
+        360
+      ],
+      "assets/gallery/2020-2026/succession/succession-still-01.webp": [
+        853,
+        480
+      ],
+      "assets/gallery/2020-2026/thumbs/succession-still-01-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/succession-still-01-640w.webp": [
+        640,
+        360
+      ],
+      "assets/gallery/2020-2026/succession/succession-still-02.webp": [
+        853,
+        480
+      ],
+      "assets/gallery/2020-2026/thumbs/succession-still-02-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/succession-still-02-640w.webp": [
+        640,
+        360
+      ],
+      "assets/gallery/2020-2026/succession/succession-still-03.webp": [
+        1200,
+        675
+      ],
+      "assets/gallery/2020-2026/thumbs/succession-still-03-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/succession-still-03-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/succession-still-03-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/f1-2025-poster.webp": [
+        256,
+        384
+      ],
+      "assets/films/responsive/f1-2025-poster-176w.webp": [
+        176,
+        264
+      ],
+      "assets/films/f1-2025-george-russell-daily-20261208.jpg": [
+        1024,
+        575
+      ],
+      "assets/gallery/2020-2026/thumbs/f1-2025-george-russell-daily-20261208-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/f1-2025-george-russell-daily-20261208-640w.webp": [
+        640,
+        359
+      ],
+      "assets/films/responsive/f1-2025-george-russell-daily-20261208-960w.webp": [
+        960,
+        539
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-01.webp": [
+        2048,
+        1152
+      ],
+      "assets/gallery/2020-2026/thumbs/f1-2025-still-01-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/f1-2025-still-01-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/f1-2025-still-01-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/f1-2025-still-01-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-02.webp": [
+        3600,
+        2025
+      ],
+      "assets/gallery/2020-2026/thumbs/f1-2025-still-02-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/f1-2025-still-02-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/f1-2025-still-02-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/f1-2025-still-02-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-03.webp": [
+        1163,
+        654
+      ],
+      "assets/gallery/2020-2026/thumbs/f1-2025-still-03-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/f1-2025-still-03-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/f1-2025-still-03-960w.webp": [
+        960,
+        540
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp": [
+        960,
+        540
+      ],
+      "assets/gallery/2020-2026/thumbs/f1-2025-still-04-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/f1-2025-still-04-640w.webp": [
+        640,
+        360
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp": [
+        960,
+        540
+      ],
+      "assets/gallery/2020-2026/thumbs/f1-2025-still-05-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/f1-2025-still-05-640w.webp": [
+        640,
+        360
       ]
     },
     "variants": {
@@ -11252,6 +11541,242 @@
           "src": "assets/films/tar-2022-best-scene-cinematic-r2.webp",
           "width": 1920
         }
+      ],
+      "assets/films/succession-poster.webp": [
+        {
+          "src": "assets/films/responsive/succession-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/succession-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/succession-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/succession-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/succession-poster.webp",
+          "width": 2160
+        }
+      ],
+      "assets/films/succession-daily-20261203.jpg": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/succession-daily-20261203-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/succession-daily-20261203-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/succession-daily-20261203-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/succession-daily-20261203.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/succession-daily-20261205.jpg": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/succession-daily-20261205-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/succession-daily-20261205-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/succession-daily-20261205-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/succession-daily-20261205.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/films/succession-daily-20261209.jpg": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/succession-daily-20261209-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/succession-daily-20261209-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/succession-daily-20261209.jpg",
+          "width": 736
+        }
+      ],
+      "assets/gallery/2020-2026/succession/succession-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/succession-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/succession-still-01-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/gallery/2020-2026/succession/succession-still-01.webp",
+          "width": 853
+        }
+      ],
+      "assets/gallery/2020-2026/succession/succession-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/succession-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/succession-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/gallery/2020-2026/succession/succession-still-02.webp",
+          "width": 853
+        }
+      ],
+      "assets/gallery/2020-2026/succession/succession-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/succession-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/succession-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/succession-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/succession/succession-still-03.webp",
+          "width": 1200
+        }
+      ],
+      "assets/films/f1-2025-poster.webp": [
+        {
+          "src": "assets/films/responsive/f1-2025-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/f1-2025-poster.webp",
+          "width": 256
+        }
+      ],
+      "assets/films/f1-2025-george-russell-daily-20261208.jpg": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/f1-2025-george-russell-daily-20261208-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-george-russell-daily-20261208-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-george-russell-daily-20261208-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/f1-2025-george-russell-daily-20261208.jpg",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/f1-2025-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-01-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-01-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-01.webp",
+          "width": 2048
+        }
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/f1-2025-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-02.webp",
+          "width": 3600
+        }
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/f1-2025-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-03.webp",
+          "width": 1163
+        }
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/f1-2025-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-04-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp",
+          "width": 960
+        }
+      ],
+      "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/f1-2025-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-05-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp",
+          "width": 960
+        }
       ]
     }
   },
@@ -13466,6 +13991,78 @@
         "label": "A woman by the window",
         "source": "https://streamingmovienight.com/movie-review/wuthering-heights-2026/",
         "imageUrl": "https://i0.wp.com/streamingmovienight.com/wp-content/uploads/2026/05/wuthering-heights_JWVvPa.jpg?fit=3996%2C2160&ssl=1"
+      }
+    ],
+    "succession": [
+      {
+        "path": "assets/films/succession-daily-20261203.jpg",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/succession-daily-20261203-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/succession-daily-20261205.jpg",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/succession-daily-20261205-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/succession-daily-20261209.jpg",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/succession-daily-20261209-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/succession/succession-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/succession-still-01-320w.webp",
+        "source": "https://www.tvmaze.com/shows/29561/succession",
+        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/157/394168.jpg"
+      },
+      {
+        "path": "assets/gallery/2020-2026/succession/succession-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/succession-still-02-320w.webp",
+        "source": "https://www.tvmaze.com/shows/29561/succession",
+        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/158/395868.jpg"
+      },
+      {
+        "path": "assets/gallery/2020-2026/succession/succession-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/succession-still-03-320w.webp",
+        "source": "https://www.tvmaze.com/shows/29561/succession",
+        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/159/398579.jpg"
+      }
+    ],
+    "f1-2025": [
+      {
+        "path": "assets/films/f1-2025-george-russell-daily-20261208.jpg",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-george-russell-daily-20261208-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/f1-2025/f1-2025-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-01-320w.webp",
+        "source": "https://www.apple.com/tv-pr/originals/f1/",
+        "imageUrl": "https://media.formula1.com/image/upload/t_16by9North/c_lfill,w_2048/q_auto/v1740000001/fom-website/2025/F1%20movie/APEX-138_TT.webp"
+      },
+      {
+        "path": "assets/gallery/2020-2026/f1-2025/f1-2025-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-02-320w.webp",
+        "source": "https://www.apple.com/tv-pr/originals/f1/",
+        "imageUrl": "https://media.formula1.com/image/upload/t_16by9Centre/f_auto/q_auto/v1746781738/fom-website/2025/F1%20movie/rev-1-F1-FPJK-0031-32r_JM_High_Res_JPEG.jpg"
+      },
+      {
+        "path": "assets/gallery/2020-2026/f1-2025/f1-2025-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-03-320w.webp",
+        "source": "https://www.apple.com/tv-pr/originals/f1/",
+        "imageUrl": "https://media.formula1.com/image/upload/t_16by9Centre/f_auto/q_auto/v1745943736/fom-website/2025/Miscellaneous/Damson%20image.jpg"
+      },
+      {
+        "path": "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-04-320w.webp",
+        "source": "https://www.apple.com/tv-pr/originals/f1/",
+        "imageUrl": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_960,h_540/q_auto/v1740000001/fom-website/2025/F1%20movie/BUXTON_SONNY.webp"
+      },
+      {
+        "path": "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-05-320w.webp",
+        "source": "https://www.formula1.com/en/page/apple-original-films-f1-movie",
+        "imageUrl": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_960,h_540/q_auto/v1740000001/fom-website/2025/F1%20movie/wide_16x9.webp"
       }
     ]
   }
