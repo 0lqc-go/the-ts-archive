@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "id": "christophernolan",
+      "name": "Christopher Nolan",
+      "category": "directors",
+      "portrait": "assets/people/christophernolan.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/director/christopher-nolan/",
+      "bio": "British-American filmmaker known for structurally ambitious blockbusters blending complex storytelling, time, and large-format spectacle."
+    },
+    {
+      "id": "denisvilleneuve",
+      "name": "Denis Villeneuve",
+      "category": "directors",
+      "portrait": "assets/people/denisvilleneuve.webp",
+      "width": 666,
+      "height": 999,
+      "letterboxd": "https://letterboxd.com/director/denis-villeneuve/",
+      "bio": "French-Canadian filmmaker celebrated for atmospheric dramas and monumental science fiction marked by tactile scale and restraint."
+    },
+    {
+      "id": "damienchazelle",
+      "name": "Damien Chazelle",
+      "category": "directors",
+      "portrait": "assets/people/damienchazelle.webp",
+      "width": 487,
+      "height": 730,
+      "letterboxd": "https://letterboxd.com/director/damien-chazelle/",
+      "bio": "French-American filmmaker known for rhythm-driven dramas about artistic obsession, including Whiplash, La La Land, First Man, and Babylon."
+    },
+    {
+      "id": "paulthomasanderson",
+      "name": "Paul Thomas Anderson",
+      "category": "directors",
+      "portrait": "assets/people/paulthomasanderson.webp",
+      "width": 666,
+      "height": 1000,
+      "letterboxd": "https://letterboxd.com/director/paul-thomas-anderson/",
+      "bio": "American auteur known for character-driven epics of ambition and longing, blending painterly framing with sharp emotional volatility."
+    },
+    {
+      "id": "joachimtrier",
+      "name": "Joachim Trier",
+      "category": "directors",
+      "portrait": "assets/people/joachimtrier.webp",
+      "width": 666,
+      "height": 999,
+      "letterboxd": "https://letterboxd.com/director/joachim-trier/",
+      "bio": "Danish-born Norwegian filmmaker best known for his Oslo trilogy—Reprise, Oslo, August 31st, and The Worst Person in the World."
+    },
+    {
+      "id": "parkchanwook",
+      "name": "Park Chan-wook",
+      "category": "directors",
+      "portrait": "assets/people/parkchanwook.webp",
+      "width": 323,
+      "height": 485,
+      "letterboxd": "https://letterboxd.com/director/park-chan-wook/",
+      "bio": "South Korean filmmaker and former critic revered for meticulous framing, dark irony, and genre-bending tales of obsession and desire."
+    },
+    {
+      "id": "wesanderson",
+      "name": "Wes Anderson",
+      "category": "directors",
+      "portrait": "assets/people/wesanderson.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/director/wes-anderson/",
+      "bio": "American filmmaker recognized for symmetrical compositions, eccentric ensembles, and handcrafted visual worlds tinged with melancholy."
+    },
+    {
+      "id": "krzysztofkieslowski",
+      "name": "Krzysztof Kieślowski",
+      "category": "directors",
+      "portrait": "assets/people/krzysztofkieslowski.webp",
+      "width": 600,
+      "height": 900,
+      "letterboxd": "https://letterboxd.com/director/krzysztof-kieslowski/",
+      "bio": "Influential Polish director and screenwriter celebrated internationally for The Decalogue, The Double Life of Véronique, and the Three Colours trilogy."
+    },
+    {
+      "id": "jeanpierremelville",
+      "name": "Jean-Pierre Melville",
+      "category": "directors",
+      "portrait": "assets/people/jeanpierremelville.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/director/jean-pierre-melville/",
+      "bio": "French filmmaker and spiritual father of the New Wave, renowned for stark, minimalist crime classics including Le Samouraï and Le Cercle Rouge."
+    },
+    {
+      "id": "davidfincher",
+      "name": "David Fincher",
+      "category": "directors",
+      "portrait": "assets/people/davidfincher.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/director/david-fincher/",
+      "bio": "American director known for razor-sharp psychological thrillers and meticulous dark craft that have earned 40 Academy Award nominations."
+    },
+    {
+      "id": "spikejonze",
+      "name": "Spike Jonze",
+      "category": "directors",
+      "portrait": "assets/people/spikejonze.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/director/spike-jonze/",
+      "bio": "American filmmaker known for offbeat, tender explorations of human connection across Being John Malkovich, Adaptation., and Her."
+    },
+    {
+      "id": "yorgoslanthimos",
+      "name": "Yorgos Lanthimos",
+      "category": "directors",
+      "portrait": "assets/people/yorgoslanthimos.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/director/yorgos-lanthimos/",
+      "bio": "Greek filmmaker emerging from experimental theatre, known for deadpan absurdity and unsettling portraits of power and identity."
+    },
+    {
+      "id": "hanszimmer",
+      "name": "Hans Zimmer",
+      "category": "composers",
+      "portrait": "assets/people/hanszimmer.webp",
+      "width": 494,
+      "height": 741,
+      "letterboxd": "https://letterboxd.com/composer/hans-zimmer/",
+      "bio": "Two-time Oscar-winning German composer renowned for fusing electronic soundscapes with monumental orchestral arrangements across more than 150 films."
+    },
+    {
+      "id": "nicholasbritell",
+      "name": "Nicholas Britell",
+      "category": "composers",
+      "portrait": "assets/people/nicholasbritell.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/composer/nicholas-britell/",
+      "bio": "Emmy-winning and three-time Oscar-nominated American composer celebrated for Moonlight, If Beale Street Could Talk, and Succession."
+    },
+    {
+      "id": "justinhurwitz",
+      "name": "Justin Hurwitz",
+      "category": "composers",
+      "portrait": "assets/people/justinhurwitz.webp",
+      "width": 302,
+      "height": 453,
+      "letterboxd": "https://letterboxd.com/composer/justin-hurwitz/",
+      "bio": "Two-time Academy Award-winning American composer best known for his longtime collaboration with Damien Chazelle from Whiplash to Babylon."
+    },
+    {
+      "id": "jonnygreenwood",
+      "name": "Jonny Greenwood",
+      "category": "composers",
+      "portrait": "assets/people/jonnygreenwood.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/composer/jonny-greenwood/",
+      "bio": "British musician, Radiohead co-founder, and acclaimed film composer known for haunting orchestral scores for Paul Thomas Anderson and others."
+    },
+    {
+      "id": "zbigniewpreisner",
+      "name": "Zbigniew Preisner",
+      "category": "composers",
+      "portrait": "assets/people/zbigniewpreisner.webp",
+      "width": 314,
+      "height": 470,
+      "letterboxd": "https://letterboxd.com/composer/zbigniew-preisner/",
+      "bio": "Polish film score composer celebrated worldwide for his deeply evocative collaborations with Krzysztof Kieślowski, including the Three Colours trilogy."
+    },
+    {
+      "id": "ludwiggoransson",
+      "name": "Ludwig Göransson",
+      "category": "composers",
+      "portrait": "assets/people/ludwiggoransson.webp",
+      "width": 500,
+      "height": 750,
+      "letterboxd": "https://letterboxd.com/composer/ludwig-goransson/",
+      "bio": "Oscar- and Grammy-winning Swedish composer and producer known for bold, genre-defying scores spanning Tenet, Oppenheimer, and Black Panther."
+    },
+    {
+      "id": "leonardodicaprio",
+      "name": "Leonardo DiCaprio",
+      "category": "actors",
+      "portrait": "assets/people/leonardodicaprio.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/actor/leonardo-dicaprio/",
+      "bio": "Academy Award-winning American actor and producer renowned for intense, transformative performances across period epics and modern dramas."
+    },
+    {
+      "id": "timotheechalamet",
+      "name": "Timothée Chalamet",
+      "category": "actors",
+      "portrait": "assets/people/timotheechalamet.webp",
+      "width": 709,
+      "height": 1063,
+      "letterboxd": "https://letterboxd.com/actor/timothee-chalamet/",
+      "bio": "American actor who broke out with Call Me by Your Name and went on to lead Dune, Little Women, and a new generation of auteur cinema."
+    },
+    {
+      "id": "bradpitt",
+      "name": "Brad Pitt",
+      "category": "actors",
+      "portrait": "assets/people/bradpitt.webp",
+      "width": 800,
+      "height": 1201,
+      "letterboxd": "https://letterboxd.com/actor/brad-pitt/",
+      "bio": "Two-time Academy Award-winning American actor and producer whose three-decade career bridges iconic studio star turns and adventurous independent cinema."
+    },
+    {
+      "id": "cillianmurphy",
+      "name": "Cillian Murphy",
+      "category": "actors",
+      "portrait": "assets/people/cillianmurphy.webp",
+      "width": 474,
+      "height": 711,
+      "letterboxd": "https://letterboxd.com/actor/cillian-murphy/",
+      "bio": "Oscar-winning Irish actor known for his hypnotic stillness and long-running collaborations with Christopher Nolan, Danny Boyle, and Peaky Blinders."
+    },
+    {
+      "id": "ryangosling",
+      "name": "Ryan Gosling",
+      "category": "actors",
+      "portrait": "assets/people/ryangosling.webp",
+      "width": 583,
+      "height": 874,
+      "letterboxd": "https://letterboxd.com/actor/ryan-gosling/",
+      "bio": "Three-time Oscar-nominated Canadian actor and musician balancing quiet, moody independent performances with major studio leads."
+    },
+    {
+      "id": "oscarisaac",
+      "name": "Oscar Isaac",
+      "category": "actors",
+      "portrait": "assets/people/oscarisaac.webp",
+      "width": 763,
+      "height": 1144,
+      "letterboxd": "https://letterboxd.com/actor/oscar-isaac/",
+      "bio": "Golden Globe-winning American actor celebrated for his range across brooding independent portraits like Inside Llewyn Davis and sweeping epics."
+    },
+    {
+      "id": "robertpattinson",
+      "name": "Robert Pattinson",
+      "category": "actors",
+      "portrait": "assets/people/robertpattinson.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/actor/robert-pattinson/",
+      "bio": "English actor noted for fearless, chameleonic choices spanning bold independent cinema and iconic studio roles."
+    },
+    {
+      "id": "jakegyllenhaal",
+      "name": "Jake Gyllenhaal",
+      "category": "actors",
+      "portrait": "assets/people/jakegyllenhaal.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/actor/jake-gyllenhaal/",
+      "bio": "American actor and producer celebrated for restless, psychologically charged performances across thrillers, dramas, and dark character studies."
+    },
+    {
+      "id": "adrienbrody",
+      "name": "Adrien Brody",
+      "category": "actors",
+      "portrait": "assets/people/adrienbrody.webp",
+      "width": 500,
+      "height": 749,
+      "letterboxd": "https://letterboxd.com/actor/adrien-brody/",
+      "bio": "Two-time Academy Award-winning American actor prolific across both independent cinema and sweeping historical dramas."
+    },
+    {
+      "id": "florencepugh",
+      "name": "Florence Pugh",
+      "category": "actors",
+      "portrait": "assets/people/florencepugh.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/actor/florence-pugh/",
+      "bio": "Oscar-nominated English actress praised for her commanding emotional presence from Lady Macbeth and Midsommar to Little Women and Oppenheimer."
+    },
+    {
+      "id": "cateblanchett",
+      "name": "Cate Blanchett",
+      "category": "actors",
+      "portrait": "assets/people/cateblanchett.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/actor/cate-blanchett/",
+      "bio": "Two-time Academy Award-winning Australian actor and producer widely regarded as one of the finest performers of her generation on screen and stage."
+    },
+    {
+      "id": "alaindelon",
+      "name": "Alain Delon",
+      "category": "actors",
+      "portrait": "assets/people/alaindelon.webp",
+      "width": 800,
+      "height": 1200,
+      "letterboxd": "https://letterboxd.com/actor/alain-delon/",
+      "bio": "Iconic French actor (1935–2024) and defining figure of European cinema, immortalized in cool, enigmatic leading roles from Rocco to Le Samouraï."
+    }
+  ]
+}

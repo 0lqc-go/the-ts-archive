@@ -895,4 +895,73 @@ body[data-page="home"] .daily-frame-entry .screening-daily-card:is(:hover, :focu
   background: color-mix(in srgb, var(--paper-accent) 12%, transparent);
 }
 
+/* Compact Letterboxd artist profile inside #person-dialog */
+.person-dialog-profile {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 4px 0 15px;
+  margin: 0 22px 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+@media (max-width: 680px) {
+  .person-dialog-profile {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    margin-inline: 13px;
+  }
+}
+.person-dialog-profile[hidden] {
+  display: none;
+}
+.person-dialog-portrait {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--deep);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+}
+.person-dialog-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+.person-dialog-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+.person-dialog-bio {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+.person-dialog-bio p {
+  margin: 0;
+  font: 400 .84rem/1.52 var(--body);
+  color: var(--text-subtle);
+  text-wrap: pretty;
+}
+.person-dialog-lb {
+  width: fit-content;
+  font: 500 .78rem/1.3 var(--body);
+  color: var(--paper-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--surface-border);
+  text-underline-offset: 3px;
+}
+.person-dialog-lb:is(:hover, :focus-visible) {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+
 
