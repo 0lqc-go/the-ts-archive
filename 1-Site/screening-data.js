@@ -515,7 +515,11 @@
     }},
     '2026-11-28': guestDailyFrame('2026-11-28','chungking-express','Chungking Express',1994,'https://letterboxd.com/film/chungking-express/',1149,'A woman in sunglasses and Cop 223'),
     '2026-11-29': guestDailyFrame('2026-11-29','dark-city','Dark City',1998,'https://letterboxd.com/film/dark-city-1998/',808,'A street under the city lights'),
-    '2026-11-30': guestDailyFrame('2026-11-30','magnetic-rose','Magnetic Rose',1995,'https://letterboxd.com/film/memories/',1063,'The portrait in the ornate hall')
+    '2026-11-30': {edition:'2010-2019', film:'anna-karenina-2012', frame:{
+      path:'assets/films/anna-karenina-2012-daily-frame-20261130.webp', width:1024, height:576,
+      label:'Anna arriving at the station',
+      credit:'Film still provided by the curator'
+    }}
   };
 
   function dailyFrame(archive, date = new Date()) {

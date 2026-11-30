@@ -116,8 +116,7 @@ const shared = Object.fromEntries(narrow.map(q=>[q.key,1]));
 assert.ok(data.makeQuiz(archive,'frame',{difficulty:'challenge',history:shared}).every(q=>!shared[q.key]));
 const schedule=[
   ['2026-11-28T12:00:00+03:00','chungking-express',1994],
-  ['2026-11-29T00:00:00+03:00','dark-city',1998],
-  ['2026-11-30T00:00:00+03:00','magnetic-rose',1995]
+  ['2026-11-29T00:00:00+03:00','dark-city',1998]
 ];
 for(const [date,slug,year] of schedule){
   const daily=data.dailyFrame(archive,new Date(date));
@@ -125,6 +124,9 @@ for(const [date,slug,year] of schedule){
   assert.ok(daily.frame.path.includes('daily-'+slug));
   assert.ok(daily.frame.variants.some(v=>v.width===640));
 }
+const today=data.dailyFrame(archive,new Date('2026-11-30T00:00:00+03:00'));
+assert.equal(today.film.slug,'anna-karenina-2012');assert.equal(today.film.year,2012);assert.ok(!today.film.external);
+assert.equal(today.frame.path,'assets/films/anna-karenina-2012-daily-frame-20261130.webp');
 assert.equal(data.dailyFrame(archive,new Date('2026-11-28T20:59:59Z')).film.slug,'chungking-express');
 assert.equal(data.dailyFrame(archive,new Date('2026-11-28T21:00:00Z')).film.slug,'dark-city');
 assert.ok(!data.dailyFrame(archive,new Date('2026-12-01T00:00:00+03:00')).film.external);
