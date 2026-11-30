@@ -1396,11 +1396,10 @@
     return dossierDisclosure('frames','Selected frames',gallery.length,`<ul class="file-frames-grid ts-contact-sheet">${thumbnails}</ul>`,false,'film-file-section file-frames');
   }
 
-  function dossierActions(slug, info, still) {
+  function dossierActions(slug, info) {
     const letterboxd = `<a class="file-action file-letterboxd file-letterboxd-icon" href="${esc(info.url)}" ${external} aria-label="View ${esc(info.title)} on Letterboxd" title="View on Letterboxd"><svg viewBox="0 0 26 12" width="25" height="12" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg></a>`;
     const copyLink = `<button type="button" class="file-action file-copy-link" data-copy-film="${esc(slug)}" aria-label="Copy link to ${esc(info.title)}" title="Copy film link"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>`;
-    const enlarge = still && frameDialog ? frameButton(still,info.title,'file-action file-cover-expand','',` data-film="${esc(slug)}"`) : '';
-    return `<div class="file-meta-actions">${letterboxd}${copyLink}${enlarge}</div>`;
+    return `<div class="file-meta-actions">${letterboxd}${copyLink}</div>`;
   }
 
   async function fillFilmConnections(details) {

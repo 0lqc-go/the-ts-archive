@@ -27,14 +27,17 @@ const screening = require(path.join(root,'screening-data.js'));
 
 async function main() {
   const modelsForShelf = catalog.editions.map(ed => ({edition: ed, data: read(ed.content)}));
-  const shelfOrder = ['three-colours-red','a-short-film-about-love','le-samourai','succession','f1-2025','the-blacklist','killers-of-the-flower-moon','asteroid-city','mickey-17','the-french-dispatch-of-the-liberty-kansas'];
+  const shelfOrder = ['three-colours-red','a-short-film-about-love','le-samourai','succession','f1-2025','the-blacklist'];
   const shelfItems = [];
   for (const {edition, data} of modelsForShelf) {
-    const awarded = new Set();
-    for (const ch of data.chapters || []) for (const a of ch.awards || []) for (const e of [a.winner, ...(a.nominees || [])]) if (e) for (const s of e.films || []) awarded.add(s);
-    for (const sn of data.snubs || []) for (const s of sn.entry?.films || []) awarded.add(s);
+    const featuredInEdition = new Set();
+    for (const ch of data.chapters || []) for (const a of ch.awards || []) for (const e of [a.winner, ...(a.nominees || [])]) if (e) for (const s of e.films || []) featuredInEdition.add(s);
+    for (const sn of data.snubs || []) for (const s of sn.entry?.films || []) featuredInEdition.add(s);
+    for (const p of data.performances || []) for (const s of p.films || []) featuredInEdition.add(s);
+    for (const a of data.actors || []) for (const s of a.films || []) featuredInEdition.add(s);
+    if (data.watch) for (const s of data.watch.films || []) featuredInEdition.add(s);
     for (const [slug, info] of Object.entries(data.films || {})) {
-      if (awarded.has(slug)) continue;
+      if (featuredInEdition.has(slug)) continue;
       const poster = data.media?.films?.[slug]?.poster;
       const stills = (data.galleries?.[slug] || []).length;
       if (!poster) continue;

@@ -337,55 +337,62 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   body[data-award-view] .legacy-awards-hero .hero-title { padding-bottom: 58px; }
 }
 
-/* Editorial v2 — 01: Letterboxd-style poster hairline & quiet hover lift */
-.wall-tile > img,
-.wall-tile picture img,
-.file-poster img,
-.file-connection-link img,
-.index-row img,
+/* Editorial v2 — 01: Unified Letterboxd poster framing across The Final Cut, Dossiers & Curator's Shelf */
+.wall-tile .poster,
 .curator-shelf-poster {
+  position: relative;
+  display: block;
   border-radius: 4px;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 20px rgba(0,0,0,.36);
-}
-.wall-tile:is(:hover,:focus-visible) > img,
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster {
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28), 0 14px 32px rgba(0,0,0,.54);
-  transform: translateY(-2px);
-}
-.wall-tile > img,
-.curator-shelf-poster {
+  overflow: hidden;
+  background: var(--deep);
+  box-shadow: 0 6px 20px rgba(0,0,0,.36);
   transition: transform .22s ease, box-shadow .22s ease;
 }
-
-/* Editorial v2 — 02: Quiet Criterion/A24 monograph numbering (01, 02, 03...) */
-#chapter-content { counter-reset: ts-chapter; }
-#chapter-content .chapter-heading { counter-increment: ts-chapter; }
-#chapter-content .chapter-heading h2::before {
-  content: counter(ts-chapter, decimal-leading-zero);
-  display: inline-block;
-  margin-inline-end: .65em;
-  font: 500 .74rem/1 var(--body);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .16em;
-  color: var(--paper-accent);
-  opacity: .72;
-  vertical-align: middle;
+.wall-tile .poster::after,
+.curator-shelf-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  pointer-events: none;
+  transition: box-shadow .22s ease;
 }
-#snub-entries,
-#list-items { counter-reset: ts-entry; }
-#snub-entries .snub-card,
-#list-items > li { counter-increment: ts-entry; position: relative; }
-#snub-entries .snub-card h3::before,
-#list-items > li h3::before {
-  content: counter(ts-entry, decimal-leading-zero);
-  display: inline-block;
-  margin-inline-end: .6em;
-  font: 500 .72rem/1 var(--body);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .14em;
-  color: var(--muted);
-  opacity: .72;
-  vertical-align: .12em;
+.wall-tile .poster img,
+.curator-shelf-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+  filter: none;
+}
+.wall-tile:is(:hover,:focus-visible) .poster,
+.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster {
+  box-shadow: 0 14px 32px rgba(0,0,0,.54);
+  transform: translateY(-3px);
+}
+.wall-tile:is(:hover,:focus-visible) .poster::after,
+.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster::after {
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.32);
+}
+.wall-tile:is(:hover,:focus-visible) img {
+  transform: none;
+  filter: none;
+}
+.wall-tile strong,
+.curator-shelf-meta strong {
+  transition: color .18s ease;
+}
+.wall-tile:is(:hover,:focus-visible) strong,
+.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-meta strong {
+  color: var(--paper-accent);
+}
+.file-poster img,
+.file-connection-link img,
+.index-row img {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 20px rgba(0,0,0,.36);
 }
 
 /* Editorial v2 — 04: Smooth blur-up transition inside #frame-dialog */
@@ -397,88 +404,169 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   opacity: .88;
 }
 
-/* Editorial v2 — 05: Collapsible Past 7 Frames strip under Frame of the Day */
+/* Editorial v2 — 05: Interactive Recent Frames dock under Frame of the Day */
+.screening-daily-head-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.screening-daily-reset {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 36%, transparent);
+  background: color-mix(in srgb, var(--paper-accent) 10%, transparent);
+  color: var(--paper-accent);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font: 500 .68rem/1.2 var(--body);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .16s, border-color .16s;
+}
+.screening-daily-reset:is(:hover,:focus-visible) {
+  background: color-mix(in srgb, var(--paper-accent) 20%, transparent);
+  border-color: color-mix(in srgb, var(--paper-accent) 65%, transparent);
+}
+@keyframes ts-daily-swap {
+  from { opacity: .42; transform: scale(1.01); }
+  to { opacity: 1; transform: scale(1); }
+}
+.screening-daily-card.daily-stage-swap img {
+  animation: ts-daily-swap .28s ease-out both;
+}
 .daily-recent {
-  margin-top: 12px;
-  border-top: 1px solid rgba(235,228,216,.08);
-  padding-top: 10px;
+  margin-top: 14px;
+  border-top: 1px solid rgba(235,228,216,.09);
+  padding-top: 11px;
 }
 .daily-recent summary {
   list-style: none;
   cursor: pointer;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  font: 500 .76rem/1.2 var(--body);
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  gap: 8px;
   color: var(--muted);
+  user-select: none;
   transition: color .16s;
 }
 .daily-recent summary::-webkit-details-marker { display: none; }
+.daily-recent-title {
+  font: 500 .74rem/1.2 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.daily-recent-count {
+  margin-inline-start: auto;
+  font: 400 .72rem/1.2 var(--body);
+  color: var(--muted);
+  opacity: .75;
+}
 .daily-recent summary:is(:hover,:focus-visible) { color: var(--text); }
-.daily-recent summary svg { transition: transform .2s ease; }
+.daily-recent summary svg { transition: transform .22s ease; flex-shrink: 0; }
 .daily-recent[open] summary svg { transform: rotate(180deg); }
 .daily-recent-strip {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  padding: 12px 2px 6px;
-  overscroll-behavior-inline: contain;
+  padding: 13px 1px 4px;
 }
 .daily-recent-item {
-  flex: 0 0 148px;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: start;
+  cursor: pointer;
   display: grid;
   gap: 6px;
-  text-decoration: none;
+  align-content: start;
   color: inherit;
+  min-width: 0;
 }
 .daily-recent-thumb {
+  position: relative;
   display: block;
   aspect-ratio: 16 / 9;
-  border-radius: 3px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--deep);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+  box-shadow: 0 4px 14px rgba(0,0,0,.32);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.daily-recent-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.11);
+  pointer-events: none;
+  transition: box-shadow .18s ease;
 }
 .daily-recent-thumb img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .86;
-  transition: opacity .18s, transform .24s ease;
+  opacity: .72;
+  transition: opacity .18s ease, transform .24s ease;
 }
-.daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb img {
+.daily-recent-chip {
+  position: absolute;
+  top: 5px;
+  inset-inline-start: 5px;
+  z-index: 1;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(12,11,10,.76);
+  backdrop-filter: blur(4px);
+  color: rgba(240,236,228,.88);
+  font: 500 .62rem/1.25 var(--body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb {
+  transform: translateY(-2px);
+}
+.daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb img,
+.daily-recent-item[aria-pressed="true"] .daily-recent-thumb img {
   opacity: 1;
-  transform: scale(1.03);
+}
+.daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb::after {
+  box-shadow: inset 0 0 0 1.25px rgba(255,255,255,.32);
+}
+.daily-recent-item[aria-pressed="true"] .daily-recent-thumb::after {
+  box-shadow: inset 0 0 0 1.75px var(--paper-accent);
+}
+.daily-recent-item[aria-pressed="true"] .daily-recent-chip {
+  background: var(--paper-accent);
+  color: #141210;
 }
 .daily-recent-meta {
-  display: grid;
-  gap: 2px;
-}
-.daily-recent-meta time {
-  font: 500 .66rem/1.2 var(--body);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  display: block;
+  min-width: 0;
 }
 .daily-recent-meta strong {
-  font: 500 .78rem/1.25 var(--body);
-  color: var(--text-subtle);
+  display: block;
+  font: 500 .74rem/1.25 var(--body);
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color .16s;
 }
-.daily-recent-item:is(:hover,:focus-visible) .daily-recent-meta strong {
+.daily-recent-item:is(:hover,:focus-visible) .daily-recent-meta strong,
+.daily-recent-item[aria-pressed="true"] .daily-recent-meta strong {
+  color: var(--text);
+}
+.daily-recent-item[aria-pressed="true"] .daily-recent-meta strong {
   color: var(--paper-accent);
 }
 
-/* Editorial v2 — 06: The Curator's Shelf (Letterboxd-style poster shelf) */
+/* Editorial v2 — 06: The Curator's Shelf — balanced full 6-column row on desktop */
 .curator-shelf-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  gap: clamp(14px, 1.8vw, 22px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.7vw, 22px);
 }
 .curator-shelf-card {
   display: grid;
@@ -486,27 +574,10 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   text-decoration: none;
   color: inherit;
   align-content: start;
+  min-width: 0;
 }
 .curator-shelf-poster {
-  position: relative;
-  display: block;
   aspect-ratio: 2 / 3;
-  overflow: hidden;
-  background: var(--deep);
-}
-.curator-shelf-poster img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.curator-shelf-poster::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
-  pointer-events: none;
 }
 .curator-shelf-meta {
   display: grid;
@@ -524,8 +595,10 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   font: 400 .74rem/1.2 var(--body);
   color: var(--muted);
 }
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-meta strong {
-  color: var(--paper-accent);
+@media (max-width: 960px) {
+  .curator-shelf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 680px) {
   .curator-shelf-grid {
@@ -538,16 +611,52 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   }
   .curator-shelf-grid::-webkit-scrollbar { display: none; }
   .curator-shelf-card {
-    flex: 0 0 116px;
+    flex: 0 0 118px;
     scroll-snap-align: start;
   }
   .curator-shelf-meta strong { font-size: .78rem; }
-  .daily-recent-item { flex: 0 0 132px; }
+  .daily-recent-strip {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 12px 1px 4px;
+    scroll-snap-type: x proximity;
+  }
+  .daily-recent-strip::-webkit-scrollbar { display: none; }
+  .daily-recent-item {
+    flex: 0 0 132px;
+    scroll-snap-align: start;
+  }
 }
 
-/* Editorial v2 — 07a: Copy Film Link button feedback */
+/* Editorial v2 — 07a: Clean two-icon bar (Letterboxd + Copy Link) in Film Dossiers */
+.file-meta-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.file-meta-actions .file-action {
+  display: inline-grid;
+  place-items: center;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(235,228,216,.13);
+  background: rgba(255,255,255,.03);
+  transition: border-color .16s, background .16s, color .16s;
+}
+.file-meta-actions .file-letterboxd-icon {
+  padding-inline: 10px;
+}
+.file-meta-actions .file-action:is(:hover,:focus-visible) {
+  border-color: rgba(235,228,216,.3);
+  background: rgba(255,255,255,.07);
+}
 .file-copy-link[data-copied="true"] {
   color: var(--paper-accent);
-  border-color: color-mix(in srgb, var(--paper-accent) 55%, transparent);
+  border-color: color-mix(in srgb, var(--paper-accent) 60%, transparent);
+  background: color-mix(in srgb, var(--paper-accent) 12%, transparent);
 }
+
 
