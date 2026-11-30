@@ -940,14 +940,20 @@
     if (!frame) return;
     $('#full-frame-title', frameDialog).textContent = frame.label;
     const context = $('#full-frame-context', frameDialog);
-    context.textContent = frame.context || '';
-    context.hidden = frameCollection.length < 2 || !frame.context;
+    context.textContent = '';
+    context.hidden = true;
     const source = $('#full-frame-source', frameDialog);
     let sourceUrl;
     try { const url = new URL(frame.source); if (url.protocol === 'https:') sourceUrl = url; } catch {}
     source.hidden = !sourceUrl;
-    if (sourceUrl) {source.href = sourceUrl.href; source.title = 'View still credit on ' + sourceUrl.hostname;}
-    else source.removeAttribute('href');
+    if (sourceUrl) {
+      source.href = sourceUrl.href;
+      source.textContent = '↗';
+      source.setAttribute('aria-label', 'Image source on ' + sourceUrl.hostname);
+      source.title = 'Image source · ' + sourceUrl.hostname;
+    } else {
+      source.removeAttribute('href');
+    }
     $('.frame-gallery-controls', frameDialog).hidden = frameCollection.length < 2;
     updateContactSheet();
     image.alt = frame.label;
@@ -955,13 +961,7 @@
     if (size) {
       image.width = size[0]; image.height = size[1];
     }
-    let dimensions = $('.ts-frame-size',frameDialog);
-    if (!dimensions) {
-      dimensions=document.createElement('small'); dimensions.className='ts-frame-size';
-      $('.frame-caption-meta',frameDialog).append(dimensions);
-    }
-    dimensions.textContent = size ? `${size[0]} × ${size[1]}` : '';
-    dimensions.hidden = !size;
+    $('.ts-frame-size', frameDialog)?.remove();
     status.textContent = 'Loading frame…';
     const job=++frameLoadVersion;
     window.ArchiveFrameMotion?.cancel(image);
