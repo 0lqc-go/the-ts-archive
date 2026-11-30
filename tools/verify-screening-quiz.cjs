@@ -125,12 +125,12 @@ for(const [date,slug,year] of schedule){
   assert.ok(daily.frame.variants.some(v=>v.width===640));
 }
 const today=data.dailyFrame(archive,new Date('2026-11-30T00:00:00+03:00'));
-assert.equal(today.film.slug,'anna-karenina-2012');assert.equal(today.film.year,2012);assert.ok(!today.film.external);
-assert.equal(today.frame.path,'assets/films/anna-karenina-2012-daily-frame-20261130.webp');
+assert.equal(today.film.slug,'three-colours-red');assert.equal(today.film.year,1994);assert.ok(!today.film.external);
+assert.equal(today.frame.path,'assets/films/three-colours-red-daily-20261201.png');
 assert.equal(data.dailyFrame(archive,new Date('2026-11-28T20:59:59Z')).film.slug,'chungking-express');
 assert.equal(data.dailyFrame(archive,new Date('2026-11-28T21:00:00Z')).film.slug,'dark-city');
 const decSchedule=[
-  ['2026-12-01','three-colours-red'],['2026-12-02','phantom-thread'],['2026-12-03','succession'],
+  ['2026-12-01','anna-karenina-2012'],['2026-12-02','phantom-thread'],['2026-12-03','succession'],
   ['2026-12-04','le-samourai'],['2026-12-05','succession'],['2026-12-06','the-blacklist'],
   ['2026-12-07','three-colours-red'],['2026-12-08','f1-2025'],['2026-12-09','succession'],
   ['2026-12-10','nicholas-britell'],['2026-12-11','a-short-film-about-love']
