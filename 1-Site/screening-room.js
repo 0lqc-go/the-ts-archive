@@ -85,38 +85,15 @@
         ({archive} = await getContext());
       }
       let lastDay, selectedOffset = 0, slots = [];
-      const dailyEntry = section.closest('.daily-frame-entry');
-      const layoutMap = {'1': 'editorial', '2': 'grid', '3': 'bleed', editorial: 'editorial', grid: 'grid', bleed: 'bleed'};
-      const layoutNum = {editorial: '1', grid: '2', bleed: '3'};
-      function applyDailyLayout(variant, syncUrl = false) {
-        if (!dailyEntry) return;
-        const resolved = layoutMap[variant] || 'editorial';
-        dailyEntry.dataset.dailyLayout = resolved;
-        dailyEntry.querySelectorAll('[data-daily-variant]').forEach(btn => {
-          btn.setAttribute('aria-pressed', String(btn.dataset.dailyVariant === resolved));
-        });
-        if (syncUrl && history.replaceState) {
-          const url = new URL(location.href);
-          url.searchParams.set('daily', layoutNum[resolved]);
-          history.replaceState(null, '', url);
-        }
-      }
-      const initialVariant = new URLSearchParams(location.search).get('daily');
-      if (initialVariant) applyDailyLayout(initialVariant, false);
-      dailyEntry?.querySelector('.daily-preview-switcher')?.addEventListener('click', event => {
-        const btn = event.target.closest('[data-daily-variant]');
-        if (!btn) return;
-        applyDailyLayout(btn.dataset.dailyVariant, true);
-      });
+      const dailyEntry = section.closest('.daily-frame-entry') || section;
       const fmtDate = d => new Intl.DateTimeFormat('en', {timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(d);
       function paintStage(animate = false) {
         const active = slots.find(s => s.offset === selectedOffset) || slots[0];
         if (!active) return;
         const {film, frame, dateLabel, dateISO, offset} = active;
         const credit = frame.credit ? ` data-photo-credit="${esc(frame.credit)}"` : '';
-        const sizes = '(max-width: 680px) 96vw, (min-width: 1440px) 1360px, 92vw';
+        const sizes = '(max-width: 680px) 96vw, (min-width: 1440px) 920px, 60vw';
         const attrs = frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,1280) : imageAttrs(frame.path,sizes,1280);
-        const external = film.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         const headingLabel = section.querySelector('.screening-daily-label');
         const resetBtn = section.querySelector('.screening-daily-reset');
         const timeEl = section.querySelector('.screening-daily-heading time');
@@ -138,7 +115,7 @@
           const img = $('img', card);
           img?.addEventListener('error', () => { img.hidden = true; });
         }
-        section.querySelectorAll('.daily-recent-item').forEach(btn => {
+        dailyEntry.querySelectorAll('.daily-recent-item').forEach(btn => {
           btn.setAttribute('aria-pressed', String(Number(btn.dataset.dailyOffset) === offset));
         });
       }
@@ -170,14 +147,15 @@
             <span class="daily-recent-meta"><strong>${esc(slot.film.title)}</strong></span>
           </button>`;
         }).join('');
-        const recentHtml = slots.length > 1
-          ? `<details class="daily-recent"><summary><span class="daily-recent-title">Recent frames</span><span class="daily-recent-count">${slots.length} days</span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></details>`
-          : '';
         section.innerHTML = `<div class="screening-daily-heading"><div class="screening-daily-head-left"><span class="screening-daily-label">Frame of the day</span><button type="button" class="screening-daily-reset" hidden>Back to today ↺</button></div><time></time></div>
-          <a class="screening-daily-card"></a>${recentHtml}`;
+          <a class="screening-daily-card"></a>`;
+        dailyEntry.querySelector('.daily-recent')?.remove();
+        if (slots.length > 1) {
+          dailyEntry.insertAdjacentHTML('beforeend', `<details class="daily-recent"><summary><span class="daily-recent-title">Recent frames</span><span class="daily-recent-count">${slots.length} days</span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></details>`);
+        }
         paintStage(false);
       }
-      section.addEventListener('click', event => {
+      dailyEntry.addEventListener('click', event => {
         const slotBtn = event.target.closest('.daily-recent-item');
         if (slotBtn) {
           const next = Number(slotBtn.dataset.dailyOffset);
