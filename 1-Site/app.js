@@ -1542,6 +1542,22 @@
     const creditCount = artists ? credits.count : listening.length;
     const creditSection = artists || music ? dossierDisclosure('credits',creditLabel,creditCount,`<div class="file-credit-content" data-credit-sections="${bothCredits ? 2 : 1}">${artists}${music}</div>`,false,'file-credits') : '';
     const connectionSection = window.ArchiveScreeningData ? dossierDisclosure('connections','Cinematic connections',null,'<p class="file-connection-status">Related films from the archive.</p>',false,'file-connections') : '';
+    const hasPerson = name => {
+      for (const p of people.values()) if (p.name === name) return true;
+      return false;
+    };
+    const yearDisplay = info.yearLabel || info.year;
+    const directorNames = director.length ? director : (info.director ? [info.director] : []);
+    const isCuratorFile = !wins.length && !mentions.length && !portfolios.length && !selected.length && !snubs.length && Boolean(info.note || info.kind || info.credits?.length);
+    const manualCredits = !artists && info.credits?.length
+      ? `<div class="file-credit-list">${info.credits.map(g => `<p class="file-credit-group"><span class="micro">${esc(g.role)}</span><span>${g.names.map(name => hasPerson(name) ? personLink(name, name, 'person-link', editionId+'/'+slug) : esc(name)).join(' · ')}</span></p>`).join('')}</div>`
+      : '';
+    const manualCreditCount = !artists && info.credits?.length ? info.credits.reduce((n, g) => n + g.names.length, 0) : 0;
+    const finalCreditSection = creditSection || (manualCredits ? dossierDisclosure('credits', 'Cast & crew', manualCreditCount, `<div class="file-credit-content" data-credit-sections="1">${manualCredits}</div>`, true, 'file-credits') : '');
+    const noteSection = info.note ? `<section class="film-file-section file-curator-note"><p style="margin:0;color:var(--muted);line-height:1.6">${esc(info.note)}</p></section>` : '';
+    const tallyMarkup = isCuratorFile
+      ? `<p class="file-tally"><span>${esc(info.kind || 'Curator archive file')} · ${gallery.length} ${gallery.length === 1 ? 'still' : 'stills'}</span></p>`
+      : `<p class="file-tally"><span class="file-tally-wide">${esc(winText)} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'honorable mention' : 'honorable mentions'}</span></span><span class="file-tally-narrow">${wins.length} ${wins.length === 1 ? 'win' : 'wins'} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'mention' : 'mentions'}</span></span></p>`;
     filmDialog.dataset.film = slug;
     filmDialog.classList.toggle('file-has-backdrop',Boolean(dossierStill));
     filmDialog.classList.remove('file-scrolled','file-title-scrolled','ts-film-fitted');
@@ -1550,12 +1566,13 @@
       ${dossierStill ? frameDialog
         ? frameButton(dossierStill, info.title, 'film-file-frame', imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true), ` data-film="${esc(slug)}" tabindex="-1"`)
         : `<div class="film-file-frame">${imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true)}</div>` : ''}
-      <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(info.year)}${director.length ? ` · ${director.map(name=>personLink(name,name,'person-link',editionId+'/'+slug)).join(' &amp; ')}` : ''}</p><div class="file-meta-bottom"><p class="file-tally"><span class="file-tally-wide">${esc(winText)} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'honorable mention' : 'honorable mentions'}</span></span><span class="file-tally-narrow">${wins.length} ${wins.length === 1 ? 'win' : 'wins'} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'mention' : 'mentions'}</span></span></p>${dossierActions(slug,info,dossierStill)}</div></div></div>
+      <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(yearDisplay)}${directorNames.length ? ` · ${directorNames.map(name=>hasPerson(name) ? personLink(name,name,'person-link',editionId+'/'+slug) : esc(name)).join(' &amp; ')}` : ''}</p><div class="file-meta-bottom">${tallyMarkup}${dossierActions(slug,info,dossierStill)}</div></div></div>
       <div class="film-file-sections file-dossier-accordion">
+      ${noteSection}
       ${wonAwardsSection(wins)}
       ${mentionsGroup}${dossierFrames(slug,gallery)}${groups.join('')}
-      ${snubSection}${creditSection}${connectionSection}
-      ${!wins.length && !mentionsGroup && !groups.length && !snubs.length ? '<p class="empty-index">No selections in this edition.</p>' : ''}</div>`;
+      ${snubSection}${finalCreditSection}${connectionSection}
+      ${!isCuratorFile && !wins.length && !mentionsGroup && !groups.length && !snubs.length ? '<p class="empty-index">No selections in this edition.</p>' : ''}</div>`;
     $('#film-file-content').scrollTop = 0;
     openDialog(filmDialog, '#film-file-title', trigger);
     fitFilmFileViewport();
