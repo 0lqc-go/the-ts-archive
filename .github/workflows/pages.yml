@@ -8,6 +8,8 @@ on:
       - '2-Artwork/films/**'
       - 'tools/build-core-css.cjs'
       - 'tools/build-home-preview.cjs'
+      - 'tools/sync-asset-versions.cjs'
+      - 'tools/verify-screening-quiz.cjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -31,8 +33,16 @@ jobs:
         run: |
           node tools/build-core-css.cjs
           node tools/build-home-preview.cjs
+          node tools/sync-asset-versions.cjs
+          node tools/verify-screening-quiz.cjs
           mkdir -p _site/assets/films
           cp -R 1-Site/. _site/
+          # Editing notes and the stylesheets already bundled into
+          # archive-core.css are never requested by the public pages.
+          rm -f _site/CLAUDE.md _site/README.md
+          (cd _site && rm -f fonts.css style.css edition.css refinement.css archive.css \
+            award-hierarchy.css award-experience.css archive-experience.css \
+            archive-discovery.css archive-explore.css archive-editorial.css)
           shopt -s nullglob
           for image in 2-Artwork/films/*.webp; do
             destination="_site/assets/films/${image##*/}"
@@ -41,6 +51,8 @@ jobs:
             fi
           done
           test -s _site/index.html
+          test -s _site/404.html
+          test -s _site/archive-core.css
           test -s _site/content/catalog.json
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
