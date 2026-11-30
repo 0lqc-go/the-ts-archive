@@ -574,52 +574,9 @@ html body[data-page] .collection-entry:hover .list-poster::before {
   opacity: .88;
 }
 
-/* Editorial v2 — 05: Original 2-column Frame of the Day + full-width 8-day Editorial Recent Frames filmstrip */
+/* Editorial v2 — 05: Untouched original Frame of the Day + full-width 8-day Editorial Recent Frames filmstrip */
 body[data-page="home"] .screening-entry.daily-frame-entry {
   row-gap: clamp(18px, 2.2vw, 28px);
-}
-body[data-page="home"] .daily-frame-entry .screening-daily-card {
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
-  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
-}
-body[data-page="home"] .daily-frame-entry .screening-daily-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .11),
-    inset 0 1px 0 rgba(255, 255, 255, .07);
-  pointer-events: none;
-  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
-}
-body[data-page="home"] .daily-frame-entry .screening-daily-card:is(:hover, :focus-visible) {
-  box-shadow:
-    0 16px 36px rgba(0, 0, 0, .52),
-    0 0 0 1px color-mix(in srgb, var(--paper-accent) 42%, transparent),
-    0 0 18px color-mix(in srgb, var(--paper-accent) 16%, transparent);
-}
-body[data-page="home"] .daily-frame-entry .screening-daily-card:is(:hover, :focus-visible)::before {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 70%, rgba(255, 255, 255, .9)),
-    inset 0 1px 0 rgba(255, 255, 255, .3);
-}
-.screening-daily-caption-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.screening-daily-arrow {
-  color: var(--muted);
-  font-size: .78rem;
-  opacity: .72;
-  transition: color .18s, transform .18s, opacity .18s;
-}
-.screening-daily-card:is(:hover, :focus-visible) .screening-daily-arrow {
-  color: var(--paper-accent);
-  opacity: 1;
-  transform: translate(2px, -2px);
 }
 .screening-daily-head-left {
   display: inline-flex;
@@ -842,12 +799,6 @@ body[data-page="home"] .daily-frame-entry .screening-daily-card:is(:hover, :focu
     scroll-snap-align: start;
   }
   .curator-shelf-meta strong { font-size: .78rem; }
-  body[data-page="home"] .daily-frame-entry .screening-daily-card {
-    box-shadow: none;
-  }
-  body[data-page="home"] .daily-frame-entry .screening-daily-card::before {
-    display: none;
-  }
   .daily-recent {
     margin-top: 2px;
   }

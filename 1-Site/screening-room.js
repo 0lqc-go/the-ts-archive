@@ -106,7 +106,7 @@
           if (film.external) { card.target = '_blank'; card.rel = 'noopener noreferrer'; }
           else { card.removeAttribute('target'); card.removeAttribute('rel'); }
           card.setAttribute('aria-label', `Explore ${film.title} (${film.year})`);
-          card.innerHTML = `<img ${attrs} width="${frame.width}" height="${frame.height}" alt=""${credit} decoding="async"><span class="screening-daily-caption"><strong>${esc(film.title)}</strong><span class="screening-daily-caption-meta"><small>${esc(film.year)}</small><span class="screening-daily-arrow" aria-hidden="true">↗</span></span></span>`;
+          card.innerHTML = `<img ${attrs} width="${frame.width}" height="${frame.height}" alt=""${credit} decoding="async"><span class="screening-daily-caption"><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span>`;
           if (animate) {
             card.classList.remove('daily-stage-swap');
             void card.offsetWidth;
