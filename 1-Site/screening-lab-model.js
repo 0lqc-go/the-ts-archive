@@ -63,9 +63,22 @@
         for(const slug of record.films||[])for(const name of record.names)
           add(archive.films.get(edition+'/'+slug),role,name,{label,href:href||''});
       }
-      for(const [slug,info] of Object.entries(model.data?.films||{}))if(info.director){
+      const creditRoleMap = {
+        Director: 'directors', Creator: 'directors',
+        Cast: 'actors', 'Cast & Grid': 'actors',
+        Cinematography: 'cinematographers',
+        'Original Score': 'composers', Music: 'composers',
+        Screenplay: 'writers', Writer: 'writers',
+        Editing: 'editors'
+      };
+      for(const [slug,info] of Object.entries(model.data?.films||{})){
         const film=archive.films.get(edition+'/'+slug);
-        add(film,'directors',info.director,{label:'Film credits',href:film?.href||''});
+        if(info.director) add(film,'directors',info.director,{label:info.kind?'Archive file':'Film credits',href:film?.href||''});
+        for(const group of info.credits||[]){
+          const role=creditRoleMap[group.role];
+          if(!role) continue;
+          for(const name of group.names||[]) add(film,role,name,{label:'Archive file',href:film?.href||''});
+        }
       }
     }
     for(const board of archive.connections||[]){

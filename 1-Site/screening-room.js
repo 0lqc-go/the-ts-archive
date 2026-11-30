@@ -98,10 +98,21 @@
         const sizes='(max-width: 680px) 92vw, (min-width: 1440px) 680px, 48vw';
         const attrs=frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,640) : imageAttrs(frame.path,sizes,640);
         const external=film.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const pastItems = [];
+        for (let offset = 1; offset <= 7; offset++) {
+          const pastDate = new Date(now.getTime() - offset * 86400000);
+          const prev = data.dailyFrame(archive, pastDate);
+          if (!prev) continue;
+          const pDate = new Intl.DateTimeFormat('en', {timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(pastDate);
+          const pExt = prev.film.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+          const pAttrs = prev.frame.variants ? asset.attributes({sizes:{[prev.frame.path]:[prev.frame.width,prev.frame.height]},variants:{[prev.frame.path]:prev.frame.variants}},prev.frame.path,'160px',320) : imageAttrs(prev.frame.path,'160px',320);
+          pastItems.push(`<a class="daily-recent-item" href="${esc(prev.film.href)}"${pExt}><span class="daily-recent-thumb"><img ${pAttrs} width="${prev.frame.width}" height="${prev.frame.height}" alt="" loading="lazy" decoding="async"></span><span class="daily-recent-meta"><time>${esc(pDate)}</time><strong>${esc(prev.film.title)}</strong></span></a>`);
+        }
+        const recentHtml = pastItems.length ? `<details class="daily-recent"><summary><span>Past 7 frames</span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip">${pastItems.join('')}</div></details>` : '';
         section.innerHTML = `<div class="screening-daily-heading"><span>Frame of the day</span><time datetime="${dateISO}">${esc(date)}</time></div>
-          <a class="screening-daily-card" href="${esc(film.href)}"${external} aria-label="Explore ${esc(film.title)} (${esc(film.year)})"><img ${attrs} width="${frame.width}" height="${frame.height}" alt=""${credit} loading="lazy" decoding="async"><span class="screening-daily-caption"><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span></a>`;
-        const image = $('img', section);
-        image.addEventListener('error', () => { image.hidden = true; });
+          <a class="screening-daily-card" href="${esc(film.href)}"${external} aria-label="Explore ${esc(film.title)} (${esc(film.year)})"><img ${attrs} width="${frame.width}" height="${frame.height}" alt=""${credit} loading="lazy" decoding="async"><span class="screening-daily-caption"><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span></a>${recentHtml}`;
+        const image = $('.screening-daily-card img', section);
+        image?.addEventListener('error', () => { image.hidden = true; });
       }
       draw();
       window.addEventListener('focus', draw);
@@ -864,32 +875,33 @@
     const signatureY=bodyY+(description.length-1)*38+48;
     const gridY=signatureY+(signature.length-1)*33+100;
     const rows=Math.ceil(picks.length/columns);
-    canvas.width=width;canvas.height=gridY+rows*rowHeight+82;
-    ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);
+    canvas.width=width;canvas.height=gridY+rows*rowHeight+86;
+    ctx.fillStyle='#141210';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.strokeStyle='rgba(235,228,216,.12)';ctx.lineWidth=2;ctx.strokeRect(20,20,canvas.width-40,canvas.height-40);
     ctx.textBaseline='alphabetic';
     const draw=(value,x,y,size,color=fg,weight=400,family='DM Sans',align='left')=>{ctx.font=font(size,weight,family);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(String(value),x,y);};
     const rule=y=>{ctx.strokeStyle=line;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();};
-    draw('THE T.S. ARCHIVE',pad,66,36,fg,700,'Barlow Condensed');
-    draw('THIS OR THAT',width-pad,65,23,accent,500,'DM Sans','right');
-    rule(92);
-    draw(`Your cinematic taste  ·  ${total} of ${eligible} choices`,pad,129,24,accent,500);
+    draw('THE T.S. ARCHIVE',pad,72,36,fg,700,'Barlow Condensed');
+    draw('THIS OR THAT',width-pad,71,22,accent,500,'DM Sans','right');
+    rule(96);
+    draw(`Your cinematic taste  ·  ${total} of ${eligible} choices`,pad,134,24,accent,500);
     title.forEach((text,i)=>draw(text,pad,firstTitle+i*78,74,fg,400,'Instrument Serif'));
     description.forEach((text,i)=>draw(text,pad,bodyY+i*38,29,fg));
     signature.forEach((text,i)=>draw(text,pad,signatureY+i*33,25,accent,500));
-    rule(gridY-52);draw('MY PICKS',pad,gridY-18,25,accent,500);
+    rule(gridY-52);draw('MY PICKS',pad,gridY-18,24,accent,500);
     picks.forEach((pick,index)=>{
       const center=pad+(index%columns)*(tileWidth+gap)+tileWidth/2,y=gridY+Math.floor(index/columns)*rowHeight;
       const x=center-posterWidth/2,img=art.get(pick.film.poster);
-      ctx.fillStyle=line;ctx.fillRect(x-1,y-1,posterWidth+2,posterHeight+2);
       if(img){const scale=Math.max(posterWidth/img.naturalWidth,posterHeight/img.naturalHeight),w=posterWidth/scale,h=posterHeight/scale;ctx.drawImage(img,(img.naturalWidth-w)/2,(img.naturalHeight-h)/2,w,h,x,y,posterWidth,posterHeight);}
-      else{ctx.fillStyle=bg;ctx.fillRect(x,y,posterWidth,posterHeight);}
-      const caption=lines(pick.film.title,tileWidth-6,23,500,'DM Sans',2);
-      caption.forEach((text,i)=>draw(text,center,y+posterHeight+32+i*27,23,fg,500,'DM Sans','center'));
-      draw(pick.film.year,center,y+posterHeight+32+caption.length*27,19,muted,400,'DM Sans','center');
+      else{ctx.fillStyle='#1d1b18';ctx.fillRect(x,y,posterWidth,posterHeight);}
+      ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1.5;ctx.strokeRect(x+.75,y+.75,posterWidth-1.5,posterHeight-1.5);
+      const caption=lines(pick.film.title,tileWidth-6,22,500,'DM Sans',2);
+      caption.forEach((text,i)=>draw(text,center,y+posterHeight+32+i*27,22,fg,500,'DM Sans','center'));
+      draw(pick.film.year,center,y+posterHeight+32+caption.length*27,18,muted,400,'DM Sans','center');
     });
-    rule(canvas.height-72);
-    draw('A personal cinema archive',pad,canvas.height-27,23,fg,500);
-    draw('MY CINEMATIC TASTE',width-pad,canvas.height-27,21,accent,500,'DM Sans','right');
+    rule(canvas.height-76);
+    draw('0lqc-go.github.io/the-ts-archive',pad,canvas.height-32,21,muted,500);
+    draw('MY CINEMATIC TASTE',width-pad,canvas.height-32,20,accent,600,'DM Sans','right');
     return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image encoding failed')),'image/png'));
   }
 

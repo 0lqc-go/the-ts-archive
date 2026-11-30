@@ -972,6 +972,7 @@
     image.dataset.screenSrc=target.src;
     image.dataset.displayTier='preview';
     const initial=preview||target.src;
+    image.dataset.loading=String(!same(initial,target.src));
     status.hidden=Boolean(preview);
     image.src=initial;
     const finish=loaded=>{
@@ -979,6 +980,7 @@
       if(loaded){
         image.dataset.displayTier='screen';
         if(!same(image.getAttribute('src'),target.src))image.src=target.src;
+        delete image.dataset.loading;
         status.hidden=true;
         // Only one adjacent frame is warmed, and only after the current one is ready.
         if(frameCollection.length>1&&canWarmArtwork()){
@@ -986,13 +988,26 @@
           const nextTarget=screenFrame(next);
           if(nextTarget.src!==target.src)mediaLoader.preload(nextTarget.src,'low');
         }
-      } else if(!image.naturalWidth){status.textContent='This frame could not be loaded.';status.hidden=false;}
+      } else if(!image.naturalWidth){delete image.dataset.loading;status.textContent='This frame could not be loaded.';status.hidden=false;}
     };
     if(same(initial,target.src)){
       if(image.complete&&image.naturalWidth)finish(image);
       else mediaLoader.preload(target.src,'high').then(finish);
     } else mediaLoader.preload(target.src,'high').then(finish);
   }
+  let frameTouchStart = null;
+  $('.full-frame-stage', frameDialog)?.addEventListener('touchstart', e => {
+    if (e.touches.length === 1 && frameDialog.dataset.mode !== 'poster') {
+      frameTouchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }
+  }, { passive: true });
+  $('.full-frame-stage', frameDialog)?.addEventListener('touchend', e => {
+    if (!frameTouchStart || e.changedTouches.length !== 1) { frameTouchStart = null; return; }
+    const dx = e.changedTouches[0].clientX - frameTouchStart.x;
+    const dy = e.changedTouches[0].clientY - frameTouchStart.y;
+    frameTouchStart = null;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35) stepFrame(dx < 0 ? 1 : -1);
+  }, { passive: true });
   let frameResizeTimer;
   window.addEventListener('resize',()=>{
     clearTimeout(frameResizeTimer);
@@ -1383,8 +1398,9 @@
 
   function dossierActions(slug, info, still) {
     const letterboxd = `<a class="file-action file-letterboxd file-letterboxd-icon" href="${esc(info.url)}" ${external} aria-label="View ${esc(info.title)} on Letterboxd" title="View on Letterboxd"><svg viewBox="0 0 26 12" width="25" height="12" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg></a>`;
+    const copyLink = `<button type="button" class="file-action file-copy-link" data-copy-film="${esc(slug)}" aria-label="Copy link to ${esc(info.title)}" title="Copy film link"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>`;
     const enlarge = still && frameDialog ? frameButton(still,info.title,'file-action file-cover-expand','',` data-film="${esc(slug)}"`) : '';
-    return `<div class="file-meta-actions">${letterboxd}${enlarge}</div>`;
+    return `<div class="file-meta-actions">${letterboxd}${copyLink}${enlarge}</div>`;
   }
 
   async function fillFilmConnections(details) {
@@ -1856,6 +1872,16 @@
     const button = event.target.closest('button');
     if (!button) return;
     if (button.matches('[data-copy-award]')) { copyAwardLink(button); return; }
+    if (button.matches('[data-copy-film]')) {
+      const slug = button.dataset.copyFilm;
+      const url = new URL('awards.html?edition=' + encodeURIComponent(editionId) + '&film=' + encodeURIComponent(slug), location.href).href;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      button.dataset.copied = 'true';
+      button.title = 'Link copied';
+      clearTimeout(button._copyTimer);
+      button._copyTimer = setTimeout(() => { delete button.dataset.copied; button.title = 'Copy film link'; }, 1800);
+      return;
+    }
     if (button.matches('[data-mentions-toggle]')) {
       const card = button.closest('.award-card');
       const expanded = button.getAttribute('aria-expanded') !== 'true';

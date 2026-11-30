@@ -336,3 +336,218 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
 @media (max-width: 350px) {
   body[data-award-view] .legacy-awards-hero .hero-title { padding-bottom: 58px; }
 }
+
+/* Editorial v2 — 01: Letterboxd-style poster hairline & quiet hover lift */
+.wall-tile > img,
+.wall-tile picture img,
+.file-poster img,
+.file-connection-link img,
+.index-row img,
+.curator-shelf-poster {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 20px rgba(0,0,0,.36);
+}
+.wall-tile:is(:hover,:focus-visible) > img,
+.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster {
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28), 0 14px 32px rgba(0,0,0,.54);
+  transform: translateY(-2px);
+}
+.wall-tile > img,
+.curator-shelf-poster {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+/* Editorial v2 — 02: Quiet Criterion/A24 monograph numbering (01, 02, 03...) */
+#chapter-content { counter-reset: ts-chapter; }
+#chapter-content .chapter-heading { counter-increment: ts-chapter; }
+#chapter-content .chapter-heading h2::before {
+  content: counter(ts-chapter, decimal-leading-zero);
+  display: inline-block;
+  margin-inline-end: .65em;
+  font: 500 .74rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .16em;
+  color: var(--paper-accent);
+  opacity: .72;
+  vertical-align: middle;
+}
+#snub-entries,
+#list-items { counter-reset: ts-entry; }
+#snub-entries .snub-card,
+#list-items > li { counter-increment: ts-entry; position: relative; }
+#snub-entries .snub-card h3::before,
+#list-items > li h3::before {
+  content: counter(ts-entry, decimal-leading-zero);
+  display: inline-block;
+  margin-inline-end: .6em;
+  font: 500 .72rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .14em;
+  color: var(--muted);
+  opacity: .72;
+  vertical-align: .12em;
+}
+
+/* Editorial v2 — 04: Smooth blur-up transition inside #frame-dialog */
+#frame-dialog:not([data-mode="poster"]) #full-frame-image {
+  transition: filter .24s ease-out, opacity .24s ease-out;
+}
+#frame-dialog:not([data-mode="poster"]) #full-frame-image[data-loading="true"] {
+  filter: blur(5px);
+  opacity: .88;
+}
+
+/* Editorial v2 — 05: Collapsible Past 7 Frames strip under Frame of the Day */
+.daily-recent {
+  margin-top: 12px;
+  border-top: 1px solid rgba(235,228,216,.08);
+  padding-top: 10px;
+}
+.daily-recent summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 .76rem/1.2 var(--body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .16s;
+}
+.daily-recent summary::-webkit-details-marker { display: none; }
+.daily-recent summary:is(:hover,:focus-visible) { color: var(--text); }
+.daily-recent summary svg { transition: transform .2s ease; }
+.daily-recent[open] summary svg { transform: rotate(180deg); }
+.daily-recent-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 12px 2px 6px;
+  overscroll-behavior-inline: contain;
+}
+.daily-recent-item {
+  flex: 0 0 148px;
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+.daily-recent-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--deep);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+}
+.daily-recent-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .86;
+  transition: opacity .18s, transform .24s ease;
+}
+.daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+.daily-recent-meta {
+  display: grid;
+  gap: 2px;
+}
+.daily-recent-meta time {
+  font: 500 .66rem/1.2 var(--body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.daily-recent-meta strong {
+  font: 500 .78rem/1.25 var(--body);
+  color: var(--text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.daily-recent-item:is(:hover,:focus-visible) .daily-recent-meta strong {
+  color: var(--paper-accent);
+}
+
+/* Editorial v2 — 06: The Curator's Shelf (Letterboxd-style poster shelf) */
+.curator-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+.curator-shelf-card {
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+  align-content: start;
+}
+.curator-shelf-poster {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--deep);
+}
+.curator-shelf-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.curator-shelf-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  pointer-events: none;
+}
+.curator-shelf-meta {
+  display: grid;
+  gap: 2px;
+}
+.curator-shelf-meta strong {
+  font: 500 .84rem/1.25 var(--body);
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.curator-shelf-meta small {
+  font: 400 .74rem/1.2 var(--body);
+  color: var(--muted);
+}
+.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-meta strong {
+  color: var(--paper-accent);
+}
+@media (max-width: 680px) {
+  .curator-shelf-grid {
+    display: flex;
+    gap: 11px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    scroll-snap-type: x proximity;
+  }
+  .curator-shelf-grid::-webkit-scrollbar { display: none; }
+  .curator-shelf-card {
+    flex: 0 0 116px;
+    scroll-snap-align: start;
+  }
+  .curator-shelf-meta strong { font-size: .78rem; }
+  .daily-recent-item { flex: 0 0 132px; }
+}
+
+/* Editorial v2 — 07a: Copy Film Link button feedback */
+.file-copy-link[data-copied="true"] {
+  color: var(--paper-accent);
+  border-color: color-mix(in srgb, var(--paper-accent) 55%, transparent);
+}
+
