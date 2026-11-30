@@ -7555,26 +7555,6 @@
         1280,
         693
       ],
-      "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-02.webp": [
-        1920,
-        1040
-      ],
-      "assets/gallery/2010-2019/thumbs/three-colours-red-still-02-320w.webp": [
-        320,
-        173
-      ],
-      "assets/films/responsive/three-colours-red-still-02-640w.webp": [
-        640,
-        347
-      ],
-      "assets/films/responsive/three-colours-red-still-02-960w.webp": [
-        960,
-        520
-      ],
-      "assets/films/responsive/three-colours-red-still-02-1280w.webp": [
-        1280,
-        693
-      ],
       "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-03.webp": [
         1920,
         1040
@@ -13959,28 +13939,6 @@
           "width": 1920
         }
       ],
-      "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-02.webp": [
-        {
-          "src": "assets/gallery/2010-2019/thumbs/three-colours-red-still-02-320w.webp",
-          "width": 320
-        },
-        {
-          "src": "assets/films/responsive/three-colours-red-still-02-640w.webp",
-          "width": 640
-        },
-        {
-          "src": "assets/films/responsive/three-colours-red-still-02-960w.webp",
-          "width": 960
-        },
-        {
-          "src": "assets/films/responsive/three-colours-red-still-02-1280w.webp",
-          "width": 1280
-        },
-        {
-          "src": "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-02.webp",
-          "width": 1920
-        }
-      ],
       "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-03.webp": [
         {
           "src": "assets/gallery/2010-2019/thumbs/three-colours-red-still-03-320w.webp",
@@ -17004,12 +16962,6 @@
         "thumbnail": "assets/gallery/2010-2019/thumbs/three-colours-red-still-01-320w.webp",
         "source": "https://film-grab.com/2014/09/17/three-colours-red/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/06 (1215).jpg?bwg=1547476352"
-      },
-      {
-        "path": "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-02.webp",
-        "thumbnail": "assets/gallery/2010-2019/thumbs/three-colours-red-still-02-320w.webp",
-        "source": "https://film-grab.com/2014/09/17/three-colours-red/",
-        "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/11 (1240).jpg?bwg=1547476352"
       },
       {
         "path": "assets/gallery/2010-2019/three-colours-red/three-colours-red-still-03.webp",
