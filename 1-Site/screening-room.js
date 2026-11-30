@@ -85,14 +85,37 @@
         ({archive} = await getContext());
       }
       let lastDay, selectedOffset = 0, slots = [];
+      const dailyEntry = section.closest('.daily-frame-entry');
+      const layoutMap = {'1': 'editorial', '2': 'grid', '3': 'bleed', editorial: 'editorial', grid: 'grid', bleed: 'bleed'};
+      const layoutNum = {editorial: '1', grid: '2', bleed: '3'};
+      function applyDailyLayout(variant, syncUrl = false) {
+        if (!dailyEntry) return;
+        const resolved = layoutMap[variant] || 'editorial';
+        dailyEntry.dataset.dailyLayout = resolved;
+        dailyEntry.querySelectorAll('[data-daily-variant]').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.dailyVariant === resolved));
+        });
+        if (syncUrl && history.replaceState) {
+          const url = new URL(location.href);
+          url.searchParams.set('daily', layoutNum[resolved]);
+          history.replaceState(null, '', url);
+        }
+      }
+      const initialVariant = new URLSearchParams(location.search).get('daily');
+      if (initialVariant) applyDailyLayout(initialVariant, false);
+      dailyEntry?.querySelector('.daily-preview-switcher')?.addEventListener('click', event => {
+        const btn = event.target.closest('[data-daily-variant]');
+        if (!btn) return;
+        applyDailyLayout(btn.dataset.dailyVariant, true);
+      });
       const fmtDate = d => new Intl.DateTimeFormat('en', {timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(d);
       function paintStage(animate = false) {
         const active = slots.find(s => s.offset === selectedOffset) || slots[0];
         if (!active) return;
         const {film, frame, dateLabel, dateISO, offset} = active;
         const credit = frame.credit ? ` data-photo-credit="${esc(frame.credit)}"` : '';
-        const sizes = '(max-width: 680px) 92vw, (min-width: 1440px) 680px, 48vw';
-        const attrs = frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,640) : imageAttrs(frame.path,sizes,640);
+        const sizes = '(max-width: 680px) 96vw, (min-width: 1440px) 1360px, 92vw';
+        const attrs = frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,1280) : imageAttrs(frame.path,sizes,1280);
         const external = film.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         const headingLabel = section.querySelector('.screening-daily-label');
         const resetBtn = section.querySelector('.screening-daily-reset');
@@ -106,7 +129,7 @@
           if (film.external) { card.target = '_blank'; card.rel = 'noopener noreferrer'; }
           else { card.removeAttribute('target'); card.removeAttribute('rel'); }
           card.setAttribute('aria-label', `Explore ${film.title} (${film.year})`);
-          card.innerHTML = `<img ${attrs} width="${frame.width}" height="${frame.height}" alt=""${credit} decoding="async"><span class="screening-daily-caption"><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span>`;
+          card.innerHTML = `<img ${attrs} width="${frame.width}" height="${frame.height}" alt=""${credit} decoding="async"><span class="screening-daily-caption"><strong>${esc(film.title)}</strong><span class="screening-daily-caption-meta"><small>${esc(film.year)}</small><span class="screening-daily-arrow" aria-hidden="true">↗</span></span></span>`;
           if (animate) {
             card.classList.remove('daily-stage-swap');
             void card.offsetWidth;
@@ -1039,7 +1062,7 @@
     const load = () => initDaily();
     const daily=$('#screening-daily');
     // Fetch the lightweight daily rotation when the reader approaches.
-    if(daily&&location.hash==='#screening-room')load();
+    if(daily&&(location.hash==='#screening-room'||location.hash==='#screening-daily'))load();
     else if(daily&&'IntersectionObserver' in window){
       const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'500px'});
       observer.observe(daily);

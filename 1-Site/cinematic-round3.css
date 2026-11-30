@@ -61,20 +61,16 @@ html.ts-archive-embedded,html.ts-archive-embedded body { background:transparent 
   .ts-r2-07 .ts-ceremony-programme { grid-template-columns:minmax(0,1fr); gap:18px; }
   .ts-r2-07 .ts-programme-chapter button { min-height:44px; }
 }
-/* 09 — A quiet selection edge, using the current archive accent. */
-.ts-r2-09 :is(.nominee-poster,.artist-film,.wall-tile,.person-film-poster,.double-feature-film,.list-poster-link) .poster { transition:box-shadow 130ms ease; }
+/* 09 — A quiet selection edge, using the current archive accent. Poster framing lives in cinematic-experience.css. */
 .ts-r2-09 :is(.archive-card,.mood-collection,.sr-journey-tile) { transition:border-color 130ms ease,color 130ms ease; }
-.ts-r2-09 :is(.nominee-poster,.artist-film,.wall-tile,.person-film-poster,.double-feature-film,.list-poster-link):focus-visible .poster { box-shadow:0 0 0 1.5px var(--paper-accent); }
 .ts-r2-09 :is(.nominee strong,.artist-film > span:last-child,.wall-tile strong,.archive-card h3,.mood-collection strong,.sr-journey-tile strong) { transition:color 130ms ease,text-decoration-color 130ms ease; }
 .ts-r2-09 :is(.file-won-award,.film-award-row,.file-connection-link,.index-row,.person-appearances a):focus-visible { color:var(--paper-accent); }
 @media (hover:hover) and (pointer:fine) {
   .ts-r2-09 body[data-award-view] :is(.nominee-poster,.artist-film,.wall-tile):hover img,
   .ts-r2-09 :is(.person-film-poster,.double-feature-film,.list-poster-link,.archive-card,.mood-collection,.sr-journey-tile,.file-won-award):hover img,
   .ts-r2-09 button[data-full-frame]:hover img { filter:none !important; transform:none !important; }
-  .ts-r2-09 :is(.nominee-poster,.artist-film,.wall-tile,.person-film-poster,.double-feature-film,.list-poster-link):hover .poster { box-shadow:0 0 0 1.5px color-mix(in srgb,var(--paper-accent) 70%,var(--text)); }
   .ts-r2-09 .archive-card:hover { border-color:color-mix(in srgb,var(--paper-accent) 70%,var(--text)); }
   .ts-r2-09 :is(.mood-collection,.sr-journey-tile):hover img { box-shadow:0 0 0 1px var(--paper-accent); }
-
 }
 /* 10 — Keep the native contextual magnifier. Animate only the opened
    lightbox and the selected full-size frame, never the cursor or quiz art. */

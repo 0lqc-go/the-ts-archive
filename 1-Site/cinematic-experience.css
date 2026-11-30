@@ -337,29 +337,96 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   body[data-award-view] .legacy-awards-hero .hero-title { padding-bottom: 58px; }
 }
 
-/* Editorial v2 — 01: Unified Letterboxd poster framing across The Final Cut, Dossiers & Curator's Shelf */
-.wall-tile .poster,
-.curator-shelf-poster {
+/* Editorial v2 — 01: Unified Minimalist Poster System with quiet warm edge glow across Shelf, Awards, Final Cut, Lists & Dossiers */
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .dialogue-poster .poster,
+  .file-poster-enlarge .poster
+) {
   position: relative;
-  display: block;
   border-radius: 4px;
   overflow: hidden;
   background: var(--deep);
-  box-shadow: 0 6px 20px rgba(0,0,0,.36);
-  transition: transform .22s ease, box-shadow .22s ease;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .34);
+  transition: transform .24s cubic-bezier(.2, .8, .2, 1), box-shadow .24s cubic-bezier(.2, .8, .2, 1);
 }
-.wall-tile .poster::after,
-.curator-shelf-poster::after {
+.curator-shelf-poster,
+.list-poster {
+  display: block;
+}
+.list-poster img {
+  display: block;
+  border-radius: 0;
+  box-shadow: none;
+}
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .dialogue-poster .poster,
+  .file-poster-enlarge .poster
+)::before {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 248, 232, .11) 0%,
+    rgba(255, 248, 232, .025) 34%,
+    transparent 58%
+  );
+  opacity: 0;
   pointer-events: none;
-  transition: box-shadow .22s ease;
+  transition: opacity .28s ease;
 }
-.wall-tile .poster img,
-.curator-shelf-poster img {
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .dialogue-poster .poster,
+  .file-poster-enlarge .poster
+)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .11),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+  pointer-events: none;
+  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
+}
+html body[data-page] :is(
+  .curator-shelf-poster,
+  .wall-tile .poster,
+  .nominee-poster .poster,
+  .artist-film .poster,
+  .list-poster-link .poster,
+  .list-poster,
+  .person-film-poster .poster,
+  .double-feature-film > .poster,
+  .file-poster-enlarge .poster
+) img {
   display: block;
   width: 100%;
   height: 100%;
@@ -367,32 +434,135 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   transform: none;
   filter: none;
 }
-.wall-tile:is(:hover,:focus-visible) .poster,
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster {
-  box-shadow: 0 14px 32px rgba(0,0,0,.54);
+/* Showcase posters: gentle -3px lift + warm quiet edge aura */
+html body[data-page] :is(.curator-shelf-card, .wall-tile, .double-feature-film):is(:hover, :focus-visible) :is(.curator-shelf-poster, .poster) {
   transform: translateY(-3px);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, .52),
+    0 0 0 1px color-mix(in srgb, var(--paper-accent) 46%, transparent),
+    0 0 20px color-mix(in srgb, var(--paper-accent) 20%, transparent);
 }
-.wall-tile:is(:hover,:focus-visible) .poster::after,
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-poster::after {
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.32);
+/* Awards, Lists & Dossier posters: refined -2px lift + matching warm edge aura */
+html body[data-page] :is(
+  .nominee-poster,
+  .artist-film,
+  .list-poster-link,
+  .person-film-poster,
+  .dialogue-poster,
+  .file-poster-enlarge
+):is(:hover, :focus-visible) .poster,
+html body[data-page] .collection-entry:hover .list-poster {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, .48),
+    0 0 0 1px color-mix(in srgb, var(--paper-accent) 44%, transparent),
+    0 0 15px color-mix(in srgb, var(--paper-accent) 18%, transparent);
 }
-.wall-tile:is(:hover,:focus-visible) img {
+/* Shared warm hairline + quiet studio light sheen on hover/focus */
+html body[data-page] :is(
+  .curator-shelf-card,
+  .wall-tile,
+  .nominee-poster,
+  .artist-film,
+  .list-poster-link,
+  .person-film-poster,
+  .double-feature-film,
+  .dialogue-poster,
+  .file-poster-enlarge
+):is(:hover, :focus-visible) :is(.curator-shelf-poster, .poster)::after,
+html body[data-page] .collection-entry:hover .list-poster::after {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 72%, rgba(255, 255, 255, .9)),
+    inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+html body[data-page] :is(
+  .curator-shelf-card,
+  .wall-tile,
+  .nominee-poster,
+  .artist-film,
+  .list-poster-link,
+  .person-film-poster,
+  .double-feature-film,
+  .dialogue-poster,
+  .file-poster-enlarge
+):is(:hover, :focus-visible) :is(.curator-shelf-poster, .poster)::before,
+html body[data-page] .collection-entry:hover .list-poster::before {
+  opacity: 1;
+}
+.film-wall {
+  padding-top: 4px;
+}
+/* Keep poster artwork sharp & undistorted; hand dossier glow cleanly to .poster */
+#film-file-dialog .file-poster-enlarge:is(:hover, :focus-visible) {
+  box-shadow: none;
+}
+#film-file-dialog .file-poster-enlarge:is(:hover, :focus-visible) .poster img,
+:is(.wall-tile, .nominee-poster, .artist-film, .list-poster-link, .person-film-poster, .double-feature-film, .dialogue-poster):is(:hover, :focus-visible) img {
   transform: none;
   filter: none;
 }
 .wall-tile strong,
-.curator-shelf-meta strong {
+.curator-shelf-meta strong,
+.artist-film > span:last-child,
+.nominee strong {
   transition: color .18s ease;
 }
-.wall-tile:is(:hover,:focus-visible) strong,
-.curator-shelf-card:is(:hover,:focus-visible) .curator-shelf-meta strong {
+.wall-tile:is(:hover, :focus-visible) strong,
+.curator-shelf-card:is(:hover, :focus-visible) .curator-shelf-meta strong,
+.artist-film:is(:hover, :focus-visible) > span:last-child,
+.nominee:has(.nominee-poster:is(:hover, :focus-visible)) strong {
   color: var(--paper-accent);
 }
-.file-poster img,
+.spotlight-list li > .poster,
+.index-row .poster {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 4px 12px rgba(0, 0, 0, .3);
+}
 .file-connection-link img,
 .index-row img {
   border-radius: 4px;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 6px 20px rgba(0,0,0,.36);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 6px 20px rgba(0, 0, 0, .36);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .curator-shelf-poster,
+    .wall-tile .poster,
+    .nominee-poster .poster,
+    .artist-film .poster,
+    .list-poster-link .poster,
+    .list-poster,
+    .person-film-poster .poster,
+    .double-feature-film > .poster,
+    .dialogue-poster .poster,
+    #film-file-dialog .file-poster-enlarge .poster
+  ),
+  :is(
+    .curator-shelf-poster,
+    .wall-tile .poster,
+    .nominee-poster .poster,
+    .artist-film .poster,
+    .list-poster-link .poster,
+    .list-poster,
+    .person-film-poster .poster,
+    .double-feature-film > .poster,
+    .dialogue-poster .poster,
+    #film-file-dialog .file-poster-enlarge .poster
+  )::before,
+  :is(
+    .curator-shelf-poster,
+    .wall-tile .poster,
+    .nominee-poster .poster,
+    .artist-film .poster,
+    .list-poster-link .poster,
+    .list-poster,
+    .person-film-poster .poster,
+    .double-feature-film > .poster,
+    .dialogue-poster .poster,
+    #film-file-dialog .file-poster-enlarge .poster
+  )::after {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* Editorial v2 — 04: Smooth blur-up transition inside #frame-dialog */
@@ -404,7 +574,188 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   opacity: .88;
 }
 
-/* Editorial v2 — 05: Interactive Recent Frames dock under Frame of the Day */
+/* Editorial v2 — 05: Redesigned Frame of the Day (3 previewable stage layouts) + Interactive Recent Frames filmstrip */
+body[data-page="home"] .screening-entry.daily-frame-entry {
+  display: block;
+  padding-block: clamp(40px, 5vw, 72px) clamp(52px, 6.5vw, 88px);
+}
+body[data-page="home"] .daily-frame-entry .screening-entry-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+body[data-page="home"] .daily-frame-entry .screening-entry-copy h2 {
+  margin: 0;
+  font: 400 clamp(1.8rem, 2.7vw, 2.65rem)/1.04 var(--serif);
+  letter-spacing: -.012em;
+}
+body[data-page="home"] .daily-frame-entry .screening-entry-copy > p {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--muted);
+  padding-bottom: 3px;
+}
+
+/* Preview-only layout switcher bar */
+.daily-preview-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 18px;
+  padding: 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 228, 216, .12);
+  background: rgba(255, 255, 255, .025);
+}
+.daily-preview-tag {
+  padding-inline: 9px 6px;
+  font: 600 .64rem/1 var(--body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.daily-preview-switcher button {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-subtle);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 500 .74rem/1.15 var(--body);
+  letter-spacing: .015em;
+  cursor: pointer;
+  transition: color .16s, background .16s, border-color .16s;
+}
+.daily-preview-switcher button:is(:hover, :focus-visible) {
+  color: var(--text);
+  background: rgba(255, 255, 255, .06);
+}
+.daily-preview-switcher button[aria-pressed="true"] {
+  color: var(--paper-accent);
+  background: color-mix(in srgb, var(--paper-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--paper-accent) 46%, transparent);
+}
+
+/* Option 1 (Default): Editorial Stage — centered 1060px column, crisp 2.02:1 framing */
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-entry-copy,
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .daily-preview-wrap,
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily {
+  max-width: 1060px;
+  margin-inline: auto;
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily-card {
+  aspect-ratio: 2.02 / 1;
+  max-height: min(60svh, 540px);
+  border-radius: 5px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, .48);
+  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1), transform .24s cubic-bezier(.2, .8, .2, 1);
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily-card::before,
+body[data-page="home"] .daily-frame-entry[data-daily-layout="grid"] .screening-daily-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .11),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  pointer-events: none;
+  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily-card:is(:hover, :focus-visible),
+body[data-page="home"] .daily-frame-entry[data-daily-layout="grid"] .screening-daily-card:is(:hover, :focus-visible) {
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, .58),
+    0 0 0 1px color-mix(in srgb, var(--paper-accent) 42%, transparent),
+    0 0 22px color-mix(in srgb, var(--paper-accent) 15%, transparent);
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily-card:is(:hover, :focus-visible)::before,
+body[data-page="home"] .daily-frame-entry[data-daily-layout="grid"] .screening-daily-card:is(:hover, :focus-visible)::before {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 70%, rgba(255, 255, 255, .9)),
+    inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily-card::after,
+body[data-page="home"] .daily-frame-entry[data-daily-layout="grid"] .screening-daily-card::after {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ink) 94%, transparent) 0%,
+    color-mix(in srgb, var(--ink) 64%, transparent) 12%,
+    color-mix(in srgb, var(--ink) 14%, transparent) 30%,
+    transparent 48%
+  );
+}
+
+/* Option 2: Full Grid Width — 100% of section-shell, aligned 1:1 with From the shelf & Cinema Lab */
+body[data-page="home"] .daily-frame-entry[data-daily-layout="grid"] .screening-daily-card {
+  aspect-ratio: 2.18 / 1;
+  max-height: min(62svh, 590px);
+  border-radius: 5px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+  transition: box-shadow .24s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Option 3: Full-Bleed Cinema Finale — edge-to-edge across the entire viewport width */
+body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-card {
+  width: calc(100% + 2 * var(--gutter));
+  margin-inline: calc(-1 * var(--gutter));
+  border-radius: 0;
+  aspect-ratio: 2.32 / 1;
+  min-height: clamp(310px, 42vw, 620px);
+  max-height: 74svh;
+  box-shadow: none;
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-block: 1px solid rgba(255, 255, 255, .08);
+  pointer-events: none;
+  transition: border-color .24s ease;
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-card:is(:hover, :focus-visible)::before {
+  border-color: color-mix(in srgb, var(--paper-accent) 45%, transparent);
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-card::after {
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 58%, transparent) 0%, transparent 18%),
+    linear-gradient(to top, color-mix(in srgb, var(--ink) 96%, transparent) 0%, color-mix(in srgb, var(--ink) 56%, transparent) 16%, transparent 44%);
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-caption {
+  inset-inline: var(--gutter);
+  bottom: clamp(16px, 2.2vw, 28px);
+}
+body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .daily-recent {
+  margin-top: 18px;
+}
+
+.screening-daily-caption {
+  bottom: clamp(14px, 1.8vw, 22px);
+  inset-inline: clamp(16px, 2vw, 24px);
+}
+.screening-daily-caption-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.screening-daily-arrow {
+  color: var(--muted);
+  font-size: .78rem;
+  opacity: .72;
+  transition: color .18s, transform .18s, opacity .18s;
+}
+.screening-daily-card:is(:hover, :focus-visible) .screening-daily-arrow {
+  color: var(--paper-accent);
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
 .screening-daily-head-left {
   display: inline-flex;
   align-items: center;
@@ -435,9 +786,9 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   animation: ts-daily-swap .28s ease-out both;
 }
 .daily-recent {
-  margin-top: 14px;
+  margin-top: 16px;
   border-top: 1px solid rgba(235,228,216,.09);
-  padding-top: 11px;
+  padding-top: 12px;
 }
 .daily-recent summary {
   list-style: none;
@@ -464,11 +815,17 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
 .daily-recent summary:is(:hover,:focus-visible) { color: var(--text); }
 .daily-recent summary svg { transition: transform .22s ease; flex-shrink: 0; }
 .daily-recent[open] summary svg { transform: rotate(180deg); }
+/* Wide filmstrip: 8 days in one crisp horizontal row on desktop */
 .daily-recent-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 10px;
-  padding: 13px 1px 4px;
+  padding: 14px 1px 4px;
+}
+@media (max-width: 1040px) {
+  .daily-recent-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .daily-recent-item {
   appearance: none;
@@ -491,7 +848,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   overflow: hidden;
   background: var(--deep);
   box-shadow: 0 4px 14px rgba(0,0,0,.32);
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s cubic-bezier(.2, .8, .2, 1);
 }
 .daily-recent-thumb::after {
   content: '';
@@ -500,7 +857,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.11);
   pointer-events: none;
-  transition: box-shadow .18s ease;
+  transition: box-shadow .2s ease;
 }
 .daily-recent-thumb img {
   display: block;
@@ -515,24 +872,27 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
   top: 5px;
   inset-inline-start: 5px;
   z-index: 1;
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 3px;
-  background: rgba(12,11,10,.76);
+  background: rgba(12,11,10,.78);
   backdrop-filter: blur(4px);
   color: rgba(240,236,228,.88);
-  font: 500 .62rem/1.25 var(--body);
+  font: 500 .6rem/1.25 var(--body);
   font-variant-numeric: tabular-nums;
   letter-spacing: .04em;
 }
 .daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb {
   transform: translateY(-2px);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, .46),
+    0 0 12px color-mix(in srgb, var(--paper-accent) 16%, transparent);
 }
 .daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb img,
 .daily-recent-item[aria-pressed="true"] .daily-recent-thumb img {
   opacity: 1;
 }
 .daily-recent-item:is(:hover,:focus-visible) .daily-recent-thumb::after {
-  box-shadow: inset 0 0 0 1.25px rgba(255,255,255,.32);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper-accent) 68%, rgba(255, 255, 255, .85));
 }
 .daily-recent-item[aria-pressed="true"] .daily-recent-thumb::after {
   box-shadow: inset 0 0 0 1.75px var(--paper-accent);
@@ -547,7 +907,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
 }
 .daily-recent-meta strong {
   display: block;
-  font: 500 .74rem/1.25 var(--body);
+  font: 500 .72rem/1.25 var(--body);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -606,6 +966,7 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
     gap: 11px;
     overflow-x: auto;
     scrollbar-width: none;
+    padding-top: 4px;
     padding-bottom: 4px;
     scroll-snap-type: x proximity;
   }
@@ -615,6 +976,48 @@ body[data-award-view] .legacy-awards-hero .hero-edition-awards {
     scroll-snap-align: start;
   }
   .curator-shelf-meta strong { font-size: .78rem; }
+  .daily-preview-switcher {
+    border-radius: 12px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .daily-preview-tag {
+    display: none;
+  }
+  .daily-preview-switcher button {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    font-size: .7rem;
+    text-align: center;
+  }
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily-card,
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="grid"] .screening-daily-card {
+    max-height: none;
+    box-shadow: none;
+  }
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="editorial"] .screening-daily-card::before,
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="grid"] .screening-daily-card::before {
+    display: none;
+  }
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-card {
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-card img {
+    border-radius: 0;
+  }
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-card::before {
+    display: none;
+  }
+  body[data-page="home"] .daily-frame-entry[data-daily-layout="bleed"] .screening-daily-caption {
+    padding-inline: var(--gutter);
+    inset-inline: auto;
+    bottom: auto;
+  }
   .daily-recent-strip {
     display: flex;
     gap: 9px;

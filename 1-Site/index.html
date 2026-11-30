@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="archive-core.css?v=f095e147df">
   <link rel="stylesheet" href="screening-room.css?v=6a80fcb0f0">
   <link rel="stylesheet" href="archive-polish.css?v=2229696b26">
-  <link rel="stylesheet" href="cinematic-experience.css?v=a6430b9276">
+  <link rel="stylesheet" href="cinematic-experience.css?v=52b2810f8b">
   <link rel="stylesheet" href="cinematic-round2.css?v=4a0a800194">
-  <link rel="stylesheet" href="cinematic-round3.css?v=16b620de04">
+  <link rel="stylesheet" href="cinematic-round3.css?v=8bba4bbbae">
   <link rel="stylesheet" href="archive-mobile.css?v=97fdc3cc9c" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
 
   <script src="archive-media.js?v=38daf2c417" defer></script>
@@ -36,7 +36,7 @@
   <script src="screening-games-bank.js?v=6f64b8a7ca" defer></script>
   <script src="archive-explore.js?v=816f7dde30" defer></script>
   <script src="screening-data.js?v=8232d792ed" defer></script>
-  <script src="screening-room.js?v=4fdc21cb6a" defer></script>
+  <script src="screening-room.js?v=c217c2f8aa" defer></script>
 </head>
 <body data-page="home">
 
@@ -100,10 +100,18 @@
       <div class="section-heading"><div><p class="eyebrow">CURATED ARCHIVE FILES</p><h2 id="curator-shelf-title">From the shelf.</h2></div></div>
       <div class="curator-shelf-grid" id="curator-shelf-grid"></div>
     </section>
-    <section class="section-shell screening-entry daily-frame-entry" aria-labelledby="frame-of-day-title">
+    <section class="section-shell screening-entry daily-frame-entry" data-daily-layout="editorial" aria-labelledby="frame-of-day-title">
       <div class="screening-entry-copy">
         <h2 id="frame-of-day-title">A moment from the archive.</h2>
         <p>What remains when the lights return.</p>
+      </div>
+      <div class="daily-preview-wrap">
+        <div class="daily-preview-switcher" role="group" aria-label="Preview Frame of the day layout">
+          <span class="daily-preview-tag">Preview</span>
+          <button type="button" data-daily-variant="editorial" aria-pressed="true">01 · Editorial Stage</button>
+          <button type="button" data-daily-variant="grid" aria-pressed="false">02 · Full Grid</button>
+          <button type="button" data-daily-variant="bleed" aria-pressed="false">03 · Full-Bleed</button>
+        </div>
       </div>
       <div class="screening-daily" id="screening-daily" aria-label="Frame of the day">
         <div class="screening-daily-heading"><span>Frame of the day</span><time id="screening-daily-date"></time></div>
