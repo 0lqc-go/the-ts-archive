@@ -1554,7 +1554,6 @@
       : '';
     const manualCreditCount = !artists && info.credits?.length ? info.credits.reduce((n, g) => n + g.names.length, 0) : 0;
     const finalCreditSection = creditSection || (manualCredits ? dossierDisclosure('credits', 'Cast & crew', manualCreditCount, `<div class="file-credit-content" data-credit-sections="1">${manualCredits}</div>`, true, 'file-credits') : '');
-    const noteSection = info.note ? `<section class="film-file-section file-curator-note"><p style="margin:0;color:var(--muted);line-height:1.6">${esc(info.note)}</p></section>` : '';
     const tallyMarkup = isCuratorFile
       ? `<p class="file-tally"><span>${esc(info.kind || 'Curator archive file')} · ${gallery.length} ${gallery.length === 1 ? 'still' : 'stills'}</span></p>`
       : `<p class="file-tally"><span class="file-tally-wide">${esc(winText)} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'honorable mention' : 'honorable mentions'}</span></span><span class="file-tally-narrow">${wins.length} ${wins.length === 1 ? 'win' : 'wins'} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'mention' : 'mentions'}</span></span></p>`;
@@ -1568,7 +1567,6 @@
         : `<div class="film-file-frame">${imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true)}</div>` : ''}
       <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(yearDisplay)}${directorNames.length ? ` · ${directorNames.map(name=>hasPerson(name) ? personLink(name,name,'person-link',editionId+'/'+slug) : esc(name)).join(' &amp; ')}` : ''}</p><div class="file-meta-bottom">${tallyMarkup}${dossierActions(slug,info,dossierStill)}</div></div></div>
       <div class="film-file-sections file-dossier-accordion">
-      ${noteSection}
       ${wonAwardsSection(wins)}
       ${mentionsGroup}${dossierFrames(slug,gallery)}${groups.join('')}
       ${snubSection}${finalCreditSection}${connectionSection}

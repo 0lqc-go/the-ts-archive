@@ -2452,7 +2452,6 @@
       "url": "https://letterboxd.com/film/three-colours-red/",
       "kind": "Curator archive file",
       "director": "Krzysztof Kieślowski",
-      "note": "A young model in Geneva crosses paths with a retired judge who listens in on his neighbours’ telephone calls — Kieślowski’s luminous finale to the Three Colours trilogy.",
       "credits": [
         {
           "role": "Director",
@@ -2488,7 +2487,6 @@
       "url": "https://letterboxd.com/film/le-samourai/",
       "kind": "Curator archive file",
       "director": "Jean-Pierre Melville",
-      "note": "Jef Costello lives by a solitary, methodical code in rain-washed Paris until a nightclub witness and a double-cross tighten the circle around him.",
       "credits": [
         {
           "role": "Director",
@@ -2526,7 +2524,6 @@
       "url": "https://www.imdb.com/title/tt2741602/",
       "kind": "Television series",
       "director": "Jon Bokenkamp",
-      "note": "Mastermind fugitive Raymond “Red” Reddington surrenders to the FBI and offers a list of the world’s most elusive criminals — on the condition that he speaks only to profiler Elizabeth Keen.",
       "credits": [
         {
           "role": "Creator",
@@ -2551,7 +2548,6 @@
       "url": "https://letterboxd.com/film/a-short-film-about-love/",
       "kind": "Curator archive file",
       "director": "Krzysztof Kieślowski",
-      "note": "A solitary nineteen-year-old postal clerk in Warsaw watches his older neighbour through a stolen telescope — Kieślowski’s tender, devastating expansion of Dekalog VI on longing, voyeurism, and the vulnerability of love.",
       "credits": [
         {
           "role": "Director",
@@ -7500,12 +7496,12 @@
         540
       ],
       "assets/films/three-colours-red-poster.webp": [
-        272,
-        366
+        720,
+        1080
       ],
       "assets/films/responsive/three-colours-red-poster-176w.webp": [
         176,
-        237
+        264
       ],
       "assets/films/three-colours-red-daily-20261201.png": [
         1024,
@@ -7620,12 +7616,12 @@
         693
       ],
       "assets/films/le-samourai-poster.webp": [
-        220,
-        314
+        1000,
+        1500
       ],
       "assets/films/responsive/le-samourai-poster-176w.webp": [
         176,
-        251
+        264
       ],
       "assets/films/le-samourai-daily-20261204.png": [
         1024,
@@ -7892,12 +7888,12 @@
         540
       ],
       "assets/films/a-short-film-about-love-poster.webp": [
-        270,
-        369
+        1000,
+        1500
       ],
       "assets/films/responsive/a-short-film-about-love-poster-176w.webp": [
         176,
-        241
+        264
       ],
       "assets/films/a-short-film-about-love-red-cover.jpg": [
         1024,
@@ -8074,6 +8070,42 @@
       "assets/films/responsive/a-short-film-about-love-still-11-960w.webp": [
         960,
         720
+      ],
+      "assets/films/responsive/three-colours-red-poster-320w.webp": [
+        320,
+        480
+      ],
+      "assets/films/responsive/three-colours-red-poster-480w.webp": [
+        480,
+        720
+      ],
+      "assets/films/responsive/three-colours-red-poster-640w.webp": [
+        640,
+        960
+      ],
+      "assets/films/responsive/le-samourai-poster-320w.webp": [
+        320,
+        480
+      ],
+      "assets/films/responsive/le-samourai-poster-480w.webp": [
+        480,
+        720
+      ],
+      "assets/films/responsive/le-samourai-poster-640w.webp": [
+        640,
+        960
+      ],
+      "assets/films/responsive/a-short-film-about-love-poster-320w.webp": [
+        320,
+        480
+      ],
+      "assets/films/responsive/a-short-film-about-love-poster-480w.webp": [
+        480,
+        720
+      ],
+      "assets/films/responsive/a-short-film-about-love-poster-640w.webp": [
+        640,
+        960
       ]
     },
     "variants": {
@@ -13853,8 +13885,20 @@
           "width": 176
         },
         {
+          "src": "assets/films/responsive/three-colours-red-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/three-colours-red-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/three-colours-red-poster-640w.webp",
+          "width": 640
+        },
+        {
           "src": "assets/films/three-colours-red-poster.webp",
-          "width": 272
+          "width": 720
         }
       ],
       "assets/films/three-colours-red-daily-20261201.png": [
@@ -13987,8 +14031,20 @@
           "width": 176
         },
         {
+          "src": "assets/films/responsive/le-samourai-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/le-samourai-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/le-samourai-poster-640w.webp",
+          "width": 640
+        },
+        {
           "src": "assets/films/le-samourai-poster.webp",
-          "width": 220
+          "width": 1000
         }
       ],
       "assets/films/le-samourai-daily-20261204.png": [
@@ -14289,8 +14345,20 @@
           "width": 176
         },
         {
+          "src": "assets/films/responsive/a-short-film-about-love-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-poster-640w.webp",
+          "width": 640
+        },
+        {
           "src": "assets/films/a-short-film-about-love-poster.webp",
-          "width": 270
+          "width": 1000
         }
       ],
       "assets/films/a-short-film-about-love-red-cover.jpg": [
