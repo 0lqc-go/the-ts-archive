@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="archive-core.css?v=f095e147df">
   <link rel="stylesheet" href="screening-room.css?v=6a80fcb0f0">
   <link rel="stylesheet" href="archive-polish.css?v=2229696b26">
-  <link rel="stylesheet" href="cinematic-experience.css?v=beb00b5846">
+  <link rel="stylesheet" href="cinematic-experience.css?v=249cb572b3">
   <link rel="stylesheet" href="cinematic-round2.css?v=4a0a800194">
   <link rel="stylesheet" href="cinematic-round3.css?v=8bba4bbbae">
   <link rel="stylesheet" href="archive-mobile.css?v=97fdc3cc9c" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
@@ -36,7 +36,7 @@
   <script src="screening-games-bank.js?v=6f64b8a7ca" defer></script>
   <script src="archive-explore.js?v=816f7dde30" defer></script>
   <script src="screening-data.js?v=8232d792ed" defer></script>
-  <script src="screening-room.js?v=c60b6b1273" defer></script>
+  <script src="screening-room.js?v=9c3092358a" defer></script>
 </head>
 <body data-page="home">
 
@@ -100,10 +100,38 @@
       <div class="section-heading"><div><p class="eyebrow">CURATED ARCHIVE FILES</p><h2 id="curator-shelf-title">From the shelf.</h2></div></div>
       <div class="curator-shelf-grid" id="curator-shelf-grid"></div>
     </section>
-    <section class="section-shell screening-entry daily-frame-entry" aria-labelledby="frame-of-day-title">
-      <div class="screening-entry-copy">
-        <h2 id="frame-of-day-title">A moment from the archive.</h2>
-        <p>What remains when the lights return.</p>
+    <section class="section-shell screening-entry daily-frame-entry" aria-labelledby="home-threads-title">
+      <div class="daily-threads-col">
+        <div class="home-threads-heading">
+          <span>Archive index</span>
+          <span class="home-threads-meta">Works · Directors · Composers</span>
+        </div>
+        <a class="home-threads-card" href="screening-room.html?mode=threads" aria-labelledby="home-threads-title">
+          <div class="home-threads-head">
+            <h2 id="home-threads-title">Archive Threads.</h2>
+            <p>Top works, directors, and composers across the archive.</p>
+          </div>
+          <div class="home-threads-posters" aria-hidden="true">
+            <span class="home-threads-poster"><img src="assets/films/tar-2022-poster.webp" srcset="assets/films/responsive/tar-2022-poster-176w.webp 176w, assets/films/tar-2022-poster.webp 300w" sizes="(max-width: 680px) 22vw, 160px" alt="" width="300" height="450" loading="lazy" decoding="async"></span>
+            <span class="home-threads-poster"><img src="assets/films/dune-part-two-poster.webp" srcset="assets/films/responsive/dune-part-two-poster-176w.webp 176w, assets/films/dune-part-two-poster.webp 300w" sizes="(max-width: 680px) 22vw, 160px" alt="" width="300" height="450" loading="lazy" decoding="async"></span>
+            <span class="home-threads-poster"><img src="assets/films/oppenheimer-2023-poster.webp" srcset="assets/films/responsive/oppenheimer-2023-poster-176w.webp 176w, assets/films/oppenheimer-2023-poster.webp 300w" sizes="(max-width: 680px) 22vw, 160px" alt="" width="300" height="450" loading="lazy" decoding="async"></span>
+            <span class="home-threads-poster"><img src="assets/films/la-la-land-poster.webp" srcset="assets/films/responsive/la-la-land-poster-176w.webp 176w, assets/films/la-la-land-poster.webp 300w" sizes="(max-width: 680px) 22vw, 160px" alt="" width="300" height="450" loading="lazy" decoding="async"></span>
+            <span class="home-threads-poster"><img src="assets/films/responsive/blade-runner-2049-curator-poster-20261126-320w.webp" srcset="assets/films/responsive/blade-runner-2049-curator-poster-20261126-176w.webp 176w, assets/films/responsive/blade-runner-2049-curator-poster-20261126-320w.webp 320w" sizes="(max-width: 680px) 22vw, 160px" alt="" width="320" height="480" loading="lazy" decoding="async"></span>
+          </div>
+          <div class="home-threads-foot">
+            <div class="home-threads-people" aria-hidden="true">
+              <span class="home-threads-avatars">
+                <img src="assets/people/christophernolan.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+                <img src="assets/people/denisvilleneuve.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+                <img src="assets/people/damienchazelle.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+                <img src="assets/people/hanszimmer.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+                <img src="assets/people/justinhurwitz.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+              </span>
+              <span class="home-threads-names">Nolan, Villeneuve &amp; more</span>
+            </div>
+            <span class="home-threads-cta">Explore <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
       </div>
       <div class="screening-daily" id="screening-daily" aria-label="Frame of the day">
         <div class="screening-daily-heading"><span>Frame of the day</span><time id="screening-daily-date"></time></div>
