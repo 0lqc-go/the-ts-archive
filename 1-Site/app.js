@@ -1508,6 +1508,15 @@
     return `<a href="${esc(target + '#' + anchor)}" data-archive-anchor="${esc(anchor)}">${label}</a>`;
   }
 
+  let peopleProfilesPromise = null;
+  function loadPeopleProfiles() {
+    peopleProfilesPromise ??= site.read('content/people-profiles.json')
+      .then(data => new Map((data?.profiles || []).map(p => [p.id, p])))
+      .catch(() => new Map());
+    return peopleProfilesPromise;
+  }
+  const compactPersonKey = value => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
   function openPersonFile(id, trigger, restoring = false) {
     const person = people.get(id);
     if (!personDialog || !person) return;
@@ -1521,7 +1530,7 @@
       }
     }
     $('#person-title').textContent = person.name;
-    $('#person-content').innerHTML = `<p class="person-overview">${esc(selected.period)} <span>·</span> ${grouped.size} ${grouped.size === 1 ? 'film' : 'films'} <span>·</span> ${personLink(person.name,'All films in the archive')}</p>
+    $('#person-content').innerHTML = `<div class="person-dialog-profile" hidden></div><p class="person-overview">${esc(selected.period)} <span>·</span> ${grouped.size} ${grouped.size === 1 ? 'film' : 'films'} <span>·</span> ${personLink(person.name,'All films in the archive')}</p>
       <div class="person-films">${[...grouped.entries()].map(([slug, appearances]) => {
         const info = film(slug);
         const link = `href="${esc(info.url)}" ${external} ${filmAttributes(slug)}`;
@@ -1529,6 +1538,14 @@
           <ul class="person-appearances">${appearances.map(appearance => `<li>${personAppearanceLink(appearance)}<small>${esc(appearance.status)}</small></li>`).join('')}</ul></div></article>`;
       }).join('')}</div>`;
     $('#person-content').scrollTop = 0;
+    const pKey = compactPersonKey(person.name);
+    loadPeopleProfiles().then(map => {
+      const profile = map.get(pKey) || map.get(compactPersonKey(id));
+      const slot = $('#person-content .person-dialog-profile');
+      if (!profile || !slot || personDialog.dataset.person !== id) return;
+      slot.innerHTML = `<span class="person-dialog-portrait"><img src="${esc(profile.portrait)}" width="${profile.width || 600}" height="${profile.height || 900}" alt="${esc(person.name)}" decoding="async"></span><div class="person-dialog-bio"><p>${esc(profile.bio)}</p>${profile.letterboxd ? `<a class="person-dialog-lb" href="${esc(profile.letterboxd)}" target="_blank" rel="noopener noreferrer">Letterboxd ↗</a>` : ''}</div>`;
+      slot.hidden = false;
+    });
     openDialog(personDialog, '#person-title', trigger);
   }
 

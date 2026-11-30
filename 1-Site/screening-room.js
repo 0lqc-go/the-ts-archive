@@ -85,14 +85,18 @@
         ({archive} = await getContext());
       }
       let lastDay, selectedOffset = 0, slots = [];
-      const dailyEntry = section.closest('.daily-frame-entry') || section;
       const fmtDate = d => new Intl.DateTimeFormat('en', {timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(d);
+      const slotHint = slot => `${slot.offset === 0 ? 'Today' : slot.dateLabel} · ${slot.film.title}`;
+      function setRecentHint(slot) {
+        const activeEl = section.querySelector('.daily-recent-active');
+        if (activeEl && slot) activeEl.textContent = slotHint(slot);
+      }
       function paintStage(animate = false) {
         const active = slots.find(s => s.offset === selectedOffset) || slots[0];
         if (!active) return;
         const {film, frame, dateLabel, dateISO, offset} = active;
         const credit = frame.credit ? ` data-photo-credit="${esc(frame.credit)}"` : '';
-        const sizes = '(max-width: 680px) 96vw, (min-width: 1440px) 920px, 60vw';
+        const sizes = '(max-width: 680px) 96vw, (min-width: 1440px) 780px, 54vw';
         const attrs = frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,1280) : imageAttrs(frame.path,sizes,1280);
         const headingLabel = section.querySelector('.screening-daily-label');
         const resetBtn = section.querySelector('.screening-daily-reset');
@@ -115,9 +119,10 @@
           const img = $('img', card);
           img?.addEventListener('error', () => { img.hidden = true; });
         }
-        dailyEntry.querySelectorAll('.daily-recent-item').forEach(btn => {
+        section.querySelectorAll('.daily-recent-item').forEach(btn => {
           btn.setAttribute('aria-pressed', String(Number(btn.dataset.dailyOffset) === offset));
         });
+        setRecentHint(active);
       }
       function draw() {
         const now = new Date(), current = data.dailyFrame(archive, now);
@@ -139,23 +144,21 @@
         }
         const recentButtons = slots.map(slot => {
           const pAttrs = slot.frame.variants
-            ? asset.attributes({sizes:{[slot.frame.path]:[slot.frame.width,slot.frame.height]},variants:{[slot.frame.path]:slot.frame.variants}},slot.frame.path,'180px',320)
-            : imageAttrs(slot.frame.path,'180px',320);
-          const chip = slot.offset === 0 ? 'Today' : slot.dateLabel;
-          return `<button type="button" class="daily-recent-item" data-daily-offset="${slot.offset}" aria-pressed="${slot.offset === 0}" aria-label="Show ${esc(slot.film.title)} (${esc(slot.dateLabel)})">
-            <span class="daily-recent-thumb"><img ${pAttrs} width="${slot.frame.width}" height="${slot.frame.height}" alt="" loading="lazy" decoding="async"><span class="daily-recent-chip">${esc(chip)}</span></span>
-            <span class="daily-recent-meta"><strong>${esc(slot.film.title)}</strong></span>
+            ? asset.attributes({sizes:{[slot.frame.path]:[slot.frame.width,slot.frame.height]},variants:{[slot.frame.path]:slot.frame.variants}},slot.frame.path,'120px',320)
+            : imageAttrs(slot.frame.path,'120px',320);
+          const label = slotHint(slot);
+          return `<button type="button" class="daily-recent-item" data-daily-offset="${slot.offset}" aria-pressed="${slot.offset === 0}" title="${esc(label)}" aria-label="Show ${esc(slot.film.title)} (${esc(slot.dateLabel)})">
+            <span class="daily-recent-thumb"><img ${pAttrs} width="${slot.frame.width}" height="${slot.frame.height}" alt="" loading="lazy" decoding="async"></span>
           </button>`;
         }).join('');
+        const recentMarkup = slots.length > 1
+          ? `<div class="daily-recent" aria-label="Recent daily frames"><div class="daily-recent-bar"><span class="daily-recent-title">Recent</span><span class="daily-recent-active"></span></div><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></div>`
+          : '';
         section.innerHTML = `<div class="screening-daily-heading"><div class="screening-daily-head-left"><span class="screening-daily-label">Frame of the day</span><button type="button" class="screening-daily-reset" hidden>Back to today ↺</button></div><time></time></div>
-          <a class="screening-daily-card"></a>`;
-        dailyEntry.querySelector('.daily-recent')?.remove();
-        if (slots.length > 1) {
-          dailyEntry.insertAdjacentHTML('beforeend', `<details class="daily-recent"><summary><span class="daily-recent-title">Recent frames</span><span class="daily-recent-count">${slots.length} days</span><svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 4 4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></details>`);
-        }
+          <a class="screening-daily-card"></a>${recentMarkup}`;
         paintStage(false);
       }
-      dailyEntry.addEventListener('click', event => {
+      section.addEventListener('click', event => {
         const slotBtn = event.target.closest('.daily-recent-item');
         if (slotBtn) {
           const next = Number(slotBtn.dataset.dailyOffset);
@@ -171,6 +174,28 @@
             paintStage(true);
           }
         }
+      });
+      section.addEventListener('pointerover', event => {
+        const slotBtn = event.target.closest('.daily-recent-item');
+        if (!slotBtn) return;
+        const hovered = slots.find(s => s.offset === Number(slotBtn.dataset.dailyOffset));
+        if (hovered) setRecentHint(hovered);
+      });
+      section.addEventListener('pointerout', event => {
+        if (!event.target.closest('.daily-recent-strip')) return;
+        if (event.relatedTarget && event.relatedTarget.closest?.('.daily-recent-strip')) return;
+        setRecentHint(slots.find(s => s.offset === selectedOffset) || slots[0]);
+      });
+      section.addEventListener('focusin', event => {
+        const slotBtn = event.target.closest('.daily-recent-item');
+        if (!slotBtn) return;
+        const focused = slots.find(s => s.offset === Number(slotBtn.dataset.dailyOffset));
+        if (focused) setRecentHint(focused);
+      });
+      section.addEventListener('focusout', event => {
+        if (!event.target.closest('.daily-recent-strip')) return;
+        if (event.relatedTarget && event.relatedTarget.closest?.('.daily-recent-strip')) return;
+        setRecentHint(slots.find(s => s.offset === selectedOffset) || slots[0]);
       });
       draw();
       window.addEventListener('focus', draw);
