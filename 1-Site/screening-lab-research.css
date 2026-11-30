@@ -97,103 +97,155 @@
 .lab-comparison-grid .lab-frame-art {display:grid;place-items:center;aspect-ratio:2;}
 .lab-comparison-grid .lab-frame-art img {max-height:100%;height:100%;object-fit:contain;}
 .lab-compare > .lab-fine {margin-top:12px;}
-/* Archive Threads — Visual Artist Cards, Letterboxd Profile & Shelf Filmography */
+/* Archive Threads — Top Works Poster Wall, Minimalist Artist Rows & Letterboxd Artist Pages */
 .lab-threads-toolbar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:24px;}
 .lab-artist-tabs {display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;}
 .lab-artist-tabs button {appearance:none;border:1px solid rgba(235,228,216,.13);background:rgba(255,255,255,.02);color:var(--muted);border-radius:999px;padding:7px 14px;font:500 .8rem/1.2 var(--body);cursor:pointer;transition:color .16s,background .16s,border-color .16s;}
-.lab-artist-tabs button small {margin-inline-start:4px;font-size:.7rem;opacity:.68;font-variant-numeric:tabular-nums;}
 .lab-artist-tabs button:is(:hover,:focus-visible) {color:var(--text);border-color:rgba(235,228,216,.28);background:rgba(255,255,255,.05);}
 .lab-artist-tabs button[aria-pressed="true"] {color:var(--paper-accent);background:color-mix(in srgb,var(--paper-accent) 13%,transparent);border-color:color-mix(in srgb,var(--paper-accent) 48%,transparent);}
 .lab-people-search {flex:1 1 240px;max-width:340px;margin:0;}
 .lab-people-search input {width:100%;min-height:40px;border:1px solid var(--surface-border);border-radius:999px;padding:7px 15px;background:var(--panel);color:var(--text);font:.86rem/1.35 var(--body);transition:border-color .16s;}
 .lab-people-search input:focus {outline:none;border-color:var(--paper-accent);}
 
-/* Featured Artist Cards — 6-column Shelf rhythm matching From the shelf. */
-.lab-artist-section {padding-top:2px;}
-.lab-artist-shelf {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(22px,2.4vw,32px) clamp(14px,1.7vw,22px);align-items:start;}
-.lab-artist-card {display:grid;gap:9px;text-decoration:none;color:inherit;align-content:start;min-width:0;}
-.lab-artist-portrait,
+/* Unified Shelf-style film posters inside Archive Threads */
+.lab-works-section {padding-top:2px;}
 .lab-person-poster {
   position:relative;display:block;aspect-ratio:2/3;border-radius:4px;overflow:hidden;
   background:var(--deep);border:0;
   box-shadow:0 5px 16px rgba(0,0,0,.34);
   transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s cubic-bezier(.2,.8,.2,1);
 }
-.lab-artist-portrait::before,
 .lab-person-poster::before {
   content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;
   background:linear-gradient(145deg,rgba(255,248,232,.11) 0%,rgba(255,248,232,.025) 34%,transparent 58%);
   opacity:0;pointer-events:none;transition:opacity .28s ease;
 }
-.lab-artist-portrait::after,
 .lab-person-poster::after {
   content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.11),inset 0 1px 0 rgba(255,255,255,.07);
   pointer-events:none;transition:box-shadow .24s cubic-bezier(.2,.8,.2,1);
 }
-.lab-artist-portrait img,
 .lab-person-poster img {display:block;width:100%;height:100%;object-fit:cover;transform:none;filter:none;}
-.lab-artist-portrait img {object-position:center 18%;}
-.lab-artist-card:is(:hover,:focus-visible) .lab-artist-portrait,
-.lab-person-work:has(.lab-person-poster:is(:hover,:focus-visible),.lab-person-film-title:is(:hover,:focus-visible)) .lab-person-poster {
+:is(.lab-work-tile,.lab-person-work):has(.lab-person-poster:is(:hover,:focus-visible),.lab-person-film-title:is(:hover,:focus-visible)) .lab-person-poster {
   transform:translateY(-3px);
   box-shadow:0 14px 30px rgba(0,0,0,.52),0 0 0 1px color-mix(in srgb,var(--paper-accent) 46%,transparent),0 0 20px color-mix(in srgb,var(--paper-accent) 20%,transparent);
 }
-.lab-artist-card:is(:hover,:focus-visible) .lab-artist-portrait::after,
-.lab-person-work:has(.lab-person-poster:is(:hover,:focus-visible),.lab-person-film-title:is(:hover,:focus-visible)) .lab-person-poster::after {
+:is(.lab-work-tile,.lab-person-work):has(.lab-person-poster:is(:hover,:focus-visible),.lab-person-film-title:is(:hover,:focus-visible)) .lab-person-poster::after {
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--paper-accent) 72%,rgba(255,255,255,.9)),inset 0 1px 0 rgba(255,255,255,.32);
 }
-.lab-artist-card:is(:hover,:focus-visible) .lab-artist-portrait::before,
-.lab-person-work:has(.lab-person-poster:is(:hover,:focus-visible),.lab-person-film-title:is(:hover,:focus-visible)) .lab-person-poster::before {opacity:1;}
-.lab-artist-meta {display:grid;gap:3px;min-width:0;}
-.lab-artist-meta strong {font:500 .88rem/1.25 var(--body);color:var(--text);transition:color .18s ease;overflow-wrap:anywhere;}
-.lab-artist-card:is(:hover,:focus-visible) .lab-artist-meta strong {color:var(--paper-accent);}
-.lab-artist-meta small {font:400 .73rem/1.25 var(--body);color:var(--paper-accent);opacity:.82;}
-.lab-artist-snippet {font:400 .73rem/1.42 var(--body);color:var(--muted);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+:is(.lab-work-tile,.lab-person-work):has(.lab-person-poster:is(:hover,:focus-visible),.lab-person-film-title:is(:hover,:focus-visible)) .lab-person-poster::before {opacity:1;}
+.lab-work-tile,.lab-person-work {min-width:0;}
+.lab-person-film-title {display:block;font:500 .84rem/1.28 var(--body);margin-top:8px;color:var(--text);overflow-wrap:anywhere;transition:color .18s ease;}
+:is(.lab-work-tile,.lab-person-work):has(.lab-person-poster:is(:hover,:focus-visible)) .lab-person-film-title {color:var(--paper-accent);}
+.lab-person-work > small {color:var(--muted);font:.73rem/1.25 var(--body);display:block;margin-top:2px;}
+.lab-work-sub {display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:2px;}
+.lab-work-sub small {color:var(--muted);font:400 .72rem/1.25 var(--body);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lab-work-credits-link {flex:none;font:500 .67rem/1.2 var(--body);letter-spacing:.03em;color:var(--muted);opacity:.55;text-decoration:none;transition:opacity .16s,color .16s;}
+.lab-work-tile:is(:hover,:focus-within) .lab-work-credits-link {opacity:.92;}
+.lab-work-credits-link:is(:hover,:focus-visible) {opacity:1;color:var(--paper-accent);text-decoration:underline;text-underline-offset:3px;}
 
-/* Visual Complete Archive Credits Directory below Featured Artists */
-.lab-directory-section {margin-top:clamp(34px,4vw,52px);padding-top:clamp(22px,2.4vw,30px);border-top:1px solid var(--hairline);}
+/* Bottom Minimalist Single-Row Strips — Top Directors & Top Composers */
+.lab-artist-row-section {margin-top:clamp(28px,3.2vw,42px);padding-top:clamp(18px,2vw,24px);border-top:1px solid var(--hairline);}
+.lab-artist-row-section + .lab-artist-row-section {margin-top:clamp(22px,2.4vw,30px);}
 .lab-directory-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;}
-.lab-directory-heading h3 {font:400 clamp(1.25rem,1.8vw,1.6rem)/1.15 var(--serif);margin:0;color:var(--text);}
-.lab-directory-heading span {font:400 .78rem/1.3 var(--body);color:var(--muted);font-variant-numeric:tabular-nums;}
+.lab-directory-heading h3 {font:400 clamp(1.2rem,1.65vw,1.5rem)/1.15 var(--serif);margin:0;color:var(--text);}
+.lab-directory-heading > span {font:400 .75rem/1.3 var(--body);color:var(--muted);font-variant-numeric:tabular-nums;}
+.lab-strip-toggle {font-size:.76rem;min-height:28px;padding:2px 0;}
+.lab-artist-strip {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;}
+.lab-artist-pill {
+  display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;
+  padding:7px 10px 7px 7px;border-radius:6px;
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(235,228,216,.09);
+  text-decoration:none;color:inherit;min-width:0;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,background .22s ease,box-shadow .22s ease;
+}
+.lab-artist-pill-thumb {
+  position:relative;display:block;width:44px;height:58px;border-radius:4px;overflow:hidden;
+  background:var(--deep);flex:none;
+}
+.lab-artist-pill-thumb::after {
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none;
+}
+.lab-artist-pill-thumb img {
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;
+  filter:brightness(.9) contrast(1.03) saturate(.92);
+  transition:filter .22s ease;
+}
+.lab-artist-pill-copy {display:grid;gap:3px;min-width:0;}
+.lab-artist-pill-copy strong {
+  font:500 .8rem/1.22 var(--body);color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  transition:color .18s ease;
+}
+.lab-artist-pill-copy small {font:400 .7rem/1.2 var(--body);color:var(--muted);font-variant-numeric:tabular-nums;}
+.lab-artist-pill:is(:hover,:focus-visible) {
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.04);
+  border-color:color-mix(in srgb,var(--paper-accent) 48%,transparent);
+  box-shadow:0 10px 22px rgba(0,0,0,.4),0 0 14px color-mix(in srgb,var(--paper-accent) 14%,transparent);
+}
+.lab-artist-pill:is(:hover,:focus-visible) .lab-artist-pill-thumb img {filter:brightness(1) contrast(1.02) saturate(1);}
+.lab-artist-pill:is(:hover,:focus-visible) .lab-artist-pill-copy strong {color:var(--paper-accent);}
+
+/* Collapsible Visual Complete Credits Directory */
+.lab-directory-section {margin-top:clamp(24px,2.8vw,34px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--hairline);}
+.lab-credits-disclosure summary {list-style:none;cursor:pointer;margin-bottom:0;user-select:none;align-items:center;}
+.lab-credits-disclosure summary::-webkit-details-marker {display:none;}
+.lab-credits-disclosure[open] summary {margin-bottom:14px;}
+.lab-credits-summary-title {font:500 .76rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .16s;}
+.lab-credits-disclosure summary:is(:hover,:focus-visible) .lab-credits-summary-title {color:var(--text);}
+.lab-credits-summary-meta {display:inline-flex;align-items:center;gap:7px;font:400 .74rem/1.2 var(--body);color:var(--muted);}
+.lab-credits-summary-meta svg {transition:transform .2s ease;}
+.lab-credits-disclosure[open] .lab-credits-summary-meta svg {transform:rotate(180deg);}
 .lab-people-directory {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,2.6vw,36px);}
-.lab-person-index-row {display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hairline);padding:11px 0;min-width:0;}
-.lab-person-index-copy {display:grid;min-width:0;gap:3px;}
-.lab-person-index-row strong {font:500 .91rem/1.25 var(--body);overflow-wrap:anywhere;transition:color .16s;}
-.lab-person-index-row small {font:.74rem/1.35 var(--body);color:var(--muted);}
+.lab-person-index-row {display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hairline);padding:10px 0;min-width:0;}
+.lab-person-index-left {display:flex;align-items:center;gap:10px;min-width:0;}
+.lab-row-avatar {display:block;width:28px;height:38px;border-radius:3px;overflow:hidden;flex:none;background:var(--deep);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
+.lab-row-avatar img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:brightness(.92);}
+.lab-person-index-copy {display:grid;min-width:0;gap:2px;}
+.lab-person-index-row strong {font:500 .88rem/1.25 var(--body);overflow-wrap:anywhere;transition:color .16s;}
+.lab-person-index-row small {font:.72rem/1.35 var(--body);color:var(--muted);}
 .lab-person-index-row:is(:hover,:focus-visible) strong,.lab-person-film-title:hover,.lab-film-credit-row a:hover {color:var(--paper-accent);}
 .lab-person-mini-posters {display:inline-flex;align-items:center;gap:4px;flex:none;}
-.lab-person-mini-posters img {display:block;width:26px;height:39px;object-fit:cover;border-radius:2px;background:var(--deep);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.35);opacity:.86;transition:opacity .16s,transform .16s;}
+.lab-person-mini-posters img {display:block;width:25px;height:38px;object-fit:cover;border-radius:2px;background:var(--deep);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.35);opacity:.85;transition:opacity .16s,transform .16s;}
 .lab-person-index-row:is(:hover,:focus-visible) .lab-person-mini-posters img {opacity:1;transform:translateY(-1px);}
 
-/* Letterboxd-style Individual Artist Profile Header */
-.lab-artist-profile {display:grid;grid-template-columns:clamp(124px,13.5vw,174px) minmax(0,1fr);gap:clamp(18px,2.6vw,34px);align-items:start;margin:4px 0 8px;}
-.lab-artist-profile-portrait {position:relative;aspect-ratio:2/3;border-radius:5px;overflow:hidden;background:var(--deep);box-shadow:0 12px 32px rgba(0,0,0,.46);}
-.lab-artist-profile-portrait::after {content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.1);pointer-events:none;}
-.lab-artist-profile-portrait img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;}
-.lab-artist-profile-copy {min-width:0;padding-top:2px;}
-.lab-artist-profile-top {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;}
-.lab-artist-profile-top .eyebrow {color:var(--paper-accent);margin:0;font-size:.73rem;letter-spacing:.11em;}
-.lab-artist-profile-copy h2 {font:400 clamp(2rem,3.1vw,2.95rem)/1.04 var(--serif);color:var(--text);margin:0 0 12px;letter-spacing:-.01em;}
-.lab-artist-profile-bio {font:400 .94rem/1.6 var(--body);color:var(--text-subtle);margin:0 0 14px;max-width:60ch;text-wrap:pretty;}
-.lab-artist-profile-meta {display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:400 .8rem/1.4 var(--body);color:var(--muted);}
+/* Letterboxd-style Individual Artist Page — Films Left (Main), Compact Portrait & Bio Sidebar Right */
+.lab-lb-person-head {display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--hairline);}
+.lab-lb-person-head .eyebrow {color:var(--paper-accent);margin:0 0 5px;font-size:.72rem;letter-spacing:.11em;}
+.lab-lb-person-head h2 {font:400 clamp(2rem,3vw,2.85rem)/1.04 var(--serif);color:var(--text);margin:0;letter-spacing:-.01em;}
+.lab-lb-person-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,19vw,232px);gap:clamp(24px,3.4vw,48px);align-items:start;}
+.lab-lb-person-main {min-width:0;}
+.lab-lb-person-aside {min-width:0;display:grid;gap:12px;}
+.lab-lb-portrait {position:relative;aspect-ratio:2/3;border-radius:5px;overflow:hidden;background:var(--deep);box-shadow:0 10px 28px rgba(0,0,0,.44);}
+.lab-lb-portrait::after {content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.08);pointer-events:none;}
+.lab-lb-portrait img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:brightness(.93) contrast(1.03);}
+.lab-lb-bio {font:400 .82rem/1.58 var(--body);color:var(--text-subtle);margin:0;text-wrap:pretty;}
+.lab-lb-meta {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding-top:10px;border-top:1px solid var(--hairline);font:400 .76rem/1.35 var(--body);color:var(--muted);}
 
-/* Shelf-style Filmography Grid inside Artist Thread */
-.lab-thread-results {margin-top:26px;}
-.lab-filmography-toolbar {display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
-.lab-filmography-toolbar h3 {font:400 clamp(1.35rem,1.9vw,1.75rem)/1.15 var(--serif);margin:0;}
+/* Shelf-style Filmography Grid */
+.lab-thread-results {margin-top:24px;}
+.lab-filmography-toolbar {display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.lab-filmography-toolbar h3 {font:400 clamp(1.25rem,1.7vw,1.55rem)/1.15 var(--serif);margin:0;}
 .lab-role-filter {display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap;}
 .lab-role-filter button {background:none;border:0;border-bottom:1px solid transparent;padding:6px 0;color:var(--muted);font:500 .82rem/1.25 var(--body);min-height:34px;cursor:pointer;}
 .lab-role-filter button[aria-pressed="true"] {color:var(--text);border-color:var(--paper-accent);}
 .lab-person-works {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px clamp(14px,1.7vw,22px);align-items:start;padding-top:4px;}
-.lab-person-work {min-width:0;}
-.lab-person-film-title {display:block;font:500 .84rem/1.28 var(--body);margin-top:8px;color:var(--text);overflow-wrap:anywhere;transition:color .18s ease;}
-.lab-person-work:has(.lab-person-poster:is(:hover,:focus-visible)) .lab-person-film-title {color:var(--paper-accent);}
-.lab-person-work > small {color:var(--muted);font:.74rem/1.25 var(--body);display:block;margin-top:2px;}
+.lab-person-works.is-lb-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:20px clamp(12px,1.5vw,18px);}
 .lab-person-foot,.lab-film-credits-return {display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-top:18px;}
-@media (max-width:1060px) {
-  .lab-artist-shelf,.lab-person-works {grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:1180px) {
+  .lab-artist-strip {grid-template-columns:repeat(3,minmax(0,1fr));}
+  .lab-person-works.is-lb-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media (max-width:960px) {
+  .lab-person-works,.lab-person-works.is-lb-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
   .lab-people-directory {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .lab-lb-person-layout {grid-template-columns:minmax(0,1fr);gap:22px;}
+  .lab-lb-person-aside {order:-1;grid-template-columns:96px minmax(0,1fr);align-items:start;gap:10px 16px;padding-bottom:16px;border-bottom:1px solid var(--hairline);}
+  .lab-lb-portrait {grid-row:1/span 2;}
+  .lab-lb-meta {border-top:0;padding-top:0;justify-content:flex-start;}
 }
 .lab-credit-sources ul {list-style:none;padding:0;}
 .lab-credit-sources li {display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,1.4fr);gap:9px;padding:7px 0;border-bottom:1px solid var(--hairline);font:.78rem/1.4 var(--body);}
@@ -344,13 +396,17 @@
   .lab-artist-tabs::-webkit-scrollbar {display:none;}
   .lab-artist-tabs button {flex:none;padding:6px 10px;font-size:.72rem;}
   .lab-people-search {max-width:none;flex:1 1 100%;}
-  .lab-artist-shelf {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px;}
-  .lab-artist-meta strong {font-size:var(--m-control,.82rem);}
-  .lab-artist-snippet {-webkit-line-clamp:2;font-size:var(--m-meta,.7rem);}
-  .lab-artist-profile {grid-template-columns:96px minmax(0,1fr);gap:14px;}
-  .lab-artist-profile-copy h2 {font-size:clamp(1.6rem,6.8vw,2.1rem);margin-bottom:7px;}
-  .lab-artist-profile-bio {font-size:var(--m-label,.8rem);line-height:1.5;margin-bottom:9px;}
-  .lab-artist-profile-meta {font-size:var(--m-meta,.72rem);}
+  .lab-artist-strip {display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 4px;scroll-snap-type:x proximity;}
+  .lab-artist-strip::-webkit-scrollbar {display:none;}
+  .lab-artist-pill {flex:0 0 184px;scroll-snap-align:start;padding:6px 9px 6px 6px;}
+  .lab-artist-pill-thumb {width:40px;height:52px;}
+  .lab-work-sub {flex-wrap:wrap;gap:2px 6px;}
+  .lab-work-credits-link {opacity:.75;}
+  .lab-lb-person-head {padding-bottom:12px;margin-bottom:16px;align-items:baseline;}
+  .lab-lb-person-head h2 {font-size:clamp(1.65rem,7vw,2.15rem);}
+  .lab-lb-person-aside {grid-template-columns:82px minmax(0,1fr);gap:8px 13px;padding-bottom:14px;}
+  .lab-lb-bio {font-size:var(--m-label,.78rem);line-height:1.5;}
+  .lab-lb-meta {font-size:var(--m-meta,.7rem);}
   .lab-people-directory {grid-template-columns:minmax(0,1fr);}
   .lab-person-index-row {min-height:52px;padding:9px 0;}
   .lab-person-index-row strong {font-size:var(--m-control,.8125rem);}
@@ -359,7 +415,7 @@
   .lab-filmography-toolbar h3 {font-size:var(--m-feature,1.2rem);}
   .lab-role-filter {gap:5px 12px;}
   .lab-role-filter button {min-height:41px;font-size:var(--m-label,.75rem);}
-  .lab-person-works {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 9px;}
+  .lab-person-works,.lab-person-works.is-lb-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 9px;}
   .lab-person-film-title {font-size:var(--m-control,.8125rem);margin-top:6px;}
   .lab-film-credit-row {grid-template-columns:88px minmax(0,1fr);gap:5px 8px;padding:10px 0;}
   .lab-film-credit-row > small,.lab-film-credit-row a {font-size:var(--m-label,.75rem);}
