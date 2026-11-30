@@ -1896,7 +1896,6 @@
       "url": "https://www.imdb.com/title/tt7660850/",
       "kind": "Television series",
       "director": "Jesse Armstrong",
-      "note": "As media patriarch Logan Roy weighs his legacy at Waystar Royco, his four children circle the throne in a sharp, tragicomic study of power, ambition, and family fracture.",
       "credits": [
         {
           "role": "Creator",
@@ -1928,7 +1927,6 @@
       "url": "https://letterboxd.com/film/f1/",
       "kind": "Curator archive file",
       "director": "Joseph Kosinski",
-      "note": "Veteran racer Sonny Hayes returns to Formula 1 alongside rookie Joshua Pearce for struggling team APXGP — filmed live across real Grand Prix weekends with the grid, including George Russell.",
       "credits": [
         {
           "role": "Director",
@@ -6731,8 +6729,8 @@
         360
       ],
       "assets/gallery/2020-2026/succession/succession-still-01.webp": [
-        853,
-        480
+        1920,
+        1080
       ],
       "assets/gallery/2020-2026/thumbs/succession-still-01-320w.webp": [
         320,
@@ -6743,8 +6741,8 @@
         360
       ],
       "assets/gallery/2020-2026/succession/succession-still-02.webp": [
-        853,
-        480
+        1920,
+        1080
       ],
       "assets/gallery/2020-2026/thumbs/succession-still-02-320w.webp": [
         320,
@@ -6755,8 +6753,8 @@
         360
       ],
       "assets/gallery/2020-2026/succession/succession-still-03.webp": [
-        1200,
-        675
+        1920,
+        1080
       ],
       "assets/gallery/2020-2026/thumbs/succession-still-03-320w.webp": [
         320,
@@ -6771,8 +6769,8 @@
         540
       ],
       "assets/films/f1-2025-poster.webp": [
-        256,
-        384
+        1000,
+        1500
       ],
       "assets/films/responsive/f1-2025-poster-176w.webp": [
         176,
@@ -6851,8 +6849,8 @@
         540
       ],
       "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp": [
-        960,
-        540
+        1920,
+        1080
       ],
       "assets/gallery/2020-2026/thumbs/f1-2025-still-04-320w.webp": [
         320,
@@ -6863,16 +6861,64 @@
         360
       ],
       "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp": [
-        960,
-        540
+        2048,
+        1045
       ],
       "assets/gallery/2020-2026/thumbs/f1-2025-still-05-320w.webp": [
         320,
-        180
+        163
       ],
       "assets/films/responsive/f1-2025-still-05-640w.webp": [
         640,
-        360
+        327
+      ],
+      "assets/films/responsive/f1-2025-poster-320w.webp": [
+        320,
+        480
+      ],
+      "assets/films/responsive/f1-2025-poster-480w.webp": [
+        480,
+        720
+      ],
+      "assets/films/responsive/f1-2025-poster-640w.webp": [
+        640,
+        960
+      ],
+      "assets/films/responsive/succession-still-01-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/succession-still-01-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/succession-still-02-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/succession-still-02-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/succession-still-03-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/f1-2025-still-04-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/f1-2025-still-04-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/f1-2025-still-05-960w.webp": [
+        960,
+        490
+      ],
+      "assets/films/responsive/f1-2025-still-05-1280w.webp": [
+        1280,
+        653
       ]
     },
     "variants": {
@@ -11624,8 +11670,16 @@
           "width": 640
         },
         {
+          "src": "assets/films/responsive/succession-still-01-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/succession-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/succession/succession-still-01.webp",
-          "width": 853
+          "width": 1920
         }
       ],
       "assets/gallery/2020-2026/succession/succession-still-02.webp": [
@@ -11638,8 +11692,16 @@
           "width": 640
         },
         {
+          "src": "assets/films/responsive/succession-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/succession-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/succession/succession-still-02.webp",
-          "width": 853
+          "width": 1920
         }
       ],
       "assets/gallery/2020-2026/succession/succession-still-03.webp": [
@@ -11656,8 +11718,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/succession-still-03-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/succession/succession-still-03.webp",
-          "width": 1200
+          "width": 1920
         }
       ],
       "assets/films/f1-2025-poster.webp": [
@@ -11666,8 +11732,20 @@
           "width": 176
         },
         {
+          "src": "assets/films/responsive/f1-2025-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-poster-640w.webp",
+          "width": 640
+        },
+        {
           "src": "assets/films/f1-2025-poster.webp",
-          "width": 256
+          "width": 1000
         }
       ],
       "assets/films/f1-2025-george-russell-daily-20261208.jpg": [
@@ -11760,8 +11838,16 @@
           "width": 640
         },
         {
-          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp",
+          "src": "assets/films/responsive/f1-2025-still-04-960w.webp",
           "width": 960
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-04-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp",
+          "width": 1920
         }
       ],
       "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp": [
@@ -11774,8 +11860,16 @@
           "width": 640
         },
         {
-          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp",
+          "src": "assets/films/responsive/f1-2025-still-05-960w.webp",
           "width": 960
+        },
+        {
+          "src": "assets/films/responsive/f1-2025-still-05-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp",
+          "width": 2048
         }
       ]
     }
@@ -14013,19 +14107,19 @@
         "path": "assets/gallery/2020-2026/succession/succession-still-01.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/succession-still-01-320w.webp",
         "source": "https://www.tvmaze.com/shows/29561/succession",
-        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/157/394168.jpg"
+        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/460/1151767.jpg"
       },
       {
         "path": "assets/gallery/2020-2026/succession/succession-still-02.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/succession-still-02-320w.webp",
         "source": "https://www.tvmaze.com/shows/29561/succession",
-        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/158/395868.jpg"
+        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/461/1154815.jpg"
       },
       {
         "path": "assets/gallery/2020-2026/succession/succession-still-03.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/succession-still-03-320w.webp",
         "source": "https://www.tvmaze.com/shows/29561/succession",
-        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/159/398579.jpg"
+        "imageUrl": "https://static.tvmaze.com/uploads/images/original_untouched/462/1157077.jpg"
       }
     ],
     "f1-2025": [
@@ -14056,13 +14150,13 @@
         "path": "assets/gallery/2020-2026/f1-2025/f1-2025-still-04.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-04-320w.webp",
         "source": "https://www.apple.com/tv-pr/originals/f1/",
-        "imageUrl": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_960,h_540/q_auto/v1740000001/fom-website/2025/F1%20movie/BUXTON_SONNY.webp"
+        "imageUrl": "https://media.formula1.com/image/upload/f_auto/q_auto/v1740000001/fom-website/2025/F1%20movie/BUXTON_SONNY.webp"
       },
       {
         "path": "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-05-320w.webp",
         "source": "https://www.formula1.com/en/page/apple-original-films-f1-movie",
-        "imageUrl": "https://media.formula1.com/image/upload/t_16by9Centre/c_lfill,w_960,h_540/q_auto/v1740000001/fom-website/2025/F1%20movie/wide_16x9.webp"
+        "imageUrl": "https://media.formula1.com/image/upload/f_auto/q_auto/v1740000001/fom-website/2025/F1%20movie/wide_16x9.webp"
       }
     ]
   }
