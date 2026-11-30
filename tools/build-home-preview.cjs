@@ -26,10 +26,36 @@ require(path.join(root,'cinematic-journeys.js'));
 const screening = require(path.join(root,'screening-data.js'));
 
 async function main() {
+  const modelsForShelf = catalog.editions.map(ed => ({edition: ed, data: read(ed.content)}));
+  const shelfOrder = ['three-colours-red','a-short-film-about-love','le-samourai','succession','f1-2025','the-blacklist'];
+  const shelfItems = [];
+  for (const {edition, data} of modelsForShelf) {
+    const featuredInEdition = new Set();
+    for (const ch of data.chapters || []) for (const a of ch.awards || []) for (const e of [a.winner, ...(a.nominees || [])]) if (e) for (const s of e.films || []) featuredInEdition.add(s);
+    for (const sn of data.snubs || []) for (const s of sn.entry?.films || []) featuredInEdition.add(s);
+    for (const p of data.performances || []) for (const s of p.films || []) featuredInEdition.add(s);
+    for (const a of data.actors || []) for (const s of a.films || []) featuredInEdition.add(s);
+    if (data.watch) for (const s of data.watch.films || []) featuredInEdition.add(s);
+    for (const [slug, info] of Object.entries(data.films || {})) {
+      if (featuredInEdition.has(slug)) continue;
+      const poster = data.media?.films?.[slug]?.poster;
+      const stills = (data.galleries?.[slug] || []).length;
+      if (!poster) continue;
+      shelfItems.push({
+        slug, editionId: edition.id, title: info.title, year: info.year, yearLabel: info.yearLabel || String(info.year),
+        kind: info.kind || '', poster, stills, href: `awards.html?edition=${encodeURIComponent(edition.id)}&film=${encodeURIComponent(slug)}`
+      });
+    }
+  }
+  shelfItems.sort((a, b) => {
+    const ai = shelfOrder.indexOf(a.slug), bi = shelfOrder.indexOf(b.slug);
+    return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi) || a.title.localeCompare(b.title);
+  });
   const homePaths = [...new Set([
     catalog.homeCover?.cover,
     ...catalog.editions.map(item=>item.cardImage||item.cover),
     ...catalog.lists.map(item=>item.cardImage||item.cover),
+    ...shelfItems.map(item=>item.poster),
     'assets/films/past-lives-film-file.webp',
     'assets/films/anna-karenina-production-design-curator.webp'
   ].filter(Boolean))];
@@ -38,7 +64,7 @@ async function main() {
     if (catalog.media.sizes[file]) homeMedia.sizes[file] = catalog.media.sizes[file];
     if (catalog.media.variants[file]) homeMedia.variants[file] = catalog.media.variants[file];
   }
-  write('content/home-catalog.json',{...baseCatalog,media:homeMedia});
+  write('content/home-catalog.json',{...baseCatalog, curatorShelf: shelfItems, media:homeMedia});
   // Start the home cover at HTML parse time. Its source and dimensions
   // follow the curator's current selection automatically.
   const cover = catalog.homeCover || catalog.editions.find(item=>item.id===catalog.featuredEdition);

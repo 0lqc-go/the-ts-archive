@@ -30,7 +30,7 @@
     ['best-film-editing', 'editors'], ['best-production-design', 'designers'], ['best-costume-design', 'designers'], ['best-song-in-a-film', 'music-artists']
   ]);
   const roleNames = {directors:'Directors', composers:'Composers', cinematographers:'Cinematographers', actors:'Actors', writers:'Writers', editors:'Editors', designers:'Designers', 'music-artists':'Music artists'};
-  const selections = {all:'All selections', winner:'Winners', mention:'Honorable mentions', snub:'Oscar Snubs'};
+  const selections = {all:'All selections', winner:'Winners', mention:'Honorable mentions', snub:'Oscar Snubs', shelf:'Archive files'};
   const negative = new Set(['worst-picture', 'most-overrated-movie']);
   const artistName = entry => entry.creditFirst ? entry.title : entry.detail || entry.title;
   const portfolio = award => Boolean(award.honorsPortfolio || (['director-of-the-decade', 'composer-of-the-decade'].includes(award.id) && award.winner.films.length > 1));
@@ -114,8 +114,22 @@
     (data.performances ?? []).forEach((entry, i) => record(entry, {kind:'spotlight', category:'Best Performances of the Decade', selection:'spotlight'}, 'best-actor'));
     (data.actors ?? []).forEach(entry => record(entry, {kind:'spotlight', category:'Actor of the Decade', selection:'spotlight'}, 'actor-of-the-decade', [entry.name]));
     if (data.watch) record(data.watch, {kind:'watch', category:'Oscar Watch', selection:'watch'}, 'best-supporting-actor');
-    for(const [slug,info] of Object.entries(data.films||{}))
-      if(info.director)record({films:[slug]}, {kind:'credit',category:'Film credits',selection:'credit'},'best-director',[info.director]);
+    const creditCategoryMap = {
+      Director: 'best-director', Creator: 'best-director',
+      Cast: 'best-actor', 'Cast & Grid': 'best-actor',
+      Cinematography: 'best-cinematography',
+      'Original Score': 'best-original-score', Music: 'best-original-score',
+      Screenplay: 'best-original-screenplay', Writer: 'best-original-screenplay',
+      Editing: 'best-film-editing'
+    };
+    for(const [slug,info] of Object.entries(data.films||{})){
+      if(info.kind) record({films:[slug]}, {kind:'shelf',category:info.kind,selection:'shelf'}, 'best-picture', []);
+      if(info.director) record({films:[slug]}, {kind:'credit',category:'Film credits',selection:'credit'}, 'best-director', [info.director]);
+      for(const group of info.credits||[]){
+        const catId = creditCategoryMap[group.role];
+        if(catId && group.names?.length) record({films:[slug]}, {kind:'credit',category:'Archive file',selection:'credit'}, catId, group.names);
+      }
+    }
     // The credited people already verified for the archive's film games also
     // belong to its film files and artist search, not just the question bank.
     const bank=window.ArchiveScreeningGamesBank;
