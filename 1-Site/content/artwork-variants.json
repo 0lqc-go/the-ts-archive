@@ -1,9 +1,21 @@
 {
   "sizes": {
-    "assets/films/phantom-thread-daily-frame-20261128.webp": [1920, 1080],
-    "assets/films/responsive/phantom-thread-daily-frame-20261128-640w.webp": [640, 360],
-    "assets/films/responsive/phantom-thread-daily-frame-20261128-960w.webp": [960, 540],
-    "assets/films/responsive/phantom-thread-daily-frame-20261128-1280w.webp": [1280, 720],
+    "assets/films/phantom-thread-daily-frame-20261128.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/responsive/phantom-thread-daily-frame-20261128-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/phantom-thread-daily-frame-20261128-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/phantom-thread-daily-frame-20261128-1280w.webp": [
+      1280,
+      720
+    ],
     "assets/films/responsive/screen-9b0a8862e14d-4885w.webp": [
       4885,
       2573
@@ -1535,14 +1547,38 @@
     "assets/films/responsive/quick-cover-1ce187490741-1280w.webp": [
       1280,
       533
+    ],
+    "assets/films/anna-karenina-2012-daily-frame-20261130.webp": [
+      1024,
+      576
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-960w.webp": [
+      960,
+      540
     ]
   },
   "variants": {
     "assets/films/phantom-thread-daily-frame-20261128.webp": [
-      {"src": "assets/films/responsive/phantom-thread-daily-frame-20261128-640w.webp", "width": 640},
-      {"src": "assets/films/responsive/phantom-thread-daily-frame-20261128-960w.webp", "width": 960},
-      {"src": "assets/films/responsive/phantom-thread-daily-frame-20261128-1280w.webp", "width": 1280},
-      {"src": "assets/films/phantom-thread-daily-frame-20261128.webp", "width": 1920}
+      {
+        "src": "assets/films/responsive/phantom-thread-daily-frame-20261128-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-daily-frame-20261128-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-daily-frame-20261128-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/phantom-thread-daily-frame-20261128.webp",
+        "width": 1920
+      }
     ],
     "assets/films/tar-2022-decade-cover-hd.webp": [
       {
@@ -6094,6 +6130,20 @@
       {
         "src": "assets/films/whiplash-decade-cover-hd.jpg",
         "width": 1920
+      }
+    ],
+    "assets/films/anna-karenina-2012-daily-frame-20261130.webp": [
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/anna-karenina-2012-daily-frame-20261130.webp",
+        "width": 1024
       }
     ]
   }
