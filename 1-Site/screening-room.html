@@ -20,7 +20,7 @@
   <script src="archive-interactions.js?v=56cb582567" defer></script>
   <link rel="stylesheet" href="archive-core.css?v=f095e147df">
   <link rel="stylesheet" href="screening-room.css?v=6a80fcb0f0">
-  <link rel="stylesheet" href="screening-games.css?v=a1efa9ab47">
+  <link rel="stylesheet" href="screening-games.css?v=2a9807535e">
   <link rel="stylesheet" href="screening-landing.css?v=7e2a1c0b4d">
   <link rel="stylesheet" href="archive-polish.css?v=2229696b26">
   <link rel="stylesheet" href="cinematic-experience.css?v=aa8b573055">
@@ -43,7 +43,7 @@
   <script src="screening-lab-model.js?v=31ca17908d" defer></script>
   <script src="screening-lab-research.js?v=5b28a20d05" defer></script>
   <script src="screening-games.js?v=f9cab0caa2" defer></script>
-  <script src="screening-room.js?v=df8b419abd" defer></script>
+  <script src="screening-room.js?v=d1e9fec608" defer></script>
 </head>
 <body data-page="screening">
   <a class="skip" href="#screening-content">Skip to Cinema Lab</a>
@@ -88,42 +88,17 @@
       </div>
     </section>
     <div class="section-shell screening-page" id="screening-play" hidden>
-    <div class="screening-intro">
-      <h1><a href="screening-room.html">Cinema Lab.</a></h1>
-    </div>
-    <nav class="screening-navigation" aria-label="Cinema Lab experiences">
-      <a href="screening-room.html?mode=frame" data-screening-mode="frame" data-screening-group="quizzes">Quizzes</a>
-      <a href="screening-room.html?mode=matchup" data-screening-mode="matchup">This or That</a>
-      <a href="screening-room.html?mode=ballot" data-screening-mode="ballot">My Ballot</a>
-      <a href="screening-room.html?mode=journeys" data-screening-mode="journeys">Film Journeys</a>
-      <a href="screening-room.html?mode=atlas" data-screening-mode="atlas" data-screening-group="research">Explore</a>
-    </nav>
-    <nav class="screening-quiz-navigation" aria-label="Cinema quizzes" hidden>
-      <a href="screening-room.html?mode=frame" data-screening-mode="frame">Guess the Frame</a>
-      <a href="screening-room.html?mode=fragments" data-screening-mode="fragments">Fragments</a>
-      <a href="screening-room.html?mode=palette" data-screening-mode="palette">Color Palette</a>
-      <a href="screening-room.html?mode=memory" data-screening-mode="memory">Cinema Memory</a>
-      <a href="screening-room.html?mode=signature" data-screening-mode="signature">Visual Signature</a>
-      <a href="screening-room.html?mode=winner" data-screening-mode="winner">Guess the Winner</a>
-      <a href="screening-room.html?mode=editor" data-screening-mode="editor">The Editor</a>
-      <a href="screening-room.html?mode=connections" data-screening-mode="connections">Connections</a>
-      <a href="screening-room.html?mode=night" data-screening-mode="night">Cinema Night</a>
-      <a href="screening-room.html?mode=daily" data-screening-mode="daily">Daily Challenge</a>
-    </nav>
-    <div id="sr-mobile-quiz-picker" hidden>
-      <label for="sr-mobile-quiz-mode">Quiz</label>
-      <select id="sr-mobile-quiz-mode">
-        <option value="frame">Guess the Frame</option>
-        <option value="fragments">Fragments</option>
-        <option value="palette">Color Palette</option>
-        <option value="memory">Cinema Memory</option>
-        <option value="signature">Visual Signature</option>
-        <option value="winner">Guess the Winner</option>
-        <option value="editor">The Editor</option>
-        <option value="connections">Connections</option>
-        <option value="night">Cinema Night</option>
-        <option value="daily">Daily Challenge</option>
-      </select>
+    <div class="sr-lab-header">
+      <div class="screening-intro">
+        <h1><a href="screening-room.html"><span class="sr-lab-back-arrow" aria-hidden="true">←</span> Cinema Lab.</a></h1>
+      </div>
+      <nav class="screening-navigation" aria-label="Cinema Lab experiences">
+        <a href="screening-room.html#sr-game-directory" data-screening-mode="quizzes" data-screening-group="quizzes">Quizzes</a>
+        <a href="screening-room.html?mode=matchup" data-screening-mode="matchup">This or That</a>
+        <a href="screening-room.html?mode=ballot" data-screening-mode="ballot">My Ballot</a>
+        <a href="screening-room.html?mode=journeys" data-screening-mode="journeys">Film Journeys</a>
+        <a href="screening-room.html?mode=atlas" data-screening-mode="atlas" data-screening-group="research">Explore</a>
+      </nav>
     </div>
     <p id="content-status" class="screening-status" role="status">Loading Cinema Lab…</p>
     <section id="screening-activity" class="screening-activity" aria-label="Cinema Lab" hidden></section>

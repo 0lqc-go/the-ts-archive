@@ -652,22 +652,20 @@
       if(next==='daily'&&dailySession?.date!==data.dailyDateKey())dailySession=null;
       mode = next;
       if (quizModes.has(mode)) lastQuiz = mode;
+      document.body.classList.toggle('sr-in-quiz-mode', quizModes.has(mode));
       for (const link of $$('[data-screening-mode]', nav)) {
         if (link.dataset.screeningGroup === 'quizzes' ? quizModes.has(mode) : link.dataset.screeningGroup==='research' ? researchModes.has(mode) : link.dataset.screeningMode === mode) link.setAttribute('aria-current','page');
         else link.removeAttribute('aria-current');
       }
-      quizNav.hidden = !quizModes.has(mode);
-      if(mobileQuizPicker&&mobileQuizMode){
-        mobileQuizPicker.hidden=!quizModes.has(mode);
-        if(!mobileQuizPicker.hidden)mobileQuizMode.value=mode;
+      if (quizNav) {
+        quizNav.hidden = true;
       }
-      for (const link of $$('[data-screening-mode]',quizNav)) {
-        if (link.dataset.screeningMode === mode) link.setAttribute('aria-current','page');
-        else link.removeAttribute('aria-current');
+      if (mobileQuizPicker) {
+        mobileQuizPicker.hidden = true;
       }
       if (matchMedia('(max-width: 680px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)').matches) {
         requestAnimationFrame(() => {
-          for (const strip of [nav,quizNav]) {
+          for (const strip of [nav].filter(Boolean)) {
             if (strip.hidden || strip.scrollWidth <= strip.clientWidth) continue;
             const active = strip.querySelector('[aria-current="page"]');
             if (!active) continue;
@@ -716,12 +714,13 @@
     function handleNav(event) {
       const link = event.target.closest('[data-screening-mode]');
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.dataset.screeningGroup === 'quizzes') return;
       event.preventDefault();
-      const next = link.dataset.screeningGroup === 'quizzes' ? lastQuiz : link.dataset.screeningGroup==='research'&&researchModes.has(mode)?mode:link.dataset.screeningMode;
+      const next = link.dataset.screeningGroup==='research'&&researchModes.has(mode)?mode:link.dataset.screeningMode;
       if (mode !== next) switchMode(next);
     }
-    nav.addEventListener('click',handleNav);
-    quizNav.addEventListener('click',handleNav);
+    nav?.addEventListener('click',handleNav);
+    quizNav?.addEventListener('click',handleNav);
     mobileQuizMode?.addEventListener('change',()=>{if(quizModes.has(mobileQuizMode.value)&&mode!==mobileQuizMode.value)switchMode(mobileQuizMode.value);});
 
     function createFragmentState() {
@@ -865,7 +864,7 @@
       };
     }
 
-    function versusScoresMarkup(session, {masked = false} = {}) {
+    function versusScoresMarkup(session) {
       const players = session.players || [];
       const activeIdx = session.complete ? -1 : session.index % players.length;
       const pointsMode = session.scoringMode === 'points';
@@ -877,31 +876,28 @@
           score += earnedPointsAt(session, i);
         }
         const isActive = pIdx === activeIdx;
-        const readout = masked ? '••' : (pointsMode ? `${score} pts` : `${score}/${answered}`);
-        return `<span class="sr-versus-chip${isActive ? ' is-active' : ''}${masked ? ' is-masked' : ''}"${isActive ? ' aria-current="step"' : ''}><i class="sr-versus-chip-order" aria-hidden="true">P${pIdx + 1}</i><b dir="auto">${esc(name)}</b><span class="sr-versus-chip-score"${masked ? ' aria-label="Score hidden"' : ''}>${esc(readout)}</span></span>`;
+        const readout = pointsMode ? `${score} pts` : `${score}/${answered}`;
+        return `<span class="sr-versus-chip${isActive ? ' is-active' : ''}"${isActive ? ' aria-current="step"' : ''}><i class="sr-versus-chip-order" aria-hidden="true">P${pIdx + 1}</i><b dir="auto">${esc(name)}</b><span class="sr-versus-chip-score">${esc(readout)}</span></span>`;
       }).join('');
     }
 
-    function versusBanner(session, {masked = false} = {}) {
+    function versusBanner(session) {
       if (mode === 'daily' || !session.players || session.players.length < 2) return '';
-      if (session.handoffPending && !masked) return '';
       const turn = turnInfo(session);
       const currentQ = session.questions[session.index];
       const roundTag = currentQ?.nightModeLabel ? ` · ${currentQ.nightModeLabel}` : '';
-      const badgeLabel = masked ? 'Next up' : 'Your turn';
       return `<div class="sr-versus-wrap">
-        <div class="sr-versus-bar${masked ? ' is-handover' : ''}" role="status" aria-live="polite">
+        <div class="sr-versus-bar" role="status" aria-live="polite">
           <div class="sr-versus-spotlight">
-            <span class="sr-versus-badge"><span class="sr-versus-dot" aria-hidden="true"></span>${badgeLabel}</span>
+            <span class="sr-versus-badge"><span class="sr-versus-dot" aria-hidden="true"></span>Your turn</span>
             <div class="sr-versus-turn-copy">
               <strong class="sr-versus-active-name"><bdi>${esc(turn.playerName)}</bdi></strong>
               <small>Round ${turn.playerRound} of ${turn.totalForPlayer}${esc(roundTag)}</small>
             </div>
           </div>
           <div class="sr-versus-right">
-            <div class="sr-versus-scores" data-versus-scores>${versusScoresMarkup(session, {masked})}</div>
+            <div class="sr-versus-scores" data-versus-scores>${versusScoresMarkup(session)}</div>
             <div class="sr-versus-tools">
-              <button type="button" class="sr-text-action sr-versus-pass-btn" data-versus-passplay aria-pressed="${Boolean(playerConfig.passAndPlay)}" title="Hide answers and show a compact handover when switching players">Pass &amp; Play: ${playerConfig.passAndPlay ? 'On' : 'Off'}</button>
               <button type="button" class="sr-text-action sr-versus-rename-btn" data-versus-rename aria-expanded="${renameOpen}">${renameOpen ? 'Close' : 'Names'}</button>
             </div>
           </div>
@@ -1215,12 +1211,6 @@
         renderQuiz();
         $('#sr-players', activity)?.focus({preventScroll:true});
       });
-      $('[data-versus-passplay]', activity)?.addEventListener('click', () => {
-        playerConfig.passAndPlay = !playerConfig.passAndPlay;
-        persistPlayers();
-        renderQuiz();
-        $('[data-versus-passplay]', activity)?.focus({preventScroll: true});
-      });
       $('[data-versus-rename]', activity)?.addEventListener('click', () => {
         renameOpen = !renameOpen;
         renderQuiz();
@@ -1293,9 +1283,6 @@
         return session.players?.length > 1 ? 'See standings' : 'See results';
       }
       const turn = turnInfo(session);
-      const nextTurn = turnInfo(session, session.index + 1);
-      const switchingPlayer = turn.multi && turn.playerIndex !== nextTurn.playerIndex;
-      if (switchingPlayer && playerConfig.passAndPlay) return `Pass to ${turn.nextPlayerName}`;
       return turn.multi ? `Next · ${turn.nextPlayerName}` : 'Next';
     }
 
@@ -1341,32 +1328,6 @@
         return `<span class="sr-fragment-mini-sym" aria-hidden="true">${esc(clue.value)}</span><span>${esc(clue.label || clue.value)}</span>`;
       }
       return `<strong>${esc(clue.value)}</strong>`;
-    }
-
-    function renderHandoffScreen(session) {
-      const turn = turnInfo(session);
-      const upcoming = session.questions[session.index];
-      const modeBadge = upcoming?.nightModeLabel ? ` · ${upcoming.nightModeLabel}` : '';
-      activity.innerHTML = `${quizTopbar(session)}${versusBanner(session, {masked: true})}
-        <section class="sr-handoff-inline" aria-labelledby="sr-handoff-title">
-          <div class="sr-handoff-inline-copy">
-            <span class="sr-handoff-pill">Pass &amp; Play · Round ${turn.playerRound} of ${turn.totalForPlayer}${esc(modeBadge)}</span>
-            <h2 tabindex="-1" id="sr-handoff-title">Pass to <bdi>${esc(turn.playerName)}</bdi>.</h2>
-            <p class="sr-handoff-inline-sub">Answers and interim scores stay hidden until you reveal.</p>
-          </div>
-          <div class="sr-handoff-inline-actions">
-            <button type="button" class="sr-primary sr-handoff-inline-btn" data-handoff-ready>Reveal question</button>
-            <span class="sr-quiz-hint" aria-hidden="true">Enter</span>
-          </div>
-        </section>`;
-      bindQuizToolbar();
-      const readyBtn = $('[data-handoff-ready]', activity);
-      readyBtn?.addEventListener('click', () => {
-        session.handoffPending = false;
-        renderQuiz();
-        focusHeading(activity);
-      });
-      readyBtn?.focus({preventScroll: true});
     }
 
     function renderFragmentsGuide() {
@@ -1491,7 +1452,6 @@
                 <div class="sr-segment" role="group" aria-label="Rounds per player">
                   ${[3, 5, 6].map(r => `<button type="button" data-night-rounds="${r}" aria-pressed="${nightConfig.rounds === r}">${r} Rounds</button>`).join('')}
                 </div>
-                ${pCount > 1 ? `<button type="button" class="sr-secondary sr-night-pass-toggle" data-night-passplay aria-pressed="${Boolean(playerConfig.passAndPlay)}">Pass &amp; Play: ${playerConfig.passAndPlay ? 'On' : 'Off'}</button>` : ''}
               </div>
             </div>
             <div class="sr-night-finalcut-card${nightConfig.finalCut ? ' is-enabled' : ''}">
@@ -1568,13 +1528,6 @@
           $(`[data-night-rounds="${next}"]`, activity)?.focus({preventScroll: true});
         });
       }
-      $('[data-night-passplay]', activity)?.addEventListener('click', () => {
-        syncPlayerNameInputs(activity);
-        playerConfig.passAndPlay = !playerConfig.passAndPlay;
-        persistPlayers();
-        renderNightIntro();
-        $('[data-night-passplay]', activity)?.focus({preventScroll: true});
-      });
       for (const fcBtn of $$('[data-night-finalcut]', activity)) {
         fcBtn.addEventListener('click', () => {
           syncPlayerNameInputs(activity);
@@ -2466,10 +2419,6 @@
         renderFinalCut(session);
         return;
       }
-      if (session.handoffPending && session.players?.length > 1) {
-        renderHandoffScreen(session);
-        return;
-      }
       const question = session.questions[session.index];
       if(mode!=='daily')recordQuestion(session,question);
       if (question.answerKind === 'fragments') { renderFragmentsQuestion(session, question); return; }
@@ -2635,17 +2584,8 @@
           return;
         }
         session.complete = true;
-        session.handoffPending = false;
       } else {
-        const prevTurn = turnInfo(session, session.index);
         session.index++;
-        const nextTurn = turnInfo(session, session.index);
-        // Only show Pass & Play handover when the active player actually changes.
-        if (mode !== 'daily' && session.players?.length > 1 && playerConfig.passAndPlay && prevTurn.playerIndex !== nextTurn.playerIndex) {
-          session.handoffPending = true;
-        } else {
-          session.handoffPending = false;
-        }
       }
       if(mode==='daily')persistDaily(session);
       renderQuiz();
