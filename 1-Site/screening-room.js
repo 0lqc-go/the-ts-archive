@@ -33,6 +33,12 @@
       }
     } catch {}
   }
+  const MAX_PLAYERS = 8;
+  function ordinal(n) {
+    const s = ['th', 'st', 'nd', 'rd'];
+    const v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
   function computeStandings(session) {
     const players = session.players?.length > 1 ? session.players : ['Player 1'];
     const standings = players.map((name, pIdx) => {
@@ -44,11 +50,14 @@
         }
       });
       const score = turns.filter(t => t.match).length;
-      return {index: pIdx, name, score, total: turns.length, turns};
+      return {index: pIdx, name, score, total: turns.length, turns, rank: 1};
     });
     const topScore = standings.length ? Math.max(...standings.map(s => s.score)) : 0;
     const winners = standings.filter(s => s.score === topScore);
     const ranked = [...standings].sort((a, b) => b.score - a.score || a.index - b.index);
+    ranked.forEach((player, idx) => {
+      player.rank = idx > 0 && player.score === ranked[idx - 1].score ? ranked[idx - 1].rank : idx + 1;
+    });
     return {standings, ranked, winners, topScore, isTie: winners.length > 1};
   }
   let contextPromise;
@@ -354,28 +363,33 @@
     const settings = {frame:{scope:'all', category:'all'},palette:{scope:validPaletteScope, category:'all'},memory:{scope:'all',category:data.memoryTypes.includes(initialCategory)?initialCategory:'all'},signature:{scope:'all',category:'all'},winner:{scope:'all',category:'all'}};
     let paletteStarted = initialParams.get('play') === '1';
     let difficulty = refinedQuestions && initialParams.get('difficulty') !== 'classic' ? 'challenge' : 'classic';
-    let playerConfig = {count: 1, names: ['Player 1', 'Player 2', 'Player 3']};
+    const defaultPlayerNames = () => Array.from({length: MAX_PLAYERS}, (_, i) => `Player ${i + 1}`);
+    const clampPlayers = value => {
+      const n = Number(value);
+      return Number.isInteger(n) && n >= 1 && n <= MAX_PLAYERS ? n : 1;
+    };
+    let playerConfig = {count: 1, names: defaultPlayerNames()};
     try {
       const savedPlayers = JSON.parse(localStorage.getItem(playersStorageKey) || 'null');
-      if (savedPlayers && [1, 2, 3].includes(savedPlayers.count)) playerConfig.count = savedPlayers.count;
+      if (savedPlayers && Number.isInteger(savedPlayers.count)) playerConfig.count = clampPlayers(savedPlayers.count);
       if (Array.isArray(savedPlayers?.names)) {
-        playerConfig.names = [0, 1, 2].map(i => {
+        playerConfig.names = Array.from({length: MAX_PLAYERS}, (_, i) => {
           const v = String(savedPlayers.names[i] ?? '').trim().slice(0, 22);
           return v || `Player ${i + 1}`;
         });
       }
     } catch {}
     const urlPlayers = Number(initialParams.get('players'));
-    if ([1, 2, 3].includes(urlPlayers)) playerConfig.count = urlPlayers;
+    if (Number.isInteger(urlPlayers) && urlPlayers >= 1 && urlPlayers <= MAX_PLAYERS) playerConfig.count = urlPlayers;
     let renameOpen = false;
     function persistPlayers() {
       try { localStorage.setItem(playersStorageKey, JSON.stringify(playerConfig)); } catch {}
     }
     function activePlayers() {
-      return [0, 1, 2].slice(0, playerConfig.count).map(i => (playerConfig.names[i] || '').trim() || `Player ${i + 1}`);
+      return Array.from({length: playerConfig.count}, (_, i) => (playerConfig.names[i] || '').trim() || `Player ${i + 1}`);
     }
     function setPlayerCount(next) {
-      const count = [1, 2, 3].includes(Number(next)) ? Number(next) : 1;
+      const count = clampPlayers(next);
       if (playerConfig.count === count) return;
       playerConfig.count = count;
       renameOpen = false;
@@ -390,7 +404,7 @@
     function syncPlayerNameInputs(root) {
       for (const input of $$('[data-player-name-index]', root)) {
         const idx = Number(input.dataset.playerNameIndex);
-        if (idx >= 0 && idx < 3) {
+        if (idx >= 0 && idx < MAX_PLAYERS) {
           const val = input.value.trim().slice(0, 22);
           playerConfig.names[idx] = val || `Player ${idx + 1}`;
         }
@@ -680,22 +694,45 @@
 
     const select = (label, id, items, chosen, className = '') => `<label class="sr-field${className ? ` ${esc(className)}` : ''}" for="${id}"><span>${esc(label)}</span><span class="sr-select-wrap"><select class="sr-select" id="${id}" aria-label="${esc(label)}">${items.map(([key, text]) => `<option value="${esc(key)}"${key === chosen ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select></span></label>`;
 
-    function playersSelect() {
-      return select('Players', 'sr-players', [['1', 'Solo'], ['2', '2 Players'], ['3', '3 Players']], String(playerConfig.count), 'sr-players-field');
+    function playersControlMarkup(variant = 'toolbar') {
+      const c = playerConfig.count;
+      const moreOpts = [3, 4, 5, 6, 7, 8];
+      if (variant === 'intro') {
+        return `<div class="sr-segment sr-palette-player-pills" role="group" aria-label="Number of players">
+          <button type="button" data-palette-players-pill="1" aria-pressed="${c === 1}">Solo</button>
+          <button type="button" data-palette-players-pill="2" aria-pressed="${c === 2}">2 Players</button>
+          <span class="sr-players-more-wrap sr-players-more-intro${c >= 3 ? ' is-active' : ''}">
+            <select class="sr-players-more" data-palette-players-select aria-label="Choose 3 to 8 players">
+              <option value="" disabled${c < 3 ? ' selected' : ''} hidden>3–8 Players</option>
+              ${moreOpts.map(n => `<option value="${n}"${c === n ? ' selected' : ''}>${n} Players</option>`).join('')}
+            </select>
+          </span>
+        </div>`;
+      }
+      return `<div class="sr-players-ctrl" role="group" aria-label="Number of players">
+        <button type="button" class="sr-players-opt" data-players-set="1" aria-pressed="${c === 1}">Solo</button>
+        <button type="button" class="sr-players-opt" data-players-set="2" aria-pressed="${c === 2}">2P</button>
+        <span class="sr-players-more-wrap${c >= 3 ? ' is-active' : ''}">
+          <select class="sr-players-more" id="sr-players" aria-label="Choose 3 to 8 players">
+            <option value="" disabled${c < 3 ? ' selected' : ''} hidden>3–8</option>
+            ${moreOpts.map(n => `<option value="${n}"${c === n ? ' selected' : ''}>${n}P</option>`).join('')}
+          </select>
+        </span>
+      </div>`;
     }
 
     function paletteFilters(scope) {
       const scopes = data.paletteScopes || [['all','All cinema'],['archive','In the archive'],['2020s','2020s'],['2010s','2010s'],['classics','Classics'],['animation','Animation']];
-      return `<div class="sr-quiz-filters sr-palette-filters"><button type="button" class="sr-text-action sr-palette-guide-btn" data-palette-intro>Guide</button>${select('Collection','sr-palette-scope',scopes,scope,'sr-palette-scope-field')}${playersSelect()}</div>`;
+      return `<div class="sr-quiz-filters sr-palette-filters"><button type="button" class="sr-text-action sr-palette-guide-btn" data-palette-intro>Guide</button><span class="sr-filter-sep" aria-hidden="true"></span>${select('Collection','sr-palette-scope',scopes,scope,'sr-palette-scope-field')}<span class="sr-filter-sep" aria-hidden="true"></span>${playersControlMarkup('toolbar')}</div>`;
     }
 
     function quizFilters(scope) {
       if (mode === 'palette') return paletteFilters(scope);
       const decade = select('Decade','sr-decade',[['all','All decades'],...catalog.editions.map(edition=>[edition.id,edition.period])],scope);
-      const players = playersSelect();
-      if (!refinedQuestions) return `<div class="sr-quiz-filters">${decade}${players}</div>`;
+      const players = playersControlMarkup('toolbar');
+      if (!refinedQuestions) return `<div class="sr-quiz-filters">${decade}<span class="sr-filter-sep" aria-hidden="true"></span>${players}</div>`;
       const level = select('Difficulty','sr-difficulty',[['challenge','Challenge'],['classic','Classic']],difficulty,'sr-difficulty-field');
-      return `<div class="sr-quiz-filters">${decade}${level}${players}</div>`;
+      return `<div class="sr-quiz-filters">${decade}<span class="sr-filter-sep" aria-hidden="true"></span>${level}<span class="sr-filter-sep" aria-hidden="true"></span>${players}</div>`;
     }
 
     function quizToolbar() {
@@ -710,7 +747,7 @@
       const total = turn.totalForPlayer;
       const current = turn.playerRound - 1;
       const label = turn.multi ? `${turn.playerName}: question ${turn.playerRound} of ${total}` : `Question ${session.index + 1} of ${session.questions.length}`;
-      return `<span class="sr-progress" role="img" aria-label="${esc(label)}">${Array.from({length: total}, (_, index) => `<span aria-hidden="true" class="sr-progress-dot${index < current ? ' is-done' : index === current ? ' is-current' : ''}"></span>`).join('')}</span>`;
+      return `<span class="sr-progress" role="img" aria-label="${esc(label)}"><span class="sr-progress-track" aria-hidden="true">${Array.from({length: total}, (_, index) => `<span class="sr-progress-dot${index < current ? ' is-done' : index === current ? ' is-current' : ''}"></span>`).join('')}</span><span class="sr-progress-count" aria-hidden="true">${turn.playerRound}/${total}</span></span>`;
     }
 
     function paletteStageMarkup(question) {
@@ -778,7 +815,7 @@
       ].filter(Boolean);
       const modeSummary = playerConfig.count === 1
         ? 'Five rounds per session'
-        : `${playerConfig.count} players · 5 questions each · Alternating turns`;
+        : `${playerConfig.count} players · Up to 5 questions each · Alternating turns`;
 
       activity.innerHTML = `<div class="sr-palette-intro">
         <div class="sr-palette-intro-panel">
@@ -787,12 +824,10 @@
               <div class="sr-segment sr-palette-scope-pills" role="group" aria-label="Choose a film collection">
                 ${scopes.map(([key, label]) => `<button type="button" data-palette-scope-pill="${esc(key)}" aria-pressed="${activeScope === key}">${esc(label)}</button>`).join('')}
               </div>
-              <div class="sr-segment sr-palette-player-pills" role="group" aria-label="Number of players">
-                ${[[1,'Solo'],[2,'2 Players'],[3,'3 Players']].map(([n, label]) => `<button type="button" data-palette-players-pill="${n}" aria-pressed="${playerConfig.count === n}">${esc(label)}</button>`).join('')}
-              </div>
+              ${playersControlMarkup('intro')}
             </div>
-            ${playerConfig.count > 1 ? `<div class="sr-player-names-grid" role="group" aria-label="Player names">
-              ${[0, 1, 2].slice(0, playerConfig.count).map(idx => `<label class="sr-player-input-field"><span>Player ${idx + 1}</span><input type="text" dir="auto" maxlength="22" data-player-name-index="${idx}" value="${esc(playerConfig.names[idx])}" placeholder="Player ${idx + 1}"></label>`).join('')}
+            ${playerConfig.count > 1 ? `<div class="sr-player-names-grid" data-count="${playerConfig.count}" role="group" aria-label="Player names">
+              ${Array.from({length: playerConfig.count}, (_, idx) => `<label class="sr-player-input-field"><span>Player ${idx + 1}</span><input type="text" dir="auto" maxlength="22" data-player-name-index="${idx}" value="${esc(playerConfig.names[idx])}" placeholder="Player ${idx + 1}"></label>`).join('')}
             </div>` : ''}
             <p class="sr-palette-intro-facts"><strong>${esc(activeLabel)} · ${poolSize} connected films</strong> · ${esc(modeSummary)}</p>
             <p class="sr-palette-intro-guidance">Each round compresses an entire film chronologically from opening shot to final cut. All three film cards share a verified director, actor, composer, or cinematographer.</p>
@@ -847,7 +882,7 @@
       for (const input of $$('[data-player-name-index]', activity)) {
         input.addEventListener('input', () => {
           const idx = Number(input.dataset.playerNameIndex);
-          if (idx >= 0 && idx < 3) {
+          if (idx >= 0 && idx < MAX_PLAYERS) {
             playerConfig.names[idx] = input.value.slice(0, 22);
             persistPlayers();
           }
@@ -879,6 +914,14 @@
           $(`[data-palette-players-pill="${next}"]`, activity)?.focus({preventScroll: true});
         });
       }
+      $('[data-palette-players-select]', activity)?.addEventListener('change', event => {
+        syncPlayerNameInputs(activity);
+        const next = Number(event.target.value);
+        if (!next || playerConfig.count === next) return;
+        setPlayerCount(next);
+        renderPaletteIntro();
+        $('[data-palette-players-select]', activity)?.focus({preventScroll: true});
+      });
       for (const startBtn of $$('[data-palette-start]', activity)) {
         startBtn.addEventListener('click', startPaletteQuiz);
       }
@@ -894,8 +937,19 @@
 
     function bindQuizToolbar() {
       $('[data-palette-intro]', activity)?.addEventListener('click', openPaletteIntro);
+      for (const btn of $$('[data-players-set]', activity)) {
+        btn.addEventListener('click', () => {
+          const next = Number(btn.dataset.playersSet);
+          if (playerConfig.count === next) return;
+          setPlayerCount(next);
+          renderQuiz();
+          $(`[data-players-set="${next}"]`, activity)?.focus({preventScroll: true});
+        });
+      }
       $('#sr-players', activity)?.addEventListener('change', event => {
-        setPlayerCount(event.target.value);
+        const next = Number(event.target.value);
+        if (!next) return;
+        setPlayerCount(next);
         renderQuiz();
         $('#sr-players', activity)?.focus({preventScroll:true});
       });
@@ -904,13 +958,19 @@
         renderQuiz();
         $(renameOpen ? '[data-player-name-index="0"]' : '[data-versus-rename]', activity)?.focus({preventScroll: true});
       });
-      $('[data-versus-save-names]', activity)?.addEventListener('click', () => {
+      const saveNames = () => {
         syncPlayerNameInputs(activity);
         const session = currentSession();
         if (session.players) session.players = activePlayers();
         renameOpen = false;
         renderQuiz();
-      });
+      };
+      $('[data-versus-save-names]', activity)?.addEventListener('click', saveNames);
+      for (const input of $$('.sr-versus-rename-row [data-player-name-index]', activity)) {
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') { event.preventDefault(); saveNames(); }
+        });
+      }
       $('#sr-palette-scope', activity)?.addEventListener('change', event => {
         settings.palette.scope = event.target.value;
         try {
@@ -959,6 +1019,8 @@
       return !session.poolSize || !session.excludedKeys || session.excludedKeys.size < session.poolSize;
     }
 
+    const swapIcon = '<svg class="sr-swap-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5A5.5 5.5 0 0 1 12 3.8l1.5 1.4M13.5 2.5v2.7h-2.7M13.5 9.5A5.5 5.5 0 0 1 4 12.2l-1.5-1.4M2.5 13.5v-2.7h2.7"/></svg>';
+
     function renderQuiz() {
       const session = currentSession();
       if (!session.questions.length) {
@@ -973,15 +1035,17 @@
       const isPalette = question.answerKind === 'palette';
       const paletteThreadLabel = question.thread?.label || 'Connected trio';
       const skipDisabled = !canSwapQuestion(session);
-      const answerButtonMarkup = choice => isPalette
-        ? `<button type="button" class="sr-answer sr-palette-card" data-answer="${esc(choice.key)}">${paletteCardPoster(choice.film || choice)}<span class="sr-palette-card-copy"><strong class="sr-palette-choice-title">${esc(choice.label)}</strong><small class="sr-palette-choice-year">${esc(choice.year)}</small></span><canvas class="sr-palette-mini-canvas" data-mini-stripes="${esc(choice.stripes)}" width="240" height="10" hidden aria-hidden="true"></canvas><span class="sr-answer-state" aria-hidden="true"></span></button>`
+      const skipTitle = mode === 'daily' ? 'Skip to reveal answer' : 'Swap for a fresh question — no penalty';
+      const hintText = `Keys 1–${question.choices.length}${mode === 'daily' ? '' : ' · S to swap'}`;
+      const answerButtonMarkup = (choice, idx) => isPalette
+        ? `<button type="button" class="sr-answer sr-palette-card" data-answer="${esc(choice.key)}"><span class="sr-palette-card-art">${paletteCardPoster(choice.film || choice)}<span class="sr-palette-card-index" aria-hidden="true">${idx + 1}</span></span><span class="sr-palette-card-copy"><strong class="sr-palette-choice-title">${esc(choice.label)}</strong><small class="sr-palette-choice-year">${esc(choice.year)}</small></span><canvas class="sr-palette-mini-canvas" data-mini-stripes="${esc(choice.stripes)}" width="240" height="10" hidden aria-hidden="true"></canvas><span class="sr-answer-state" aria-hidden="true"></span></button>`
         : `<button type="button" class="sr-answer" data-answer="${esc(choice.key)}"><span>${esc(choice.label)}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`;
       activity.innerHTML = `${mode === 'memory'||mode==='daily' ? quizToolbar() : ''}${versusBanner(session)}
         <div class="sr-quiz-heading"><h2 tabindex="-1" id="sr-question-title">${esc(question.prompt)}</h2><div class="sr-quiz-heading-tools">${['frame','palette','signature'].includes(mode) ? `<div class="sr-frame-tools">${quizFilters(settings[mode].scope)}</div>` : ''}${progress(session)}</div></div>
         <div class="sr-question-grid${isPalette ? ' sr-palette-grid' : ''}" aria-labelledby="sr-question-title">
           ${mode==='frame'&&research?`<div class="lab-frame-question">${clueMarkup(question)}${research.secondLookMarkup(question,session)}</div>`:clueMarkup(question)}
-          <div>${isPalette ? `<p class="sr-scene-clue sr-palette-clue"><small>${esc(paletteThreadLabel)}</small><span>Match this full-runtime colour timeline to one of three connected works.</span></p>` : question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list${isPalette ? ' sr-palette-cards' : ''}" role="group" aria-label="Choose an answer">${question.choices.map(answerButtonMarkup).join('')}</div>
-            <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-quiz-skip${skipDisabled ? ' disabled' : ''}>Skip</button><button type="button" class="sr-primary" data-quiz-next hidden>${esc(nextButtonLabel(session))}</button></div>
+          <div>${isPalette ? `<div class="sr-scene-clue sr-palette-clue"><small>${esc(paletteThreadLabel)}</small><span>Three connected films</span></div>` : question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list${isPalette ? ' sr-palette-cards' : ''}" role="group" aria-label="Choose an answer">${question.choices.map(answerButtonMarkup).join('')}</div>
+            <div class="sr-quiz-actions"><span class="sr-quiz-hint" data-quiz-hint aria-hidden="true">${esc(hintText)}</span><div class="sr-quiz-action-btns"><button type="button" class="sr-text-action sr-skip-btn" data-quiz-skip title="${esc(skipTitle)}"${skipDisabled ? ' disabled' : ''}>${mode === 'daily' ? '' : swapIcon}<span>Skip</span></button><button type="button" class="sr-primary" data-quiz-next hidden>${esc(nextButtonLabel(session))}</button></div></div>
             <div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div>
           </div>
         </div>`;
@@ -1031,12 +1095,14 @@
     function renderWinnerQuestion(session,question) {
       const scope = mode==='daily'?'':quizFilters(settings.winner.scope);
       const skipDisabled = !canSwapQuestion(session);
+      const skipTitle = mode === 'daily' ? 'Skip to reveal answer' : 'Swap for a fresh question — no penalty';
+      const hintText = `Keys 1–${question.choices.length}${mode === 'daily' ? '' : ' · S to swap'}`;
       activity.innerHTML = `${mode==='daily'?dailyBanner(session):versusBanner(session)}<div class="sr-winner-quiz"><div class="sr-winner-heading"><div><p class="screening-kicker">${esc(question.marker)} · ${esc(question.award.chapter)}</p><h2 tabindex="-1" id="sr-question-title">${esc(question.award.name)}</h2><p>Which did the archive choose?</p></div><div class="sr-quiz-heading-tools">${scope?`<div class="sr-frame-tools">${scope}</div>`:''}${progress(session)}</div></div>
         <div class="sr-winner-options${mode==='daily'||difficulty==='challenge'?' is-challenge':''}" role="group" aria-labelledby="sr-question-title">${question.choices.map(choice=>{
           const candidate = choice.candidate;
           return `<button type="button" class="sr-answer sr-winner-option" data-answer="${esc(choice.key)}"><span class="sr-winner-posters${candidate.films.length>1?' is-portfolio':''}">${candidate.films.slice(0,4).map(film=>poster(film)).join('')}</span><span class="sr-winner-option-copy"><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<small>${esc(candidate.detail)}</small>` : ''}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`;
         }).join('')}</div>
-        <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-quiz-skip${skipDisabled ? ' disabled' : ''}>Skip</button><button type="button" class="sr-primary" data-quiz-next hidden>${esc(nextButtonLabel(session))}</button></div><div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div></div>`;
+        <div class="sr-quiz-actions"><span class="sr-quiz-hint" data-quiz-hint aria-hidden="true">${esc(hintText)}</span><div class="sr-quiz-action-btns"><button type="button" class="sr-text-action sr-skip-btn" data-quiz-skip title="${esc(skipTitle)}"${skipDisabled ? ' disabled' : ''}>${mode === 'daily' ? '' : swapIcon}<span>Skip</span></button><button type="button" class="sr-primary" data-quiz-next hidden>${esc(nextButtonLabel(session))}</button></div></div><div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div></div>`;
       round2?.stageCut(activity,`quiz:${mode}:${question.key}:${session.index}`,'.sr-winner-heading h2');
       bindQuestionControls(session);
     }
@@ -1074,6 +1140,8 @@
       const next = $('[data-quiz-next]', activity);
       next.hidden = false;
       $('[data-quiz-skip]', activity).hidden = true;
+      const hintEl = $('[data-quiz-hint]', activity);
+      if (hintEl) hintEl.textContent = session.index === session.questions.length - 1 ? (session.players?.length > 1 ? 'Enter for standings' : 'Enter for results') : 'Enter for next';
       const film = question.film;
       const references = question.award ? [question.award] : (film.wins.length ? film.wins : film.mentions).slice(0,2);
       const label = answer === question.correct.key ? 'That’s right.' : answer === null ? 'The answer' : 'Not quite.';
@@ -1114,34 +1182,34 @@
       const multi = !daily && session.players?.length > 1;
       const paletteScopeLabel = mode === 'palette' ? (data.paletteScopes || []).find(([k]) => k === settings.palette.scope)?.[1] || 'All cinema' : '';
       const kickerMeta = (mode === 'palette' ? ` · ${paletteScopeLabel}` : (!daily&&refinedQuestions?' · '+(difficulty==='challenge'?'Challenge':'Classic'):'')) + (multi ? ` · ${session.players.length} Players` : '');
-      let headline = `${count} of ${session.questions.length}.`;
-      let subline = daily ? 'Today’s screening is complete. Come back tomorrow.' : mode === 'palette' ? 'Five films read through colour and light.' : 'A little more of the archive to remember.';
+      let headlineHtml = esc(`${count} of ${session.questions.length}.`);
+      let sublineHtml = esc(daily ? 'Today’s screening is complete. Come back tomorrow.' : mode === 'palette' ? 'Five films read through colour and light.' : 'A little more of the archive to remember.');
       let standingsMarkup = '';
       if (multi) {
         const {ranked, winners, topScore, isTie} = computeStandings(session);
         const totalEach = session.perPlayer || Math.ceil(session.questions.length / session.players.length);
-        headline = isTie ? 'It’s a tie.' : `${winners[0].name} wins.`;
-        subline = isTie
+        headlineHtml = isTie ? 'It’s a tie.' : `<bdi>${esc(winners[0].name)}</bdi> wins.`;
+        sublineHtml = isTie
           ? (winners.length === ranked.length
             ? `All ${ranked.length} players tied at ${topScore} of ${totalEach}.`
-            : `${winners.map(w => w.name).join(' & ')} tied for first at ${topScore} of ${totalEach}.`)
-          : `${winners[0].name} finished ahead with ${topScore} of ${totalEach}.`;
-        standingsMarkup = `<div class="sr-versus-standings" data-count="${ranked.length}" aria-label="Final standings">${ranked.map((player, rIdx) => {
+            : `${winners.map(w => `<bdi>${esc(w.name)}</bdi>`).join(' &amp; ')} tied for first at ${topScore} of ${totalEach}.`)
+          : `<bdi>${esc(winners[0].name)}</bdi> finished ahead with ${topScore} of ${totalEach}.`;
+        standingsMarkup = `<div class="sr-versus-standings" data-count="${ranked.length}" aria-label="Final standings">${ranked.map(player => {
           const isWinner = player.score === topScore;
-          const placeLabel = isWinner ? (isTie ? 'Tied · 1st' : 'Winner') : rIdx === 1 ? '2nd' : '3rd';
+          const placeLabel = isWinner ? (isTie ? 'Tied · 1st' : 'Winner') : ordinal(player.rank);
           return `<div class="sr-standing-card${isWinner ? ' is-winner' : ''}">
             <span class="sr-standing-rank">${esc(placeLabel)}</span>
-            <strong class="sr-standing-name" dir="auto">${esc(player.name)}</strong>
+            <strong class="sr-standing-name"><bdi>${esc(player.name)}</bdi></strong>
             <div class="sr-standing-score"><b>${player.score}</b><span>/ ${player.total}</span></div>
             <div class="sr-standing-pips" aria-label="${player.score} correct out of ${player.total}">${player.turns.map(t => `<i class="${t.match ? 'is-hit' : 'is-miss'}" aria-hidden="true"></i>`).join('')}</div>
           </div>`;
         }).join('')}</div>`;
       }
-      activity.innerHTML = `${quizToolbar()}<div class="sr-results-header"><div><span class="screening-kicker">${nameOfMode[mode]}${esc(kickerMeta)}</span><h2 tabindex="-1" dir="auto">${esc(headline)}</h2><p dir="auto">${esc(subline)}</p></div><div class="sr-result-actions"><p id="sr-result-save-status" role="status"></p><button type="button" class="${daily?'sr-primary':'sr-secondary'}" data-quiz-download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>Download result</button>${daily?'':`<button type="button" class="sr-primary" data-quiz-replay>${multi ? 'Rematch' : 'Play again'}</button>`}</div></div>${standingsMarkup}<ol class="sr-result-list">${session.questions.map((question,index) => {
+      activity.innerHTML = `${quizToolbar()}<div class="sr-results-header"><div><span class="screening-kicker">${nameOfMode[mode]}${esc(kickerMeta)}</span><h2 tabindex="-1">${headlineHtml}</h2><p>${sublineHtml}</p></div><div class="sr-result-actions"><p id="sr-result-save-status" role="status"></p><button type="button" class="${daily?'sr-primary':'sr-secondary'}" data-quiz-download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>Download result</button>${daily?'':`<button type="button" class="sr-primary" data-quiz-replay>${multi ? 'Rematch' : 'Play again'}</button>`}</div></div>${standingsMarkup}<ol class="sr-result-list">${session.questions.map((question,index) => {
         const picked = question.choices.find(choice => choice.key === session.answers[index]);
         const match = question.correct.key === session.answers[index];
         const turn = multi ? turnInfo(session, index) : null;
-        const playerTag = turn ? `<span class="sr-result-player" dir="auto">${esc(turn.playerName)} · Q${turn.playerRound}</span>` : '';
+        const playerTag = turn ? `<span class="sr-result-player"><bdi>${esc(turn.playerName)}</bdi> · Q${turn.playerRound}</span>` : '';
         if (question.answerKind === 'winner') return `<li>${poster(question.film)}<div>${playerTag}<strong><a href="${esc(question.award.href)}">${esc(question.award.name)}</a></strong><p>${esc(question.correct.label)} · ${esc(question.marker)}${!match && picked?` · Chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
         if(question.answerKind==='pair')return `<li>${poster(question.film)}<div>${playerTag}<strong>${question.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join(' &amp; ')}</strong><p>${esc(question.correct.label)}${!match&&picked?` · Chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
         if (question.answerKind === 'palette') {
@@ -1459,9 +1527,20 @@
     document.addEventListener('keydown',event => {
       if (mode === 'ballot' || event.repeat || event.ctrlKey || event.metaKey || event.altKey || $('dialog[open]') || event.target.closest?.('input,textarea,select,[contenteditable="true"]')) return;
       if (mode==='journeys'&&journeyId&&['ArrowLeft','ArrowRight'].includes(event.key)) {event.preventDefault();const direction=event.key==='ArrowRight'?1:-1;const onThumb=event.target.closest?.('[data-journey-frame]');stepJourney(direction,onThumb?`[data-journey-frame="${journeyIndex+direction}"]`:'');return;}
-      if((['frame','palette','memory','signature','winner','daily','matchup'].includes(mode))&&['1','2','3','4'].includes(event.key)) {
+      const isQuizPlay = ['frame','palette','memory','signature','winner','daily'].includes(mode);
+      if((isQuizPlay||mode==='matchup')&&['1','2','3','4'].includes(event.key)) {
         const button = $$(mode==='matchup'?'[data-match-choice]':'[data-answer]',activity)[Number(event.key)-1];
         if (button && !button.disabled) { event.preventDefault(); button.click(); }
+        return;
+      }
+      if (isQuizPlay && (event.key === 's' || event.key === 'S')) {
+        const skipBtn = $('[data-quiz-skip]', activity);
+        if (skipBtn && !skipBtn.hidden && !skipBtn.disabled) { event.preventDefault(); skipBtn.click(); }
+        return;
+      }
+      if (isQuizPlay && event.key === 'Enter' && !event.target.closest?.('button,a')) {
+        const nextBtn = $('[data-quiz-next]', activity);
+        if (nextBtn && !nextBtn.hidden && !nextBtn.disabled) { event.preventDefault(); nextBtn.click(); }
       }
     });
 
@@ -1532,21 +1611,36 @@
     if (session.players?.length > 1) {
       const {ranked, winners, topScore, isTie} = computeStandings(session);
       const heading = isTie ? 'It’s a tie.' : `${winners[0].name} wins.`;
-      text(heading, pad, 615, 84, fg, 'Instrument Serif', 400);
-      text(level, pad, 666, 26, muted);
-      const gap = 20, cardW = (1080 - 2 * pad - (ranked.length - 1) * gap) / ranked.length, cardY = 710, cardH = 200;
+      text(heading, pad, 610, 80, fg, 'Instrument Serif', 400);
+      text(level, pad, 658, 25, muted);
+      const total = ranked.length;
+      const twoRows = total >= 4;
+      const cols = twoRows ? Math.ceil(total / 2) : total;
+      const gapX = cols >= 4 ? 14 : 20, gapY = 14;
+      const cardW = (1080 - 2 * pad - (cols - 1) * gapX) / cols;
+      const startY = 696, cardH = twoRows ? 114 : 204;
       ranked.forEach((player, idx) => {
-        const x = pad + idx * (cardW + gap);
+        const col = idx % cols, row = Math.floor(idx / cols);
+        const x = pad + col * (cardW + gapX);
+        const y = startY + row * (cardH + gapY);
         const isWin = player.score === topScore;
         ctx.fillStyle = isWin ? '#2a2520' : '#231f1b';
-        ctx.fillRect(x, cardY, cardW, cardH);
+        ctx.fillRect(x, y, cardW, cardH);
         ctx.strokeStyle = isWin ? accent : '#423d37';
         ctx.lineWidth = isWin ? 2 : 1.2;
-        ctx.strokeRect(x, cardY, cardW, cardH);
-        const rankLabel = isWin ? (isTie ? 'TIED · 1ST' : 'WINNER') : idx === 1 ? '2ND' : '3RD';
-        text(rankLabel, x + 22, cardY + 38, 19, isWin ? accent : muted, 'DM Sans', 600);
-        text(player.name.slice(0, 16), x + 22, cardY + 82, 29, fg, 'DM Sans', 600);
-        text(`${player.score} / ${player.total}`, x + 22, cardY + 158, 62, fg, 'Instrument Serif', 400);
+        ctx.strokeRect(x, y, cardW, cardH);
+        const rankLabel = (isWin ? (isTie ? 'TIED · 1ST' : 'WINNER') : ordinal(player.rank)).toUpperCase();
+        if (twoRows) {
+          const padIn = cols >= 4 ? 15 : 20;
+          text(rankLabel, x + padIn, y + 30, 15, isWin ? accent : muted, 'DM Sans', 600);
+          const maxChars = cols >= 4 ? 11 : 15;
+          text(player.name.slice(0, maxChars), x + padIn, y + 66, cols >= 4 ? 22 : 25, fg, 'DM Sans', 600);
+          text(`${player.score} / ${player.total}`, x + padIn, y + 100, 32, isWin ? accent : fg, 'Instrument Serif', 400);
+        } else {
+          text(rankLabel, x + 22, y + 38, 19, isWin ? accent : muted, 'DM Sans', 600);
+          text(player.name.slice(0, 16), x + 22, y + 82, 29, fg, 'DM Sans', 600);
+          text(`${player.score} / ${player.total}`, x + 22, y + 160, 62, fg, 'Instrument Serif', 400);
+        }
       });
     } else {
       const results=session.questions.map((question,index)=>question.correct.key===session.answers[index]?'correct':session.answers[index]===null?'skipped':'missed');
