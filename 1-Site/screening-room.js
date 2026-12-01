@@ -92,6 +92,11 @@
     return film?.poster ? `<img${className ? ` class="${className}"` : ''} ${imageAttrs(film.poster,'120px',176)} alt="" width="80" height="120" loading="lazy" decoding="async">` : `<span class="${className} sr-poster-placeholder" aria-hidden="true"></span>`;
   }
 
+  function paletteCardPoster(film) {
+    if (!film?.poster) return '<span class="sr-palette-card-poster sr-poster-placeholder" aria-hidden="true"></span>';
+    return `<span class="sr-palette-card-poster"><img ${imageAttrs(film.poster,'(max-width: 680px) 30vw, 180px',220)} alt="" width="220" height="330" loading="eager" decoding="async"></span>`;
+  }
+
   function still(frame) {
     // The filename, film title, caption and credits are not displayed before
     // answering. The complete image itself is visible and entirely static.
@@ -116,7 +121,7 @@
   }
 
   function updateJourneyMasthead(){
-    const hasHero=document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page');
+    const hasHero=document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page');
     document.body.classList.toggle('sr-journey-scrolled',hasHero&&scrollY>36);
   }
   function setJourneyDirectoryCover(show){
@@ -141,6 +146,19 @@
       const art=$('.sr-journey-hero-art',cover);
       if(!art.firstElementChild){
         art.innerHTML='<img src="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1920w.webp" srcset="assets/films/responsive/the-brutalist-best-actor-cinematic-r2-640w.webp 640w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-960w.webp 960w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1280w.webp 1280w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-1920w.webp 1920w, assets/films/responsive/the-brutalist-best-actor-cinematic-r2-2560w.webp 2560w, assets/films/the-brutalist-best-actor-cinematic-r2.webp 3840w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="3840" height="2158" alt="" decoding="async" fetchpriority="high" loading="eager">';
+      }
+    }
+    updateJourneyMasthead();
+  }
+  function setPaletteIntroCover(show){
+    const cover=$('#screening-palette-cover');
+    if(!cover)return;
+    cover.hidden=!show;
+    document.body.classList.toggle('sr-palette-intro-page',show);
+    if(show){
+      const art=$('.sr-journey-hero-art',cover);
+      if(art&&!art.firstElementChild){
+        art.innerHTML='<img src="assets/films/la-la-land-city-of-stars-curator.webp" srcset="assets/films/responsive/la-la-land-city-of-stars-curator-640w.webp 640w, assets/films/responsive/la-la-land-city-of-stars-curator-960w.webp 960w, assets/films/responsive/la-la-land-city-of-stars-curator-1280w.webp 1280w, assets/films/la-la-land-city-of-stars-curator.webp 1920w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1920" height="754" alt="" decoding="async" fetchpriority="high" loading="eager">';
       }
     }
     updateJourneyMasthead();
@@ -298,12 +316,39 @@
     const initialPaletteScope = initialParams.get('scope');
     const validPaletteScope = (data.paletteScopes || []).some(([k]) => k === initialPaletteScope) ? initialPaletteScope : 'all';
     const settings = {frame:{scope:'all', category:'all'},palette:{scope:validPaletteScope, category:'all'},memory:{scope:'all',category:data.memoryTypes.includes(initialCategory)?initialCategory:'all'},signature:{scope:'all',category:'all'},winner:{scope:'all',category:'all'}};
+    let paletteStarted = initialParams.get('play') === '1';
     let difficulty = refinedQuestions && initialParams.get('difficulty') !== 'classic' ? 'challenge' : 'classic';
     const sessions = new Map(), quizHistory = Object.create(null);
     let activeQuizKey = '';
     let dailySession=null;
     const research=window.ArchiveLabResearch?.create({archive,models,activity,data,esc,poster,imageAttrs,focusHeading,read:site.read});
     const games=window.ArchiveScreeningGames?.make({archive,activity,data,esc,poster,imageAttrs,focusHeading,research});
+    function startPaletteQuiz() {
+      paletteStarted = true;
+      setPaletteIntroCover(false);
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('mode', 'palette');
+        url.searchParams.set('play', '1');
+        history.replaceState(history.state, '', url);
+      } catch {}
+      renderQuiz();
+      window.scrollTo({top: 0, behavior: 'instant'});
+      focusHeading(activity);
+    }
+    function openPaletteIntro() {
+      paletteStarted = false;
+      try {
+        const url = new URL(location.href);
+        url.searchParams.delete('play');
+        history.replaceState(history.state, '', url);
+      } catch {}
+      renderActivity();
+      window.scrollTo({top: 0, behavior: 'instant'});
+    }
+    for (const heroStart of $$('#screening-palette-cover [data-palette-start]')) {
+      heroStart.addEventListener('click', startPaletteQuiz);
+    }
     function getDailySession(){
       if(dailySession)return dailySession;
       const date=data.dailyDateKey();
@@ -388,7 +433,7 @@
 
     function switchMode(next, updateURL = true) {
       if (!Object.hasOwn(nameOfMode, next)) return;
-      const hasSectionHero=()=>document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page');
+      const hasSectionHero=()=>document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page');
       const wasSectionHero=hasSectionHero();
       if(mode==='matchup'&&next!=='matchup') releaseTasteCard();
       if(next==='daily'&&dailySession?.date!==data.dailyDateKey())dailySession=null;
@@ -435,6 +480,8 @@
           else url.searchParams.delete('category');
           if(mode==='palette'&&settings.palette.scope!=='all')url.searchParams.set('scope',settings.palette.scope);
           else url.searchParams.delete('scope');
+          if(mode==='palette'&&paletteStarted)url.searchParams.set('play','1');
+          else url.searchParams.delete('play');
           if (mode !== 'ballot') {url.searchParams.delete('edition');url.searchParams.delete('award');}
           if (!researchModes.has(mode)) for(const key of ['film','frame','with','with-frame','lens','credit','person','role'])url.searchParams.delete(key);
           if(mode!=='threads')for(const key of ['person','role','credit'])url.searchParams.delete(key);
@@ -482,7 +529,7 @@
 
     function paletteFilters(scope) {
       const scopes = data.paletteScopes || [['all','All cinema'],['archive','In the archive'],['2020s','2020s'],['2010s','2010s'],['classics','Classics'],['animation','Animation']];
-      return `<div class="sr-quiz-filters">${select('Collection','sr-palette-scope',scopes,scope,'sr-palette-scope-field')}</div>`;
+      return `<div class="sr-quiz-filters sr-palette-filters"><button type="button" class="sr-text-action sr-palette-guide-btn" data-palette-intro>Guide</button>${select('Collection','sr-palette-scope',scopes,scope,'sr-palette-scope-field')}</div>`;
     }
 
     function quizFilters(scope) {
@@ -556,6 +603,94 @@
       wrap.addEventListener('pointercancel', reset);
     }
 
+    function renderPaletteIntro() {
+      const scopes = data.paletteScopes || [['all','All cinema'],['archive','In the archive'],['2020s','2020s'],['2010s','2010s'],['classics','Classics'],['animation','Animation']];
+      const activeScope = settings.palette.scope;
+      const poolSize = data.quizPool(archive, 'palette', {scope: activeScope}).length;
+      const activeLabel = scopes.find(([k]) => k === activeScope)?.[1] || 'All cinema';
+      const specimen = archive.paletteById?.get('2020-2026/poor-things-2023') || archive.palettes?.[0];
+      const specimenCards = [
+        archive.paletteById?.get('2010-2019/la-la-land'),
+        archive.paletteById?.get('cinema/the-favourite-2018'),
+        specimen
+      ].filter(Boolean);
+
+      activity.innerHTML = `<div class="sr-palette-intro">
+        <div class="sr-palette-intro-panel">
+          <div class="sr-palette-intro-copy">
+            <div class="sr-segment sr-palette-scope-pills" role="group" aria-label="Choose a film collection">
+              ${scopes.map(([key, label]) => `<button type="button" data-palette-scope-pill="${esc(key)}" aria-pressed="${activeScope === key}">${esc(label)}</button>`).join('')}
+            </div>
+            <p class="sr-palette-intro-facts"><strong>${esc(activeLabel)} · ${poolSize} connected films</strong> · Five rounds per session</p>
+            <p class="sr-palette-intro-guidance">Each round compresses an entire film chronologically from opening shot to final cut. All three film cards share a verified director, actor, composer, or cinematographer.</p>
+          </div>
+          <div class="sr-palette-intro-cta">
+            <button type="button" class="sr-primary sr-palette-start-btn" data-palette-start>Start quiz</button>
+          </div>
+        </div>
+        ${specimen ? `<section class="sr-palette-specimen" aria-labelledby="sr-palette-specimen-title">
+          <div class="sr-palette-specimen-heading">
+            <div>
+              <p class="screening-kicker">Visual guide · Reading a film in colour</p>
+              <h2 id="sr-palette-specimen-title" tabindex="-1">How to read the timeline.</h2>
+            </div>
+            <p>Scrub across the bar to trace how light and colour evolve across the story.</p>
+          </div>
+          <div class="sr-question-grid sr-palette-grid sr-palette-specimen-grid">
+            <div class="sr-palette-specimen-stage-col">
+              ${paletteStageMarkup({paletteEntry: specimen})}
+              <ol class="sr-palette-beats" aria-label="Scenes across the colour timeline">
+                <li><small>01 · Opening</small><span>Monochrome London laboratory</span></li>
+                <li><small>02 · Act I</small><span>Pastel &amp; sunlit Lisbon</span></li>
+                <li><small>03 · Midpoint</small><span>Nocturnal sea voyage</span></li>
+                <li><small>04 · Finale</small><span>Emerald conservatory garden</span></li>
+              </ol>
+            </div>
+            <div class="sr-palette-specimen-cards-col">
+              <p class="sr-scene-clue sr-palette-clue"><small>Example · Featuring Emma Stone</small><span>Every question links three works by a shared artist — match the colour arc to its film card.</span></p>
+              <div class="sr-answer-list sr-palette-cards is-specimen" aria-label="Example connected film cards">
+                ${specimenCards.map(item => {
+                  const isMatch = item.id === specimen.id;
+                  return `<div class="sr-answer sr-palette-card${isMatch ? ' is-correct' : ''} is-static">
+                    ${paletteCardPoster(item.film)}
+                    <span class="sr-palette-card-copy">
+                      <strong class="sr-palette-choice-title">${esc(item.film.title)}</strong>
+                      <small class="sr-palette-choice-year">${esc(item.film.year)}</small>
+                    </span>
+                    <canvas class="sr-palette-mini-canvas" data-specimen-mini="${esc(item.stripes)}" width="240" height="10" aria-hidden="true"></canvas>
+                    <span class="sr-answer-state">${isMatch ? 'Match' : ''}</span>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>` : ''}
+      </div>`;
+
+      if (specimen) bindPaletteStage(activity, {paletteEntry: specimen});
+      for (const mini of $$('[data-specimen-mini]', activity)) {
+        paintPaletteCanvas(mini, mini.dataset.specimenMini, false);
+      }
+      for (const pill of $$('[data-palette-scope-pill]', activity)) {
+        pill.addEventListener('click', () => {
+          const next = pill.dataset.paletteScopePill;
+          if (!next || settings.palette.scope === next) return;
+          settings.palette.scope = next;
+          try {
+            const url = new URL(location.href);
+            if (next === 'all') url.searchParams.delete('scope');
+            else url.searchParams.set('scope', next);
+            history.replaceState(history.state, '', url);
+          } catch {}
+          renderPaletteIntro();
+          $(`[data-palette-scope-pill="${next}"]`, activity)?.focus({preventScroll: true});
+        });
+      }
+      for (const startBtn of $$('[data-palette-start]', activity)) {
+        startBtn.addEventListener('click', startPaletteQuiz);
+      }
+    }
+
     function clueMarkup(question) {
       if (mode === 'frame') return still(question.frame);
       if (question.answerKind === 'palette') return paletteStageMarkup(question);
@@ -565,6 +700,7 @@
     }
 
     function bindQuizToolbar() {
+      $('[data-palette-intro]', activity)?.addEventListener('click', openPaletteIntro);
       $('#sr-palette-scope', activity)?.addEventListener('change', event => {
         settings.palette.scope = event.target.value;
         try {
@@ -614,14 +750,15 @@
       if(mode!=='daily')recordQuestion(session,question);
       if (question.answerKind === 'winner') { renderWinnerQuestion(session,question); return; }
       const isPalette = question.answerKind === 'palette';
+      const paletteThreadLabel = question.thread?.label || 'Connected trio';
       const answerButtonMarkup = choice => isPalette
-        ? `<button type="button" class="sr-answer sr-palette-answer" data-answer="${esc(choice.key)}"><span class="sr-palette-choice-body"><span class="sr-palette-choice-top"><span class="sr-palette-choice-title">${esc(choice.label)}</span><small class="sr-palette-choice-year" hidden>${esc(choice.year)}</small></span><canvas class="sr-palette-mini-canvas" data-mini-stripes="${esc(choice.stripes)}" width="320" height="14" hidden aria-hidden="true"></canvas></span><span class="sr-answer-state" aria-hidden="true"></span></button>`
+        ? `<button type="button" class="sr-answer sr-palette-card" data-answer="${esc(choice.key)}">${paletteCardPoster(choice.film || choice)}<span class="sr-palette-card-copy"><strong class="sr-palette-choice-title">${esc(choice.label)}</strong><small class="sr-palette-choice-year">${esc(choice.year)}</small></span><canvas class="sr-palette-mini-canvas" data-mini-stripes="${esc(choice.stripes)}" width="240" height="10" hidden aria-hidden="true"></canvas><span class="sr-answer-state" aria-hidden="true"></span></button>`
         : `<button type="button" class="sr-answer" data-answer="${esc(choice.key)}"><span>${esc(choice.label)}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`;
       activity.innerHTML = `${mode === 'memory'||mode==='daily' ? quizToolbar() : ''}
         <div class="sr-quiz-heading"><h2 tabindex="-1" id="sr-question-title">${esc(question.prompt)}</h2><div class="sr-quiz-heading-tools">${['frame','palette','signature'].includes(mode) ? `<div class="sr-frame-tools">${quizFilters(settings[mode].scope)}</div>` : ''}${progress(session)}</div></div>
         <div class="sr-question-grid${isPalette ? ' sr-palette-grid' : ''}" aria-labelledby="sr-question-title">
           ${mode==='frame'&&research?`<div class="lab-frame-question">${clueMarkup(question)}${research.secondLookMarkup(question,session)}</div>`:clueMarkup(question)}
-          <div>${isPalette ? `<p class="sr-scene-clue"><small>Chromatic DNA</small><span>Every scene compressed from opening shot to final cut. Choose from three closely matched films.</span></p>` : question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list" role="group" aria-label="Choose an answer">${question.choices.map(answerButtonMarkup).join('')}</div>
+          <div>${isPalette ? `<p class="sr-scene-clue sr-palette-clue"><small>${esc(paletteThreadLabel)}</small><span>Match this full-runtime colour timeline to one of three connected works.</span></p>` : question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list${isPalette ? ' sr-palette-cards' : ''}" role="group" aria-label="Choose an answer">${question.choices.map(answerButtonMarkup).join('')}</div>
             <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-quiz-skip>Skip</button><button type="button" class="sr-primary" data-quiz-next hidden>${session.index === session.questions.length-1 ? 'See results' : 'Next'}</button></div>
             <div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div>
           </div>
@@ -675,8 +812,6 @@
         const state = correct ? 'Correct' : picked ? 'Your pick' : '';
         $('.sr-answer-state',button).textContent = state;
         if (state) button.setAttribute('aria-label', `${question.choices.find(choice=>choice.key===button.dataset.answer)?.label || ''} — ${state}`);
-        const yearEl = $('.sr-palette-choice-year', button);
-        if (yearEl) yearEl.hidden = false;
         const miniCanvas = $('.sr-palette-mini-canvas', button);
         if (miniCanvas) {
           miniCanvas.hidden = false;
@@ -698,8 +833,8 @@
         feedback.innerHTML=`<p class="sr-feedback-kicker">${label} · ${esc(question.correct.label)}</p><p class="sr-pair-explanation">${esc(question.explanation)}</p>`;
       } else if (question.answerKind === 'palette') {
         const entry = question.paletteEntry;
-        const credits = [entry.director && `Dir. ${entry.director}`, entry.cinematographer && `DP ${entry.cinematographer}`].filter(Boolean).join(' · ');
-        const artMarkup = entry.inArchive && film.poster ? poster(film) : paletteEmblem(entry);
+        const credits = [question.thread?.label, entry.director && question.thread?.role !== 'director' && `Dir. ${entry.director}`, entry.cinematographer && question.thread?.role !== 'dp' && `DP ${entry.cinematographer}`].filter(Boolean).slice(0, 2).join(' · ');
+        const artMarkup = film.poster ? poster(film) : paletteEmblem(entry);
         const archiveAction = entry.inArchive ? `<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film in the archive</a></div>` : '';
         feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${artMarkup}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${credits ? `<p>${esc(credits)}</p>` : references.length ? `<p>${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}${archiveAction}</div></div>`;
       } else feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${references.length ? `<p>${film.wins.length && !question.award ? 'Awards: ' : ''}${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}</div></div>`;
@@ -732,8 +867,8 @@
         if(question.answerKind==='pair')return `<li>${poster(question.film)}<div><strong>${question.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join(' &amp; ')}</strong><p>${esc(question.correct.label)}${!match&&picked?` · You chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
         if (question.answerKind === 'palette') {
           const entry = question.paletteEntry;
-          const artMarkup = entry.inArchive && question.film.poster ? poster(question.film) : paletteEmblem(entry);
-          const credits = [question.film.year, entry.director && `Dir. ${entry.director}`, !match && picked && `You chose ${picked.label}`].filter(Boolean).join(' · ');
+          const artMarkup = question.film.poster ? poster(question.film) : paletteEmblem(entry);
+          const credits = [question.film.year, question.thread?.label || (entry.director && `Dir. ${entry.director}`), !match && picked && `You chose ${picked.label}`].filter(Boolean).join(' · ');
           const titleMarkup = entry.inArchive ? `<a href="${esc(question.film.href)}">${esc(question.film.title)}</a>` : esc(question.film.title);
           return `<li class="sr-palette-result-row">${artMarkup}<div class="sr-palette-result-copy"><strong>${titleMarkup}</strong><p>${esc(credits)}</p><canvas class="sr-palette-result-strip" data-result-stripes="${esc(entry.stripes)}" width="360" height="12" aria-hidden="true"></canvas></div><span class="sr-result-status${match ? ' is-match' : ''}">${match ? 'Correct' : picked ? 'Missed' : 'Skipped'}</span></li>`;
         }
@@ -1025,11 +1160,13 @@
       if(mode!=='journeys'){document.body.classList.remove('ts-journey-active');setJourneyDirectoryCover(false);}
       const sp=new URLSearchParams(location.search);
       setThreadsDirectoryCover(mode==='threads'&&!sp.get('person')&&!sp.get('credit')&&!sp.get('film'));
+      setPaletteIntroCover(mode==='palette'&&!paletteStarted);
       research?.enter(mode);
       if(researchModes.has(mode)&&research){research.render(mode);return;}
       if (mode === 'ballot') renderBallot();
       else if (mode === 'matchup') renderMatchup();
       else if (mode === 'journeys') renderJourneys();
+      else if (mode === 'palette' && !paletteStarted) renderPaletteIntro();
       else if (mode === 'editor'||mode === 'connections') {
         if(!games)activity.innerHTML='<p class="sr-empty">This activity could not be loaded. Refresh to try again.</p>';
         else if(mode==='editor')games.renderEditor();
@@ -1281,6 +1418,7 @@
       const params=new URLSearchParams(location.search);
       setJourneyDirectoryCover(params.get('mode')==='journeys'&&!params.get('journey'));
       setThreadsDirectoryCover(params.get('mode')==='threads'&&!params.get('person')&&!params.get('credit')&&!params.get('film'));
+      setPaletteIntroCover(params.get('mode')==='palette'&&params.get('play')!=='1');
       addEventListener('scroll',updateJourneyMasthead,{passive:true});
       getContext().then(initRoom).catch(error => site.showError(error));
     }

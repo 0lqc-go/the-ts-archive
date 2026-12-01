@@ -323,7 +323,7 @@
         period: String(row.year || ''),
         title: row.title,
         year: row.year,
-        poster: '',
+        poster: row.poster || '',
         frames: [],
         wins: [],
         mentions: [],
@@ -339,8 +339,10 @@
         animated: Boolean(row.animated),
         director: row.director || '',
         cinematographer: row.cinematographer || '',
+        composer: row.composer || '',
         swatches: Array.isArray(row.swatches) ? row.swatches : [],
         stripes: row.stripes,
+        threads: Array.isArray(row.threads) ? row.threads : [],
         close: Array.isArray(row.close) ? row.close : [],
         closeArchive: Array.isArray(row.closeArchive) ? row.closeArchive : [],
         closeEra: Array.isArray(row.closeEra) ? row.closeEra : [],
@@ -463,29 +465,38 @@
       const eligible = (archive.palettes ?? []).filter(entry => inPaletteScope(entry, scope));
       const eligibleMap = new Map(eligible.map(entry => [entry.id, entry]));
       return unique(eligible.flatMap(entry => {
-        const preferredIds = scope === 'archive' || scope === '2010-2019' || scope === '2020-2026'
-          ? [...entry.closeArchive, ...entry.close]
-          : scope === 'animation'
-          ? [...entry.closeAnim, ...entry.close]
-          : ['2020s', '2010s', 'classics'].includes(scope)
-          ? [...entry.closeEra, ...entry.close]
-          : entry.close;
-        const closePeers = unique(
-          preferredIds.map(id => eligibleMap.get(id) || archive.paletteById?.get(id))
-            .filter(peer => peer && peer.id !== entry.id && inPaletteScope(peer, scope) && normal(peer.film.title) !== normal(entry.film.title)),
-          peer => normal(peer.film.title)
-        );
-        const fallbackPeers = closePeers.length >= 2 ? [] : shuffle(
-          eligible.filter(peer => peer.id !== entry.id && normal(peer.film.title) !== normal(entry.film.title) && !closePeers.some(c => c.id === peer.id)),
-          random
-        );
-        const topClose = closePeers.slice(0, 4);
-        const pickedPeers = [...shuffle(topClose, random), ...closePeers.slice(4), ...fallbackPeers].slice(0, 2);
+        const validThreads = (entry.threads ?? []).map(thread => {
+          const peers = unique(
+            (thread.peers ?? [])
+              .map(id => eligibleMap.get(id))
+              .filter(peer => peer && peer.id !== entry.id && normal(peer.film.title) !== normal(entry.film.title)),
+            peer => normal(peer.film.title)
+          );
+          const archivePeers = peers.filter(peer => peer.inArchive);
+          return peers.length >= 2 ? {
+            role: thread.role,
+            name: thread.name,
+            label: thread.label,
+            peers,
+            archivePeers
+          } : null;
+        }).filter(Boolean);
+        if (!validThreads.length) return [];
+        const pureArchiveThreads = entry.inArchive ? validThreads.filter(t => t.archivePeers.length >= 2) : [];
+        const candidateThreads = pureArchiveThreads.length && (scope === 'archive' || random() < 0.78)
+          ? pureArchiveThreads
+          : validThreads;
+        const chosenThread = shuffle(candidateThreads, random)[0];
+        const peerPool = pureArchiveThreads.includes(chosenThread) ? chosenThread.archivePeers : chosenThread.peers;
+        const pickedPeers = [...shuffle(peerPool.slice(0, 3), random), ...peerPool.slice(3)].slice(0, 2);
         if (pickedPeers.length < 2) return [];
         const toChoice = item => ({
           key: item.id,
           label: item.film.title,
           year: item.film.year,
+          poster: item.film.poster || '',
+          film: item.film,
+          inArchive: item.inArchive,
           stripes: item.stripes,
           swatches: item.swatches
         });
@@ -495,7 +506,12 @@
           key: `palette/${entry.id}`,
           film: entry.film,
           paletteEntry: entry,
-          marker: 'Chromatic timeline',
+          thread: {
+            role: chosenThread.role,
+            name: chosenThread.name,
+            label: chosenThread.label
+          },
+          marker: chosenThread.label,
           prompt: 'Read the colour timeline.',
           answerKind: 'palette',
           correct,
@@ -574,7 +590,7 @@
   function dailyQuiz(archive,dateKey=dailyDateKey()) {
     const ordinal=Math.floor(Date.parse(dateKey+'T00:00:00Z')/86400000);
     if (!Number.isFinite(ordinal)) return [];
-    const slots=[['frame','all'],['memory','dialogue'],['memory','signature'],['memory','details'],['winner','all']];
+    const slots=[['frame','all'],['memory','dialogue'],['memory','signature'],['memory','details'],['palette','all']];
     return slots.flatMap(([mode,category])=>{
       const id=mode+'/'+category;
       const pool=quizPool(archive,mode,{category,difficulty:'challenge',random:seededRandom('daily-options/'+dateKey+'/'+id)}).sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
