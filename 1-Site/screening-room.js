@@ -56,6 +56,9 @@
   function computeStandings(session) {
     const pointsMode = session.scoringMode === 'points';
     const players = session.players?.length > 1 ? session.players : ['Player 1'];
+    const fc = session.finalCut;
+    const hasFinalCut = Boolean(fc?.enabled && (fc.active || fc.completed));
+    const tbWinner = fc?.tiebreaker?.winnerIndex;
     const standings = players.map((name, pIdx) => {
       const turns = [];
       session.questions.forEach((question, qIdx) => {
@@ -66,17 +69,31 @@
           turns.push({question, qIdx, answer, points, maxPoints, match: points > 0, fullHit: points === maxPoints});
         }
       });
-      const score = turns.reduce((sum, t) => sum + t.points, 0);
+      const regularScore = turns.reduce((sum, t) => sum + t.points, 0);
+      const finalCutDelta = hasFinalCut
+        ? ((fc.deltas?.[0]?.[pIdx] || 0) + (fc.deltas?.[1]?.[pIdx] || 0))
+        : 0;
+      const score = Math.max(0, regularScore + finalCutDelta);
       const maxTotal = turns.reduce((sum, t) => sum + t.maxPoints, 0);
-      return {index: pIdx, name, score, maxTotal, total: turns.length, turns, pointsMode, rank: 1};
+      const tiebreakerWin = hasFinalCut && Number.isInteger(tbWinner) && tbWinner === pIdx;
+      return {index: pIdx, name, regularScore, finalCutDelta, score, maxTotal, total: turns.length, turns, pointsMode, tiebreakerWin, rank: 1};
     });
     const topScore = standings.length ? Math.max(...standings.map(s => s.score)) : 0;
-    const winners = standings.filter(s => s.score === topScore);
-    const ranked = [...standings].sort((a, b) => b.score - a.score || a.index - b.index);
+    const topGroup = standings.filter(s => s.score === topScore);
+    const tbChamp = topGroup.find(s => s.tiebreakerWin);
+    const winners = tbChamp ? [tbChamp] : topGroup;
+    const ranked = [...standings].sort((a, b) =>
+      b.score - a.score ||
+      (b.tiebreakerWin ? 1 : 0) - (a.tiebreakerWin ? 1 : 0) ||
+      a.index - b.index
+    );
     ranked.forEach((player, idx) => {
-      player.rank = idx > 0 && player.score === ranked[idx - 1].score ? ranked[idx - 1].rank : idx + 1;
+      const prev = ranked[idx - 1];
+      player.rank = idx > 0 && player.score === prev.score && Boolean(player.tiebreakerWin) === Boolean(prev.tiebreakerWin)
+        ? prev.rank
+        : idx + 1;
     });
-    return {standings, ranked, winners, topScore, isTie: winners.length > 1, pointsMode};
+    return {standings, ranked, winners, topScore, isTie: winners.length > 1, pointsMode, hasFinalCut};
   }
   let contextPromise;
   let imageMedia={sizes:{},variants:{}};
@@ -391,7 +408,7 @@
     let fragmentsGuideOpen = mode === 'fragments' && initialParams.get('guide') === '1';
     let nightStarted = mode === 'night' && initialParams.get('play') === '1';
     const allNightModes = (data.cinemaNightModes || []).map(([id]) => id);
-    let nightConfig = {modes: [...allNightModes], rounds: 5, solo: false};
+    let nightConfig = {modes: [...allNightModes], rounds: 5, solo: false, finalCut: true};
     try {
       const savedNight = JSON.parse(localStorage.getItem(nightStorageKey) || 'null');
       if (Array.isArray(savedNight?.modes)) {
@@ -400,6 +417,7 @@
       }
       if ([3, 5, 6].includes(savedNight?.rounds)) nightConfig.rounds = savedNight.rounds;
       if (typeof savedNight?.solo === 'boolean') nightConfig.solo = savedNight.solo;
+      if (typeof savedNight?.finalCut === 'boolean') nightConfig.finalCut = savedNight.finalCut;
     } catch {}
     function persistNightConfig() {
       try { localStorage.setItem(nightStorageKey, JSON.stringify(nightConfig)); } catch {}
@@ -710,11 +728,40 @@
       return {revealed: 1, guesses: [], assistUsed: false, concluded: false, solved: false, skipped: false, points: 0, pickedChoice: null, lastMiss: '', freshStage: 0};
     }
 
+    function createFinalCutState(playerCount) {
+      return {
+        enabled: true,
+        active: false,
+        completed: false,
+        phase: 'intro',
+        challengeIndex: 0,
+        playerCursor: 0,
+        challenges: [],
+        scoresBefore: Array(playerCount).fill(0),
+        scores: Array(playerCount).fill(0),
+        wagers: [Array(playerCount).fill(null), Array(playerCount).fill(null)],
+        answers: [Array(playerCount).fill(null), Array(playerCount).fill(null)],
+        deltas: [Array(playerCount).fill(0), Array(playerCount).fill(0)],
+        selectedWager: 0,
+        selectedAnswer: null,
+        tiebreaker: {
+          active: false,
+          round: 0,
+          contenders: [],
+          cursor: 0,
+          question: null,
+          answers: {},
+          winnerIndex: null,
+          history: []
+        }
+      };
+    }
+
     function currentSession(fresh = false) {
       if(mode==='daily')return getDailySession();
       const options = settings[mode] || {scope: 'all', category: 'all'};
       const playerCount = effectivePlayerCount(mode);
-      const nightSig = mode === 'night' ? `${nightConfig.modes.join(',')}/r${nightConfig.rounds}` : '';
+      const nightSig = mode === 'night' ? `${nightConfig.modes.join(',')}/r${nightConfig.rounds}/fc${nightConfig.finalCut ? 1 : 0}` : '';
       const key = `${mode}/${options.scope}/${options.category}/${difficulty}/p${playerCount}${nightSig ? '/' + nightSig : ''}`;
       if (activeQuizKey!==key) {
         sessions.clear();
@@ -755,6 +802,7 @@
             history: quizHistory
           });
           const actualPerPlayer = playerCount ? Math.floor(questions.length / playerCount) : 0;
+          const players = activePlayers('night');
           sessions.set(key, {
             mode: 'night',
             scoringMode: 'points',
@@ -764,9 +812,10 @@
             answers: [],
             points: [],
             fragmentStates: questions.map(q => q.answerKind === 'fragments' ? createFragmentState() : null),
+            finalCut: nightConfig.finalCut ? createFinalCutState(players.length) : {enabled: false, active: false, completed: false},
             shown: new Set(),
             excludedKeys: new Set(questions.map(q => q.key)),
-            players: activePlayers('night'),
+            players,
             perPlayer: actualPerPlayer,
             poolSize: questions.length,
             handoffPending: false,
@@ -816,7 +865,7 @@
       };
     }
 
-    function versusScoresMarkup(session) {
+    function versusScoresMarkup(session, {masked = false} = {}) {
       const players = session.players || [];
       const activeIdx = session.complete ? -1 : session.index % players.length;
       const pointsMode = session.scoringMode === 'points';
@@ -828,29 +877,31 @@
           score += earnedPointsAt(session, i);
         }
         const isActive = pIdx === activeIdx;
-        const readout = pointsMode ? `${score} pts` : `${score}/${answered}`;
-        return `<span class="sr-versus-chip${isActive ? ' is-active' : ''}"${isActive ? ' aria-current="step"' : ''}><i class="sr-versus-chip-order" aria-hidden="true">P${pIdx + 1}</i><b dir="auto">${esc(name)}</b><span class="sr-versus-chip-score">${esc(readout)}</span></span>`;
+        const readout = masked ? '••' : (pointsMode ? `${score} pts` : `${score}/${answered}`);
+        return `<span class="sr-versus-chip${isActive ? ' is-active' : ''}${masked ? ' is-masked' : ''}"${isActive ? ' aria-current="step"' : ''}><i class="sr-versus-chip-order" aria-hidden="true">P${pIdx + 1}</i><b dir="auto">${esc(name)}</b><span class="sr-versus-chip-score"${masked ? ' aria-label="Score hidden"' : ''}>${esc(readout)}</span></span>`;
       }).join('');
     }
 
-    function versusBanner(session) {
-      if (mode === 'daily' || !session.players || session.players.length < 2 || session.handoffPending) return '';
+    function versusBanner(session, {masked = false} = {}) {
+      if (mode === 'daily' || !session.players || session.players.length < 2) return '';
+      if (session.handoffPending && !masked) return '';
       const turn = turnInfo(session);
       const currentQ = session.questions[session.index];
       const roundTag = currentQ?.nightModeLabel ? ` · ${currentQ.nightModeLabel}` : '';
+      const badgeLabel = masked ? 'Next up' : 'Your turn';
       return `<div class="sr-versus-wrap">
-        <div class="sr-versus-bar" role="status" aria-live="polite">
+        <div class="sr-versus-bar${masked ? ' is-handover' : ''}" role="status" aria-live="polite">
           <div class="sr-versus-spotlight">
-            <span class="sr-versus-badge"><span class="sr-versus-dot" aria-hidden="true"></span>Your turn</span>
+            <span class="sr-versus-badge"><span class="sr-versus-dot" aria-hidden="true"></span>${badgeLabel}</span>
             <div class="sr-versus-turn-copy">
               <strong class="sr-versus-active-name"><bdi>${esc(turn.playerName)}</bdi></strong>
               <small>Round ${turn.playerRound} of ${turn.totalForPlayer}${esc(roundTag)}</small>
             </div>
           </div>
           <div class="sr-versus-right">
-            <div class="sr-versus-scores" data-versus-scores>${versusScoresMarkup(session)}</div>
+            <div class="sr-versus-scores" data-versus-scores>${versusScoresMarkup(session, {masked})}</div>
             <div class="sr-versus-tools">
-              <button type="button" class="sr-text-action sr-versus-pass-btn" data-versus-passplay aria-pressed="${Boolean(playerConfig.passAndPlay)}" title="Hide answers and show a handoff screen when switching turns">Pass &amp; Play: ${playerConfig.passAndPlay ? 'On' : 'Off'}</button>
+              <button type="button" class="sr-text-action sr-versus-pass-btn" data-versus-passplay aria-pressed="${Boolean(playerConfig.passAndPlay)}" title="Hide answers and show a compact handover when switching players">Pass &amp; Play: ${playerConfig.passAndPlay ? 'On' : 'Off'}</button>
               <button type="button" class="sr-text-action sr-versus-rename-btn" data-versus-rename aria-expanded="${renameOpen}">${renameOpen ? 'Close' : 'Names'}</button>
             </div>
           </div>
@@ -903,7 +954,8 @@
 
     function nightFilters() {
       const activeCount = nightConfig.modes.length;
-      return `<div class="sr-quiz-filters sr-night-filters"><button type="button" class="sr-text-action sr-palette-guide-btn" data-night-setup>Setup</button><span class="sr-filter-sep" aria-hidden="true"></span><span class="sr-night-pool-tag">${activeCount} ${activeCount === 1 ? 'challenge' : 'challenges'} · 4-pt rounds</span><span class="sr-filter-sep" aria-hidden="true"></span>${playersControlMarkup('toolbar', 'night')}</div>`;
+      const fcTag = nightConfig.finalCut ? ' · Final Cut' : '';
+      return `<div class="sr-quiz-filters sr-night-filters"><button type="button" class="sr-text-action sr-palette-guide-btn" data-night-setup>Setup</button><span class="sr-filter-sep" aria-hidden="true"></span><span class="sr-night-pool-tag">${activeCount} ${activeCount === 1 ? 'challenge' : 'challenges'}${fcTag}</span><span class="sr-filter-sep" aria-hidden="true"></span>${playersControlMarkup('toolbar', 'night')}</div>`;
     }
 
     function quizFilters(scope) {
@@ -925,6 +977,20 @@
     }
 
     function progress(session) {
+      if (session?.finalCut?.active) {
+        const fc = session.finalCut;
+        const label = fc.tiebreaker?.active
+          ? 'The Final Cut · Sudden-Death Tiebreaker'
+          : fc.phase === 'intro'
+            ? 'The Final Cut · Finale'
+            : `The Final Cut · Challenge ${fc.challengeIndex + 1} of 2`;
+        const badgeText = fc.tiebreaker?.active
+          ? 'TIEBREAKER'
+          : fc.phase === 'intro'
+            ? 'FINALE'
+            : `FINAL ${fc.challengeIndex + 1}/2`;
+        return `<span class="sr-progress sr-progress-final-cut" role="img" aria-label="${esc(label)}"><span class="sr-progress-fc-dot" aria-hidden="true"></span><span class="sr-progress-count" aria-hidden="true"><b>${badgeText}</b></span></span>`;
+      }
       const turn = turnInfo(session);
       const total = turn.totalForPlayer;
       const current = turn.playerRound - 1;
@@ -1222,9 +1288,14 @@
     }
 
     function nextButtonLabel(session) {
-      if (session.index === session.questions.length - 1) return session.players?.length > 1 ? 'See standings' : 'See results';
+      if (session.index === session.questions.length - 1) {
+        if (mode === 'night' && session.finalCut?.enabled && !session.finalCut.completed) return 'Enter The Final Cut';
+        return session.players?.length > 1 ? 'See standings' : 'See results';
+      }
       const turn = turnInfo(session);
-      if (turn.multi && playerConfig.passAndPlay) return `Pass to ${turn.nextPlayerName}`;
+      const nextTurn = turnInfo(session, session.index + 1);
+      const switchingPlayer = turn.multi && turn.playerIndex !== nextTurn.playerIndex;
+      if (switchingPlayer && playerConfig.passAndPlay) return `Pass to ${turn.nextPlayerName}`;
       return turn.multi ? `Next · ${turn.nextPlayerName}` : 'Next';
     }
 
@@ -1237,22 +1308,36 @@
     const lockIcon = '<svg class="sr-fragment-lock-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
 
     function fragmentClueMarkup(clue) {
+      if (clue.type === 'sticker') {
+        const svgInner = archive.fragmentStickers?.[clue.value] || archive.fragmentPictograms?.[clue.value] || '';
+        return `<span class="sr-fragment-sticker" role="img" aria-label="${esc(clue.label || 'Visual fragment')}"><svg viewBox="0 0 64 64" width="76" height="76" aria-hidden="true">${svgInner}</svg></span>`;
+      }
       if (clue.type === 'pictogram') {
-        const svgInner = archive.fragmentPictograms?.[clue.value] || '';
+        const svgInner = archive.fragmentPictograms?.[clue.value] || archive.fragmentStickers?.[clue.value] || '';
         return `<span class="sr-fragment-pictogram" role="img" aria-label="${esc(clue.label || 'Visual fragment')}"><svg viewBox="0 0 48 48" width="58" height="58" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgInner}</svg></span>`;
       }
-      if (clue.type === 'symbol' || clue.type === 'emoji') {
-        return `<span class="sr-fragment-symbol${clue.type === 'emoji' ? ' is-emoji' : ''}" role="img" aria-label="${esc(clue.label || clue.value)}">${esc(clue.value)}</span>`;
+      if (clue.type === 'emoji') {
+        return `<span class="sr-fragment-emoji" role="img" aria-label="${esc(clue.label || clue.value)}">${esc(clue.value)}</span>`;
+      }
+      if (clue.type === 'symbol') {
+        return `<span class="sr-fragment-symbol" role="img" aria-label="${esc(clue.label || clue.value)}">${esc(clue.value)}</span>`;
       }
       return `<span class="sr-fragment-word">${esc(clue.value)}</span>`;
     }
 
     function fragmentInlineTag(clue) {
+      if (clue.type === 'sticker') {
+        const svgInner = archive.fragmentStickers?.[clue.value] || archive.fragmentPictograms?.[clue.value] || '';
+        return `<span class="sr-fragment-mini-sticker" aria-hidden="true"><svg viewBox="0 0 64 64" width="22" height="22">${svgInner}</svg></span><span>${esc(clue.label || 'Object')}</span>`;
+      }
       if (clue.type === 'pictogram') {
-        const svgInner = archive.fragmentPictograms?.[clue.value] || '';
+        const svgInner = archive.fragmentPictograms?.[clue.value] || archive.fragmentStickers?.[clue.value] || '';
         return `<span class="sr-fragment-mini-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svgInner}</svg></span><span>${esc(clue.label || 'Object')}</span>`;
       }
-      if (clue.type === 'symbol' || clue.type === 'emoji') {
+      if (clue.type === 'emoji') {
+        return `<span class="sr-fragment-mini-emoji" aria-hidden="true">${esc(clue.value)}</span><span>${esc(clue.label || clue.value)}</span>`;
+      }
+      if (clue.type === 'symbol') {
         return `<span class="sr-fragment-mini-sym" aria-hidden="true">${esc(clue.value)}</span><span>${esc(clue.label || clue.value)}</span>`;
       }
       return `<strong>${esc(clue.value)}</strong>`;
@@ -1262,16 +1347,16 @@
       const turn = turnInfo(session);
       const upcoming = session.questions[session.index];
       const modeBadge = upcoming?.nightModeLabel ? ` · ${upcoming.nightModeLabel}` : '';
-      activity.innerHTML = `${quizTopbar(session)}
-        <section class="sr-handoff-stage" aria-labelledby="sr-handoff-title">
-          <div class="sr-handoff-card">
-            <p class="screening-kicker">Pass &amp; Play · Round ${turn.playerRound} of ${turn.totalForPlayer}${esc(modeBadge)}</p>
+      activity.innerHTML = `${quizTopbar(session)}${versusBanner(session, {masked: true})}
+        <section class="sr-handoff-inline" aria-labelledby="sr-handoff-title">
+          <div class="sr-handoff-inline-copy">
+            <span class="sr-handoff-pill">Pass &amp; Play · Round ${turn.playerRound} of ${turn.totalForPlayer}${esc(modeBadge)}</span>
             <h2 tabindex="-1" id="sr-handoff-title">Pass to <bdi>${esc(turn.playerName)}</bdi>.</h2>
-            <p class="sr-handoff-sub">Previous answers and interim standings are hidden while switching players.</p>
-            <div class="sr-handoff-actions">
-              <button type="button" class="sr-primary sr-handoff-btn" data-handoff-ready>I’m ready — reveal question</button>
-              <span class="sr-quiz-hint" aria-hidden="true">Press Enter when ready</span>
-            </div>
+            <p class="sr-handoff-inline-sub">Answers and interim scores stay hidden until you reveal.</p>
+          </div>
+          <div class="sr-handoff-inline-actions">
+            <button type="button" class="sr-primary sr-handoff-inline-btn" data-handoff-ready>Reveal question</button>
+            <span class="sr-quiz-hint" aria-hidden="true">Enter</span>
           </div>
         </section>`;
       bindQuizToolbar();
@@ -1290,13 +1375,14 @@
       const poolSize = data.quizPool(archive, 'fragments', {scope: activeScope}).length;
       const activeLabel = scopes.find(([k]) => k === activeScope)?.[1] || 'All cinema';
       const specimen = archive.fragmentById?.get('2010-2019/phantom-thread') || archive.fragments?.[0];
+      const stickerSpecimen = archive.fragmentById?.get('2010-2019/inception') || archive.fragments?.find(f => f.format === 'sticker');
       const pCount = effectivePlayerCount('fragments');
       activity.innerHTML = `<div class="sr-palette-intro sr-fragments-intro">
         <div class="sr-palette-intro-panel">
           <div class="sr-palette-intro-copy">
             <p class="screening-kicker">Cinema Lab · Three clues, one film</p>
             <h2 tabindex="-1" class="sr-fragments-guide-title">Fragments.</h2>
-            <p class="sr-fragments-guide-lead"><em>Every film leaves something behind.</em> Read the fragments. Find the film.</p>
+            <p class="sr-fragments-guide-lead"><em>Every film leaves something behind.</em> Expressive emojis, illustrated objects, and curated words — reveal one fragment at a time.</p>
             <div class="sr-palette-intro-controls">
               <div class="sr-segment sr-palette-scope-pills" role="group" aria-label="Choose a film collection">
                 ${scopes.map(([key, label]) => `<button type="button" data-fragments-scope-pill="${esc(key)}" aria-pressed="${activeScope === key}">${esc(label)}</button>`).join('')}
@@ -1327,13 +1413,13 @@
             <p>One guess per stage — an unsuccessful guess reveals the next fragment without giving away the answer.</p>
           </div>
           <div class="sr-fragments-grid is-specimen">
-            ${specimen.clues.map((clue, idx) => `<div class="sr-fragment-card is-revealed">
+            ${specimen.clues.map((clue, idx) => `<div class="sr-fragment-card is-revealed" data-clue-type="${esc(clue.type)}">
               <div class="sr-fragment-card-head"><span>0${idx + 1}</span><small>${4 - idx} pts</small></div>
               <div class="sr-fragment-card-body">${fragmentClueMarkup(clue)}</div>
               <p class="sr-fragment-specimen-note">${esc(specimen.explanations[idx] || '')}</p>
             </div>`).join('')}
           </div>
-          <p class="sr-fragments-specimen-answer">Specimen answer: <strong>${esc(specimen.film.title)}</strong> (${esc(specimen.film.year)})</p>
+          <p class="sr-fragments-specimen-answer">Specimen answer: <strong>${esc(specimen.film.title)}</strong> (${esc(specimen.film.year)})${stickerSpecimen ? ` · Also features custom illustrated stickers like ${esc(stickerSpecimen.clues.map(c => c.label).join(' / '))}.` : ''}</p>
         </section>` : ''}
       </div>`;
 
@@ -1405,7 +1491,20 @@
                 <div class="sr-segment" role="group" aria-label="Rounds per player">
                   ${[3, 5, 6].map(r => `<button type="button" data-night-rounds="${r}" aria-pressed="${nightConfig.rounds === r}">${r} Rounds</button>`).join('')}
                 </div>
-                ${pCount > 1 ? `<button type="button" class="sr-secondary sr-night-pass-toggle" data-night-passplay aria-pressed="${Boolean(playerConfig.passAndPlay)}">Pass &amp; Play screen: ${playerConfig.passAndPlay ? 'On' : 'Off'}</button>` : ''}
+                ${pCount > 1 ? `<button type="button" class="sr-secondary sr-night-pass-toggle" data-night-passplay aria-pressed="${Boolean(playerConfig.passAndPlay)}">Pass &amp; Play: ${playerConfig.passAndPlay ? 'On' : 'Off'}</button>` : ''}
+              </div>
+            </div>
+            <div class="sr-night-finalcut-card${nightConfig.finalCut ? ' is-enabled' : ''}">
+              <div class="sr-night-finalcut-copy">
+                <div class="sr-night-finalcut-head">
+                  <span class="sr-night-finalcut-eyebrow">Optional Finale</span>
+                  <strong>The Final Cut</strong>
+                </div>
+                <p><em>It’s not over until the credits roll.</em> Two final shared challenges with secret wagers up to 50% of your score — a comeback chance without erasing earlier rounds.</p>
+              </div>
+              <div class="sr-segment sr-night-finalcut-switch" role="group" aria-label="Include The Final Cut finale">
+                <button type="button" data-night-finalcut="on" aria-pressed="${Boolean(nightConfig.finalCut)}">On</button>
+                <button type="button" data-night-finalcut="off" aria-pressed="${!nightConfig.finalCut}">Off</button>
               </div>
             </div>
             <div class="sr-night-modes-section">
@@ -1423,7 +1522,7 @@
                 }).join('')}
               </div>
             </div>
-            <p class="sr-palette-intro-facts"><strong>${pCount > 1 ? `${pCount} players · ${nightConfig.rounds} rounds each (${totalRounds} questions)` : `Solo session · ${nightConfig.rounds} mixed rounds`}</strong> · Max ${maxPerPlayer} pts${pCount > 1 ? ' per player' : ''}</p>
+            <p class="sr-palette-intro-facts"><strong>${pCount > 1 ? `${pCount} players · ${nightConfig.rounds} rounds each (${totalRounds} questions)` : `Solo session · ${nightConfig.rounds} mixed rounds`}</strong> · Up to ${maxPerPlayer} regular pts${nightConfig.finalCut ? ' + 2 Final Cut wager rounds' : ''}</p>
           </div>
           <div class="sr-palette-intro-cta">
             <button type="button" class="sr-primary sr-palette-start-btn" data-night-start>${pCount > 1 ? `Start ${pCount}-player Cinema Night` : 'Start solo Cinema Night'}</button>
@@ -1476,6 +1575,17 @@
         renderNightIntro();
         $('[data-night-passplay]', activity)?.focus({preventScroll: true});
       });
+      for (const fcBtn of $$('[data-night-finalcut]', activity)) {
+        fcBtn.addEventListener('click', () => {
+          syncPlayerNameInputs(activity);
+          const next = fcBtn.dataset.nightFinalcut === 'on';
+          if (nightConfig.finalCut === next) return;
+          nightConfig.finalCut = next;
+          persistNightConfig();
+          renderNightIntro();
+          $(`[data-night-finalcut="${next ? 'on' : 'off'}"]`, activity)?.focus({preventScroll: true});
+        });
+      }
       for (const card of $$('[data-night-toggle]', activity)) {
         card.addEventListener('click', () => {
           syncPlayerNameInputs(activity);
@@ -1526,7 +1636,7 @@
             <div class="sr-fragment-card-body">${lockIcon}<span class="sr-fragment-locked-label">Locked</span></div>
           </div>`;
         }
-        return `<div class="sr-fragment-card is-revealed${isFresh ? ' is-fresh' : ''}" aria-label="Fragment ${roman[idx]}">
+        return `<div class="sr-fragment-card is-revealed${isFresh ? ' is-fresh' : ''}" data-clue-type="${esc(clue.type)}" aria-label="Fragment ${roman[idx]}">
           <div class="sr-fragment-card-head"><span>0${stageNum}</span><small>Fragment ${roman[idx]}</small></div>
           <div class="sr-fragment-card-body">${fragmentClueMarkup(clue)}</div>
         </div>`;
@@ -1560,7 +1670,7 @@
             </div>
           </div>
           <div class="sr-quiz-actions sr-fragments-next-bar">
-            <span class="sr-quiz-hint" aria-hidden="true">${session.index === session.questions.length - 1 ? (session.players?.length > 1 ? 'Enter for standings' : 'Enter for results') : 'Press Enter to continue'}</span>
+            <span class="sr-quiz-hint" aria-hidden="true">${session.index === session.questions.length - 1 ? (mode === 'night' && session.finalCut?.enabled && !session.finalCut.completed ? 'Enter for The Final Cut' : (session.players?.length > 1 ? 'Enter for standings' : 'Enter for results')) : 'Press Enter to continue'}</span>
             <div class="sr-quiz-action-btns">
               <button type="button" class="sr-primary" data-quiz-next>${esc(nextButtonLabel(session))}</button>
             </div>
@@ -1706,6 +1816,644 @@
       });
     }
 
+    const finalCutCategoryInfo = {
+      fragments: ['Fragments', 'Three visual fragments pointing to one film — four choices.'],
+      palette: ['Color Palette', 'A full-film chronological colour timeline with three connected films.'],
+      frame: ['Guess the Frame', 'Identify the film from a single curated still.'],
+      memory: ['Cinema Memory', 'Dialogue, score, scenes, or details from the archive.'],
+      signature: ['Visual Signature', 'Name the filmmaker, cinematographer, or craft behind the shot.'],
+      winner: ['Guess the Winner', 'Recall which nominee took the archive’s award.']
+    };
+
+    function enterFinalCut(session) {
+      const fc = session.finalCut;
+      if (!fc || !fc.enabled) return false;
+      const players = session.players?.length ? session.players : ['Player 1'];
+      const baseStandings = computeStandings({...session, finalCut: null}).standings;
+      const baseScores = players.map((_, i) => baseStandings[i]?.regularScore ?? baseStandings[i]?.score ?? 0);
+      const excludeFilms = new Set(session.questions.map(q => q.film.key));
+      const drawn = data.drawFinalCutQuestions(archive, {
+        modes: session.nightModes || nightConfig.modes,
+        excludeKeys: session.excludedKeys,
+        excludeFilms,
+        count: 2,
+        random: strongRandom,
+        history: quizHistory
+      });
+      if (drawn.length < 2) return false;
+      for (const q of drawn) session.excludedKeys?.add(q.key);
+      fc.active = true;
+      fc.completed = false;
+      fc.phase = 'intro';
+      fc.challengeIndex = 0;
+      fc.playerCursor = 0;
+      fc.challenges = drawn;
+      fc.scoresBefore = [...baseScores];
+      fc.scores = [...baseScores];
+      fc.wagers = [Array(players.length).fill(null), Array(players.length).fill(null)];
+      fc.answers = [Array(players.length).fill(null), Array(players.length).fill(null)];
+      fc.deltas = [Array(players.length).fill(0), Array(players.length).fill(0)];
+      fc.selectedWager = 0;
+      fc.selectedAnswer = null;
+      fc.tiebreaker = {active: false, round: 0, contenders: [], cursor: 0, question: null, answers: {}, winnerIndex: null, history: []};
+      session.handoffPending = false;
+      return true;
+    }
+
+    function finalCutChoiceLabel(question, key) {
+      if (key === null || key === undefined) return 'Skipped';
+      const found = question.choices?.find(c => c.key === key);
+      return found ? found.label : 'No answer';
+    }
+
+    function finalCutQuestionStageMarkup(question, selectedKey) {
+      const isPalette = question.answerKind === 'palette';
+      const isFragments = question.answerKind === 'fragments';
+      const isWinner = question.answerKind === 'winner';
+      if (isFragments) {
+        const roman = ['I', 'II', 'III'];
+        return `<div class="sr-fc-question-body sr-fc-fragments-body">
+          <div class="sr-fragments-grid" role="group" aria-label="Three film fragments">
+            ${question.clues.map((clue, idx) => `<div class="sr-fragment-card is-revealed" data-clue-type="${esc(clue.type)}" aria-label="Fragment ${roman[idx]}">
+              <div class="sr-fragment-card-head"><span>0${idx + 1}</span><small>Fragment ${roman[idx]}</small></div>
+              <div class="sr-fragment-card-body">${fragmentClueMarkup(clue)}</div>
+            </div>`).join('')}
+          </div>
+          <div class="sr-answer-list sr-fragments-choice-list sr-fc-choice-list" role="group" aria-label="Select your answer">
+            ${question.choices.map((choice, idx) => `<button type="button" class="sr-answer sr-fc-choice${selectedKey === choice.key ? ' is-selected' : ''}" data-fc-choice="${esc(choice.key)}" aria-pressed="${selectedKey === choice.key}"><span><i class="sr-choice-num" aria-hidden="true">${idx + 1}.</i> ${esc(choice.label)} <small class="sr-fragments-choice-yr">(${esc(choice.year)})</small></span><span class="sr-answer-state" aria-hidden="true">${selectedKey === choice.key ? 'Selected' : ''}</span></button>`).join('')}
+          </div>
+        </div>`;
+      }
+      if (isWinner) {
+        return `<div class="sr-fc-question-body sr-winner-quiz">
+          <div class="sr-winner-heading"><div><p class="screening-kicker">${esc(question.marker)} · ${esc(question.award.chapter)}</p><h3 class="sr-fc-prompt-title">${esc(question.award.name)}</h3><p>Which did the archive choose?</p></div></div>
+          <div class="sr-winner-options" role="group" aria-label="Select your answer">
+            ${question.choices.map(choice => {
+              const candidate = choice.candidate;
+              const picked = selectedKey === choice.key;
+              return `<button type="button" class="sr-answer sr-winner-option sr-fc-choice${picked ? ' is-selected' : ''}" data-fc-choice="${esc(choice.key)}" aria-pressed="${picked}"><span class="sr-winner-posters${candidate.films.length > 1 ? ' is-portfolio' : ''}">${candidate.films.slice(0, 4).map(film => poster(film)).join('')}</span><span class="sr-winner-option-copy"><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<small>${esc(candidate.detail)}</small>` : ''}</span><span class="sr-answer-state" aria-hidden="true">${picked ? 'Selected' : ''}</span></button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+      const paletteThreadLabel = question.thread?.label || 'Connected trio';
+      const choiceBtn = (choice, idx) => {
+        const picked = selectedKey === choice.key;
+        if (isPalette) {
+          return `<button type="button" class="sr-answer sr-palette-card sr-fc-choice${picked ? ' is-selected' : ''}" data-fc-choice="${esc(choice.key)}" aria-pressed="${picked}"><span class="sr-palette-card-art">${paletteCardPoster(choice.film || choice)}<span class="sr-palette-card-index" aria-hidden="true">${idx + 1}</span></span><span class="sr-palette-card-copy"><strong class="sr-palette-choice-title">${esc(choice.label)}</strong><small class="sr-palette-choice-year">${esc(choice.year)}</small></span><span class="sr-answer-state" aria-hidden="true">${picked ? 'Selected' : ''}</span></button>`;
+        }
+        return `<button type="button" class="sr-answer sr-fc-choice${picked ? ' is-selected' : ''}" data-fc-choice="${esc(choice.key)}" aria-pressed="${picked}"><span><i class="sr-choice-num" aria-hidden="true">${idx + 1}.</i> ${esc(choice.label)}</span><span class="sr-answer-state" aria-hidden="true">${picked ? 'Selected' : ''}</span></button>`;
+      };
+      return `<div class="sr-fc-question-body">
+        <h3 class="sr-fc-prompt-title">${esc(question.prompt)}</h3>
+        <div class="sr-question-grid${isPalette ? ' sr-palette-grid' : ''}">
+          ${clueMarkup(question)}
+          <div>
+            ${isPalette ? `<div class="sr-scene-clue sr-palette-clue"><small>${esc(paletteThreadLabel)}</small><span>Three connected films</span></div>` : question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}
+            <div class="sr-answer-list${isPalette ? ' sr-palette-cards' : ''}" role="group" aria-label="Select your answer">
+              ${question.choices.map(choiceBtn).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function finalCutAnswerSpotlightMarkup(question) {
+      const film = question.film;
+      const art = film?.poster ? poster(film, 'sr-fc-reveal-poster') : (question.paletteEntry ? paletteEmblem(question.paletteEntry, 'sr-fc-reveal-poster') : '');
+      const titleLine = question.answerKind === 'winner'
+        ? `${esc(question.correct.label)}`
+        : `${esc(film.title)} <span>· ${esc(film.year)}</span>`;
+      let metaLine = '';
+      if (question.answerKind === 'fragments') {
+        metaLine = question.clues.map((c, idx) => `${c.type === 'word' ? c.value : (c.label || c.value)}: ${question.explanations?.[idx] || ''}`).join(' · ');
+      } else if (question.answerKind === 'palette') {
+        metaLine = [question.thread?.label, question.paletteEntry?.director && `Dir. ${question.paletteEntry.director}`].filter(Boolean).join(' · ');
+      } else if (question.answerKind === 'winner') {
+        metaLine = `${question.award.name} · ${question.marker}`;
+      } else if (question.answerKind === 'pair') {
+        metaLine = question.explanation || question.correct.label;
+      } else {
+        metaLine = [question.marker, question.correct.label !== film.title && question.correct.label].filter(Boolean).join(' · ');
+      }
+      const stripHtml = question.paletteEntry?.stripes
+        ? `<canvas class="sr-palette-result-strip sr-fc-reveal-strip" data-result-stripes="${esc(question.paletteEntry.stripes)}" width="480" height="14" aria-hidden="true"></canvas>`
+        : '';
+      return `<div class="sr-fc-answer-spotlight">
+        ${art}
+        <div class="sr-fc-answer-copy">
+          <span class="sr-fc-answer-kicker">Correct answer · ${esc(question.nightModeLabel || question.marker)}</span>
+          <h3>${titleLine}</h3>
+          ${metaLine ? `<p>${esc(metaLine)}</p>` : ''}
+          ${stripHtml}
+        </div>
+      </div>`;
+    }
+
+    function renderFinalCut(session) {
+      const fc = session.finalCut;
+      const players = session.players?.length ? session.players : ['Player 1'];
+      const isMulti = players.length > 1;
+      const cIdx = fc.challengeIndex;
+      const question = fc.challenges[cIdx];
+      const tb = fc.tiebreaker;
+      const startChallenge = idx => {
+        fc.challengeIndex = idx;
+        fc.playerCursor = 0;
+        fc.selectedAnswer = null;
+        const maxW = data.finalCutMaxWager(fc.scores[0]);
+        fc.selectedWager = maxW > 0 ? Math.min(1, maxW) : 0;
+        fc.phase = isMulti ? 'wager-handoff' : 'wager';
+        renderFinalCut(session);
+        focusHeading(activity);
+      };
+      const launchTiebreakerRound = contenders => {
+        const usedFilms = new Set([
+          ...session.questions.map(q => q.film.key),
+          ...fc.challenges.map(q => q.film.key),
+          ...tb.history.map(h => h.question.film.key)
+        ]);
+        const tbQ = data.drawTiebreakerQuestion(archive, {
+          modes: session.nightModes || nightConfig.modes,
+          excludeKeys: session.excludedKeys,
+          excludeFilms: usedFilms,
+          random: strongRandom,
+          history: quizHistory
+        });
+        if (!tbQ) {
+          fc.active = false;
+          fc.completed = true;
+          session.complete = true;
+          renderQuiz();
+          return;
+        }
+        session.excludedKeys?.add(tbQ.key);
+        recordQuestion(session, tbQ);
+        tb.active = true;
+        tb.round += 1;
+        tb.contenders = [...contenders];
+        tb.cursor = 0;
+        tb.question = tbQ;
+        tb.answers = {};
+        fc.selectedAnswer = null;
+        fc.phase = 'tiebreaker-handoff';
+        renderFinalCut(session);
+        focusHeading(activity);
+      };
+
+      const finishFinale = () => {
+        fc.active = false;
+        fc.completed = true;
+        session.complete = true;
+        renderQuiz();
+        focusHeading(activity);
+      };
+
+      let bodyHtml = '';
+
+      if (fc.phase === 'intro') {
+        const ordered = players.map((name, idx) => ({
+          idx, name, score: fc.scores[idx], maxWager: data.finalCutMaxWager(fc.scores[idx])
+        })).sort((a, b) => b.score - a.score || a.idx - b.idx);
+        bodyHtml = `<section class="sr-fc-stage sr-fc-curtain" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-hero">
+            <p class="sr-fc-eyebrow">Cinema Night · Optional Finale</p>
+            <h2 tabindex="-1" id="sr-fc-title" class="sr-fc-display-title">The Final Cut.</h2>
+            <p class="sr-fc-tagline">It’s not over until the credits roll.</p>
+          </div>
+          <ol class="sr-fc-rules" aria-label="The Final Cut rules">
+            <li><span>01</span><strong>Category first</strong><small>See only the category before locking a secret wager.</small></li>
+            <li><span>02</span><strong>Up to 50% at stake</strong><small>Wager 0 to half your score (min 1 pt if you have points). Right adds it; wrong deducts it.</small></li>
+            <li><span>03</span><strong>Same frame, private answers</strong><small>Every player answers independently before simultaneous reveal. No standard points awarded.</small></li>
+          </ol>
+          <div class="sr-fc-standings-strip" aria-label="Scores entering The Final Cut">
+            ${ordered.map((p, rank) => `<div class="sr-fc-standing-pill${rank === 0 && isMulti ? ' is-leader' : ''}">
+              <span class="sr-fc-pill-name"><bdi>${esc(p.name)}</bdi></span>
+              <strong class="sr-fc-pill-score">${p.score} pts</strong>
+              <small class="sr-fc-pill-wager">Max wager: ${p.maxWager}</small>
+            </div>`).join('')}
+          </div>
+          <div class="sr-fc-footer-cta">
+            <button type="button" class="sr-primary sr-fc-cta-btn" data-fc-primary data-fc-action="start-c1">Begin Final Challenge 1 of 2</button>
+            <span class="sr-quiz-hint" aria-hidden="true">Press Enter to begin</span>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'wager-handoff') {
+        const pIdx = fc.playerCursor;
+        const [catName, catDesc] = finalCutCategoryInfo[question.nightMode] || [question.nightModeLabel || 'Cinema Lab', 'Shared cinema challenge.'];
+        bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-category-banner">
+            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2</span>
+            <strong class="sr-fc-category-name">${esc(catName)}</strong>
+            <p>${esc(catDesc)}</p>
+          </div>
+          <div class="sr-fc-status-row" aria-label="Wager lock progress">
+            ${players.map((name, i) => {
+              const locked = fc.wagers[cIdx][i] !== null;
+              const current = i === pIdx;
+              return `<span class="sr-fc-player-badge${locked ? ' is-locked' : current ? ' is-current' : ''}"><bdi>${esc(name)}</bdi><small>${locked ? 'Locked ✓' : current ? 'Up next' : 'Waiting'}</small></span>`;
+            }).join('')}
+          </div>
+          <div class="sr-handoff-inline sr-fc-handoff-inline">
+            <div class="sr-handoff-inline-copy">
+              <span class="sr-handoff-pill">Secret wager · Private</span>
+              <h2 tabindex="-1" id="sr-fc-title">Pass to <bdi>${esc(players[pIdx])}</bdi>.</h2>
+              <p class="sr-handoff-inline-sub">Other players’ wagers remain sealed until the reveal.</p>
+            </div>
+            <div class="sr-handoff-inline-actions">
+              <button type="button" class="sr-primary sr-handoff-inline-btn" data-fc-primary data-fc-action="open-wager">Set secret wager</button>
+              <span class="sr-quiz-hint" aria-hidden="true">Enter</span>
+            </div>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'wager') {
+        const pIdx = fc.playerCursor;
+        const balance = fc.scores[pIdx];
+        const maxWager = data.finalCutMaxWager(balance);
+        const w = Math.max(0, Math.min(maxWager, fc.selectedWager));
+        fc.selectedWager = w;
+        const [catName, catDesc] = finalCutCategoryInfo[question.nightMode] || [question.nightModeLabel || 'Cinema Lab', 'Shared cinema challenge.'];
+        const usePills = maxWager <= 8;
+        const presetValues = usePills
+          ? Array.from({length: maxWager + 1}, (_, n) => n)
+          : [...new Set([0, 1, Math.max(1, Math.floor(maxWager / 2)), maxWager])];
+        bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-category-banner is-compact">
+            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · Category Only</span>
+            <strong class="sr-fc-category-name">${esc(catName)}</strong>
+            <p>${esc(catDesc)}</p>
+          </div>
+          <div class="sr-fc-wager-box">
+            <div class="sr-fc-wager-head">
+              <div>
+                <span class="sr-fc-player-kicker">${isMulti ? `Private wager for ` : ''}<bdi>${esc(players[pIdx])}</bdi></span>
+                <h2 tabindex="-1" id="sr-fc-title">Choose your wager.</h2>
+              </div>
+              <div class="sr-fc-balance-chip">
+                <span>Current score</span>
+                <strong>${balance} pts</strong>
+                <small>Allowed: 0–${maxWager}</small>
+              </div>
+            </div>
+            ${maxWager === 0 ? `<p class="sr-fc-zero-note">With 0 points on the board, your wager is set to 0 — lock in to answer along with the room.</p>` : `
+              <div class="sr-fc-wager-pills" role="group" aria-label="Select wager points">
+                ${presetValues.map(val => `<button type="button" class="sr-fc-wager-pill${w === val ? ' is-active' : ''}" data-fc-wager="${val}" aria-pressed="${w === val}">${val}${val === maxWager && maxWager > 0 ? ' <em>Max</em>' : ''}</button>`).join('')}
+              </div>
+              ${!usePills ? `<div class="sr-fc-slider-row">
+                <button type="button" class="sr-secondary sr-fc-step" data-fc-wager-step="-1" aria-label="Decrease wager" ${w <= 0 ? 'disabled' : ''}>−</button>
+                <input type="range" class="sr-fc-range" min="0" max="${maxWager}" value="${w}" data-fc-wager-range aria-label="Wager amount">
+                <button type="button" class="sr-secondary sr-fc-step" data-fc-wager-step="1" aria-label="Increase wager" ${w >= maxWager ? 'disabled' : ''}>+</button>
+                <strong class="sr-fc-range-readout" data-fc-wager-readout>${w} pts</strong>
+              </div>` : ''}
+            `}
+            <div class="sr-fc-outcome-preview" data-fc-outcome-preview>
+              ${w === 0
+                ? `<span class="is-neutral">Safe play · Score stays at <b>${balance} pts</b> either way</span>`
+                : `<span class="is-gain">If right: <b>${balance + w} pts</b> (+${w})</span><span class="is-loss">If wrong: <b>${Math.max(0, balance - w)} pts</b> (−${w})</span>`}
+            </div>
+            <div class="sr-fc-wager-actions">
+              <button type="button" class="sr-primary sr-fc-cta-btn" data-fc-primary data-fc-action="lock-wager">${isMulti ? 'Lock secret wager' : 'Lock wager & see challenge'}</button>
+              <span class="sr-quiz-hint" aria-hidden="true">Enter to lock</span>
+            </div>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'answer-handoff') {
+        const pIdx = fc.playerCursor;
+        const [catName] = finalCutCategoryInfo[question.nightMode] || [question.nightModeLabel || 'Cinema Lab'];
+        bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-status-row" aria-label="Answer lock progress">
+            ${players.map((name, i) => {
+              const locked = fc.answers[cIdx][i] !== null;
+              const current = i === pIdx;
+              return `<span class="sr-fc-player-badge${locked ? ' is-locked' : current ? ' is-current' : ''}"><bdi>${esc(name)}</bdi><small>${locked ? 'Answered ✓' : current ? 'Up next' : 'Waiting'}</small></span>`;
+            }).join('')}
+          </div>
+          <div class="sr-handoff-inline sr-fc-handoff-inline">
+            <div class="sr-handoff-inline-copy">
+              <span class="sr-handoff-pill">Challenge ${cIdx + 1} of 2 · ${esc(catName)} · Private answer</span>
+              <h2 tabindex="-1" id="sr-fc-title">Pass to <bdi>${esc(players[pIdx])}</bdi>.</h2>
+              <p class="sr-handoff-inline-sub">Everyone answers the same question before anything is revealed.</p>
+            </div>
+            <div class="sr-handoff-inline-actions">
+              <button type="button" class="sr-primary sr-handoff-inline-btn" data-fc-primary data-fc-action="open-answer">Reveal challenge</button>
+              <span class="sr-quiz-hint" aria-hidden="true">Enter</span>
+            </div>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'answer') {
+        const pIdx = fc.playerCursor;
+        const wager = fc.wagers[cIdx][pIdx] || 0;
+        const [catName] = finalCutCategoryInfo[question.nightMode] || [question.nightModeLabel || 'Cinema Lab'];
+        recordQuestion(session, question);
+        bodyHtml = `<section class="sr-fc-stage" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-active-header">
+            <div>
+              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · ${esc(catName)}</span>
+              <h2 tabindex="-1" id="sr-fc-title"><bdi>${esc(players[pIdx])}</bdi>’s answer.</h2>
+            </div>
+            <span class="sr-fc-locked-wager-chip">Wager locked: <strong>${wager} ${wager === 1 ? 'pt' : 'pts'}</strong></span>
+          </div>
+          ${finalCutQuestionStageMarkup(question, fc.selectedAnswer)}
+          <div class="sr-quiz-actions sr-fc-answer-actions">
+            <span class="sr-quiz-hint" aria-hidden="true">Keys 1–${question.choices.length} to select · Enter to lock</span>
+            <div class="sr-quiz-action-btns">
+              <button type="button" class="sr-text-action" data-fc-skip>Skip${wager > 0 ? ` (−${wager})` : ''}</button>
+              <button type="button" class="sr-primary" data-fc-primary data-fc-action="lock-answer"${fc.selectedAnswer ? '' : ' disabled'}>Lock answer</button>
+            </div>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'reveal') {
+        const prevScores = players.map((_, i) => Math.max(0, fc.scores[i] - fc.deltas[cIdx][i]));
+        const topScore = Math.max(...fc.scores);
+        const tiedLeaders = players.map((_, i) => i).filter(i => fc.scores[i] === topScore);
+        const needsTiebreaker = cIdx === 1 && isMulti && tiedLeaders.length > 1;
+        const nextAction = cIdx === 0
+          ? {action: 'start-c2', label: 'Proceed to Challenge 2 of 2', hint: 'Wagers recalculate from updated scores'}
+          : needsTiebreaker
+            ? {action: 'start-tiebreaker', label: 'Start Sudden-Death Tiebreaker', hint: `Tied at ${topScore} pts: ${tiedLeaders.map(i => players[i]).join(' & ')}`}
+            : {action: 'finish-finale', label: 'Reveal Final Leaderboard', hint: 'Press Enter for final standings'};
+
+        bodyHtml = `<section class="sr-fc-stage sr-fc-reveal-stage" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-active-header">
+            <div>
+              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · Simultaneous Reveal</span>
+              <h2 tabindex="-1" id="sr-fc-title">The verdict.</h2>
+            </div>
+          </div>
+          ${finalCutAnswerSpotlightMarkup(question)}
+          <div class="sr-fc-reveal-grid" data-count="${players.length}" aria-label="Player wagers and outcomes">
+            ${players.map((name, i) => {
+              const w = fc.wagers[cIdx][i] || 0;
+              const pickedKey = fc.answers[cIdx][i];
+              const hit = pickedKey === question.correct.key;
+              const delta = fc.deltas[cIdx][i];
+              const deltaLabel = delta > 0 ? `+${delta}` : delta < 0 ? `−${Math.abs(delta)}` : '±0';
+              const nextMax = data.finalCutMaxWager(fc.scores[i]);
+              return `<div class="sr-fc-reveal-card ${hit ? 'is-hit' : 'is-miss'}" style="--fc-delay:${i * 90}ms">
+                <div class="sr-fc-reveal-card-top">
+                  <strong class="sr-fc-reveal-name"><bdi>${esc(name)}</bdi></strong>
+                  <span class="sr-fc-verdict-pill ${hit ? 'is-hit' : 'is-miss'}">${hit ? 'Correct' : (pickedKey === null ? 'Skipped' : 'Missed')}</span>
+                </div>
+                <p class="sr-fc-reveal-pick">${esc(finalCutChoiceLabel(question, pickedKey))}</p>
+                <div class="sr-fc-reveal-math">
+                  <span class="sr-fc-wager-tag">Wagered ${w}</span>
+                  <strong class="sr-fc-delta ${delta > 0 ? 'is-pos' : delta < 0 ? 'is-neg' : 'is-zero'}">${deltaLabel}</strong>
+                </div>
+                <div class="sr-fc-score-shift">
+                  <span class="sr-fc-old-score">${prevScores[i]}</span>
+                  <span class="sr-fc-arrow" aria-hidden="true">→</span>
+                  <strong class="sr-fc-new-score">${fc.scores[i]} pts</strong>
+                </div>
+                ${cIdx === 0 ? `<small class="sr-fc-next-max">Challenge 2 max wager: ${nextMax} ${nextMax === 1 ? 'pt' : 'pts'}</small>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+          ${needsTiebreaker ? `<p class="sr-fc-tie-notice" role="status"><strong>Tie for 1st place at ${topScore} pts</strong> — ${tiedLeaders.map(i => `<bdi>${esc(players[i])}</bdi>`).join(' &amp; ')} advance to a quick, non-wagered sudden-death tiebreaker.</p>` : ''}
+          <div class="sr-quiz-actions sr-fc-reveal-actions">
+            <span class="sr-quiz-hint" aria-hidden="true">${esc(nextAction.hint)}</span>
+            <div class="sr-quiz-action-btns">
+              <button type="button" class="sr-primary" data-fc-primary data-fc-action="${nextAction.action}">${esc(nextAction.label)}</button>
+            </div>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'tiebreaker-handoff') {
+        const contenderIdx = tb.contenders[tb.cursor];
+        const [catName] = finalCutCategoryInfo[tb.question.nightMode] || [tb.question.nightModeLabel || 'Cinema Lab'];
+        bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-category-banner is-compact is-tiebreaker">
+            <span class="sr-fc-eyebrow">Sudden-Death Tiebreaker · Round ${tb.round} · No Wagers</span>
+            <strong class="sr-fc-category-name">${esc(catName)}</strong>
+            <p>Only tied leaders compete. Answer independently to break the deadlock.</p>
+          </div>
+          <div class="sr-fc-status-row" aria-label="Tiebreaker contender progress">
+            ${tb.contenders.map((pIdx, idx) => {
+              const done = Object.hasOwn(tb.answers, pIdx);
+              const current = idx === tb.cursor;
+              return `<span class="sr-fc-player-badge${done ? ' is-locked' : current ? ' is-current' : ''}"><bdi>${esc(players[pIdx])}</bdi><small>${done ? 'Locked ✓' : current ? 'Up next' : 'Waiting'}</small></span>`;
+            }).join('')}
+          </div>
+          <div class="sr-handoff-inline sr-fc-handoff-inline">
+            <div class="sr-handoff-inline-copy">
+              <span class="sr-handoff-pill">Tiebreaker · Private answer</span>
+              <h2 tabindex="-1" id="sr-fc-title">Pass to <bdi>${esc(players[contenderIdx])}</bdi>.</h2>
+              <p class="sr-handoff-inline-sub">No wagers — answer correctly to claim 1st place.</p>
+            </div>
+            <div class="sr-handoff-inline-actions">
+              <button type="button" class="sr-primary sr-handoff-inline-btn" data-fc-primary data-fc-action="open-tb-answer">Reveal tiebreaker</button>
+              <span class="sr-quiz-hint" aria-hidden="true">Enter</span>
+            </div>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'tiebreaker-answer') {
+        const contenderIdx = tb.contenders[tb.cursor];
+        const [catName] = finalCutCategoryInfo[tb.question.nightMode] || [tb.question.nightModeLabel || 'Cinema Lab'];
+        bodyHtml = `<section class="sr-fc-stage" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-active-header">
+            <div>
+              <span class="sr-fc-eyebrow">Sudden-Death Tiebreaker · Round ${tb.round} · ${esc(catName)}</span>
+              <h2 tabindex="-1" id="sr-fc-title"><bdi>${esc(players[contenderIdx])}</bdi>’s answer.</h2>
+            </div>
+            <span class="sr-fc-locked-wager-chip">Non-wagered sudden death</span>
+          </div>
+          ${finalCutQuestionStageMarkup(tb.question, fc.selectedAnswer)}
+          <div class="sr-quiz-actions sr-fc-answer-actions">
+            <span class="sr-quiz-hint" aria-hidden="true">Keys 1–${tb.question.choices.length} to select · Enter to lock</span>
+            <div class="sr-quiz-action-btns">
+              <button type="button" class="sr-text-action" data-fc-skip>Skip</button>
+              <button type="button" class="sr-primary" data-fc-primary data-fc-action="lock-tb-answer"${fc.selectedAnswer ? '' : ' disabled'}>Lock answer</button>
+            </div>
+          </div>
+        </section>`;
+      } else if (fc.phase === 'tiebreaker-reveal') {
+        const tbQ = tb.question;
+        const hits = tb.contenders.filter(pIdx => tb.answers[pIdx] === tbQ.correct.key);
+        const decided = hits.length === 1;
+        const nextContenders = hits.length > 1 ? hits : tb.contenders;
+        const canRetry = !decided && tb.round < 3;
+        bodyHtml = `<section class="sr-fc-stage sr-fc-reveal-stage" aria-labelledby="sr-fc-title">
+          <div class="sr-fc-active-header">
+            <div>
+              <span class="sr-fc-eyebrow">Sudden-Death Tiebreaker · Round ${tb.round} · Reveal</span>
+              <h2 tabindex="-1" id="sr-fc-title">${decided ? `<bdi>${esc(players[hits[0]])}</bdi> takes the tiebreaker.` : 'Still deadlocked.'}</h2>
+            </div>
+          </div>
+          ${finalCutAnswerSpotlightMarkup(tbQ)}
+          <div class="sr-fc-reveal-grid" data-count="${tb.contenders.length}">
+            ${tb.contenders.map((pIdx, idx) => {
+              const pickedKey = tb.answers[pIdx];
+              const hit = pickedKey === tbQ.correct.key;
+              return `<div class="sr-fc-reveal-card ${hit ? 'is-hit' : 'is-miss'}" style="--fc-delay:${idx * 90}ms">
+                <div class="sr-fc-reveal-card-top">
+                  <strong class="sr-fc-reveal-name"><bdi>${esc(players[pIdx])}</bdi></strong>
+                  <span class="sr-fc-verdict-pill ${hit ? 'is-hit' : 'is-miss'}">${hit ? 'Correct' : (pickedKey === null ? 'Skipped' : 'Missed')}</span>
+                </div>
+                <p class="sr-fc-reveal-pick">${esc(finalCutChoiceLabel(tbQ, pickedKey))}</p>
+                <small class="sr-fc-next-max">${decided && hit ? 'Wins 1st-place tiebreaker' : 'Score unchanged (non-wagered)'}</small>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="sr-quiz-actions sr-fc-reveal-actions">
+            <span class="sr-quiz-hint" aria-hidden="true">${decided ? 'Enter for final standings' : canRetry ? 'Play another sudden-death question or share 1st place' : 'Maximum tiebreaker rounds reached'}</span>
+            <div class="sr-quiz-action-btns">
+              ${canRetry ? `<button type="button" class="sr-text-action" data-fc-action="finish-finale">Share 1st place</button><button type="button" class="sr-primary" data-fc-primary data-fc-action="next-tiebreaker">Next Tiebreaker</button>` : `<button type="button" class="sr-primary" data-fc-primary data-fc-action="finish-finale">Reveal Final Leaderboard</button>`}
+            </div>
+          </div>
+        </section>`;
+        // Stash nextContenders for retry
+        tb._nextContenders = nextContenders;
+      }
+
+      activity.innerHTML = `${quizTopbar(session)}${bodyHtml}`;
+      bindQuizToolbar();
+      bindStillErrors(activity);
+      for (const strip of $$('[data-result-stripes]', activity)) paintPaletteCanvas(strip, strip.dataset.resultStripes, false);
+      if (fc.phase === 'answer' && question?.answerKind === 'palette') bindPaletteStage(activity, question);
+      if (fc.phase === 'tiebreaker-answer' && tb.question?.answerKind === 'palette') bindPaletteStage(activity, tb.question);
+
+      // Bind wager controls
+      const updateWagerUI = nextVal => {
+        const pIdx = fc.playerCursor;
+        const balance = fc.scores[pIdx];
+        const maxW = data.finalCutMaxWager(balance);
+        const clamped = Math.max(0, Math.min(maxW, Number(nextVal) || 0));
+        fc.selectedWager = clamped;
+        for (const btn of $$('[data-fc-wager]', activity)) {
+          const active = Number(btn.dataset.fcWager) === clamped;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        }
+        const range = $('[data-fc-wager-range]', activity);
+        if (range) range.value = String(clamped);
+        const readout = $('[data-fc-wager-readout]', activity);
+        if (readout) readout.textContent = `${clamped} ${clamped === 1 ? 'pt' : 'pts'}`;
+        const dec = $('[data-fc-wager-step="-1"]', activity);
+        const inc = $('[data-fc-wager-step="1"]', activity);
+        if (dec) dec.disabled = clamped <= 0;
+        if (inc) inc.disabled = clamped >= maxW;
+        const preview = $('[data-fc-outcome-preview]', activity);
+        if (preview) {
+          preview.innerHTML = clamped === 0
+            ? `<span class="is-neutral">Safe play · Score stays at <b>${balance} pts</b> either way</span>`
+            : `<span class="is-gain">If right: <b>${balance + clamped} pts</b> (+${clamped})</span><span class="is-loss">If wrong: <b>${Math.max(0, balance - clamped)} pts</b> (−${clamped})</span>`;
+        }
+      };
+      for (const pill of $$('[data-fc-wager]', activity)) {
+        pill.addEventListener('click', () => updateWagerUI(pill.dataset.fcWager));
+      }
+      for (const stepBtn of $$('[data-fc-wager-step]', activity)) {
+        stepBtn.addEventListener('click', () => updateWagerUI(fc.selectedWager + Number(stepBtn.dataset.fcWagerStep)));
+      }
+      $('[data-fc-wager-range]', activity)?.addEventListener('input', event => updateWagerUI(event.target.value));
+
+      // Bind answer selection
+      for (const choiceBtn of $$('[data-fc-choice]', activity)) {
+        choiceBtn.addEventListener('click', () => {
+          const key = choiceBtn.dataset.fcChoice;
+          fc.selectedAnswer = key;
+          for (const btn of $$('[data-fc-choice]', activity)) {
+            const picked = btn.dataset.fcChoice === key;
+            btn.classList.toggle('is-selected', picked);
+            btn.setAttribute('aria-pressed', String(picked));
+            const st = $('.sr-answer-state', btn);
+            if (st) st.textContent = picked ? 'Selected' : '';
+          }
+          const lockBtn = $('[data-fc-primary]', activity);
+          if (lockBtn) lockBtn.disabled = false;
+        });
+      }
+
+      const commitAnswer = answerKey => {
+        if (fc.phase === 'answer') {
+          fc.answers[cIdx][fc.playerCursor] = answerKey;
+          fc.selectedAnswer = null;
+          if (fc.playerCursor + 1 < players.length) {
+            fc.playerCursor += 1;
+            fc.phase = 'answer-handoff';
+          } else {
+            for (let i = 0; i < players.length; i++) {
+              const w = fc.wagers[cIdx][i] || 0;
+              const hit = fc.answers[cIdx][i] === question.correct.key;
+              const delta = hit ? w : -w;
+              fc.deltas[cIdx][i] = delta;
+              fc.scores[i] = Math.max(0, fc.scores[i] + delta);
+            }
+            fc.phase = 'reveal';
+          }
+          renderFinalCut(session);
+          focusHeading(activity);
+        } else if (fc.phase === 'tiebreaker-answer') {
+          const contenderIdx = tb.contenders[tb.cursor];
+          tb.answers[contenderIdx] = answerKey;
+          fc.selectedAnswer = null;
+          if (tb.cursor + 1 < tb.contenders.length) {
+            tb.cursor += 1;
+            fc.phase = 'tiebreaker-handoff';
+          } else {
+            const hits = tb.contenders.filter(pIdx => tb.answers[pIdx] === tb.question.correct.key);
+            tb.history.push({round: tb.round, question: tb.question, contenders: [...tb.contenders], answers: {...tb.answers}, hits});
+            if (hits.length === 1) tb.winnerIndex = hits[0];
+            fc.phase = 'tiebreaker-reveal';
+          }
+          renderFinalCut(session);
+          focusHeading(activity);
+        }
+      };
+
+      $('[data-fc-skip]', activity)?.addEventListener('click', () => commitAnswer(null));
+
+      for (const actBtn of $$('[data-fc-action]', activity)) {
+        actBtn.addEventListener('click', () => {
+          const act = actBtn.dataset.fcAction;
+          if (act === 'start-c1') startChallenge(0);
+          else if (act === 'start-c2') startChallenge(1);
+          else if (act === 'open-wager') {
+            const maxW = data.finalCutMaxWager(fc.scores[fc.playerCursor]);
+            fc.selectedWager = maxW > 0 ? Math.min(1, maxW) : 0;
+            fc.phase = 'wager';
+            renderFinalCut(session);
+            focusHeading(activity);
+          } else if (act === 'lock-wager') {
+            const maxW = data.finalCutMaxWager(fc.scores[fc.playerCursor]);
+            fc.wagers[cIdx][fc.playerCursor] = Math.max(0, Math.min(maxW, fc.selectedWager));
+            if (fc.playerCursor + 1 < players.length) {
+              fc.playerCursor += 1;
+              fc.phase = 'wager-handoff';
+            } else {
+              fc.playerCursor = 0;
+              fc.selectedAnswer = null;
+              fc.phase = isMulti ? 'answer-handoff' : 'answer';
+            }
+            renderFinalCut(session);
+            focusHeading(activity);
+          } else if (act === 'open-answer') {
+            fc.selectedAnswer = null;
+            fc.phase = 'answer';
+            renderFinalCut(session);
+            focusHeading(activity);
+          } else if (act === 'lock-answer') {
+            if (!fc.selectedAnswer) return;
+            commitAnswer(fc.selectedAnswer);
+          } else if (act === 'start-tiebreaker') {
+            const topScore = Math.max(...fc.scores);
+            const tied = players.map((_, i) => i).filter(i => fc.scores[i] === topScore);
+            launchTiebreakerRound(tied);
+          } else if (act === 'open-tb-answer') {
+            fc.selectedAnswer = null;
+            fc.phase = 'tiebreaker-answer';
+            renderFinalCut(session);
+            focusHeading(activity);
+          } else if (act === 'lock-tb-answer') {
+            if (!fc.selectedAnswer) return;
+            commitAnswer(fc.selectedAnswer);
+          } else if (act === 'next-tiebreaker') {
+            launchTiebreakerRound(tb._nextContenders || tb.contenders);
+          } else if (act === 'finish-finale') {
+            finishFinale();
+          }
+        });
+      }
+    }
+
     function renderQuiz() {
       const session = currentSession();
       if (!session.questions.length) {
@@ -1714,6 +2462,10 @@
         return;
       }
       if (session.complete) { renderQuizResults(session); return; }
+      if (mode === 'night' && session.finalCut?.active) {
+        renderFinalCut(session);
+        return;
+      }
       if (session.handoffPending && session.players?.length > 1) {
         renderHandoffScreen(session);
         return;
@@ -1839,7 +2591,15 @@
       const skipEl = $('[data-quiz-skip]', activity);
       if (skipEl) skipEl.hidden = true;
       const hintEl = $('[data-quiz-hint]', activity);
-      if (hintEl) hintEl.textContent = session.index === session.questions.length - 1 ? (session.players?.length > 1 ? 'Enter for standings' : 'Enter for results') : 'Enter for next';
+      if (hintEl) {
+        if (session.index === session.questions.length - 1) {
+          hintEl.textContent = mode === 'night' && session.finalCut?.enabled && !session.finalCut.completed
+            ? 'Enter for The Final Cut'
+            : (session.players?.length > 1 ? 'Enter for standings' : 'Enter for results');
+        } else {
+          hintEl.textContent = 'Enter for next';
+        }
+      }
       const film = question.film;
       const references = question.award ? [question.award] : (film.wins.length ? film.wins : film.mentions).slice(0,2);
       const ptsSuffix = session.scoringMode === 'points' ? (answer === question.correct.key ? ` · +${question.maxPoints || 4} pts` : ' · 0 pts') : '';
@@ -1869,12 +2629,22 @@
       const session = currentSession();
       if (session.index >= session.answers.length) return;
       if (session.index >= session.questions.length-1) {
+        if (mode === 'night' && session.finalCut?.enabled && !session.finalCut.completed && enterFinalCut(session)) {
+          renderQuiz();
+          focusHeading(activity);
+          return;
+        }
         session.complete = true;
         session.handoffPending = false;
       } else {
+        const prevTurn = turnInfo(session, session.index);
         session.index++;
-        if (mode !== 'daily' && session.players?.length > 1 && playerConfig.passAndPlay) {
+        const nextTurn = turnInfo(session, session.index);
+        // Only show Pass & Play handover when the active player actually changes.
+        if (mode !== 'daily' && session.players?.length > 1 && playerConfig.passAndPlay && prevTurn.playerIndex !== nextTurn.playerIndex) {
           session.handoffPending = true;
+        } else {
+          session.handoffPending = false;
         }
       }
       if(mode==='daily')persistDaily(session);
@@ -1884,48 +2654,107 @@
 
     function renderQuizResults(session) {
       const pointsMode = session.scoringMode === 'points';
-      const totalEarned = session.questions.reduce((sum, _, idx) => sum + earnedPointsAt(session, idx), 0);
+      const hasFinalCut = Boolean(session.finalCut?.completed);
+      const standingsData = computeStandings(session);
+      const totalRegular = session.questions.reduce((sum, _, idx) => sum + earnedPointsAt(session, idx), 0);
       const totalMax = session.questions.reduce((sum, _, idx) => sum + maxPointsAt(session, idx), 0);
+      const soloStanding = standingsData.standings[0];
+      const totalEarned = hasFinalCut && soloStanding ? soloStanding.score : totalRegular;
       const count = session.questions.filter((question,index) => question.correct.key === session.answers[index]).length;
       const daily=mode==='daily';
       const multi = !daily && session.players?.length > 1;
       const paletteScopeLabel = mode === 'palette' ? (data.paletteScopes || []).find(([k]) => k === settings.palette.scope)?.[1] || 'All cinema' : '';
       const fragmentsScopeLabel = mode === 'fragments' ? (data.fragmentScopes || []).find(([k]) => k === settings.fragments.scope)?.[1] || 'All cinema' : '';
-      const nightMeta = mode === 'night' ? `${(session.nightModes || nightConfig.modes).length} Challenges` : '';
+      const nightMeta = mode === 'night' ? `${(session.nightModes || nightConfig.modes).length} Challenges${hasFinalCut ? ' · The Final Cut' : ''}` : '';
       const kickerMeta = (mode === 'palette' ? ` · ${paletteScopeLabel}` : mode === 'fragments' ? ` · ${fragmentsScopeLabel}` : mode === 'night' ? ` · ${nightMeta}` : (!daily&&refinedQuestions?' · '+(difficulty==='challenge'?'Challenge':'Classic'):'')) + (multi ? ` · ${session.players.length} Players` : '');
-      let headlineHtml = pointsMode ? esc(`${totalEarned} of ${totalMax} pts.`) : esc(`${count} of ${session.questions.length}.`);
+      const ptWord = n => (n === 1 ? 'pt' : 'pts');
+      let headlineHtml = hasFinalCut
+        ? esc(`${totalEarned} ${ptWord(totalEarned)}.`)
+        : pointsMode ? esc(`${totalEarned} of ${totalMax} pts.`) : esc(`${count} of ${session.questions.length}.`);
       let sublineHtml = esc(
         daily ? 'Today’s screening is complete. Come back tomorrow.'
         : mode === 'palette' ? 'Five films read through colour and light.'
         : mode === 'fragments' ? 'Every film leaves something behind.'
+        : mode === 'night' && hasFinalCut && soloStanding
+          ? `Regular rounds: ${soloStanding.regularScore} of ${totalMax} pts · Final Cut: ${soloStanding.finalCutDelta >= 0 ? '+' : '−'}${Math.abs(soloStanding.finalCutDelta)} ${ptWord(Math.abs(soloStanding.finalCutDelta))}.`
         : mode === 'night' ? 'A mixed Cinema Lab screening across multiple challenges.'
         : 'A little more of the archive to remember.'
       );
       let standingsMarkup = '';
       if (multi) {
-        const {ranked, winners, topScore, isTie} = computeStandings(session);
+        const {ranked, winners, topScore, isTie} = standingsData;
         const totalEach = session.perPlayer || Math.ceil(session.questions.length / session.players.length);
         const maxEach = ranked[0]?.maxTotal || totalEach;
-        const unitText = pointsMode ? `${topScore} of ${maxEach} pts` : `${topScore} of ${totalEach}`;
+        const unitText = hasFinalCut
+          ? `${topScore} ${ptWord(topScore)}`
+          : pointsMode ? `${topScore} of ${maxEach} pts` : `${topScore} of ${totalEach}`;
         headlineHtml = isTie ? 'It’s a tie.' : `<bdi>${esc(winners[0].name)}</bdi> wins.`;
         sublineHtml = isTie
           ? (winners.length === ranked.length
             ? `All ${ranked.length} players tied at ${esc(unitText)}.`
             : `${winners.map(w => `<bdi>${esc(w.name)}</bdi>`).join(' &amp; ')} tied for first at ${esc(unitText)}.`)
-          : `<bdi>${esc(winners[0].name)}</bdi> finished ahead with ${esc(unitText)}.`;
-        standingsMarkup = `<div class="sr-versus-standings" data-count="${ranked.length}" aria-label="Final standings">${ranked.map(player => {
-          const isWinner = player.score === topScore;
-          const placeLabel = isWinner ? (isTie ? 'Tied · 1st' : 'Winner') : ordinal(player.rank);
-          const denom = pointsMode ? `/ ${player.maxTotal} pts` : `/ ${player.total}`;
-          return `<div class="sr-standing-card${isWinner ? ' is-winner' : ''}">
+          : winners[0].tiebreakerWin
+            ? `<bdi>${esc(winners[0].name)}</bdi> claimed 1st place in sudden-death tiebreaker at ${esc(unitText)}.`
+            : `<bdi>${esc(winners[0].name)}</bdi> finished ahead with ${esc(unitText)}.`;
+        standingsMarkup = `<div class="sr-versus-standings${hasFinalCut ? ' is-final-cut-leaderboard' : ''}" data-count="${ranked.length}" aria-label="Final standings">${ranked.map((player, rIdx) => {
+          const isWinner = winners.some(w => w.index === player.index);
+          const placeLabel = isWinner ? (isTie ? 'Tied · 1st' : player.tiebreakerWin ? 'Winner · Tiebreaker' : 'Winner') : ordinal(player.rank);
+          const denom = hasFinalCut ? ptWord(player.score) : (pointsMode ? `/ ${player.maxTotal} pts` : `/ ${player.total}`);
+          const fcNote = hasFinalCut
+            ? `<small class="sr-standing-fc-note">Regular ${player.regularScore} · Final Cut ${player.finalCutDelta > 0 ? '+' + player.finalCutDelta : player.finalCutDelta < 0 ? '−' + Math.abs(player.finalCutDelta) : '±0'}</small>`
+            : '';
+          return `<div class="sr-standing-card${isWinner ? ' is-winner' : ''}" style="--rank-delay:${rIdx * 80}ms">
             <span class="sr-standing-rank">${esc(placeLabel)}</span>
             <strong class="sr-standing-name"><bdi>${esc(player.name)}</bdi></strong>
             <div class="sr-standing-score"><b>${player.score}</b><span>${esc(denom)}</span></div>
-            <div class="sr-standing-pips" aria-label="${player.score} of ${pointsMode ? player.maxTotal + ' points' : player.total}">${player.turns.map(t => `<i class="${t.fullHit ? 'is-hit' : t.match ? 'is-partial' : 'is-miss'}" aria-hidden="true"></i>`).join('')}</div>
+            ${fcNote}
+            <div class="sr-standing-pips" aria-label="${player.score} ${hasFinalCut ? 'final points' : 'of ' + (pointsMode ? player.maxTotal + ' points' : player.total)}">${player.turns.map(t => `<i class="${t.fullHit ? 'is-hit' : t.match ? 'is-partial' : 'is-miss'}" aria-hidden="true"></i>`).join('')}</div>
           </div>`;
         }).join('')}</div>`;
       }
-      activity.innerHTML = `${quizTopbar(session)}<div class="sr-results-header"><div><span class="screening-kicker">${nameOfMode[mode]}${esc(kickerMeta)}</span><h2 tabindex="-1">${headlineHtml}</h2><p>${sublineHtml}</p></div><div class="sr-result-actions"><p id="sr-result-save-status" role="status"></p><button type="button" class="${daily?'sr-primary':'sr-secondary'}" data-quiz-download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>Download result</button>${daily?'':`<button type="button" class="sr-primary" data-quiz-replay>${multi ? 'Rematch' : 'Play again'}</button>`}</div></div>${standingsMarkup}<ol class="sr-result-list">${session.questions.map((question,index) => {
+      let finalCutSummaryMarkup = '';
+      if (hasFinalCut && session.finalCut?.challenges?.length) {
+        const fc = session.finalCut;
+        const players = session.players?.length ? session.players : ['Player 1'];
+        const tbHistory = fc.tiebreaker?.history || [];
+        finalCutSummaryMarkup = `<section class="sr-fc-results-recap" aria-label="The Final Cut summary">
+          <div class="sr-fc-recap-head">
+            <span class="screening-kicker">The Final Cut · Wager Finale</span>
+            <small>No standard points awarded — wagers added on hit, deducted on miss</small>
+          </div>
+          <ol class="sr-fc-recap-list">
+            ${fc.challenges.map((q, cIdx) => `<li class="sr-fc-recap-row">
+              ${poster(q.film)}
+              <div class="sr-fc-recap-copy">
+                <span class="sr-result-player">Final Challenge ${cIdx + 1} · ${esc(q.nightModeLabel || q.marker)}</span>
+                <strong>${esc(q.answerKind === 'winner' ? q.correct.label : q.film.title)} <small>(${esc(q.film.year)})</small></strong>
+                <div class="sr-fc-recap-chips">
+                  ${players.map((name, pIdx) => {
+                    const delta = fc.deltas[cIdx][pIdx] || 0;
+                    const hit = fc.answers[cIdx][pIdx] === q.correct.key;
+                    const deltaText = delta > 0 ? `+${delta}` : delta < 0 ? `−${Math.abs(delta)}` : '±0';
+                    return `<span class="sr-fc-recap-chip ${hit ? 'is-hit' : 'is-miss'}"><bdi>${esc(name)}</bdi>: ${deltaText}</span>`;
+                  }).join('')}
+                </div>
+              </div>
+            </li>`).join('')}
+            ${tbHistory.map(item => `<li class="sr-fc-recap-row is-tiebreaker">
+              ${poster(item.question.film)}
+              <div class="sr-fc-recap-copy">
+                <span class="sr-result-player">Sudden-Death Tiebreaker · Round ${item.round} · ${esc(item.question.nightModeLabel || item.question.marker)}</span>
+                <strong>${esc(item.question.answerKind === 'winner' ? item.question.correct.label : item.question.film.title)} <small>(${esc(item.question.film.year)})</small></strong>
+                <div class="sr-fc-recap-chips">
+                  ${item.contenders.map(pIdx => {
+                    const hit = item.answers[pIdx] === item.question.correct.key;
+                    return `<span class="sr-fc-recap-chip ${hit ? 'is-hit' : 'is-miss'}"><bdi>${esc(players[pIdx])}</bdi>: ${hit ? 'Hit' : 'Miss'}</span>`;
+                  }).join('')}
+                </div>
+              </div>
+            </li>`).join('')}
+          </ol>
+        </section>`;
+      }
+      activity.innerHTML = `${quizTopbar(session)}<div class="sr-results-header"><div><span class="screening-kicker">${nameOfMode[mode]}${esc(kickerMeta)}</span><h2 tabindex="-1">${headlineHtml}</h2><p>${sublineHtml}</p></div><div class="sr-result-actions"><p id="sr-result-save-status" role="status"></p><button type="button" class="${daily?'sr-primary':'sr-secondary'}" data-quiz-download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>Download result</button>${daily?'':`<button type="button" class="sr-primary" data-quiz-replay>${multi ? 'Rematch' : 'Play again'}</button>`}</div></div>${standingsMarkup}${finalCutSummaryMarkup}<ol class="sr-result-list">${session.questions.map((question,index) => {
         const picked = question.choices?.find(choice => choice.key === session.answers[index]);
         const pts = earnedPointsAt(session, index);
         const match = pointsMode ? pts > 0 : question.correct.key === session.answers[index];
@@ -1941,7 +2770,7 @@
           const entry = question.fragmentEntry;
           const fState = session.fragmentStates?.[index];
           const titleMarkup = entry?.inArchive ? `<a href="${esc(question.film.href)}">${esc(question.film.title)}</a>` : esc(question.film.title);
-          const clueSummary = question.clues.map(c => c.type === 'word' ? c.value : (c.label || c.value)).join(' · ');
+          const clueSummary = question.clues.map(c => c.type === 'word' ? c.value : c.type === 'emoji' ? `${c.value} ${c.label || ''}`.trim() : (c.label || c.value)).join(' · ');
           const stageDetail = fState?.solved
             ? (pts === 4 ? 'Fragment I' : pts === 3 ? 'Fragment II' : pts === 2 ? 'Fragment III' : 'Choices')
             : (fState?.skipped ? 'Skipped' : 'Unsolved');
@@ -1973,7 +2802,7 @@
           const baseLevel = daily ? 'Daily Challenge'
             : mode === 'palette' ? paletteScopeLabel
             : mode === 'fragments' ? fragmentsScopeLabel
-            : mode === 'night' ? `${(session.nightModes || nightConfig.modes).length} Challenges · ${session.perPlayer || nightConfig.rounds} Rounds`
+            : mode === 'night' ? `${(session.nightModes || nightConfig.modes).length} Challenges · ${session.perPlayer || nightConfig.rounds} Rounds${hasFinalCut ? ' · The Final Cut' : ''}`
             : (difficulty === 'challenge' ? 'Challenge' : 'Classic');
           const level = baseLevel + (multi ? ` · ${session.players.length} Players` : '');
           const assisted=mode==='frame'&&research?.hintResult(session);
@@ -2275,11 +3104,15 @@
       if (isQuizPlay && event.key === 'Enter' && !event.target.closest?.('button,a')) {
         const handoffBtn = $('[data-handoff-ready]', activity);
         if (handoffBtn && !handoffBtn.hidden && !handoffBtn.disabled) { event.preventDefault(); handoffBtn.click(); return; }
+        const fcPrimary = $('[data-fc-primary]', activity);
+        if (fcPrimary && !fcPrimary.hidden && !fcPrimary.disabled) { event.preventDefault(); fcPrimary.click(); return; }
         const nextBtn = $('[data-quiz-next]', activity);
         if (nextBtn && !nextBtn.hidden && !nextBtn.disabled) { event.preventDefault(); nextBtn.click(); return; }
       }
       if((isQuizPlay||mode==='matchup')&&['1','2','3','4'].includes(event.key)) {
-        const selector = mode==='matchup' ? '[data-match-choice]' : ($('[data-fragments-choice]', activity) ? '[data-fragments-choice]' : '[data-answer]');
+        const selector = mode==='matchup'
+          ? '[data-match-choice]'
+          : ($('[data-fc-choice]', activity) ? '[data-fc-choice]' : ($('[data-fragments-choice]', activity) ? '[data-fragments-choice]' : '[data-answer]'));
         const button = $$(selector, activity)[Number(event.key)-1];
         if (button && !button.disabled) { event.preventDefault(); button.click(); }
         return;
@@ -2321,6 +3154,7 @@
     const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
     const bg='#1d1a17',fg='#f6ede1',accent='#c9af8f',muted='#bab1a5',pad=66;
     const pointsMode = session.scoringMode === 'points';
+    const hasFinalCut = Boolean(session.finalCut?.completed);
     const isFragmentsCard = session.mode === 'fragments' || (session.questions.length > 0 && session.questions.every(q => q.answerKind === 'fragments'));
     const isNightCard = session.mode === 'night';
     const isPaletteCard = !isFragmentsCard && !isNightCard && session.questions.every(q => q.answerKind === 'palette' && q.paletteEntry?.stripes);
@@ -2338,12 +3172,18 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, 1080, height);
 
-      // Editorial background composition from completed session fragments (never revealing film answers).
-      const wordFragments = [];
+      // Editorial background composition from completed session fragments (colorful emojis + words, never revealing film answers).
+      const clueSamples = [];
+      const seenVal = new Set();
       for (const q of session.questions) {
         for (const c of q.clues || []) {
-          if (c.type === 'word' && c.value && !wordFragments.includes(c.value)) wordFragments.push(c.value);
-          else if (c.type === 'symbol' && c.value && !wordFragments.includes(c.value)) wordFragments.push(c.value);
+          const token = c.type === 'emoji' ? {kind: 'emoji', val: c.value}
+            : c.type === 'word' ? {kind: 'word', val: c.value}
+            : (c.label ? {kind: 'word', val: c.label} : null);
+          if (token && !seenVal.has(token.val)) {
+            seenVal.add(token.val);
+            clueSamples.push(token);
+          }
         }
       }
       const panelGap = 18;
@@ -2351,31 +3191,35 @@
       const panelY = 112, panelH = 232;
       for (let i = 0; i < 3; i++) {
         const px = pad + i * (panelW + panelGap);
-        ctx.fillStyle = 'rgba(38, 33, 28, 0.72)';
+        ctx.fillStyle = 'rgba(38, 33, 28, 0.78)';
         ctx.fillRect(px, panelY, panelW, panelH);
-        ctx.strokeStyle = 'rgba(201, 175, 143, 0.26)';
+        ctx.strokeStyle = 'rgba(201, 175, 143, 0.30)';
         ctx.lineWidth = 1.2;
         ctx.strokeRect(px, panelY, panelW, panelH);
-        text(`0${i + 1}`, px + 18, panelY + 32, 18, 'rgba(201, 175, 143, 0.65)', 'DM Sans', 600);
-        const primaryFrag = wordFragments[i] || ['Memory', 'Tempo', 'Time'][i];
-        const whisperFrag = wordFragments[i + 3] || '';
+        text(`0${i + 1}`, px + 18, panelY + 32, 18, 'rgba(201, 175, 143, 0.68)', 'DM Sans', 600);
+        const primary = clueSamples[i] || [{kind: 'emoji', val: '🎞️'}, {kind: 'word', val: 'Tempo'}, {kind: 'emoji', val: '🌀'}][i];
+        const secondary = clueSamples[i + 3] || null;
         ctx.save();
         ctx.beginPath();
-        ctx.rect(px + 14, panelY + 42, panelW - 28, panelH - 54);
+        ctx.rect(px + 12, panelY + 42, panelW - 24, panelH - 52);
         ctx.clip();
-        if (whisperFrag) {
-          text(whisperFrag, px + 20, panelY + 95, 28, 'rgba(246, 237, 225, 0.14)', 'Instrument Serif', 400);
-        }
-        const fSize = primaryFrag.length > 10 ? 40 : 50;
-        text(primaryFrag, px + 20, panelY + 158, fSize, 'rgba(246, 237, 225, 0.76)', 'Instrument Serif', 400);
-        if (wordFragments[i + 6]) {
-          text(wordFragments[i + 6], px + 22, panelY + 208, 24, 'rgba(201, 175, 143, 0.28)', 'Instrument Serif', 400);
+        if (primary.kind === 'emoji') {
+          ctx.textAlign = 'center';
+          ctx.font = '96px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+          ctx.fillText(primary.val, px + panelW / 2, panelY + 160);
+          ctx.textAlign = 'left';
+        } else {
+          if (secondary && secondary.kind === 'word') {
+            text(secondary.val, px + 20, panelY + 95, 26, 'rgba(246, 237, 225, 0.16)', 'Instrument Serif', 400);
+          }
+          const fSize = primary.val.length > 10 ? 38 : 48;
+          text(primary.val, px + 20, panelY + 158, fSize, 'rgba(246, 237, 225, 0.84)', 'Instrument Serif', 400);
         }
         ctx.restore();
       }
       const fade = ctx.createLinearGradient(0, 0, 0, height);
-      fade.addColorStop(0, 'rgba(29, 26, 23, 0.18)');
-      fade.addColorStop(0.7, 'rgba(29, 26, 23, 0.22)');
+      fade.addColorStop(0, 'rgba(29, 26, 23, 0.14)');
+      fade.addColorStop(0.7, 'rgba(29, 26, 23, 0.20)');
       fade.addColorStop(1, bg);
       ctx.fillStyle = fade;
       ctx.fillRect(0, 0, 1080, height);
@@ -2445,11 +3289,11 @@
     }
 
     text('THE T.S. ARCHIVE',pad,80,35,fg,'Barlow Condensed',700);
-    text(isFragmentsCard ? 'CINEMA LAB · THREE CLUES, ONE FILM' : isNightCard ? 'CINEMA LAB · MIXED MATCH' : 'CINEMA LAB',pad,385,23,accent,'DM Sans',600);
+    text(isFragmentsCard ? 'CINEMA LAB · THREE CLUES, ONE FILM' : isNightCard ? (hasFinalCut ? 'CINEMA LAB · MIXED MATCH · THE FINAL CUT' : 'CINEMA LAB · MIXED MATCH') : 'CINEMA LAB',pad,385,23,accent,'DM Sans',600);
     text(title,pad,460,77,fg,'Barlow Condensed',600);
     rule(505);
     if (session.players?.length > 1) {
-      const {ranked, winners, topScore, isTie} = computeStandings(session);
+      const {ranked, winners, isTie} = computeStandings(session);
       const heading = isTie ? 'It’s a tie.' : `${winners[0].name} wins.`;
       text(heading, pad, 610, 80, fg, 'Instrument Serif', 400);
       text(level, pad, 658, 25, muted);
@@ -2463,14 +3307,16 @@
         const col = idx % cols, row = Math.floor(idx / cols);
         const x = pad + col * (cardW + gapX);
         const y = startY + row * (cardH + gapY);
-        const isWin = player.score === topScore;
+        const isWin = winners.some(w => w.index === player.index);
         ctx.fillStyle = isWin ? '#2a2520' : '#231f1b';
         ctx.fillRect(x, y, cardW, cardH);
         ctx.strokeStyle = isWin ? accent : '#423d37';
         ctx.lineWidth = isWin ? 2 : 1.2;
         ctx.strokeRect(x, y, cardW, cardH);
-        const rankLabel = (isWin ? (isTie ? 'TIED · 1ST' : 'WINNER') : ordinal(player.rank)).toUpperCase();
-        const scoreLine = pointsMode ? `${player.score} / ${player.maxTotal} pts` : `${player.score} / ${player.total}`;
+        const rankLabel = (isWin ? (isTie ? 'TIED · 1ST' : player.tiebreakerWin ? 'WINNER · TIEBREAK' : 'WINNER') : ordinal(player.rank)).toUpperCase();
+        const scoreLine = hasFinalCut
+          ? `${player.score} ${player.score === 1 ? 'pt' : 'pts'}`
+          : (pointsMode ? `${player.score} / ${player.maxTotal} pts` : `${player.score} / ${player.total}`);
         if (twoRows) {
           const padIn = cols >= 4 ? 15 : 20;
           text(rankLabel, x + padIn, y + 30, 15, isWin ? accent : muted, 'DM Sans', 600);
@@ -2480,15 +3326,21 @@
         } else {
           text(rankLabel, x + 22, y + 38, 19, isWin ? accent : muted, 'DM Sans', 600);
           text(player.name.slice(0, 16), x + 22, y + 82, 29, fg, 'DM Sans', 600);
-          text(scoreLine, x + 22, y + 160, pointsMode ? 52 : 62, fg, 'Instrument Serif', 400);
+          text(scoreLine, x + 22, y + 158, pointsMode ? 52 : 62, fg, 'Instrument Serif', 400);
+          if (hasFinalCut) {
+            const d = player.finalCutDelta;
+            const dStr = d > 0 ? `+${d}` : d < 0 ? `−${Math.abs(d)}` : '±0';
+            text(`Final Cut ${dStr}`, x + 22, y + 188, 16, d > 0 ? '#9cc2a0' : d < 0 ? '#d89b89' : muted, 'DM Sans', 500);
+          }
         }
       });
     } else if (pointsMode) {
-      const earned = session.questions.reduce((sum, _, idx) => sum + earnedPointsAt(session, idx), 0);
+      const solo = computeStandings(session).standings[0];
+      const earned = hasFinalCut && solo ? solo.score : session.questions.reduce((sum, _, idx) => sum + earnedPointsAt(session, idx), 0);
       const maxTotal = session.questions.reduce((sum, _, idx) => sum + maxPointsAt(session, idx), 0);
       text(String(earned), pad, 690, 160, fg, 'Instrument Serif', 400);
       const scoreWidth = ctx.measureText(String(earned)).width;
-      text(`/ ${maxTotal} pts`, pad + scoreWidth + 24, 685, 68, accent, 'Instrument Serif', 400);
+      text(hasFinalCut ? 'pts' : `/ ${maxTotal} pts`, pad + scoreWidth + 24, 685, 68, accent, 'Instrument Serif', 400);
       text(level, pad, 739, 27, muted);
       const n = session.questions.length;
       const gap = 15, box = (1080 - 2 * pad - (n - 1) * gap) / n;

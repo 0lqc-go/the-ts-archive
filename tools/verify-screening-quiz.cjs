@@ -214,11 +214,23 @@ for (const [scope] of data.fragmentScopes) {
     assert.equal(new Set(q.choices.map(c => c.key)).size, 4);
     assert.equal(q.choices.filter(c => c.key === q.correct.key).length, 1);
     for (const clue of q.clues) {
+      if (clue.type === 'sticker') assert.ok(archive.fragmentStickers[clue.value], 'Missing sticker ' + clue.value);
       if (clue.type === 'pictogram') assert.ok(archive.fragmentPictograms[clue.value], 'Missing pictogram ' + clue.value);
+      if (clue.type === 'emoji' || clue.type === 'sticker') assert.ok(clue.label && clue.label.length >= 2, 'Missing accessible label on ' + q.key);
     }
     assert.ok(localAssetExists(q.film.poster), 'Fragments film missing local poster: ' + q.key);
   }
 }
+const fmtCounts = {emoji: 0, mixed: 0, sticker: 0, word: 0};
+for (const entry of archive.fragments) fmtCounts[entry.format] = (fmtCounts[entry.format] || 0) + 1;
+const totalFrags = archive.fragments.length;
+const pct = k => (fmtCounts[k] / totalFrags) * 100;
+assert.ok(pct('emoji') >= 46 && pct('emoji') <= 54, 'Expected ~50% emoji-only Fragments, got ' + pct('emoji').toFixed(1) + '%');
+assert.ok(pct('mixed') >= 21 && pct('mixed') <= 29, 'Expected ~25% mixed Fragments, got ' + pct('mixed').toFixed(1) + '%');
+assert.ok(pct('sticker') >= 12 && pct('sticker') <= 18, 'Expected ~15% sticker Fragments, got ' + pct('sticker').toFixed(1) + '%');
+assert.ok(pct('word') >= 7 && pct('word') <= 13, 'Expected ~10% word-only Fragments, got ' + pct('word').toFixed(1) + '%');
+counts.fragmentFormats = fmtCounts;
+
 const fAll = data.quizPool(archive, 'fragments', {scope: 'all'});
 const fragByFilm = id => fAll.find(q => q.film.key === id);
 assert.equal(data.matchFragmentGuess(archive, fragByFilm('2010-2019/whiplash-2014'), 'Whiplash').matched, true);
@@ -236,11 +248,12 @@ assert.equal(data.matchFragmentGuess(archive, fragByFilm('cinema/up-2009'), 'Us'
 const fragMulti = data.drawFragmentsQuestions(archive, {scope: 'all', playerCount: 4, perPlayer: 5, history: {}});
 assert.equal(fragMulti.length, 20, '4-player Fragments match must draw 20 unique questions');
 assert.equal(new Set(fragMulti.map(q => q.key)).size, 20);
+assert.notEqual(fragMulti[0].format, 'word', 'Opening Fragments round should lead with a visual format');
 // Catalog search must return broad matches (never only the answer)
 const broadHits = data.searchCatalogTitles(archive, 'the', 5);
 assert.equal(broadHits.length, 5);
 
-// --- Cinema Night verification ---
+// --- Cinema Night & The Final Cut verification ---
 const nightBatch = data.drawCinemaNightQuestions(archive, {playerCount: 3, perPlayer: 6, history: {}});
 assert.equal(nightBatch.length, 18, '3-player 6-round Cinema Night must draw 18 questions');
 assert.equal(new Set(nightBatch.map(q => q.key)).size, 18, 'Cinema Night questions must not repeat');
@@ -256,6 +269,33 @@ const nightFiltered = data.drawCinemaNightQuestions(archive, {modes: ['fragments
 assert.equal(nightFiltered.length, 8);
 assert.ok(nightFiltered.every(q => ['fragments', 'palette'].includes(q.nightMode)));
 
-console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame, '+archive.palettes.length+' full-film colour palettes, '+archive.fragments.length+' Fragments entries, and Cinema Night mixed sessions.');
+// Final Cut wager bounds & comeback progression (5 -> 7 -> 10 overtaking 8)
+assert.equal(data.finalCutMaxWager(0), 0);
+assert.equal(data.finalCutMaxWager(1), 1);
+assert.equal(data.finalCutMaxWager(2), 1);
+assert.equal(data.finalCutMaxWager(3), 1);
+assert.equal(data.finalCutMaxWager(4), 2);
+assert.equal(data.finalCutMaxWager(5), 2);
+assert.equal(data.finalCutMaxWager(7), 3);
+assert.equal(data.finalCutMaxWager(8), 4);
+let comebackScore = 5;
+comebackScore += data.finalCutMaxWager(comebackScore);
+assert.equal(comebackScore, 7);
+comebackScore += data.finalCutMaxWager(comebackScore);
+assert.equal(comebackScore, 10);
+assert.ok(comebackScore > 8, 'Trailing player with 5 pts must be able to overtake leader with 8 pts across 2 Final Cut challenges');
+
+const fcUsedKeys = new Set(nightBatch.map(q => q.key));
+const fcUsedFilms = new Set(nightBatch.map(q => q.film.key));
+const fcDrawn = data.drawFinalCutQuestions(archive, {excludeKeys: fcUsedKeys, excludeFilms: fcUsedFilms, count: 2, history: {}});
+assert.equal(fcDrawn.length, 2, 'Final Cut must draw 2 challenges');
+assert.notEqual(fcDrawn[0].key, fcDrawn[1].key, 'Final Cut challenges must be distinct');
+assert.notEqual(fcDrawn[0].nightMode, fcDrawn[1].nightMode, 'Final Cut challenges should cover distinct categories when available');
+assert.ok(fcDrawn.every(q => !fcUsedKeys.has(q.key) && !fcUsedFilms.has(q.film.key)), 'Final Cut must not repeat regular-round films');
+fcDrawn.forEach(q => { fcUsedKeys.add(q.key); fcUsedFilms.add(q.film.key); });
+const tbQ = data.drawTiebreakerQuestion(archive, {excludeKeys: fcUsedKeys, excludeFilms: fcUsedFilms, history: {}});
+assert.ok(tbQ && !fcUsedKeys.has(tbQ.key) && !fcUsedFilms.has(tbQ.film.key), 'Tiebreaker must draw a fresh unseen question');
+
+console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame, '+archive.palettes.length+' full-film colour palettes, '+archive.fragments.length+' Fragments entries, Cinema Night, and The Final Cut.');
 console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes · Palettes: '+archive.palettes.length+' · Fragments: '+archive.fragments.length);
 console.log(JSON.stringify(counts,null,2));

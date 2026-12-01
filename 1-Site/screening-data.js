@@ -403,6 +403,7 @@
         era: resolved.era,
         animated: resolved.animated,
         director: resolved.director,
+        format: row.format || 'mixed',
         difficulty: row.difficulty === 'challenge' ? 'challenge' : 'classic',
         aliases: Array.isArray(row.aliases) ? row.aliases : [],
         clues: row.clues.map(c => ({type: c.type, value: c.value, label: c.label || ''})),
@@ -412,7 +413,8 @@
     }
     archive.fragments = [...fragmentMap.values()];
     archive.fragmentById = fragmentMap;
-    archive.fragmentPictograms = fragmentsBank?.PICTOGRAMS || {};
+    archive.fragmentStickers = fragmentsBank?.STICKERS || fragmentsBank?.PICTOGRAMS || {};
+    archive.fragmentPictograms = fragmentsBank?.PICTOGRAMS || archive.fragmentStickers;
     archive.catalogDirectory = [...allKnownFilms.values()]
       .map(item => {
         const frag = fragmentMap.get(item.id);
@@ -552,6 +554,7 @@
           key: `fragments/${entry.id}`,
           film: entry.film,
           fragmentEntry: entry,
+          format: entry.format || 'mixed',
           clues: entry.clues,
           explanations: entry.explanations,
           aliases: entry.aliases,
@@ -1129,7 +1132,7 @@
     const picked = [];
     const usedFilms = new Set();
 
-    const pickOne = preferredDifficulty => {
+    const pickOne = (preferredDifficulty, avoidWord) => {
       let candidates = pool.filter(q => !excluded.has(q.key) && !usedFilms.has(q.film.key));
       if (!candidates.length && allowCycleRollover) {
         candidates = pool.filter(q => !picked.some(p => p.key === q.key));
@@ -1137,9 +1140,12 @@
       if (!candidates.length) return null;
       const floor = Math.min(...candidates.map(exposure));
       const fresh = shuffle(candidates.filter(q => exposure(q) === floor), random);
-      const chosen = (preferredDifficulty && fresh.find(q => q.difficulty === preferredDifficulty))
-        || (preferredDifficulty && shuffle(candidates.filter(q => q.difficulty === preferredDifficulty), random)[0] && fresh[0])
-        || fresh[0];
+      const isVisual = q => q.format !== 'word';
+      const chosen =
+        (preferredDifficulty && avoidWord && fresh.find(q => q.difficulty === preferredDifficulty && isVisual(q))) ||
+        (avoidWord && fresh.find(isVisual)) ||
+        (preferredDifficulty && fresh.find(q => q.difficulty === preferredDifficulty)) ||
+        fresh[0];
       if (!chosen) return null;
       excluded.add(chosen.key);
       usedFilms.add(chosen.film.key);
@@ -1152,7 +1158,11 @@
       // Comparable difficulty per round across all players: earlier rounds lean classic, final rounds include challenge.
       const targetDiff = rounds === 1 ? null : (r >= Math.max(1, Math.floor(rounds * 0.6)) ? 'challenge' : 'classic');
       for (let p = 0; p < count && picked.length < totalNeeded; p++) {
-        if (!pickOne(targetDiff)) break;
+        const prevOverall = picked[picked.length - 1];
+        const prevForPlayer = r > 0 ? picked[(r - 1) * count + p] : null;
+        // Start with a visual fragment and avoid clustering text-only clues back-to-back.
+        const avoidWord = r === 0 || prevOverall?.format === 'word' || prevForPlayer?.format === 'word';
+        if (!pickOne(targetDiff, avoidWord)) break;
       }
     }
     return picked;
@@ -1230,8 +1240,92 @@
     return questions;
   }
 
+  function finalCutMaxWager(score) {
+    const balance = Math.max(0, Math.floor(Number(score) || 0));
+    return balance > 0 ? Math.max(1, Math.floor(balance / 2)) : 0;
+  }
+
+  function drawSingleAccessibleNightQuestion(archive, modeId, {usedKeys, usedFilms, random, history}) {
+    const modeLabels = Object.fromEntries(cinemaNightModes.map(([id, label]) => [id, label]));
+    const exposure = q => Number.isSafeInteger(history[q.key]) && history[q.key] >= 0 ? history[q.key] : 0;
+    const rawPool = modeId === 'fragments'
+      ? quizPool(archive, 'fragments', {scope: 'all', random})
+      : quizPool(archive, modeId, {scope: 'all', category: 'all', difficulty: 'classic', random});
+    let candidates = rawPool.filter(q => !usedKeys.has(q.key) && !usedFilms.has(q.film.key));
+    if (!candidates.length) candidates = rawPool.filter(q => !usedKeys.has(q.key));
+    if (!candidates.length) return null;
+    if (modeId === 'fragments') {
+      const accessibleVisual = candidates.filter(q => q.difficulty === 'classic' && q.format !== 'word');
+      const accessible = candidates.filter(q => q.difficulty === 'classic');
+      if (accessibleVisual.length) candidates = accessibleVisual;
+      else if (accessible.length) candidates = accessible;
+    }
+    const floor = Math.min(...candidates.map(exposure));
+    const chosen = shuffle(candidates.filter(q => exposure(q) === floor), random)[0] || shuffle(candidates, random)[0];
+    if (!chosen) return null;
+    usedKeys.add(chosen.key);
+    usedFilms.add(chosen.film.key);
+    return {
+      ...chosen,
+      nightMode: modeId,
+      nightModeLabel: modeLabels[modeId] || modeId
+    };
+  }
+
+  function drawFinalCutQuestions(archive, {modes = null, excludeKeys = null, excludeFilms = null, count = 2, random = Math.random, history = {}} = {}) {
+    const validModes = cinemaNightModes.map(([id]) => id);
+    const preferred = Array.isArray(modes) && modes.length
+      ? modes.filter(m => validModes.includes(m))
+      : validModes;
+    const modeOrder = [
+      ...shuffle(preferred, random),
+      ...shuffle(validModes.filter(m => !preferred.includes(m)), random)
+    ];
+    const usedKeys = excludeKeys instanceof Set ? new Set(excludeKeys) : new Set(excludeKeys || []);
+    const usedFilms = excludeFilms instanceof Set ? new Set(excludeFilms) : new Set(excludeFilms || []);
+    const picked = [];
+    const usedModes = new Set();
+
+    // First pass: pick distinct challenge categories for a varied, exciting finale.
+    for (const m of modeOrder) {
+      if (picked.length >= count) break;
+      if (usedModes.has(m)) continue;
+      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history});
+      if (q) {
+        picked.push({...q, finalCut: true});
+        usedModes.add(m);
+      }
+    }
+    // Fallback if only one category had remaining questions.
+    for (const m of modeOrder) {
+      if (picked.length >= count) break;
+      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history});
+      if (q) picked.push({...q, finalCut: true});
+    }
+    return picked;
+  }
+
+  function drawTiebreakerQuestion(archive, {modes = null, excludeKeys = null, excludeFilms = null, random = Math.random, history = {}} = {}) {
+    const validModes = cinemaNightModes.map(([id]) => id);
+    const preferred = Array.isArray(modes) && modes.length
+      ? modes.filter(m => validModes.includes(m))
+      : validModes;
+    const modeOrder = [
+      ...shuffle(preferred, random),
+      ...shuffle(validModes.filter(m => !preferred.includes(m)), random)
+    ];
+    const usedKeys = excludeKeys instanceof Set ? new Set(excludeKeys) : new Set(excludeKeys || []);
+    const usedFilms = excludeFilms instanceof Set ? new Set(excludeFilms) : new Set(excludeFilms || []);
+    for (const m of modeOrder) {
+      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history});
+      if (q) return {...q, tiebreaker: true};
+    }
+    return null;
+  }
+
   const API = {
     makeArchive, makeQuiz, drawQuizQuestions, drawFragmentsQuestions, drawCinemaNightQuestions,
+    finalCutMaxWager, drawFinalCutQuestions, drawTiebreakerQuestion,
     quizPool, dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle,
     cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms,
     normalizeFilmTitle, matchFragmentGuess, searchCatalogTitles,
