@@ -9,6 +9,8 @@
     ? require('./screening-challenge-bank.js') : globalThis.ArchiveScreeningChallenge;
   const gameBank = typeof module !== 'undefined' && module.exports
     ? require('./screening-games-bank.js') : globalThis.ArchiveScreeningGamesBank;
+  const fragmentsBank = typeof module !== 'undefined' && module.exports
+    ? require('./screening-fragments-bank.js') : globalThis.ArchiveFragmentsBank;
   let defaultPaletteLibrary = globalThis.ArchivePaletteLibrary || null;
   if (!defaultPaletteLibrary && typeof module !== 'undefined' && module.exports) {
     try { defaultPaletteLibrary = require('./content/palette-library.json'); } catch {}
@@ -20,6 +22,15 @@
     ['2010s', '2010s'],
     ['classics', 'Classics'],
     ['animation', 'Animation']
+  ];
+  const fragmentScopes = paletteScopes;
+  const cinemaNightModes = [
+    ['fragments', 'Fragments', 'Three clues, one film'],
+    ['frame', 'Guess the Frame', 'Single film still'],
+    ['palette', 'Color Palette', 'Chromatic timeline'],
+    ['memory', 'Cinema Memory', 'Dialogue, music & scenes'],
+    ['signature', 'Visual Signature', 'Eye behind the camera'],
+    ['winner', 'Guess the Winner', 'Archive award selections']
   ];
   // Additional scene-specific stills already in the curated galleries.
   // These are explicit, not guessed from a film's generic background.
@@ -351,6 +362,69 @@
     }
     archive.palettes = [...paletteMap.values()];
     archive.paletteById = paletteMap;
+
+    const allKnownFilms = new Map();
+    for (const film of filmList) {
+      allKnownFilms.set(film.key, {
+        id: film.key,
+        film,
+        inArchive: true,
+        era: film.editionId.startsWith('2020') ? '2020s' : (Number(film.year) < 2010 ? 'classics' : '2010s'),
+        animated: ['your-name', 'coco-2017', 'inside-out-2015'].includes(film.slug),
+        director: ''
+      });
+    }
+    for (const pEntry of paletteMap.values()) {
+      const targetId = pEntry.inArchive ? pEntry.film.key : pEntry.id;
+      const existing = allKnownFilms.get(targetId);
+      allKnownFilms.set(targetId, {
+        id: targetId,
+        film: existing ? existing.film : pEntry.film,
+        inArchive: Boolean(existing || pEntry.inArchive),
+        era: pEntry.era,
+        animated: Boolean(pEntry.animated || existing?.animated),
+        director: pEntry.director || existing?.director || ''
+      });
+    }
+
+    const fragmentMap = new Map();
+    for (const row of fragmentsBank?.ENTRIES ?? []) {
+      const resolved = allKnownFilms.get(row.id);
+      if (!resolved || !Array.isArray(row.clues) || row.clues.length !== 3) continue;
+      const distractorEntries = unique(
+        (row.distractors ?? []).map(dId => allKnownFilms.get(dId)).filter(d => d && d.id !== resolved.id && normal(d.film.title) !== normal(resolved.film.title)),
+        d => normal(d.film.title)
+      );
+      if (distractorEntries.length < 3) continue;
+      fragmentMap.set(resolved.id, {
+        id: resolved.id,
+        film: resolved.film,
+        inArchive: resolved.inArchive,
+        era: resolved.era,
+        animated: resolved.animated,
+        director: resolved.director,
+        difficulty: row.difficulty === 'challenge' ? 'challenge' : 'classic',
+        aliases: Array.isArray(row.aliases) ? row.aliases : [],
+        clues: row.clues.map(c => ({type: c.type, value: c.value, label: c.label || ''})),
+        explanations: Array.isArray(row.explanations) ? row.explanations.slice(0, 3) : ['', '', ''],
+        distractors: distractorEntries.slice(0, 3)
+      });
+    }
+    archive.fragments = [...fragmentMap.values()];
+    archive.fragmentById = fragmentMap;
+    archive.fragmentPictograms = fragmentsBank?.PICTOGRAMS || {};
+    archive.catalogDirectory = [...allKnownFilms.values()]
+      .map(item => {
+        const frag = fragmentMap.get(item.id);
+        return {
+          key: item.id,
+          title: item.film.title,
+          year: item.film.year,
+          inArchive: item.inArchive,
+          aliases: frag ? frag.aliases : []
+        };
+      })
+      .sort((a, b) => a.title.localeCompare(b.title) || (Number(a.year) - Number(b.year)));
     return archive;
   }
 
@@ -461,6 +535,36 @@
   }
 
   function quizPool(archive, mode, {scope='all', category='all', difficulty='classic', random=Math.random} = {}) {
+    if (mode === 'fragments') {
+      const eligible = (archive.fragments ?? []).filter(entry => inPaletteScope(entry, scope));
+      return unique(eligible.map(entry => {
+        const toChoice = item => ({
+          key: item.id,
+          label: item.film.title,
+          year: item.film.year,
+          poster: item.film.poster || '',
+          film: item.film,
+          inArchive: item.inArchive
+        });
+        const correct = toChoice(entry);
+        const choices = shuffle([correct, ...entry.distractors.slice(0, 3).map(toChoice)], random);
+        return {
+          key: `fragments/${entry.id}`,
+          film: entry.film,
+          fragmentEntry: entry,
+          clues: entry.clues,
+          explanations: entry.explanations,
+          aliases: entry.aliases,
+          difficulty: entry.difficulty,
+          marker: 'Fragments',
+          prompt: 'Read the fragments. Find the film.',
+          answerKind: 'fragments',
+          maxPoints: 4,
+          correct,
+          choices
+        };
+      }), question => question.key);
+    }
     if (mode === 'palette') {
       const eligible = (archive.palettes ?? []).filter(entry => inPaletteScope(entry, scope));
       const eligibleMap = new Map(eligible.map(entry => [entry.id, entry]));
@@ -875,7 +979,264 @@
     return result;
   }
 
-  const API = {makeArchive, makeQuiz, drawQuizQuestions, quizPool, dailyFrame, dailyDateKey,dailyQuiz,nextGamePuzzle, cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms, memoryTypes, paletteScopes, shuffle};
+  function normalizeFilmTitle(value, {keepHyphenJoined = false} = {}) {
+    let str = String(value ?? '')
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/['’`]/g, '');
+    if (keepHyphenJoined) str = str.replace(/([a-z0-9])-([a-z0-9])/g, '$1$2');
+    str = str
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .replace(/\bvolume\b/g, 'vol')
+      .replace(/\b(part|vol|episode)\s+(?:ii|two)\b/g, '$1 2')
+      .replace(/\b(part|vol|episode)\s+(?:iii|three)\b/g, '$1 3')
+      .replace(/\b(part|vol|episode)\s+(?:iv|four)\b/g, '$1 4')
+      .replace(/\b(part|vol|episode)\s+(?:v|five)\b/g, '$1 5')
+      .replace(/\b(part|vol|episode)\s+(?:i|one)\b/g, '$1 1')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return str;
+  }
+
+  function stripLeadingArticle(norm) {
+    const stripped = norm.replace(/^(?:the|a|an|le|la|les)\s+/, '').trim();
+    return stripped.length >= 2 ? stripped : norm;
+  }
+
+  function titleTargetForms(title, aliases = [], year = '') {
+    const forms = new Set();
+    const rawList = [title, ...(aliases || [])].filter(Boolean);
+    for (const raw of rawList) {
+      for (const keepHyphenJoined of [false, true]) {
+        const base = normalizeFilmTitle(raw, {keepHyphenJoined});
+        if (!base) continue;
+        forms.add(base);
+        forms.add(stripLeadingArticle(base));
+      }
+    }
+    if (year) {
+      const y = String(year);
+      for (const existing of [...forms]) {
+        if (existing !== y) forms.add(`${existing} ${y}`);
+      }
+    }
+    return [...forms];
+  }
+
+  function editDistance(a, b) {
+    if (a === b) return 0;
+    const m = a.length, n = b.length;
+    if (!m) return n;
+    if (!n) return m;
+    const dp = Array.from({length: m + 1}, () => new Uint16Array(n + 1));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        let val = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          val = Math.min(val, dp[i - 2][j - 2] + 1);
+        }
+        dp[i][j] = val;
+      }
+    }
+    return dp[m][n];
+  }
+
+  function matchFragmentGuess(archive, question, rawInput) {
+    const trimmed = String(rawInput ?? '').trim();
+    if (!trimmed) return {matched: false, reason: 'empty'};
+    const guessForms = unique([
+      normalizeFilmTitle(trimmed, {keepHyphenJoined: false}),
+      normalizeFilmTitle(trimmed, {keepHyphenJoined: true})
+    ].flatMap(g => g ? [g, stripLeadingArticle(g)] : []));
+    if (!guessForms.length) return {matched: false, reason: 'empty'};
+
+    const targets = titleTargetForms(question.film.title, question.aliases, question.film.year);
+    const targetSet = new Set(targets);
+    for (const g of guessForms) {
+      if (targetSet.has(g)) return {matched: true, exact: true, distance: 0};
+    }
+
+    // Never fuzzy-accept the exact title of a different film in the catalog (e.g. sequel/prequel).
+    const otherFilms = (archive?.catalogDirectory ?? []).filter(item => item.key !== question.film.key && normal(item.title) !== normal(question.film.title));
+    for (const other of otherFilms) {
+      const otherForms = titleTargetForms(other.title, other.aliases, other.year);
+      if (guessForms.some(g => otherForms.includes(g))) {
+        return {matched: false, reason: 'other-film'};
+      }
+    }
+
+    let bestDist = Infinity;
+    let bestTarget = '';
+    for (const g of guessForms) {
+      for (const t of targets) {
+        if (t.length <= 4) continue;
+        if (Math.abs(g.length - t.length) > 3) continue;
+        const d = editDistance(g, t);
+        if (d < bestDist) {
+          bestDist = d;
+          bestTarget = t;
+        }
+      }
+    }
+    if (!Number.isFinite(bestDist)) return {matched: false, reason: 'mismatch'};
+    const len = bestTarget.length;
+    const maxAllowed = len <= 4 ? 0 : len <= 9 ? 1 : len <= 18 ? 2 : 3;
+    if (bestDist > maxAllowed) return {matched: false, reason: 'mismatch'};
+    const similarity = 1 - bestDist / Math.max(len, guessForms[0].length);
+    if (len >= 10 && similarity < 0.8) return {matched: false, reason: 'mismatch'};
+
+    // Reject if another known film is strictly closer to the typed string.
+    for (const other of otherFilms) {
+      for (const oForm of titleTargetForms(other.title, other.aliases)) {
+        if (Math.abs(guessForms[0].length - oForm.length) > 2) continue;
+        if (editDistance(guessForms[0], oForm) < bestDist) {
+          return {matched: false, reason: 'ambiguous'};
+        }
+      }
+    }
+    return {matched: true, exact: false, distance: bestDist};
+  }
+
+  function searchCatalogTitles(archive, rawQuery, limit = 5) {
+    const q = stripLeadingArticle(normalizeFilmTitle(rawQuery));
+    if (q.length < 3) return [];
+    const directory = archive?.catalogDirectory ?? [];
+    const starts = [], includes = [];
+    for (const item of directory) {
+      const forms = titleTargetForms(item.title, item.aliases);
+      if (forms.some(f => f.startsWith(q))) starts.push(item);
+      else if (forms.some(f => f.includes(q))) includes.push(item);
+    }
+    return [...starts, ...includes].slice(0, limit).map(item => ({
+      title: item.title,
+      year: item.year
+    }));
+  }
+
+  function drawFragmentsQuestions(archive, {scope = 'all', playerCount = 1, perPlayer = 5, random = Math.random, history = {}, excludeKeys = null, allowCycleRollover = true} = {}) {
+    const pool = quizPool(archive, 'fragments', {scope, random});
+    const count = Math.max(1, playerCount);
+    const totalNeeded = Math.max(0, perPlayer * count);
+    if (!pool.length || !totalNeeded) return [];
+    const excluded = excludeKeys instanceof Set ? new Set(excludeKeys) : new Set(excludeKeys || []);
+    const exposure = q => Number.isSafeInteger(history[q.key]) && history[q.key] >= 0 ? history[q.key] : 0;
+    const picked = [];
+    const usedFilms = new Set();
+
+    const pickOne = preferredDifficulty => {
+      let candidates = pool.filter(q => !excluded.has(q.key) && !usedFilms.has(q.film.key));
+      if (!candidates.length && allowCycleRollover) {
+        candidates = pool.filter(q => !picked.some(p => p.key === q.key));
+      }
+      if (!candidates.length) return null;
+      const floor = Math.min(...candidates.map(exposure));
+      const fresh = shuffle(candidates.filter(q => exposure(q) === floor), random);
+      const chosen = (preferredDifficulty && fresh.find(q => q.difficulty === preferredDifficulty))
+        || (preferredDifficulty && shuffle(candidates.filter(q => q.difficulty === preferredDifficulty), random)[0] && fresh[0])
+        || fresh[0];
+      if (!chosen) return null;
+      excluded.add(chosen.key);
+      usedFilms.add(chosen.film.key);
+      picked.push(chosen);
+      return chosen;
+    };
+
+    const rounds = Math.ceil(totalNeeded / count);
+    for (let r = 0; r < rounds; r++) {
+      // Comparable difficulty per round across all players: earlier rounds lean classic, final rounds include challenge.
+      const targetDiff = rounds === 1 ? null : (r >= Math.max(1, Math.floor(rounds * 0.6)) ? 'challenge' : 'classic');
+      for (let p = 0; p < count && picked.length < totalNeeded; p++) {
+        if (!pickOne(targetDiff)) break;
+      }
+    }
+    return picked;
+  }
+
+  function drawCinemaNightQuestions(archive, {modes = null, playerCount = 2, perPlayer = 5, difficulty = 'challenge', random = Math.random, history = {}} = {}) {
+    const validModes = cinemaNightModes.map(([id]) => id);
+    const activeModes = Array.isArray(modes) && modes.length
+      ? modes.filter(m => validModes.includes(m))
+      : validModes;
+    if (!activeModes.length || perPlayer <= 0 || playerCount <= 0) return [];
+
+    const modeLabels = Object.fromEntries(cinemaNightModes.map(([id, label]) => [id, label]));
+    const rotation = shuffle(activeModes, random);
+    const usedKeys = new Set();
+    const usedFilms = new Set();
+    const questions = [];
+
+    for (let r = 0; r < perPlayer; r++) {
+      const preferredMode = rotation[r % rotation.length];
+      const fallbackOrder = [preferredMode, ...rotation.filter(m => m !== preferredMode)];
+      let roundBatch = [];
+      let chosenMode = preferredMode;
+
+      for (const candidateMode of fallbackOrder) {
+        if (candidateMode === 'fragments') {
+          const drawn = drawFragmentsQuestions(archive, {
+            scope: 'all',
+            playerCount,
+            perPlayer: 1,
+            random,
+            history,
+            excludeKeys: usedKeys,
+            allowCycleRollover: true
+          }).filter(q => !usedFilms.has(q.film.key));
+          if (drawn.length === playerCount) {
+            roundBatch = drawn;
+            chosenMode = candidateMode;
+            break;
+          }
+        } else {
+          const pool = quizPool(archive, candidateMode, {scope: 'all', category: 'all', difficulty, random})
+            .filter(q => !usedKeys.has(q.key) && !usedFilms.has(q.film.key));
+          if (pool.length >= playerCount) {
+            const exposure = q => Number.isSafeInteger(history[q.key]) && history[q.key] >= 0 ? history[q.key] : 0;
+            const ordered = [...shuffle(pool, random)].sort((a, b) => exposure(a) - exposure(b));
+            const batch = [];
+            const batchFilms = new Set();
+            for (const item of ordered) {
+              if (batchFilms.has(item.film.key)) continue;
+              batch.push(item);
+              batchFilms.add(item.film.key);
+              if (batch.length === playerCount) break;
+            }
+            if (batch.length === playerCount) {
+              roundBatch = batch;
+              chosenMode = candidateMode;
+              break;
+            }
+          }
+        }
+      }
+
+      for (const q of roundBatch) {
+        usedKeys.add(q.key);
+        usedFilms.add(q.film.key);
+        questions.push({
+          ...q,
+          nightMode: chosenMode,
+          nightModeLabel: modeLabels[chosenMode] || chosenMode,
+          maxPoints: 4
+        });
+      }
+    }
+    return questions;
+  }
+
+  const API = {
+    makeArchive, makeQuiz, drawQuizQuestions, drawFragmentsQuestions, drawCinemaNightQuestions,
+    quizPool, dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle,
+    cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms,
+    normalizeFilmTitle, matchFragmentGuess, searchCatalogTitles,
+    memoryTypes, paletteScopes, fragmentScopes, cinemaNightModes, shuffle
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else window.ArchiveScreeningData = API;
 })();

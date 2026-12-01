@@ -20,7 +20,7 @@
   <script src="archive-interactions.js?v=56cb582567" defer></script>
   <link rel="stylesheet" href="archive-core.css?v=f095e147df">
   <link rel="stylesheet" href="screening-room.css?v=6a80fcb0f0">
-  <link rel="stylesheet" href="screening-games.css?v=4515a94efa">
+  <link rel="stylesheet" href="screening-games.css?v=300d43fe6b">
   <link rel="stylesheet" href="screening-landing.css?v=7e2a1c0b4d">
   <link rel="stylesheet" href="archive-polish.css?v=2229696b26">
   <link rel="stylesheet" href="cinematic-experience.css?v=aa8b573055">
@@ -35,14 +35,15 @@
   <script src="cinematic-index.js?v=a038a40af7" defer></script>
   <script src="cinematic-journeys.js?v=cbc58038b9" defer></script>
   <script src="archive-explore.js?v=816f7dde30" defer></script>
-  <script src="screening-landing.js?v=5b7f543ccc" defer></script>
+  <script src="screening-landing.js?v=99dbc56cef" defer></script>
   <script src="screening-challenge-bank.js?v=c294b8552a" defer></script>
   <script src="screening-games-bank.js?v=6f64b8a7ca" defer></script>
-  <script src="screening-data.js?v=82e203f453" defer></script>
+  <script src="screening-fragments-bank.js?v=920e6e2231" defer></script>
+  <script src="screening-data.js?v=d4168b0361" defer></script>
   <script src="screening-lab-model.js?v=31ca17908d" defer></script>
   <script src="screening-lab-research.js?v=5b28a20d05" defer></script>
   <script src="screening-games.js?v=f9cab0caa2" defer></script>
-  <script src="screening-room.js?v=d66f4510d3" defer></script>
+  <script src="screening-room.js?v=2d930e3d5c" defer></script>
 </head>
 <body data-page="screening">
   <a class="skip" href="#screening-content">Skip to Cinema Lab</a>
@@ -99,24 +100,28 @@
     </nav>
     <nav class="screening-quiz-navigation" aria-label="Cinema quizzes" hidden>
       <a href="screening-room.html?mode=frame" data-screening-mode="frame">Guess the Frame</a>
+      <a href="screening-room.html?mode=fragments" data-screening-mode="fragments">Fragments</a>
       <a href="screening-room.html?mode=palette" data-screening-mode="palette">Color Palette</a>
       <a href="screening-room.html?mode=memory" data-screening-mode="memory">Cinema Memory</a>
       <a href="screening-room.html?mode=signature" data-screening-mode="signature">Visual Signature</a>
       <a href="screening-room.html?mode=winner" data-screening-mode="winner">Guess the Winner</a>
       <a href="screening-room.html?mode=editor" data-screening-mode="editor">The Editor</a>
       <a href="screening-room.html?mode=connections" data-screening-mode="connections">Connections</a>
+      <a href="screening-room.html?mode=night" data-screening-mode="night">Cinema Night</a>
       <a href="screening-room.html?mode=daily" data-screening-mode="daily">Daily Challenge</a>
     </nav>
     <div id="sr-mobile-quiz-picker" hidden>
       <label for="sr-mobile-quiz-mode">Quiz</label>
       <select id="sr-mobile-quiz-mode">
         <option value="frame">Guess the Frame</option>
+        <option value="fragments">Fragments</option>
         <option value="palette">Color Palette</option>
         <option value="memory">Cinema Memory</option>
         <option value="signature">Visual Signature</option>
         <option value="winner">Guess the Winner</option>
         <option value="editor">The Editor</option>
         <option value="connections">Connections</option>
+        <option value="night">Cinema Night</option>
         <option value="daily">Daily Challenge</option>
       </select>
     </div>

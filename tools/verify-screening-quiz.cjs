@@ -196,6 +196,66 @@ assert.ok(swapped && !excluded.has(swapped.key), 'Replacement skip must draw a f
 const eightPlayerBatch = data.drawQuizQuestions(archive, 'palette', {scope: 'all', length: 40, history: {}});
 assert.equal(eightPlayerBatch.length, 40, '8-player palette match must draw 40 unique questions');
 assert.equal(new Set(eightPlayerBatch.map(q => q.key)).size, 40);
-console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame and '+archive.palettes.length+' full-film colour palettes.');
-console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes · Palettes: '+archive.palettes.length);
+
+// --- Fragments verification ---
+assert.ok(archive.fragments.length >= 100, 'Expected at least 100 curated Fragments entries');
+assert.equal(new Set(archive.fragments.map(f => f.id)).size, archive.fragments.length, 'Fragment IDs must be unique');
+counts.fragments = {};
+for (const [scope] of data.fragmentScopes) {
+  const fPool = data.quizPool(archive, 'fragments', {scope});
+  assert.ok(fPool.length >= 15, 'Fragments scope too small: ' + scope);
+  counts.fragments[scope] = fPool.length;
+  for (const q of fPool) {
+    assert.equal(q.answerKind, 'fragments');
+    assert.equal(q.clues.length, 3);
+    assert.equal(q.explanations.length, 3);
+    assert.ok(q.explanations.every(e => typeof e === 'string' && e.length >= 10), 'Missing explanation on ' + q.key);
+    assert.equal(q.choices.length, 4);
+    assert.equal(new Set(q.choices.map(c => c.key)).size, 4);
+    assert.equal(q.choices.filter(c => c.key === q.correct.key).length, 1);
+    for (const clue of q.clues) {
+      if (clue.type === 'pictogram') assert.ok(archive.fragmentPictograms[clue.value], 'Missing pictogram ' + clue.value);
+    }
+    assert.ok(localAssetExists(q.film.poster), 'Fragments film missing local poster: ' + q.key);
+  }
+}
+const fAll = data.quizPool(archive, 'fragments', {scope: 'all'});
+const fragByFilm = id => fAll.find(q => q.film.key === id);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('2010-2019/whiplash-2014'), 'Whiplash').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('2010-2019/whiplash-2014'), 'whiplsh').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('2020-2026/tar-2022'), 'tar').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('2010-2019/le-samourai'), 'samourai').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('cinema/eternal-sunshine-of-the-spotless-mind-2004'), 'Eternal Sunshine').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('cinema/spider-man-into-the-spider-verse-2018'), 'spiderman into the spiderverse').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('2020-2026/dune-part-two'), 'Dune').matched, false);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('2020-2026/dune-part-two'), 'Dune Part 2').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('cinema/the-godfather-part-ii-1974'), 'The Godfather').matched, false);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('cinema/the-godfather-part-ii-1974'), 'Godfather Part II').matched, true);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('2010-2019/her'), 'Heat').matched, false);
+assert.equal(data.matchFragmentGuess(archive, fragByFilm('cinema/up-2009'), 'Us').matched, false);
+const fragMulti = data.drawFragmentsQuestions(archive, {scope: 'all', playerCount: 4, perPlayer: 5, history: {}});
+assert.equal(fragMulti.length, 20, '4-player Fragments match must draw 20 unique questions');
+assert.equal(new Set(fragMulti.map(q => q.key)).size, 20);
+// Catalog search must return broad matches (never only the answer)
+const broadHits = data.searchCatalogTitles(archive, 'the', 5);
+assert.equal(broadHits.length, 5);
+
+// --- Cinema Night verification ---
+const nightBatch = data.drawCinemaNightQuestions(archive, {playerCount: 3, perPlayer: 6, history: {}});
+assert.equal(nightBatch.length, 18, '3-player 6-round Cinema Night must draw 18 questions');
+assert.equal(new Set(nightBatch.map(q => q.key)).size, 18, 'Cinema Night questions must not repeat');
+assert.equal(new Set(nightBatch.map(q => q.nightMode)).size, 6, '6-round Cinema Night with all modes must include all 6 modes incl. Fragments');
+assert.ok(nightBatch.some(q => q.nightMode === 'fragments'), 'Cinema Night must include Fragments');
+assert.ok(nightBatch.every(q => q.maxPoints === 4), 'Every Cinema Night round must normalize maxPoints to 4');
+// Each round slice of 3 players should share the same mode for fairness
+for (let r = 0; r < 6; r++) {
+  const slice = nightBatch.slice(r * 3, r * 3 + 3);
+  assert.equal(new Set(slice.map(q => q.nightMode)).size, 1, 'Players in same Cinema Night round must play same challenge type');
+}
+const nightFiltered = data.drawCinemaNightQuestions(archive, {modes: ['fragments', 'palette'], playerCount: 2, perPlayer: 4, history: {}});
+assert.equal(nightFiltered.length, 8);
+assert.ok(nightFiltered.every(q => ['fragments', 'palette'].includes(q.nightMode)));
+
+console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame, '+archive.palettes.length+' full-film colour palettes, '+archive.fragments.length+' Fragments entries, and Cinema Night mixed sessions.');
+console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes · Palettes: '+archive.palettes.length+' · Fragments: '+archive.fragments.length);
 console.log(JSON.stringify(counts,null,2));
