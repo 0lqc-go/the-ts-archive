@@ -31,7 +31,8 @@
         "2010-2019/nightcrawler",
         "watched/zodiac-2007"
       ],
-      "connection": "Modern crime thrillers"
+      "connection": "Modern crime thrillers",
+      "castTier": "leading"
     },
     {
       "id": "cast-sicario",
@@ -57,7 +58,8 @@
         "watched/wind-river-2017",
         "2010-2019/prisoners"
       ],
-      "connection": "Taylor Sheridan & Denis Villeneuve thrillers"
+      "connection": "Taylor Sheridan & Denis Villeneuve thrillers",
+      "castTier": "leading"
     },
     {
       "id": "cast-prestige",
@@ -83,7 +85,8 @@
         "2010-2019/inception",
         "watched/memento-2000"
       ],
-      "connection": "Christopher Nolan mysteries"
+      "connection": "Christopher Nolan mysteries",
+      "castTier": "supporting"
     },
     {
       "id": "cast-oppenheimer",
@@ -109,7 +112,8 @@
         "2010-2019/dunkirk-2017",
         "2010-2019/interstellar"
       ],
-      "connection": "Christopher Nolan ensembles"
+      "connection": "Christopher Nolan ensembles",
+      "castTier": "supporting"
     },
     {
       "id": "cast-dune",
@@ -135,7 +139,8 @@
         "2010-2019/blade-runner-2049",
         "2010-2019/arrival-2016"
       ],
-      "connection": "Denis Villeneuve sci-fi"
+      "connection": "Denis Villeneuve sci-fi",
+      "castTier": "leading"
     },
     {
       "id": "cast-zodiac",
@@ -161,7 +166,8 @@
         "watched/se7en-1995",
         "2010-2019/gone-girl"
       ],
-      "connection": "David Fincher investigations"
+      "connection": "David Fincher investigations",
+      "castTier": "supporting"
     },
     {
       "id": "cast-social-network",
@@ -187,7 +193,8 @@
         "2010-2019/steve-jobs",
         "2010-2019/moneyball"
       ],
-      "connection": "Aaron Sorkin screenplays"
+      "connection": "Aaron Sorkin screenplays",
+      "castTier": "mixed"
     },
     {
       "id": "cast-arrival",
@@ -213,7 +220,8 @@
         "2010-2019/interstellar",
         "2010-2019/first-man"
       ],
-      "connection": "2010s cerebral sci-fi"
+      "connection": "2010s cerebral sci-fi",
+      "castTier": "leading"
     },
     {
       "id": "cast-la-confidential",
@@ -239,7 +247,8 @@
         "watched/heat-1995",
         "watched/the-usual-suspects-1995"
       ],
-      "connection": "1990s Los Angeles crime"
+      "connection": "1990s Los Angeles crime",
+      "castTier": "leading"
     },
     {
       "id": "cast-departed",
@@ -265,7 +274,8 @@
         "2010-2019/shutter-island",
         "watched/goodfellas-1990"
       ],
-      "connection": "Martin Scorsese crime dramas"
+      "connection": "Martin Scorsese crime dramas",
+      "castTier": "mixed"
     },
     {
       "id": "cast-inception",
@@ -291,7 +301,8 @@
         "2020-2026/tenet",
         "watched/the-prestige-2006"
       ],
-      "connection": "Christopher Nolan puzzle films"
+      "connection": "Christopher Nolan puzzle films",
+      "castTier": "supporting"
     },
     {
       "id": "cast-babylon",
@@ -317,7 +328,8 @@
         "2010-2019/la-la-land",
         "2010-2019/the-wolf-of-wall-street"
       ],
-      "connection": "Maximalist rise-and-fall epics"
+      "connection": "Maximalist rise-and-fall epics",
+      "castTier": "leading"
     },
     {
       "id": "cast-kotfm",
@@ -343,7 +355,8 @@
         "watched/there-will-be-blood-2007",
         "2020-2026/the-power-of-the-dog"
       ],
-      "connection": "American frontier tragedies"
+      "connection": "American frontier tragedies",
+      "castTier": "mixed"
     },
     {
       "id": "cast-budapest",
@@ -369,7 +382,8 @@
         "2020-2026/the-french-dispatch-of-the-liberty-kansas",
         "2020-2026/asteroid-city"
       ],
-      "connection": "Wes Anderson ensembles"
+      "connection": "Wes Anderson ensembles",
+      "castTier": "mixed"
     },
     {
       "id": "cast-mulholland",
@@ -395,7 +409,8 @@
         "watched/lost-highway-1997",
         "watched/eyes-wide-shut-1999"
       ],
-      "connection": "Nocturnal psychological labyrinths"
+      "connection": "Nocturnal psychological labyrinths",
+      "castTier": "leading"
     },
     {
       "id": "cast-atonement",
@@ -421,7 +436,8 @@
         "watched/pride-and-prejudice-2005",
         "2010-2019/anna-karenina-2012"
       ],
-      "connection": "Joe Wright period dramas"
+      "connection": "Joe Wright period dramas",
+      "castTier": "supporting"
     },
     {
       "id": "cast-master",
@@ -447,7 +463,8 @@
         "2010-2019/phantom-thread",
         "watched/there-will-be-blood-2007"
       ],
-      "connection": "Paul Thomas Anderson studies"
+      "connection": "Paul Thomas Anderson studies",
+      "castTier": "supporting"
     },
     {
       "id": "cast-little-women",
@@ -473,7 +490,8 @@
         "watched/pride-and-prejudice-2005",
         "watched/atonement-2007"
       ],
-      "connection": "Literary period ensembles"
+      "connection": "Literary period ensembles",
+      "castTier": "supporting"
     },
     {
       "id": "cast-nightcrawler",
@@ -499,7 +517,8 @@
         "2010-2019/drive-2011",
         "2010-2019/nocturnal-animals"
       ],
-      "connection": "Jake Gyllenhaal & LA neo-noir"
+      "connection": "Jake Gyllenhaal & LA neo-noir",
+      "castTier": "leading"
     },
     {
       "id": "cast-drive",
@@ -525,7 +544,8 @@
         "watched/baby-driver-2017",
         "2010-2019/nightcrawler"
       ],
-      "connection": "Neon-lit getaway thrillers"
+      "connection": "Neon-lit getaway thrillers",
+      "castTier": "mixed"
     },
     {
       "id": "cast-manchester",
@@ -551,7 +571,8 @@
         "watched/the-holdovers-2023",
         "watched/good-will-hunting-1997"
       ],
-      "connection": "New England winter dramas"
+      "connection": "New England winter dramas",
+      "castTier": "mixed"
     },
     {
       "id": "cast-eyes-wide-shut",
@@ -577,7 +598,8 @@
         "watched/mulholland-drive-2001",
         "watched/american-beauty-1999"
       ],
-      "connection": "1999 psychological classics"
+      "connection": "1999 psychological classics",
+      "castTier": "supporting"
     },
     {
       "id": "cast-ripley",
@@ -603,7 +625,8 @@
         "watched/saltburn-2023",
         "watched/catch-me-if-you-can-2002"
       ],
-      "connection": "Deception & borrowed identities"
+      "connection": "Deception & borrowed identities",
+      "castTier": "mixed"
     },
     {
       "id": "cast-goodfellas",
@@ -629,7 +652,8 @@
         "watched/the-godfather-1972",
         "watched/the-departed-2006"
       ],
-      "connection": "Classic mob chronicles"
+      "connection": "Classic mob chronicles",
+      "castTier": "leading"
     },
     {
       "id": "cast-heat",
@@ -655,7 +679,8 @@
         "watched/l-a-confidential-1997",
         "watched/se7en-1995"
       ],
-      "connection": "1995 crime landmarks"
+      "connection": "1995 crime landmarks",
+      "castTier": "mixed"
     },
     {
       "id": "cast-big-short",
@@ -681,7 +706,8 @@
         "2010-2019/moneyball",
         "2010-2019/the-wolf-of-wall-street"
       ],
-      "connection": "2010s finance & systems dramas"
+      "connection": "2010s finance & systems dramas",
+      "castTier": "supporting"
     },
     {
       "id": "cast-moneyball",
@@ -707,7 +733,8 @@
         "2010-2019/the-social-network",
         "watched/the-big-short-2015"
       ],
-      "connection": "Michael Lewis & Aaron Sorkin adaptations"
+      "connection": "Michael Lewis & Aaron Sorkin adaptations",
+      "castTier": "mixed"
     },
     {
       "id": "cast-interstellar",
@@ -733,7 +760,8 @@
         "2010-2019/arrival-2016",
         "2010-2019/first-man"
       ],
-      "connection": "Space & time odysseys"
+      "connection": "Space & time odysseys",
+      "castTier": "supporting"
     },
     {
       "id": "cast-br2049",
@@ -759,7 +787,8 @@
         "watched/blade-runner-1982",
         "2020-2026/dune-2021"
       ],
-      "connection": "Denis Villeneuve & cyberpunk worlds"
+      "connection": "Denis Villeneuve & cyberpunk worlds",
+      "castTier": "supporting"
     },
     {
       "id": "cast-magnolia",
@@ -785,7 +814,8 @@
         "watched/punch-drunk-love-2002",
         "2010-2019/the-master-2012"
       ],
-      "connection": "Paul Thomas Anderson ensembles"
+      "connection": "Paul Thomas Anderson ensembles",
+      "castTier": "leading"
     },
     {
       "id": "cast-poor-things",
@@ -811,7 +841,8 @@
         "watched/bugonia-2025",
         "2020-2026/the-banshees-of-inisherin"
       ],
-      "connection": "2020s darkly comic fables"
+      "connection": "2020s darkly comic fables",
+      "castTier": "mixed"
     },
     {
       "id": "cast-nocturnal-animals",
@@ -837,7 +868,8 @@
         "2010-2019/prisoners",
         "2010-2019/gone-girl"
       ],
-      "connection": "2010s psychological neo-noirs"
+      "connection": "2010s psychological neo-noirs",
+      "castTier": "mixed"
     },
     {
       "id": "cast-steve-jobs",
@@ -863,7 +895,8 @@
         "2010-2019/the-social-network",
         "2010-2019/moneyball"
       ],
-      "connection": "Aaron Sorkin character portraits"
+      "connection": "Aaron Sorkin character portraits",
+      "castTier": "mixed"
     },
     {
       "id": "cast-llewyn-davis",
@@ -889,7 +922,8 @@
         "2020-2026/a-complete-unknown",
         "2010-2019/whiplash-2014"
       ],
-      "connection": "Musicians on the edge"
+      "connection": "Musicians on the edge",
+      "castTier": "leading"
     },
     {
       "id": "cast-shutter-island",
@@ -915,7 +949,8 @@
         "2010-2019/inception",
         "watched/memento-2000"
       ],
-      "connection": "Unreliable memory thrillers"
+      "connection": "Unreliable memory thrillers",
+      "castTier": "supporting"
     },
     {
       "id": "cast-basterds",
@@ -941,7 +976,8 @@
         "watched/pulp-fiction-1994",
         "watched/jojo-rabbit-2019"
       ],
-      "connection": "Audacious WWII & Tarantino stories"
+      "connection": "Audacious WWII & Tarantino stories",
+      "castTier": "leading"
     },
     {
       "id": "cast-gattaca",
@@ -967,7 +1003,8 @@
         "watched/blade-runner-1982",
         "2010-2019/her"
       ],
-      "connection": "Retro-futuristic sci-fi"
+      "connection": "Retro-futuristic sci-fi",
+      "castTier": "supporting"
     },
     {
       "id": "cast-power-dog",
@@ -993,7 +1030,8 @@
         "2020-2026/killers-of-the-flower-moon",
         "watched/there-will-be-blood-2007"
       ],
-      "connection": "Revisionist Westerns"
+      "connection": "Revisionist Westerns",
+      "castTier": "leading"
     },
     {
       "id": "cast-gone-girl",
@@ -1019,7 +1057,8 @@
         "watched/zodiac-2007",
         "2010-2019/prisoners"
       ],
-      "connection": "2010s suburban mysteries"
+      "connection": "2010s suburban mysteries",
+      "castTier": "mixed"
     },
     {
       "id": "cast-usual-suspects",
@@ -1045,7 +1084,8 @@
         "watched/se7en-1995",
         "watched/l-a-confidential-1997"
       ],
-      "connection": "1990s twist crime classics"
+      "connection": "1990s twist crime classics",
+      "castTier": "leading"
     },
     {
       "id": "cast-birdman",
@@ -1071,7 +1111,8 @@
         "2010-2019/black-swan",
         "2010-2019/whiplash-2014"
       ],
-      "connection": "Backstage obsession dramas"
+      "connection": "Backstage obsession dramas",
+      "castTier": "leading"
     },
     {
       "id": "cast-the-batman",
@@ -1097,7 +1138,8 @@
         "watched/the-dark-knight-2008",
         "2010-2019/the-dark-knight-rises"
       ],
-      "connection": "Gotham in shadow"
+      "connection": "Gotham in shadow",
+      "castTier": "mixed"
     },
     {
       "id": "cast-black-swan",
@@ -1123,7 +1165,8 @@
         "2010-2019/whiplash-2014",
         "2020-2026/tar-2022"
       ],
-      "connection": "Perfectionism & breakdown"
+      "connection": "Perfectionism & breakdown",
+      "castTier": "mixed"
     },
     {
       "id": "cast-wolf",
@@ -1149,7 +1192,8 @@
         "watched/the-big-short-2015",
         "2020-2026/babylon-2022"
       ],
-      "connection": "Excess & ambition ensembles"
+      "connection": "Excess & ambition ensembles",
+      "castTier": "supporting"
     },
     {
       "id": "cast-catch-me",
@@ -1175,7 +1219,8 @@
         "watched/the-talented-mr-ripley-1999",
         "2010-2019/the-wolf-of-wall-street"
       ],
-      "connection": "DiCaprio & charismatic con artists"
+      "connection": "DiCaprio & charismatic con artists",
+      "castTier": "mixed"
     },
     {
       "id": "cast-saving-private-ryan",
@@ -1201,7 +1246,8 @@
         "2010-2019/1917",
         "2010-2019/dunkirk-2017"
       ],
-      "connection": "Landmark war epics"
+      "connection": "Landmark war epics",
+      "castTier": "supporting"
     }
   ],
   "BADLY": [

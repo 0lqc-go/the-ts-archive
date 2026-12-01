@@ -58,6 +58,8 @@
     }
     const heading=(title,copy='',extra='')=>`<div class="lab-heading"><div><h2 tabindex="-1">${esc(title)}</h2>${copy?`<p>${esc(copy)}</p>`:''}</div>${extra}</div>`;
     const subnav=mode=>{
+      const visibleModes = ['atlas','threads'];
+      if (mode === 'reel' || mode === 'montage') visibleModes.push(mode);
       requestAnimationFrame(()=>{
         const strip=$('.lab-subnav',activity),current=strip?.querySelector('[aria-current="page"]');
         if(!current||strip.scrollWidth<=strip.clientWidth)return;
@@ -65,7 +67,7 @@
         if(tab.right>bounds.right)strip.scrollLeft+=tab.right-bounds.right;
         else if(tab.left<bounds.left)strip.scrollLeft-=bounds.left-tab.left;
       });
-      return `<nav class="lab-subnav" aria-label="Explore Cinema Lab">${modes.map(item=>`<a href="${route(item)}"${item===mode?' aria-current="page"':''}>${modeLabels[item]}${item==='reel'&&reel.items.length?` <small>${reel.items.length}</small>`:''}</a>`).join('')}</nav>`;
+      return `<nav class="lab-subnav" aria-label="Discover Cinema Lab">${visibleModes.map(item=>`<a href="${route(item)}"${item===mode?' aria-current="page"':''}>${modeLabels[item]}${item==='reel'&&reel.items.length?` <small>${reel.items.length}</small>`:''}</a>`).join('')}</nav>`;
     };
     const live=()=>'<p class="lab-live" role="status" aria-live="polite"></p>';
     function announce(message){

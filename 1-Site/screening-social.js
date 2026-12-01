@@ -1,5 +1,6 @@
 /* Unscored social games (Blind Ranking, One Has to Go) and the standalone
-   Higher or Lower continuous streak experience, plus 1080x1080 PNG share cards. */
+   Higher or Lower continuous streak experience, with genuine category/collection
+   filters, visual-first layouts, shareable challenge links, and 1080x1080 PNG exports. */
 (() => {
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -40,7 +41,26 @@
     return s + '…';
   }
 
-  function create({archive, activity, data, esc, focusHeading, getPlayers, playersControlMarkup, bindPlayerControls, strongRandom}) {
+  function copyChallengeLink(params, statusEl) {
+    try {
+      const url = new URL(location.href);
+      url.search = '';
+      for (const [k, v] of Object.entries(params)) {
+        if (v && v !== 'all') url.searchParams.set(k, String(v));
+      }
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url.href).then(() => {
+          if (statusEl) statusEl.textContent = 'Challenge link copied.';
+        }, () => {
+          if (statusEl) statusEl.textContent = url.href;
+        });
+      } else if (statusEl) {
+        statusEl.textContent = url.href;
+      }
+    } catch {}
+  }
+
+  function create({archive, activity, data, esc, focusHeading, getPlayers, playersControlMarkup, bindPlayerControls, strongRandom, getHigherFilters, setHigherFilters, onRecord}) {
     const collectedAt = archive.expansionCollectedAt || '2026-12-01';
     const snapshotLabel = (() => {
       const d = Date.parse(collectedAt + 'T00:00:00Z');
@@ -53,16 +73,19 @@
       : `<span class="${cls} sr-poster-placeholder" aria-hidden="true"></span>`;
 
     // =========================================================================
-    // 1. BLIND RANKING (Unscored Social)
+    // 1. BLIND RANKING (Unscored Social — filterable by category group)
     // =========================================================================
-    const rankingSets = archive.blindRankings || [];
-    let rankSetIdx = rankingSets.length ? Math.floor(strongRandom() * rankingSets.length) : 0;
+    const urlParams = new URLSearchParams(location.search);
+    let rankGroup = (data.rankingCategoryFilters || []).some(([k]) => k === urlParams.get('group')) ? urlParams.get('group') : 'all';
+    const getRankingSets = () => (data.filterBlindRankings ? data.filterBlindRankings(archive, rankGroup) : (archive.blindRankings || []));
+    let rankSetIdx = 0;
     let rankState = null;
 
     function initRankState(setIndex = rankSetIdx) {
-      if (!rankingSets.length) { rankState = null; return; }
-      rankSetIdx = ((setIndex % rankingSets.length) + rankingSets.length) % rankingSets.length;
-      const set = rankingSets[rankSetIdx];
+      const sets = getRankingSets();
+      if (!sets.length) { rankState = null; return; }
+      rankSetIdx = ((setIndex % sets.length) + sets.length) % sets.length;
+      const set = sets[rankSetIdx];
       const players = getPlayers('ranking').slice(0, 4);
       const order = data.shuffle(set.films, strongRandom);
       rankState = {
@@ -76,6 +99,14 @@
         complete: false
       };
     }
+
+    // Honor explicit ?set=id deep link if provided
+    (() => {
+      const sets = getRankingSets();
+      const wanted = urlParams.get('set');
+      const idx = wanted ? sets.findIndex(s => s.id === wanted) : (sets.length ? Math.floor(strongRandom() * sets.length) : 0);
+      rankSetIdx = idx >= 0 ? idx : 0;
+    })();
 
     async function createRankingCard(state) {
       try { await document.fonts.ready; await document.fonts.load('600 68px "Barlow Condensed"'); await document.fonts.load('400 72px "Instrument Serif"'); } catch {}
@@ -141,30 +172,38 @@
     }
 
     function renderRanking() {
+      const rankingSets = getRankingSets();
       if (!rankingSets.length) {
-        activity.innerHTML = '<p class="sr-empty">No Blind Ranking sets are available yet.</p>';
+        activity.innerHTML = '<p class="sr-empty">No Blind Ranking sets match this filter. <button type="button" class="sr-text-action" data-rank-group="all">Show all sets</button></p>';
+        $('[data-rank-group="all"]', activity)?.addEventListener('click', () => { rankGroup = 'all'; initRankState(0); renderRanking(); });
         return;
       }
       const desiredPlayers = getPlayers('ranking').slice(0, 4);
-      if (!rankState || rankState.players.length !== desiredPlayers.length) {
+      if (!rankState || rankState.players.length !== desiredPlayers.length || !rankingSets.some(s => s.id === rankState.set.id)) {
         initRankState(rankSetIdx);
       } else {
         rankState.players = desiredPlayers;
       }
       const st = rankState;
       const multi = st.players.length > 1;
+      const groups = data.rankingCategoryFilters || [['all', 'All Sets']];
+
+      const groupRow = `<div class="sr-social-pills" role="group" aria-label="Filter ranking themes">
+        ${groups.map(([key, label]) => `<button type="button" class="sr-filter-chip" data-rank-group="${esc(key)}" aria-pressed="${rankGroup === key}">${esc(label)}</button>`).join('')}
+      </div>`;
+
       const topbar = `<div class="sr-social-topbar" role="region" aria-label="Blind Ranking controls">
         <div class="sr-social-controls">
-          <span class="sr-social-unscored-pill">Social · Unscored</span>
+          <span class="sr-social-unscored-pill">Unscored</span>
           <label class="sr-field" for="sr-rank-set"><span>Set</span><span class="sr-select-wrap"><select class="sr-select" id="sr-rank-set" aria-label="Choose Blind Ranking set">
-            ${rankingSets.map((s, idx) => `<option value="${idx}"${idx === rankSetIdx ? ' selected' : ''}>${esc(s.title)} (${esc(s.category)})</option>`).join('')}
+            ${rankingSets.map((s, idx) => `<option value="${idx}"${idx === rankSetIdx ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}
           </select></span></label>
-          <button type="button" class="sr-text-action" data-rank-shuffle>Random set</button>
+          <button type="button" class="sr-text-action" data-rank-shuffle>Shuffle</button>
           <span class="sr-filter-sep" aria-hidden="true"></span>
           ${playersControlMarkup('toolbar', 'ranking')}
         </div>
-        ${!st.complete ? `<span class="sr-progress"><span class="sr-progress-count"><b>${Math.min(5, st.drawCursor + 1)}</b><span>/5</span></span></span>` : ''}
-      </div>`;
+        ${!st.complete ? `<span class="sr-progress"><span class="sr-progress-track" aria-hidden="true">${Array.from({length: 5}, (_, i) => `<span class="sr-progress-dot${i < st.drawCursor ? ' is-done' : i === st.drawCursor ? ' is-current' : ''}"></span>`).join('')}</span><span class="sr-progress-count"><b>${Math.min(5, st.drawCursor + 1)}</b><span>/5</span></span></span>` : ''}
+      </div>${groupRow}`;
 
       if (st.complete) {
         const consensus = multi ? (() => {
@@ -182,13 +221,14 @@
           ${topbar}
           <div class="sr-results-header">
             <div>
-              <span class="screening-kicker">Blind Ranking · ${esc(st.set.category)}${multi ? ` · ${st.players.length} Players` : ''}</span>
+              <span class="screening-kicker">${esc(st.set.category)}${multi ? ` · ${st.players.length} Players` : ''}</span>
               <h2 tabindex="-1">${esc(st.set.title)}.</h2>
-              <p>${multi && consensus?.[0] ? `Group consensus #1: ${esc(consensus[0].film.title)} (${esc(consensus[0].film.year)}).` : 'Locked in — no second chances.'}</p>
+              ${multi && consensus?.[0] ? `<p>Group #1: ${esc(consensus[0].film.title)} (${esc(consensus[0].film.year)}).</p>` : ''}
             </div>
             <div class="sr-result-actions">
               <p id="sr-social-save-status" role="status"></p>
-              <button type="button" class="sr-secondary" data-rank-download>Download ranking card</button>
+              <button type="button" class="sr-text-action" data-rank-copy>Copy link</button>
+              <button type="button" class="sr-secondary" data-rank-download>Save card</button>
               <button type="button" class="sr-primary" data-rank-next>Next set</button>
             </div>
           </div>
@@ -210,7 +250,7 @@
               <span class="sr-rank-slot-cta">${idx === 0 ? 'Top pick' : ''}</span>
             </li>`).join('')}
           </ol>`}
-          <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-rank-replay>Replay this set</button></div>
+          <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-rank-replay>Replay set</button></div>
         </section>`;
       } else if (multi && st.handoff) {
         const pName = st.players[st.playerCursor];
@@ -218,9 +258,9 @@
           ${topbar}
           <div class="sr-handoff-inline">
             <div class="sr-handoff-inline-copy">
-              <span class="sr-handoff-pill">Blind Ranking · Next player</span>
+              <span class="sr-handoff-pill">Next player</span>
               <h2 tabindex="-1">Pass to <bdi>${esc(pName)}</bdi></h2>
-              <p class="sr-handoff-inline-sub">Same five films (${esc(st.set.title)}), freshly shuffled — lock your own 1–5 ranking before comparing with the group.</p>
+              <p class="sr-handoff-inline-sub">${esc(st.set.title)} — freshly shuffled.</p>
             </div>
             <div class="sr-handoff-inline-actions">
               <button type="button" class="sr-primary sr-handoff-inline-btn" data-rank-handoff-go>Start <bdi>${esc(pName)}</bdi>’s turn</button>
@@ -233,16 +273,15 @@
         const activeName = st.players[st.playerCursor];
         activity.innerHTML = `<section class="sr-social-shell">
           ${topbar}
-          <div class="sr-quiz-heading">
+          <div class="sr-quiz-heading sr-heading-tight">
             <div>
-              <p class="screening-kicker">Blind Ranking · ${esc(st.set.category)}${multi ? ` · ${esc(activeName)}` : ''}</p>
+              <p class="screening-kicker">${esc(st.set.category)}${multi ? ` · ${esc(activeName)}` : ''}</p>
               <h2 tabindex="-1">${esc(st.set.title)}.</h2>
-              <p class="sr-fragments-sub">${esc(st.set.subtitle)} Lock each film into an open slot before seeing what comes next.</p>
             </div>
           </div>
           <div class="sr-rank-board">
             <div class="sr-rank-draw-card">
-              <span class="sr-social-unscored-pill">Draw ${st.drawCursor + 1} of 5</span>
+              <span class="sr-social-unscored-pill">${st.drawCursor + 1} / 5</span>
               <div class="sr-rank-draw-poster">${posterTag(activeFilm)}</div>
               <div class="sr-rank-draw-copy">
                 <h3>${esc(activeFilm.title)}</h3>
@@ -258,8 +297,8 @@
                   </li>`
                 : `<li><button type="button" class="sr-rank-slot${idx === 0 ? ' is-rank-1' : ''}" data-rank-slot="${idx}">
                     <span class="sr-rank-num">#${idx + 1}</span>
-                    <span class="sr-rank-slot-empty">Empty slot — press ${idx + 1} or click to lock here</span>
-                    <span class="sr-rank-slot-cta">Place #${idx + 1}</span>
+                    <span class="sr-rank-slot-empty">Slot #${idx + 1}</span>
+                    <span class="sr-rank-slot-cta">Place</span>
                   </button></li>`
               ).join('')}
             </ol>
@@ -268,14 +307,24 @@
       }
 
       bindPlayerControls(activity, () => { initRankState(rankSetIdx); renderRanking(); });
+      for (const chip of $$('[data-rank-group]', activity)) {
+        chip.addEventListener('click', () => {
+          const next = chip.dataset.rankGroup;
+          if (!next || rankGroup === next) return;
+          rankGroup = next;
+          initRankState(0);
+          renderRanking();
+        });
+      }
       $('#sr-rank-set', activity)?.addEventListener('change', e => {
         initRankState(Number(e.target.value));
         renderRanking();
         focusHeading(activity);
       });
       $('[data-rank-shuffle]', activity)?.addEventListener('click', () => {
-        const nextIdx = rankingSets.length > 1
-          ? (rankSetIdx + 1 + Math.floor(strongRandom() * (rankingSets.length - 1))) % rankingSets.length
+        const sets = getRankingSets();
+        const nextIdx = sets.length > 1
+          ? (rankSetIdx + 1 + Math.floor(strongRandom() * (sets.length - 1))) % sets.length
           : 0;
         initRankState(nextIdx);
         renderRanking();
@@ -295,6 +344,9 @@
         st.handoff = false;
         renderRanking();
         focusHeading(activity);
+      });
+      $('[data-rank-copy]', activity)?.addEventListener('click', () => {
+        copyChallengeLink({mode: 'ranking', group: rankGroup, set: st.set.id}, $('#sr-social-save-status', activity));
       });
       for (const btn of $$('[data-rank-slot]', activity)) {
         btn.addEventListener('click', () => {
@@ -337,26 +389,36 @@
     }
 
     // =========================================================================
-    // 2. ONE HAS TO GO (Unscored Social)
+    // 2. ONE HAS TO GO (Unscored Social — filterable by category group)
     // =========================================================================
-    const sacrificeSets = archive.sacrifices || [];
-    let sacOrder = data.shuffle(sacrificeSets.map((_, i) => i), strongRandom);
+    let sacGroup = (data.sacrificeCategoryFilters || []).some(([k]) => k === urlParams.get('group')) ? urlParams.get('group') : 'all';
+    const getSacrificeSets = () => data.shuffle(data.filterSacrifices ? data.filterSacrifices(archive, sacGroup) : (archive.sacrifices || []), strongRandom);
+    let sacrificeDeck = getSacrificeSets();
     let sacPos = 0;
     let sacState = null;
 
     function initSacrificeState(pos = sacPos) {
-      if (!sacrificeSets.length) { sacState = null; return; }
-      sacPos = ((pos % sacOrder.length) + sacOrder.length) % sacOrder.length;
-      const dilemma = sacrificeSets[sacOrder[sacPos]];
+      if (!sacrificeDeck.length) { sacState = null; return; }
+      sacPos = ((pos % sacrificeDeck.length) + sacrificeDeck.length) % sacrificeDeck.length;
+      const dilemma = sacrificeDeck[sacPos];
       const players = getPlayers('sacrifice');
       sacState = {
         dilemma,
         players,
         playerCursor: 0,
-        picks: Array(players.length).fill(null),
+        picks: [],
         complete: false
       };
     }
+
+    // Honor explicit ?dilemma=id deep link
+    (() => {
+      const wanted = urlParams.get('dilemma');
+      if (wanted) {
+        const idx = sacrificeDeck.findIndex(d => d.id === wanted);
+        if (idx >= 0) sacPos = idx;
+      }
+    })();
 
     async function createSacrificeCard(st) {
       try { await document.fonts.ready; await document.fonts.load('600 68px "Barlow Condensed"'); await document.fonts.load('400 72px "Instrument Serif"'); } catch {}
@@ -374,7 +436,6 @@
         ctx.fillText(maxW > 0 ? truncate(ctx, v, maxW) : String(v ?? ''), x, y);
       };
 
-      // Pick the consensus eliminated film (or player 1's pick in solo)
       const counts = new Map(st.dilemma.films.map(f => [f.id, 0]));
       for (const pid of st.picks) if (counts.has(pid)) counts.set(pid, counts.get(pid) + 1);
       const elimId = st.players.length === 1
@@ -394,7 +455,6 @@
       ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(pad, 268); ctx.lineTo(1080 - pad, 268); ctx.stroke();
 
-      // 3 poster columns: 2 survivors prominent + 1 sacrificed dimmed with red-bronze stamp
       const gap = 26;
       const colW = (1080 - 2 * pad - 2 * gap) / 3;
       const posterH = Math.round(colW * 1.5);
@@ -445,8 +505,9 @@
     }
 
     function renderSacrifice() {
-      if (!sacrificeSets.length) {
-        activity.innerHTML = '<p class="sr-empty">No dilemmas are available yet.</p>';
+      if (!sacrificeDeck.length) {
+        activity.innerHTML = '<p class="sr-empty">No dilemmas match this filter. <button type="button" class="sr-text-action" data-sac-group="all">Show all</button></p>';
+        $('[data-sac-group="all"]', activity)?.addEventListener('click', () => { sacGroup = 'all'; sacrificeDeck = getSacrificeSets(); initSacrificeState(0); renderSacrifice(); });
         return;
       }
       const desiredPlayers = getPlayers('sacrifice');
@@ -465,33 +526,38 @@
         });
       }
       const maxVotes = st.complete ? Math.max(...[...tally.values()].map(arr => arr.length)) : 0;
+      const groups = data.sacrificeCategoryFilters || [['all', 'All Dilemmas']];
+
+      const groupRow = `<div class="sr-social-pills" role="group" aria-label="Filter dilemmas">
+        ${groups.map(([key, label]) => `<button type="button" class="sr-filter-chip" data-sac-group="${esc(key)}" aria-pressed="${sacGroup === key}">${esc(label)}</button>`).join('')}
+      </div>`;
 
       const topbar = `<div class="sr-social-topbar" role="region" aria-label="One Has to Go controls">
         <div class="sr-social-controls">
-          <span class="sr-social-unscored-pill">Social · Unscored</span>
-          <span class="sr-night-pool-tag">Dilemma ${sacPos + 1} of ${sacrificeSets.length}</span>
-          <button type="button" class="sr-text-action" data-sac-next>Next dilemma</button>
+          <span class="sr-social-unscored-pill">Unscored</span>
+          <span class="sr-night-pool-tag">${sacPos + 1} / ${sacrificeDeck.length}</span>
+          <button type="button" class="sr-text-action" data-sac-next>Next</button>
           <span class="sr-filter-sep" aria-hidden="true"></span>
           ${playersControlMarkup('toolbar', 'sacrifice')}
         </div>
         ${multi && !st.complete ? `<span class="sr-progress"><span class="sr-progress-count"><b>${st.playerCursor + 1}</b><span>/${st.players.length}</span></span></span>` : ''}
-      </div>`;
+      </div>${groupRow}`;
 
       const headingTitle = st.complete
-        ? (multi ? 'The group verdict.' : 'Sacrifice locked.')
-        : (multi ? `${esc(st.players[st.playerCursor])} — pick one to go.` : 'One has to go.');
+        ? (multi ? 'Group verdict.' : 'Sacrifice locked.')
+        : (multi ? `${esc(st.players[st.playerCursor])} — cut one.` : 'One has to go.');
 
       activity.innerHTML = `<section class="sr-social-shell">
         ${topbar}
-        <div class="sr-quiz-heading">
+        <div class="sr-quiz-heading sr-heading-tight">
           <div>
-            <p class="screening-kicker">One Has to Go · ${esc(st.dilemma.category)}</p>
+            <p class="screening-kicker">${esc(st.dilemma.category)} · ${esc(st.dilemma.prompt)}</p>
             <h2 tabindex="-1">${headingTitle}</h2>
-            <p class="sr-fragments-sub">${esc(st.dilemma.prompt)}</p>
           </div>
           ${st.complete ? `<div class="sr-result-actions">
             <p id="sr-social-save-status" role="status"></p>
-            <button type="button" class="sr-secondary" data-sac-download>Download result</button>
+            <button type="button" class="sr-text-action" data-sac-copy>Copy link</button>
+            <button type="button" class="sr-secondary" data-sac-download>Save card</button>
             <button type="button" class="sr-primary" data-sac-next>Next dilemma</button>
           </div>` : ''}
         </div>
@@ -502,34 +568,41 @@
             const isSurvivor = st.complete && !isSacrificed;
             const cls = isSacrificed ? ' is-sacrificed' : isSurvivor ? ' is-survivor' : '';
             const badge = st.complete
-              ? (isSacrificed ? (multi ? `Eliminated · ${votes.length} ${votes.length === 1 ? 'vote' : 'votes'}` : 'Sacrificed') : (multi ? `Survives · ${votes.length} ${votes.length === 1 ? 'vote' : 'votes'}` : 'Survives'))
-              : `Option ${idx + 1} · Click to cut`;
+              ? (isSacrificed ? (multi ? `Cut · ${votes.length}` : 'Sacrificed') : (multi ? `Survives · ${votes.length}` : 'Survives'))
+              : `0${idx + 1}`;
             return `<button type="button" class="sr-sac-card${cls}" data-sac-pick="${esc(film.id)}"${st.complete ? ' disabled' : ''}>
               <span class="sr-sac-poster">${posterTag(film)}<span class="sr-sac-stamp" aria-hidden="true"><span>Sacrificed</span></span></span>
-              <span class="sr-sac-badge"><span>${esc(badge)}</span></span>
+              <span class="sr-sac-badge"><span>${esc(badge)}</span>${!st.complete ? '<span class="sr-sac-cut-cue" aria-hidden="true">Cut ✕</span>' : ''}</span>
               <span class="sr-sac-copy"><strong>${esc(film.title)}</strong><small>${esc(film.year)}${film.directors?.[0] ? ` · ${esc(film.directors[0])}` : ''}</small></span>
             </button>`;
           }).join('')}
         </div>
         ${st.complete && multi ? `<div class="sr-sac-tally-list" aria-label="Group votes">
-          <span class="screening-kicker">Player choices</span>
+          <span class="screening-kicker">Choices</span>
           ${st.dilemma.films.map(film => {
             const voters = tally.get(film.id) || [];
-            return `<div class="sr-sac-tally-row"><strong>${esc(film.title)} (${esc(film.year)})</strong><span>${voters.length ? voters.map(n => `<bdi>${esc(n)}</bdi>`).join(', ') : 'Spared by everyone'}</span></div>`;
+            return `<div class="sr-sac-tally-row"><strong>${esc(film.title)} (${esc(film.year)})</strong><span>${voters.length ? voters.map(n => `<bdi>${esc(n)}</bdi>`).join(', ') : 'Spared'}</span></div>`;
           }).join('')}
         </div>` : ''}
       </section>`;
 
       bindPlayerControls(activity, () => { initSacrificeState(sacPos); renderSacrifice(); });
+      for (const chip of $$('[data-sac-group]', activity)) {
+        chip.addEventListener('click', () => {
+          const next = chip.dataset.sacGroup;
+          if (!next || sacGroup === next) return;
+          sacGroup = next;
+          sacrificeDeck = getSacrificeSets();
+          initSacrificeState(0);
+          renderSacrifice();
+        });
+      }
       for (const btn of $$('[data-sac-pick]', activity)) {
         btn.addEventListener('click', () => {
           if (st.complete) return;
           st.picks[st.playerCursor] = btn.dataset.sacPick;
-          if (st.playerCursor + 1 < st.players.length) {
-            st.playerCursor++;
-          } else {
-            st.complete = true;
-          }
+          if (st.playerCursor + 1 < st.players.length) st.playerCursor++;
+          else st.complete = true;
           renderSacrifice();
           focusHeading(activity);
         });
@@ -541,6 +614,9 @@
           focusHeading(activity);
         });
       }
+      $('[data-sac-copy]', activity)?.addEventListener('click', () => {
+        copyChallengeLink({mode: 'sacrifice', group: sacGroup, dilemma: st.dilemma.id}, $('#sr-social-save-status', activity));
+      });
       $('[data-sac-download]', activity)?.addEventListener('click', async e => {
         const btn = e.currentTarget, status = $('#sr-social-save-status', activity);
         btn.disabled = true;
@@ -561,7 +637,7 @@
     }
 
     // =========================================================================
-    // 3. HIGHER OR LOWER — STANDALONE CONTINUOUS STREAK MODE (Solo)
+    // 3. HIGHER OR LOWER — STANDALONE CONTINUOUS STREAK MODE (Solo + Customize)
     // =========================================================================
     let hlBest = 0;
     try {
@@ -569,15 +645,21 @@
       if (Number.isSafeInteger(n) && n > 0) hlBest = n;
     } catch {}
     let hlRun = null;
+    let hlCustomizeOpen = false;
+    let hlFilterSig = '';
+
+    const activeHLFilters = () => (getHigherFilters ? getHigherFilters() : {source: 'all', collection: 'all', ratingGap: 'all'});
 
     function startHigherRun() {
-      const pairs = data.quizPool(archive, 'higher', {random: strongRandom});
+      const filters = activeHLFilters();
+      hlFilterSig = JSON.stringify(filters);
+      const pairs = data.quizPool(archive, 'higher', {...filters, random: strongRandom});
       hlRun = {
         deck: data.shuffle(pairs, strongRandom),
         cursor: 0,
         streak: 0,
         isNewBest: false,
-        answered: null, // 'higher' | 'lower'
+        answered: null,
         hit: null,
         ended: false,
         history: []
@@ -656,38 +738,84 @@
     }
 
     function renderHigherStreak() {
-      if (!hlRun) startHigherRun();
+      const filters = activeHLFilters();
+      if (!hlRun || hlFilterSig !== JSON.stringify(filters)) startHigherRun();
       const run = hlRun;
-      if (!run.deck.length) {
-        activity.innerHTML = '<p class="sr-empty">No Higher or Lower comparisons are available yet.</p>';
-        return;
-      }
+      const optsMeta = data.gameFilterOptions ? data.gameFilterOptions(archive, 'higher', filters) : {eligibleCount: run.deck.length, sources: [], collections: []};
+      const hasCustom = filters.source !== 'all' || filters.collection !== 'all' || filters.ratingGap !== 'all';
+      const activeSummary = [
+        filters.ratingGap !== 'all' && ((data.ratingGapFilters || []).find(([k]) => k === filters.ratingGap)?.[1]?.split(' ')[0]),
+        filters.source !== 'all' && ((data.sourceFilters || []).find(([k]) => k === filters.source)?.[1]),
+        filters.collection !== 'all' && ((data.thematicCollections || []).find(([k]) => k === filters.collection)?.[1])
+      ].filter(Boolean).join(' · ');
 
-      const topbar = `<div class="sr-quiz-topbar" role="region" aria-label="Higher or Lower controls">
-        <div class="sr-quiz-filters">
-          <span class="sr-night-pool-tag">Continuous streak mode</span>
-          <span class="sr-filter-sep" aria-hidden="true"></span>
-          ${playersControlMarkup('toolbar', 'higher')}
+      const customizeDrawer = hlCustomizeOpen ? `<div class="sr-customize-drawer" role="region" aria-label="Customize Higher or Lower">
+        <div class="sr-customize-grid">
+          <div class="sr-customize-row">
+            <span class="sr-customize-label">Difficulty</span>
+            <div class="sr-customize-pills">
+              ${(data.ratingGapFilters || []).map(([k, l]) => `<button type="button" class="sr-filter-chip" data-hl-gap="${esc(k)}" aria-pressed="${filters.ratingGap === k}">${esc(l)}</button>`).join('')}
+            </div>
+          </div>
+          ${optsMeta.sources.length ? `<div class="sr-customize-row">
+            <span class="sr-customize-label">Library</span>
+            <div class="sr-customize-pills">
+              ${optsMeta.sources.map(([k, l]) => `<button type="button" class="sr-filter-chip" data-hl-source="${esc(k)}" aria-pressed="${filters.source === k}">${esc(l)}</button>`).join('')}
+            </div>
+          </div>` : ''}
+          ${optsMeta.collections.length ? `<div class="sr-customize-row">
+            <span class="sr-customize-label">Collection</span>
+            <span class="sr-select-wrap"><select class="sr-select" id="sr-hl-collection" aria-label="Collection">
+              ${optsMeta.collections.map(([k, l]) => `<option value="${esc(k)}"${filters.collection === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}
+            </select></span>
+          </div>` : ''}
         </div>
-        <span class="sr-hl-source-note">Letterboxd community ratings · ${esc(snapshotLabel)}</span>
+        <div class="sr-customize-foot">
+          <span class="sr-customize-count">${optsMeta.eligibleCount} eligible ${optsMeta.eligibleCount === 1 ? 'pair' : 'pairs'}</span>
+          ${hasCustom ? '<button type="button" class="sr-text-action" data-hl-reset-filters>Reset filters</button>' : ''}
+        </div>
+      </div>` : '';
+
+      const topbar = `<div class="sr-quiz-topbar-wrap">
+        <div class="sr-quiz-topbar" role="region" aria-label="Higher or Lower controls">
+          <div class="sr-quiz-filters">
+            <button type="button" class="sr-customize-toggle${hlCustomizeOpen || hasCustom ? ' is-active' : ''}" data-hl-customize aria-expanded="${hlCustomizeOpen}">Customize${activeSummary ? ` · ${esc(activeSummary)}` : ''}</button>
+            <span class="sr-filter-sep" aria-hidden="true"></span>
+            ${playersControlMarkup('toolbar', 'higher')}
+          </div>
+          <div class="sr-hl-streak-bar sr-hl-streak-compact" role="status">
+            <span class="sr-hl-stat is-accent"><small>Streak</small><b>${run.streak}</b></span>
+            <span class="sr-hl-stat"><small>Best</small><b>${hlBest}</b></span>
+          </div>
+        </div>
+        ${customizeDrawer}
       </div>`;
 
-      if (run.ended) {
+      if (!run.deck.length) {
+        activity.innerHTML = `<section class="sr-hl-stage">
+          ${topbar}
+          <div class="sr-empty-filter">
+            <p>No verified comparisons match this filter combination.</p>
+            <button type="button" class="sr-secondary" data-hl-reset-filters>Reset filters</button>
+          </div>
+        </section>`;
+      } else if (run.ended) {
         const headline = run.streak === 0 ? 'Streak ended at 0.' : `${run.streak} in a row.`;
         const sub = run.isNewBest && run.streak > 0
-          ? `New personal best! Previous matches are listed below with verified Letterboxd averages (${snapshotLabel}).`
-          : `Personal best: ${hlBest}. Verified Letterboxd averages (${snapshotLabel}).`;
+          ? `New personal best · Letterboxd averages (${snapshotLabel}).`
+          : `Best: ${hlBest} · Letterboxd averages (${snapshotLabel}).`;
         activity.innerHTML = `<section class="sr-hl-stage">
           ${topbar}
           <div class="sr-results-header">
             <div>
-              <span class="screening-kicker">Higher or Lower · Streak Run</span>
+              <span class="screening-kicker">Higher or Lower${run.isNewBest && run.streak > 0 ? ' · New Best' : ''}</span>
               <h2 tabindex="-1">${esc(headline)}</h2>
               <p>${esc(sub)}</p>
             </div>
             <div class="sr-result-actions">
               <p id="sr-hl-save-status" role="status"></p>
-              <button type="button" class="sr-secondary" data-hl-download>Download streak card</button>
+              <button type="button" class="sr-text-action" data-hl-copy>Copy link</button>
+              <button type="button" class="sr-secondary" data-hl-download>Save streak card</button>
               <button type="button" class="sr-primary" data-hl-restart>Play again</button>
             </div>
           </div>
@@ -699,7 +827,7 @@
                 <strong>${esc(item.right.title)} (${esc(item.right.year)}) · ★ ${item.right.rating.toFixed(2)}</strong>
                 <p>vs ${esc(item.left.title)} (${esc(item.left.year)}) · ★ ${item.left.rating.toFixed(2)}</p>
               </div>
-              <span class="sr-result-status${item.hit ? ' is-match' : ''}">${item.hit ? 'Correct' : 'Missed'}</span>
+              <span class="sr-result-status${item.hit ? ' is-match' : ''}">${item.hit ? 'Hit' : 'End'}</span>
             </li>`).join('')}
           </ol>
         </section>`;
@@ -712,16 +840,9 @@
         const diffText = `${diff >= 0 ? '+' : '−'}${Math.abs(diff).toFixed(2)}`;
         activity.innerHTML = `<section class="sr-hl-stage">
           ${topbar}
-          <div class="sr-hl-streak-bar">
-            <div class="sr-hl-streak-stats">
-              <span class="sr-hl-stat is-accent"><small>Streak</small><b>${run.streak}</b></span>
-              <span class="sr-hl-stat"><small>Best</small><b>${hlBest}</b></span>
-            </div>
-            <span class="sr-hl-source-note">${esc(q.theme)} · Pair ${run.cursor + 1}</span>
-          </div>
-          <div class="sr-quiz-heading">
+          <div class="sr-quiz-heading sr-heading-tight">
             <div>
-              <p class="screening-kicker">Higher or Lower · Verified Letterboxd Average</p>
+              <p class="screening-kicker">${esc(q.theme)}</p>
               <h2 tabindex="-1">Does ${esc(right.title)} rank higher or lower?</h2>
             </div>
           </div>
@@ -758,15 +879,29 @@
           </div>
           ${revealed ? `<div class="sr-hl-verdict-bar ${run.hit ? 'is-hit' : 'is-miss'}" role="status">
             <div class="sr-hl-verdict-copy">
-              <strong>${run.hit ? `Correct — streak ${run.streak}!` : 'Streak broken.'}</strong>
-              <span>${esc(right.title)} holds ★ ${right.rating.toFixed(2)} vs ${esc(left.title)} at ★ ${left.rating.toFixed(2)} (${esc(snapshotLabel)}).</span>
+              <strong>${run.hit ? `Streak ${run.streak}` : 'Streak ended.'}</strong>
+              <span>${esc(right.title)} ★ ${right.rating.toFixed(2)} vs ${esc(left.title)} ★ ${left.rating.toFixed(2)}</span>
             </div>
-            <button type="button" class="sr-primary" data-hl-continue>${run.hit ? 'Next comparison →' : 'See streak summary'}</button>
-          </div>` : `<div class="sr-quiz-actions"><span class="sr-quiz-hint" aria-hidden="true">Keys 1 / ↑ Higher · 2 / ↓ Lower</span></div>`}
+            <button type="button" class="sr-primary" data-hl-continue>${run.hit ? 'Next →' : 'See summary'}</button>
+          </div>` : `<div class="sr-quiz-actions"><span class="sr-quiz-hint" aria-hidden="true">↑ Higher · ↓ Lower</span><span class="sr-hl-source-note">Letterboxd · ${esc(snapshotLabel)}</span></div>`}
         </section>`;
       }
 
       bindPlayerControls(activity);
+      $('[data-hl-customize]', activity)?.addEventListener('click', () => {
+        hlCustomizeOpen = !hlCustomizeOpen;
+        renderHigherStreak();
+      });
+      const updateHL = patch => {
+        if (setHigherFilters) setHigherFilters(patch);
+        startHigherRun();
+        renderHigherStreak();
+      };
+      for (const b of $$('[data-hl-gap]', activity)) b.addEventListener('click', () => updateHL({ratingGap: b.dataset.hlGap}));
+      for (const b of $$('[data-hl-source]', activity)) b.addEventListener('click', () => updateHL({source: b.dataset.hlSource}));
+      $('#sr-hl-collection', activity)?.addEventListener('change', e => updateHL({collection: e.target.value}));
+      for (const r of $$('[data-hl-reset-filters]', activity)) r.addEventListener('click', () => updateHL({source: 'all', collection: 'all', ratingGap: 'all'}));
+
       for (const btn of $$('[data-hl-pick]', activity)) {
         btn.addEventListener('click', () => {
           if (run.answered !== null) return;
@@ -782,6 +917,7 @@
               hlBest = run.streak;
               run.isNewBest = true;
               try { localStorage.setItem(HL_BEST_KEY, String(hlBest)); } catch {}
+              onRecord?.('higher', hlBest);
             }
           }
           renderHigherStreak();
@@ -789,13 +925,8 @@
         });
       }
       $('[data-hl-continue]', activity)?.addEventListener('click', () => {
-        if (!run.hit || run.cursor + 1 >= run.deck.length) {
-          run.ended = true;
-        } else {
-          run.cursor++;
-          run.answered = null;
-          run.hit = null;
-        }
+        if (!run.hit || run.cursor + 1 >= run.deck.length) run.ended = true;
+        else { run.cursor++; run.answered = null; run.hit = null; }
         renderHigherStreak();
         focusHeading(activity);
       });
@@ -803,6 +934,9 @@
         startHigherRun();
         renderHigherStreak();
         focusHeading(activity);
+      });
+      $('[data-hl-copy]', activity)?.addEventListener('click', () => {
+        copyChallengeLink({mode: 'higher', source: filters.source, collection: filters.collection, gap: filters.ratingGap}, $('#sr-hl-save-status', activity));
       });
       $('[data-hl-download]', activity)?.addEventListener('click', async e => {
         const btn = e.currentTarget, status = $('#sr-hl-save-status', activity);
