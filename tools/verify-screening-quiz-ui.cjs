@@ -97,6 +97,10 @@ const fit=async page=>assert.ok(await page.evaluate(()=>document.documentElement
       assert.equal(await page.locator('.sr-palette-swatch').count(),6);
       assert.match(await page.locator('.sr-palette-clue small').innerText(),/^(Directed by|Featuring|Music by|Photographed by) /);
       await page.waitForFunction(()=>[...document.querySelectorAll('.sr-palette-card[data-answer] .sr-palette-card-poster img')].every(img=>img.naturalWidth>0));
+      const beforeSkip=await page.locator('.sr-palette-canvas').getAttribute('data-stripes');
+      await page.locator('[data-quiz-skip]').click();
+      assert.notEqual(await page.locator('.sr-palette-canvas').getAttribute('data-stripes'),beforeSkip);
+      assert.equal(await page.locator('.sr-feedback[hidden]').count(),1);
       await fit(page);
       await page.locator('[data-answer]').first().click();
       assert.equal(await page.locator('.sr-palette-mini-canvas:not([hidden])').count(),3);

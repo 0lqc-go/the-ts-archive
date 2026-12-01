@@ -573,6 +573,37 @@
     return shuffle(queue,random);
   }
 
+  function drawQuizQuestions(archive, mode, {scope='all',category='all',difficulty='classic',length=5,random=Math.random,history={},excludeKeys=null,allowCycleRollover=true} = {}) {
+    const pool = quizPool(archive,mode,{scope,category,difficulty,random});
+    if (!pool.length || length<=0) return [];
+    const excluded = excludeKeys instanceof Set ? excludeKeys : new Set(excludeKeys || []);
+    const exposure = question=>Number.isSafeInteger(history[question.key]) && history[question.key]>=0 ? history[question.key] : 0;
+    let remaining = pool.filter(question=>!excluded.has(question.key));
+    const queue = [];
+    while (queue.length < length && remaining.length) {
+      const floor = Math.min(...remaining.map(exposure));
+      const available = shuffle(remaining.filter(question=>exposure(question)===floor),random);
+      const pickedKeys = new Set();
+      const addWhere = predicate => {
+        if (queue.length>=length) return;
+        const question=available.find(item=>predicate(item)&&!pickedKeys.has(item.key)&&!queue.some(q=>q.key===item.key||q.film.key===item.film.key));
+        if (question) { queue.push(question); pickedKeys.add(question.key); }
+      };
+      if (mode==='memory' && category==='all') for (const type of shuffle(memoryTypes,random)) addWhere(q=>q.subtype===type);
+      if (scope==='all') for (const id of shuffle(unique(available.map(q=>q.film.editionId)),random)) {
+        if (!queue.some(q=>q.film.editionId===id)) addWhere(q=>q.film.editionId===id);
+      }
+      for (const question of available) addWhere(q=>q.key===question.key);
+      for (const question of available) {
+        if (queue.length>=length) break;
+        if (!pickedKeys.has(question.key)&&!queue.some(q=>q.key===question.key)) { queue.push(question); pickedKeys.add(question.key); }
+      }
+      if (!allowCycleRollover) break;
+      remaining = remaining.filter(question=>!pickedKeys.has(question.key));
+    }
+    return shuffle(queue,random);
+  }
+
   const dailyDateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'});
   function dailyDateKey(date=new Date()) {
     const parts=Object.fromEntries(dailyDateFormatter.formatToParts(date).map(part=>[part.type,part.value]));
@@ -844,7 +875,7 @@
     return result;
   }
 
-  const API = {makeArchive, makeQuiz, quizPool, dailyFrame, dailyDateKey,dailyQuiz,nextGamePuzzle, cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms, memoryTypes, paletteScopes, shuffle};
+  const API = {makeArchive, makeQuiz, drawQuizQuestions, quizPool, dailyFrame, dailyDateKey,dailyQuiz,nextGamePuzzle, cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms, memoryTypes, paletteScopes, shuffle};
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else window.ArchiveScreeningData = API;
 })();

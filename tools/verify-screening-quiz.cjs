@@ -186,6 +186,13 @@ for(const [d,slug] of decSchedule){
   assert.ok(!item.film.external,d);
 }
 assert.ok(!data.dailyFrame(archive,new Date('2026-12-12T00:00:00+03:00')).film.external);
+const multiBatch = data.drawQuizQuestions(archive, 'palette', {scope: 'archive', length: 15, history: {}});
+assert.equal(multiBatch.length, 15, '3-player palette match must draw 15 unique questions');
+assert.equal(new Set(multiBatch.map(q => q.key)).size, 15);
+const excluded = new Set(multiBatch.map(q => q.key));
+const multiHistory = Object.fromEntries(multiBatch.map(q => [q.key, 1]));
+const [swapped] = data.drawQuizQuestions(archive, 'palette', {scope: 'archive', length: 1, history: multiHistory, excludeKeys: excluded});
+assert.ok(swapped && !excluded.has(swapped.key), 'Replacement skip must draw a fresh unseen question');
 console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame and '+archive.palettes.length+' full-film colour palettes.');
 console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes · Palettes: '+archive.palettes.length);
 console.log(JSON.stringify(counts,null,2));
