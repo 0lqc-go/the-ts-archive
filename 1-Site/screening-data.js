@@ -9,6 +9,18 @@
     ? require('./screening-challenge-bank.js') : globalThis.ArchiveScreeningChallenge;
   const gameBank = typeof module !== 'undefined' && module.exports
     ? require('./screening-games-bank.js') : globalThis.ArchiveScreeningGamesBank;
+  let defaultPaletteLibrary = globalThis.ArchivePaletteLibrary || null;
+  if (!defaultPaletteLibrary && typeof module !== 'undefined' && module.exports) {
+    try { defaultPaletteLibrary = require('./content/palette-library.json'); } catch {}
+  }
+  const paletteScopes = [
+    ['all', 'All cinema'],
+    ['archive', 'In the archive'],
+    ['2020s', '2020s'],
+    ['2010s', '2010s'],
+    ['classics', 'Classics'],
+    ['animation', 'Animation']
+  ];
   // Additional scene-specific stills already in the curated galleries.
   // These are explicit, not guessed from a film's generic background.
   const sceneArtwork = new Map([
@@ -167,7 +179,7 @@
     return {path: item.path, width, height, source: item.source || '', label: item.label || ''};
   }
 
-  function makeArchive(models) {
+  function makeArchive(models, paletteLibrary = defaultPaletteLibrary) {
     const films = new Map(), awards = new Map(), ballotEditions = new Map(), memory = [];
     for (const model of models) {
       const id = model.edition.id;
@@ -300,6 +312,43 @@
       const entry=curatedStill(selection), [primary,secondary,note]=tasteReadings[id][index];
       return entry ? {...entry, taste:{primary,secondary,note}} : null;
     }).filter(Boolean)})).filter(pair => pair.entries.length === 2);
+    const paletteMap = new Map();
+    for (const row of paletteLibrary?.films ?? []) {
+      if (!row?.id || !row.title || !row.stripes) continue;
+      const linked = row.archiveKey ? films.get(row.archiveKey) : null;
+      const film = linked || {
+        key: row.id,
+        slug: row.id.split('/').at(-1),
+        editionId: row.era || 'cinema',
+        period: String(row.year || ''),
+        title: row.title,
+        year: row.year,
+        poster: '',
+        frames: [],
+        wins: [],
+        mentions: [],
+        tags: [],
+        external: true,
+        href: `https://letterboxd.com/search/${encodeURIComponent(`${row.title} ${row.year || ''}`.trim())}/`
+      };
+      paletteMap.set(row.id, {
+        id: row.id,
+        film,
+        inArchive: Boolean(linked),
+        era: row.era || (row.year >= 2020 ? '2020s' : row.year >= 2010 ? '2010s' : 'classics'),
+        animated: Boolean(row.animated),
+        director: row.director || '',
+        cinematographer: row.cinematographer || '',
+        swatches: Array.isArray(row.swatches) ? row.swatches : [],
+        stripes: row.stripes,
+        close: Array.isArray(row.close) ? row.close : [],
+        closeArchive: Array.isArray(row.closeArchive) ? row.closeArchive : [],
+        closeEra: Array.isArray(row.closeEra) ? row.closeEra : [],
+        closeAnim: Array.isArray(row.closeAnim) ? row.closeAnim : []
+      });
+    }
+    archive.palettes = [...paletteMap.values()];
+    archive.paletteById = paletteMap;
     return archive;
   }
 
@@ -401,7 +450,59 @@
     return {...question, choices:shuffle([question.correct, ...distractors], random)};
   }
 
+  function inPaletteScope(entry, scope) {
+    if (!scope || scope === 'all') return true;
+    if (scope === 'archive') return entry.inArchive;
+    if (scope === 'animation') return entry.animated;
+    if (['2020s', '2010s', 'classics'].includes(scope)) return entry.era === scope;
+    return entry.inArchive && entry.film.editionId === scope;
+  }
+
   function quizPool(archive, mode, {scope='all', category='all', difficulty='classic', random=Math.random} = {}) {
+    if (mode === 'palette') {
+      const eligible = (archive.palettes ?? []).filter(entry => inPaletteScope(entry, scope));
+      const eligibleMap = new Map(eligible.map(entry => [entry.id, entry]));
+      return unique(eligible.flatMap(entry => {
+        const preferredIds = scope === 'archive' || scope === '2010-2019' || scope === '2020-2026'
+          ? [...entry.closeArchive, ...entry.close]
+          : scope === 'animation'
+          ? [...entry.closeAnim, ...entry.close]
+          : ['2020s', '2010s', 'classics'].includes(scope)
+          ? [...entry.closeEra, ...entry.close]
+          : entry.close;
+        const closePeers = unique(
+          preferredIds.map(id => eligibleMap.get(id) || archive.paletteById?.get(id))
+            .filter(peer => peer && peer.id !== entry.id && inPaletteScope(peer, scope) && normal(peer.film.title) !== normal(entry.film.title)),
+          peer => normal(peer.film.title)
+        );
+        const fallbackPeers = closePeers.length >= 2 ? [] : shuffle(
+          eligible.filter(peer => peer.id !== entry.id && normal(peer.film.title) !== normal(entry.film.title) && !closePeers.some(c => c.id === peer.id)),
+          random
+        );
+        const topClose = closePeers.slice(0, 4);
+        const pickedPeers = [...shuffle(topClose, random), ...closePeers.slice(4), ...fallbackPeers].slice(0, 2);
+        if (pickedPeers.length < 2) return [];
+        const toChoice = item => ({
+          key: item.id,
+          label: item.film.title,
+          year: item.film.year,
+          stripes: item.stripes,
+          swatches: item.swatches
+        });
+        const correct = toChoice(entry);
+        const choices = shuffle([correct, ...pickedPeers.map(toChoice)], random);
+        return [{
+          key: `palette/${entry.id}`,
+          film: entry.film,
+          paletteEntry: entry,
+          marker: 'Chromatic timeline',
+          prompt: 'Read the colour timeline.',
+          answerKind: 'palette',
+          correct,
+          choices
+        }];
+      }), question => question.key);
+    }
     const challenge=difficulty==='challenge' && Boolean(challengeBank);
     const choiceCount=challenge?4:3;
     if (mode === 'winner') {
@@ -727,7 +828,7 @@
     return result;
   }
 
-  const API = {makeArchive, makeQuiz, quizPool, dailyFrame, dailyDateKey,dailyQuiz,nextGamePuzzle, cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms, memoryTypes, shuffle};
+  const API = {makeArchive, makeQuiz, quizPool, dailyFrame, dailyDateKey,dailyQuiz,nextGamePuzzle, cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms, memoryTypes, paletteScopes, shuffle};
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else window.ArchiveScreeningData = API;
 })();

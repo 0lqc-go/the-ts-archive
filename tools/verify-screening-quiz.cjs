@@ -141,6 +141,37 @@ for(const [d,slug] of decSchedule){
   assert.ok(!item.film.external,d);
 }
 assert.ok(!data.dailyFrame(archive,new Date('2026-12-12T00:00:00+03:00')).film.external);
-console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history and daily frame.');
-console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes');
+assert.ok(archive.palettes.length>=250, 'Expected at least 250 full-film palettes');
+assert.ok(archive.palettes.filter(p=>p.inArchive).length>=70, 'Expected >=70 archive palettes');
+assert.ok(archive.palettes.filter(p=>!p.inArchive).length>=180, 'Expected >=180 world-cinema palettes');
+counts.palette={};
+for(const [scope] of data.paletteScopes){
+  const pool=data.quizPool(archive,'palette',{scope});
+  assert.ok(pool.length>=25, 'Palette scope too small: '+scope);
+  const pKeys=new Set(pool.map(q=>q.key)), pHist={};
+  assert.equal(pKeys.size,pool.length);
+  for(const q of pool){
+    assert.equal(q.answerKind,'palette');
+    assert.equal(q.choices.length,3,'Color Palette must always offer 3 closely matched choices');
+    assert.equal(new Set(q.choices.map(c=>c.key)).size,3);
+    assert.equal(new Set(q.choices.map(c=>c.label.toLowerCase())).size,3);
+    assert.equal(q.choices.filter(c=>c.key===q.correct.key).length,1);
+    assert.equal(Buffer.from(q.paletteEntry.stripes,'base64').length,960);
+    assert.equal(q.paletteEntry.swatches.length,6);
+    for(const c of q.choices) assert.equal(Buffer.from(c.stripes,'base64').length,960);
+  }
+  let rem=pool.length;
+  while(rem){
+    const round=data.makeQuiz(archive,'palette',{scope,history:pHist});
+    assert.equal(round.length,Math.min(rem,5));
+    for(const q of round){
+      assert.equal(pHist[q.key],undefined,'Palette question repeated before cycle ended');
+      pHist[q.key]=1;
+    }
+    rem-=round.length;
+  }
+  counts.palette[scope]=pool.length;
+}
+console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame and '+archive.palettes.length+' full-film colour palettes.');
+console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes · Palettes: '+archive.palettes.length);
 console.log(JSON.stringify(counts,null,2));

@@ -9,8 +9,8 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
-  const nameOfMode = {frame:'Guess the Frame',memory:'Cinema Memory',signature:'Visual Signature',winner:'Guess the Winner',editor:'The Editor',connections:'Connections',daily:'Daily Challenge',matchup:'This or That',ballot:'My Alternate Ballot',journeys:'Film Journeys',...(window.ArchiveLabResearch?.modeLabels||{})};
-  const quizModes = new Set(['frame','memory','signature','winner','editor','connections','daily']);
+  const nameOfMode = {frame:'Guess the Frame',palette:'Color Palette',memory:'Cinema Memory',signature:'Visual Signature',winner:'Guess the Winner',editor:'The Editor',connections:'Connections',daily:'Daily Challenge',matchup:'This or That',ballot:'My Alternate Ballot',journeys:'Film Journeys',...(window.ArchiveLabResearch?.modeLabels||{})};
+  const quizModes = new Set(['frame','palette','memory','signature','winner','editor','connections','daily']);
   const researchModes = new Set(window.ArchiveLabResearch?.modes||[]);
   const storageKey = 'ts-archive-screening-ballot-v1';
   const quizHistoryStorageKey = 'ts-archive-screening-quiz-history-v2';
@@ -20,11 +20,73 @@
   let imageMedia={sizes:{},variants:{}};
   const asset=window.ArchiveMedia;
   const imageAttrs=(path,sizes,fallback)=>asset.attributes(imageMedia,path,sizes,fallback);
-  const getContext = () => contextPromise ??= site.catalog().then(async catalog => {
+  const getContext = () => contextPromise ??= Promise.all([
+    site.catalog(),
+    site.read('content/palette-library.json').catch(() => null)
+  ]).then(async ([catalog, paletteLibrary]) => {
     const models=await explore.createEngine(catalog).load('all');
     imageMedia={sizes:Object.assign({},catalog.media?.sizes,...models.map(m=>m.media.sizes)),variants:Object.assign({},catalog.media?.variants,...models.map(m=>m.media.variants))};
-    return {catalog,models,archive:data.makeArchive(models)};
+    return {catalog,models,archive:data.makeArchive(models, paletteLibrary)};
   }).catch(error => { contextPromise = null; throw error; });
+
+  const paletteSliceCache = new Map();
+  function decodePaletteSlices(b64) {
+    if (!b64) return [];
+    let cached = paletteSliceCache.get(b64);
+    if (cached) return cached;
+    try {
+      const bin = atob(b64);
+      const out = [];
+      for (let i = 0; i + 2 < bin.length; i += 3) {
+        const r0 = bin.charCodeAt(i), g0 = bin.charCodeAt(i + 1), b0 = bin.charCodeAt(i + 2);
+        const rf = Math.pow(r0 / 255, 0.8), gf = Math.pow(g0 / 255, 0.8), bf = Math.pow(b0 / 255, 0.8);
+        const lum = 0.2126 * rf + 0.7152 * gf + 0.0722 * bf;
+        const sat = 1.22;
+        const r = Math.max(0, Math.min(255, Math.round((lum + (rf - lum) * sat) * 255)));
+        const g = Math.max(0, Math.min(255, Math.round((lum + (gf - lum) * sat) * 255)));
+        const b = Math.max(0, Math.min(255, Math.round((lum + (bf - lum) * sat) * 255)));
+        const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
+        out.push([r, g, b, hex]);
+      }
+      paletteSliceCache.set(b64, out);
+      return out;
+    } catch { return []; }
+  }
+
+  function paintPaletteCanvas(canvas, b64, vignette = true) {
+    const slices = decodePaletteSlices(b64);
+    if (!canvas || !slices.length) return;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(320, Math.round((rect.width || canvas.width || 640) * dpr));
+    const h = Math.max(12, Math.round((rect.height || canvas.height || 240) * dpr));
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const n = slices.length;
+    for (let i = 0; i < n; i++) {
+      const x0 = Math.floor(i * w / n);
+      const x1 = Math.max(x0 + 1, Math.floor((i + 1) * w / n));
+      ctx.fillStyle = slices[i][3];
+      ctx.fillRect(x0, 0, x1 - x0, h);
+    }
+    if (vignette && h >= 40) {
+      const shade = ctx.createLinearGradient(0, 0, 0, h);
+      shade.addColorStop(0, 'rgba(10, 9, 8, 0.22)');
+      shade.addColorStop(0.08, 'rgba(10, 9, 8, 0)');
+      shade.addColorStop(0.5, 'rgba(255, 250, 240, 0.025)');
+      shade.addColorStop(0.92, 'rgba(10, 9, 8, 0)');
+      shade.addColorStop(1, 'rgba(10, 9, 8, 0.24)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(0, 0, w, h);
+    }
+  }
+
+  function paletteEmblem(entry, className = '') {
+    const swatches = entry?.swatches?.length ? entry.swatches : ['#3a332c', '#5e5144', '#867462'];
+    return `<span class="${className ? esc(className) + ' ' : ''}sr-palette-emblem" aria-hidden="true">${swatches.slice(0, 6).map(hex => `<i style="background:${esc(hex)}"></i>`).join('')}</span>`;
+  }
 
   function poster(film, className = '') {
     return film?.poster ? `<img${className ? ` class="${className}"` : ''} ${imageAttrs(film.poster,'120px',176)} alt="" width="80" height="120" loading="lazy" decoding="async">` : `<span class="${className} sr-poster-placeholder" aria-hidden="true"></span>`;
@@ -233,7 +295,9 @@
     let mode = modeParam==='double'?'memory':Object.hasOwn(nameOfMode, modeParam) ? modeParam : 'frame';
     let lastQuiz = quizModes.has(mode) ? mode : 'frame';
     const initialCategory=modeParam==='double'?'pair':initialParams.get('category');
-    const settings = {frame:{scope:'all', category:'all'},memory:{scope:'all',category:data.memoryTypes.includes(initialCategory)?initialCategory:'all'},signature:{scope:'all',category:'all'},winner:{scope:'all',category:'all'}};
+    const initialPaletteScope = initialParams.get('scope');
+    const validPaletteScope = (data.paletteScopes || []).some(([k]) => k === initialPaletteScope) ? initialPaletteScope : 'all';
+    const settings = {frame:{scope:'all', category:'all'},palette:{scope:validPaletteScope, category:'all'},memory:{scope:'all',category:data.memoryTypes.includes(initialCategory)?initialCategory:'all'},signature:{scope:'all',category:'all'},winner:{scope:'all',category:'all'}};
     let difficulty = refinedQuestions && initialParams.get('difficulty') !== 'classic' ? 'challenge' : 'classic';
     const sessions = new Map(), quizHistory = Object.create(null);
     let activeQuizKey = '';
@@ -369,6 +433,8 @@
           url.searchParams.set('mode',mode);
           if(mode==='memory'&&settings.memory.category!=='all')url.searchParams.set('category',settings.memory.category);
           else url.searchParams.delete('category');
+          if(mode==='palette'&&settings.palette.scope!=='all')url.searchParams.set('scope',settings.palette.scope);
+          else url.searchParams.delete('scope');
           if (mode !== 'ballot') {url.searchParams.delete('edition');url.searchParams.delete('award');}
           if (!researchModes.has(mode)) for(const key of ['film','frame','with','with-frame','lens','credit','person','role'])url.searchParams.delete(key);
           if(mode!=='threads')for(const key of ['person','role','credit'])url.searchParams.delete(key);
@@ -414,7 +480,13 @@
 
     const select = (label, id, items, chosen, className = '') => `<label class="sr-field${className ? ` ${esc(className)}` : ''}" for="${id}"><span>${esc(label)}</span><span class="sr-select-wrap"><select class="sr-select" id="${id}" aria-label="${esc(label)}">${items.map(([key, text]) => `<option value="${esc(key)}"${key === chosen ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select></span></label>`;
 
+    function paletteFilters(scope) {
+      const scopes = data.paletteScopes || [['all','All cinema'],['archive','In the archive'],['2020s','2020s'],['2010s','2010s'],['classics','Classics'],['animation','Animation']];
+      return `<div class="sr-quiz-filters">${select('Collection','sr-palette-scope',scopes,scope,'sr-palette-scope-field')}</div>`;
+    }
+
     function quizFilters(scope) {
+      if (mode === 'palette') return paletteFilters(scope);
       const decade = select('Decade','sr-decade',[['all','All decades'],...catalog.editions.map(edition=>[edition.id,edition.period])],scope);
       if (!refinedQuestions) return decade;
       const level = select('Difficulty','sr-difficulty',[['challenge','Challenge'],['classic','Classic']],difficulty,'sr-difficulty-field');
@@ -432,14 +504,78 @@
       return `<span class="sr-progress" role="img" aria-label="Question ${session.index+1} of ${session.questions.length}">${session.questions.map((_, index) => `<span aria-hidden="true" class="sr-progress-dot${index < session.index ? ' is-done' : index === session.index ? ' is-current' : ''}"></span>`).join('')}</span>`;
     }
 
+    function paletteStageMarkup(question) {
+      const entry = question.paletteEntry;
+      return `<div class="sr-palette-stage">
+        <div class="sr-palette-meta-bar">
+          <span class="sr-palette-eyebrow">Full-film colour timeline</span>
+          <span class="sr-palette-readout" data-palette-readout><i class="sr-palette-dot" data-palette-dot hidden></i><span data-palette-readout-text>Opening → Finale</span></span>
+        </div>
+        <div class="sr-palette-barcode-wrap" data-palette-scrub role="img" aria-label="Full-length chronological colour timeline of the film from opening shot to final frame">
+          <canvas class="sr-palette-canvas" data-stripes="${esc(entry.stripes)}" width="960" height="360"></canvas>
+          <span class="sr-palette-cursor" data-palette-cursor hidden aria-hidden="true"></span>
+        </div>
+        <div class="sr-palette-axis" aria-hidden="true">
+          <span>Opening</span><span>Act I</span><span>Midpoint</span><span>Act III</span><span>Finale</span>
+        </div>
+        <div class="sr-palette-swatches" role="group" aria-label="Dominant colours across the film">
+          ${entry.swatches.map(hex => `<span class="sr-palette-swatch" style="--swatch:${esc(hex)}" title="${esc(hex)}"></span>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    function bindPaletteStage(root, question) {
+      const mainCanvas = $('.sr-palette-canvas', root);
+      if (!mainCanvas) return;
+      paintPaletteCanvas(mainCanvas, question.paletteEntry.stripes, true);
+      const wrap = $('[data-palette-scrub]', root);
+      const cursor = $('[data-palette-cursor]', root);
+      const dot = $('[data-palette-dot]', root);
+      const text = $('[data-palette-readout-text]', root);
+      const slices = decodePaletteSlices(question.paletteEntry.stripes);
+      if (!wrap || !slices.length) return;
+      const actLabel = ratio => ratio < 0.14 ? 'Opening' : ratio < 0.38 ? 'Act I' : ratio < 0.62 ? 'Midpoint' : ratio < 0.86 ? 'Act III' : 'Finale';
+      const updateAt = clientX => {
+        const rect = wrap.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const idx = Math.min(slices.length - 1, Math.floor(ratio * slices.length));
+        const hex = slices[idx][3];
+        if (cursor) { cursor.hidden = false; cursor.style.left = `${(ratio * 100).toFixed(2)}%`; }
+        if (dot) { dot.hidden = false; dot.style.background = hex; }
+        if (text) text.textContent = `${actLabel(ratio)} · ${Math.round(ratio * 100)}%`;
+      };
+      const reset = () => {
+        if (cursor) cursor.hidden = true;
+        if (dot) dot.hidden = true;
+        if (text) text.textContent = 'Opening → Finale';
+      };
+      wrap.addEventListener('pointermove', event => updateAt(event.clientX));
+      wrap.addEventListener('pointerdown', event => updateAt(event.clientX));
+      wrap.addEventListener('pointerleave', reset);
+      wrap.addEventListener('pointercancel', reset);
+    }
+
     function clueMarkup(question) {
       if (mode === 'frame') return still(question.frame);
+      if (question.answerKind === 'palette') return paletteStageMarkup(question);
       if(question.answerKind==='pair')return `<div class="sr-pair-clue"><p class="screening-kicker">Double Feature · Two films, one thread</p><div class="sr-pair-clue-grid">${question.films.map(film=>`<figure>${film.frames[0]?namedFrame({film,frame:film.frames[0]},'',false,'(max-width: 680px) 46vw, 42vw'):poster(film)}<figcaption><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></figcaption></figure>`).join('')}</div></div>`;
       if (question.frame) return still(question.frame);
       return `<div class="sr-memory-prompt" data-quote="${Boolean(question.quote)}"><span class="sr-memory-label">${esc(question.marker)}</span><p class="sr-memory-clue">${esc(question.clue)}</p>${question.subclue ? `<p class="sr-memory-subclue">${esc(question.subclue)}</p>` : ''}</div>`;
     }
 
     function bindQuizToolbar() {
+      $('#sr-palette-scope', activity)?.addEventListener('change', event => {
+        settings.palette.scope = event.target.value;
+        try {
+          const url = new URL(location.href);
+          if (settings.palette.scope === 'all') url.searchParams.delete('scope');
+          else url.searchParams.set('scope', settings.palette.scope);
+          history.replaceState(history.state, '', url);
+        } catch {}
+        renderQuiz();
+        $('#sr-palette-scope', activity)?.focus({preventScroll:true});
+      });
       $('#sr-decade', activity)?.addEventListener('change', event => {
         settings[mode].scope = event.target.value;
         renderQuiz();
@@ -477,16 +613,21 @@
       const question = session.questions[session.index];
       if(mode!=='daily')recordQuestion(session,question);
       if (question.answerKind === 'winner') { renderWinnerQuestion(session,question); return; }
+      const isPalette = question.answerKind === 'palette';
+      const answerButtonMarkup = choice => isPalette
+        ? `<button type="button" class="sr-answer sr-palette-answer" data-answer="${esc(choice.key)}"><span class="sr-palette-choice-body"><span class="sr-palette-choice-top"><span class="sr-palette-choice-title">${esc(choice.label)}</span><small class="sr-palette-choice-year" hidden>${esc(choice.year)}</small></span><canvas class="sr-palette-mini-canvas" data-mini-stripes="${esc(choice.stripes)}" width="320" height="14" hidden aria-hidden="true"></canvas></span><span class="sr-answer-state" aria-hidden="true"></span></button>`
+        : `<button type="button" class="sr-answer" data-answer="${esc(choice.key)}"><span>${esc(choice.label)}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`;
       activity.innerHTML = `${mode === 'memory'||mode==='daily' ? quizToolbar() : ''}
-        <div class="sr-quiz-heading"><h2 tabindex="-1" id="sr-question-title">${esc(question.prompt)}</h2><div class="sr-quiz-heading-tools">${['frame','signature'].includes(mode) ? `<div class="sr-frame-tools">${quizFilters(settings[mode].scope)}</div>` : ''}${progress(session)}</div></div>
-        <div class="sr-question-grid" aria-labelledby="sr-question-title">
+        <div class="sr-quiz-heading"><h2 tabindex="-1" id="sr-question-title">${esc(question.prompt)}</h2><div class="sr-quiz-heading-tools">${['frame','palette','signature'].includes(mode) ? `<div class="sr-frame-tools">${quizFilters(settings[mode].scope)}</div>` : ''}${progress(session)}</div></div>
+        <div class="sr-question-grid${isPalette ? ' sr-palette-grid' : ''}" aria-labelledby="sr-question-title">
           ${mode==='frame'&&research?`<div class="lab-frame-question">${clueMarkup(question)}${research.secondLookMarkup(question,session)}</div>`:clueMarkup(question)}
-          <div>${question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list" role="group" aria-label="Choose an answer">${question.choices.map(choice => `<button type="button" class="sr-answer" data-answer="${esc(choice.key)}"><span>${esc(choice.label)}</span><span class="sr-answer-state" aria-hidden="true"></span></button>`).join('')}</div>
+          <div>${isPalette ? `<p class="sr-scene-clue"><small>Chromatic DNA</small><span>Every scene compressed from opening shot to final cut. Choose from three closely matched films.</span></p>` : question.frame && question.clue ? `<p class="sr-scene-clue"><small>${esc(question.marker)}</small><span>${esc(question.clue)}</span></p>` : ''}<div class="sr-answer-list" role="group" aria-label="Choose an answer">${question.choices.map(answerButtonMarkup).join('')}</div>
             <div class="sr-quiz-actions"><button type="button" class="sr-text-action" data-quiz-skip>Skip</button><button type="button" class="sr-primary" data-quiz-next hidden>${session.index === session.questions.length-1 ? 'See results' : 'Next'}</button></div>
             <div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div>
           </div>
         </div>`;
       bindStillErrors(activity);
+      if (isPalette) bindPaletteStage(activity, question);
       round2?.stageCut(activity,`quiz:${mode}:${question.key}:${session.index}`,'.sr-quiz-heading h2');
       bindQuestionControls(session);
     }
@@ -534,6 +675,13 @@
         const state = correct ? 'Correct' : picked ? 'Your pick' : '';
         $('.sr-answer-state',button).textContent = state;
         if (state) button.setAttribute('aria-label', `${question.choices.find(choice=>choice.key===button.dataset.answer)?.label || ''} — ${state}`);
+        const yearEl = $('.sr-palette-choice-year', button);
+        if (yearEl) yearEl.hidden = false;
+        const miniCanvas = $('.sr-palette-mini-canvas', button);
+        if (miniCanvas) {
+          miniCanvas.hidden = false;
+          requestAnimationFrame(() => paintPaletteCanvas(miniCanvas, miniCanvas.dataset.miniStripes, false));
+        }
       }
       const next = $('[data-quiz-next]', activity);
       next.hidden = false;
@@ -548,6 +696,12 @@
         feedback.innerHTML = `<p class="sr-feedback-kicker">${label}</p><div class="sr-winner-feedback"><div><strong>${esc(candidate.title)}</strong>${candidate.detail ? `<p>${esc(candidate.detail)}</p>` : ''}</div></div>`;
       } else if(question.answerKind==='pair') {
         feedback.innerHTML=`<p class="sr-feedback-kicker">${label} · ${esc(question.correct.label)}</p><p class="sr-pair-explanation">${esc(question.explanation)}</p>`;
+      } else if (question.answerKind === 'palette') {
+        const entry = question.paletteEntry;
+        const credits = [entry.director && `Dir. ${entry.director}`, entry.cinematographer && `DP ${entry.cinematographer}`].filter(Boolean).join(' · ');
+        const artMarkup = entry.inArchive && film.poster ? poster(film) : paletteEmblem(entry);
+        const archiveAction = entry.inArchive ? `<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film in the archive</a></div>` : '';
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${artMarkup}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${credits ? `<p>${esc(credits)}</p>` : references.length ? `<p>${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}${archiveAction}</div></div>`;
       } else feedback.innerHTML = `<p class="sr-feedback-kicker">${label}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${references.length ? `<p>${film.wins.length && !question.award ? 'Awards: ' : ''}${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}</div></div>`;
       if(research&&mode==='frame'){
         feedback.insertAdjacentHTML('beforeend',research.answerBridge(question,mode));
@@ -569,13 +723,23 @@
     function renderQuizResults(session) {
       const count = session.questions.filter((question,index) => question.correct.key === session.answers[index]).length;
       const daily=mode==='daily';
-      activity.innerHTML = `${quizToolbar()}<div class="sr-results-header"><div><span class="screening-kicker">${nameOfMode[mode]}${!daily&&refinedQuestions?' · '+(difficulty==='challenge'?'Challenge':'Classic'):''}</span><h2 tabindex="-1">${count} of ${session.questions.length}.</h2><p>${daily?'Today’s screening is complete. Come back tomorrow.':'A little more of the archive to remember.'}</p></div><div class="sr-result-actions"><p id="sr-result-save-status" role="status"></p><button type="button" class="${daily?'sr-primary':'sr-secondary'}" data-quiz-download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>Download result</button>${daily?'':'<button type="button" class="sr-primary" data-quiz-replay>Play again</button>'}</div></div><ol class="sr-result-list">${session.questions.map((question,index) => {
+      const paletteScopeLabel = mode === 'palette' ? (data.paletteScopes || []).find(([k]) => k === settings.palette.scope)?.[1] || 'All cinema' : '';
+      const kickerMeta = mode === 'palette' ? ` · ${paletteScopeLabel}` : (!daily&&refinedQuestions?' · '+(difficulty==='challenge'?'Challenge':'Classic'):'');
+      activity.innerHTML = `${quizToolbar()}<div class="sr-results-header"><div><span class="screening-kicker">${nameOfMode[mode]}${esc(kickerMeta)}</span><h2 tabindex="-1">${count} of ${session.questions.length}.</h2><p>${daily?'Today’s screening is complete. Come back tomorrow.':mode==='palette'?'Five films read through colour and light.':'A little more of the archive to remember.'}</p></div><div class="sr-result-actions"><p id="sr-result-save-status" role="status"></p><button type="button" class="${daily?'sr-primary':'sr-secondary'}" data-quiz-download><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" stroke-linecap="round" stroke-linejoin="round"/></svg>Download result</button>${daily?'':'<button type="button" class="sr-primary" data-quiz-replay>Play again</button>'}</div></div><ol class="sr-result-list">${session.questions.map((question,index) => {
         const picked = question.choices.find(choice => choice.key === session.answers[index]);
         const match = question.correct.key === session.answers[index];
         if (question.answerKind === 'winner') return `<li>${poster(question.film)}<div><strong><a href="${esc(question.award.href)}">${esc(question.award.name)}</a></strong><p>${esc(question.correct.label)} · ${esc(question.marker)}${!match && picked?` · You chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
         if(question.answerKind==='pair')return `<li>${poster(question.film)}<div><strong>${question.films.map(film=>`<a href="${esc(film.href)}">${esc(film.title)}</a>`).join(' &amp; ')}</strong><p>${esc(question.correct.label)}${!match&&picked?` · You chose ${esc(picked.label)}`:''}</p></div><span class="sr-result-status${match?' is-match':''}">${match?'Correct':picked?'Missed':'Skipped'}</span></li>`;
+        if (question.answerKind === 'palette') {
+          const entry = question.paletteEntry;
+          const artMarkup = entry.inArchive && question.film.poster ? poster(question.film) : paletteEmblem(entry);
+          const credits = [question.film.year, entry.director && `Dir. ${entry.director}`, !match && picked && `You chose ${picked.label}`].filter(Boolean).join(' · ');
+          const titleMarkup = entry.inArchive ? `<a href="${esc(question.film.href)}">${esc(question.film.title)}</a>` : esc(question.film.title);
+          return `<li class="sr-palette-result-row">${artMarkup}<div class="sr-palette-result-copy"><strong>${titleMarkup}</strong><p>${esc(credits)}</p><canvas class="sr-palette-result-strip" data-result-stripes="${esc(entry.stripes)}" width="360" height="12" aria-hidden="true"></canvas></div><span class="sr-result-status${match ? ' is-match' : ''}">${match ? 'Correct' : picked ? 'Missed' : 'Skipped'}</span></li>`;
+        }
         return `<li>${poster(question.film)}<div><strong><a href="${esc(question.film.href)}">${esc(question.film.title)}</a></strong><p>${['composer','detail','credit'].includes(question.answerKind) ? `${esc(question.correct.label)}${!match && picked ? ` · You chose ${esc(picked.label)}` : ''}` : !match && picked ? `You chose ${esc(picked.label)}` : `${esc(question.film.year)}`}</p></div><span class="sr-result-status${match ? ' is-match' : ''}">${match ? 'Correct' : picked ? 'Missed' : 'Skipped'}</span></li>`;
       }).join('')}</ol>`;
+      for (const strip of $$('[data-result-stripes]', activity)) paintPaletteCanvas(strip, strip.dataset.resultStripes, false);
       if(research){
         const hint=mode==='frame'&&research.hintResult(session);
         if(hint)$('.sr-results-header > div > p',activity)?.append(' '+hint);
@@ -587,7 +751,7 @@
         const button=event.currentTarget,status=$('#sr-result-save-status',activity), quizName=nameOfMode[mode];
         button.disabled=true;status.textContent='Preparing image…';
         try{
-          const level=daily?'Daily Challenge':difficulty==='challenge'?'Challenge':'Classic';
+          const level=daily?'Daily Challenge':mode==='palette'?paletteScopeLabel:difficulty==='challenge'?'Challenge':'Classic';
           const assisted=mode==='frame'&&research?.hintResult(session);
           const blob=await createQuizResultCard(session,quizName,assisted?level+' · Second look':level);
           const url=URL.createObjectURL(blob);
@@ -879,7 +1043,7 @@
     document.addEventListener('keydown',event => {
       if (mode === 'ballot' || event.repeat || event.ctrlKey || event.metaKey || event.altKey || $('dialog[open]') || event.target.closest?.('input,textarea,select,[contenteditable="true"]')) return;
       if (mode==='journeys'&&journeyId&&['ArrowLeft','ArrowRight'].includes(event.key)) {event.preventDefault();const direction=event.key==='ArrowRight'?1:-1;const onThumb=event.target.closest?.('[data-journey-frame]');stepJourney(direction,onThumb?`[data-journey-frame="${journeyIndex+direction}"]`:'');return;}
-      if((['frame','memory','signature','winner','daily','matchup'].includes(mode))&&['1','2','3','4'].includes(event.key)) {
+      if((['frame','palette','memory','signature','winner','daily','matchup'].includes(mode))&&['1','2','3','4'].includes(event.key)) {
         const button = $$(mode==='matchup'?'[data-match-choice]':'[data-answer]',activity)[Number(event.key)-1];
         if (button && !button.disabled) { event.preventDefault(); button.click(); }
       }
@@ -907,16 +1071,39 @@
     const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1080;
     const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
     const bg='#1d1a17',fg='#f6ede1',accent='#c9af8f',muted='#bab1a5',pad=66;
-    const cover='assets/gallery/2020-2026/drive-my-car/fa1f2432ebf0.webp';
-    const art=(await loadPosterArt([cover])).get(cover);
+    const isPaletteCard = session.questions.every(q => q.answerKind === 'palette' && q.paletteEntry?.stripes);
     ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1080);
-    if(art){
-      const height=515,ratio=Math.max(1080/art.naturalWidth,height/art.naturalHeight),w=art.naturalWidth*ratio,h=art.naturalHeight*ratio;
-      ctx.save();ctx.beginPath();ctx.rect(0,0,1080,height);ctx.clip();
-      ctx.drawImage(art,(1080-w)/2,(height-h)/2,w,h);ctx.restore();
-      const fade=ctx.createLinearGradient(0,0,0,height);
-      fade.addColorStop(0,'#1d1a1770');fade.addColorStop(.48,'#1d1a1720');fade.addColorStop(.77,'#1d1a17a0');fade.addColorStop(1,bg);
-      ctx.fillStyle=fade;ctx.fillRect(0,0,1080,height);
+    if (isPaletteCard) {
+      const height = 515, bandGap = 8, count = session.questions.length;
+      const bandH = Math.floor((height - bandGap * (count - 1)) / count);
+      session.questions.forEach((q, bIdx) => {
+        const slices = decodePaletteSlices(q.paletteEntry.stripes);
+        if (!slices.length) return;
+        const y0 = bIdx * (bandH + bandGap), n = slices.length;
+        for (let i = 0; i < n; i++) {
+          const x0 = Math.floor(i * 1080 / n), x1 = Math.max(x0 + 1, Math.floor((i + 1) * 1080 / n));
+          ctx.fillStyle = slices[i][3];
+          ctx.fillRect(x0, y0, x1 - x0, bandH);
+        }
+      });
+      const fade = ctx.createLinearGradient(0, 0, 0, height);
+      fade.addColorStop(0, '#1d1a1788');
+      fade.addColorStop(0.42, '#1d1a1728');
+      fade.addColorStop(0.76, '#1d1a17b8');
+      fade.addColorStop(1, bg);
+      ctx.fillStyle = fade;
+      ctx.fillRect(0, 0, 1080, height);
+    } else {
+      const cover='assets/gallery/2020-2026/drive-my-car/fa1f2432ebf0.webp';
+      const art=(await loadPosterArt([cover])).get(cover);
+      if(art){
+        const height=515,ratio=Math.max(1080/art.naturalWidth,height/art.naturalHeight),w=art.naturalWidth*ratio,h=art.naturalHeight*ratio;
+        ctx.save();ctx.beginPath();ctx.rect(0,0,1080,height);ctx.clip();
+        ctx.drawImage(art,(1080-w)/2,(height-h)/2,w,h);ctx.restore();
+        const fade=ctx.createLinearGradient(0,0,0,height);
+        fade.addColorStop(0,'#1d1a1770');fade.addColorStop(.48,'#1d1a1720');fade.addColorStop(.77,'#1d1a17a0');fade.addColorStop(1,bg);
+        ctx.fillStyle=fade;ctx.fillRect(0,0,1080,height);
+      }
     }
     const text=(value,x,y,size,color=fg,family='DM Sans',weight=500)=>{ctx.fillStyle=color;ctx.font=`${weight} ${size}px "${family}", Arial, sans-serif`;ctx.fillText(value,x,y);};
     const rule=y=>{ctx.strokeStyle='#51483d';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(1080-pad,y);ctx.stroke();};
