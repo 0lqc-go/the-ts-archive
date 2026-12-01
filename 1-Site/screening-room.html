@@ -20,8 +20,8 @@
   <script src="archive-interactions.js?v=56cb582567" defer></script>
   <link rel="stylesheet" href="archive-core.css?v=f095e147df">
   <link rel="stylesheet" href="screening-room.css?v=6a80fcb0f0">
-  <link rel="stylesheet" href="screening-games.css?v=f5ee41802e">
-  <link rel="stylesheet" href="screening-landing.css?v=cfbeac2bc0">
+  <link rel="stylesheet" href="screening-games.css?v=4ba1b9135e">
+  <link rel="stylesheet" href="screening-landing.css?v=7e2a1c0b4d">
   <link rel="stylesheet" href="archive-polish.css?v=2229696b26">
   <link rel="stylesheet" href="cinematic-experience.css?v=aa8b573055">
   <link rel="stylesheet" href="cinematic-round2.css?v=4a0a800194">
@@ -35,14 +35,14 @@
   <script src="cinematic-index.js?v=a038a40af7" defer></script>
   <script src="cinematic-journeys.js?v=cbc58038b9" defer></script>
   <script src="archive-explore.js?v=816f7dde30" defer></script>
-  <script src="screening-landing.js?v=7bf21b0fa5" defer></script>
+  <script src="screening-landing.js?v=5b7f543ccc" defer></script>
   <script src="screening-challenge-bank.js?v=c294b8552a" defer></script>
   <script src="screening-games-bank.js?v=6f64b8a7ca" defer></script>
-  <script src="screening-data.js?v=8232d792ed" defer></script>
+  <script src="screening-data.js?v=82e203f453" defer></script>
   <script src="screening-lab-model.js?v=31ca17908d" defer></script>
   <script src="screening-lab-research.js?v=5b28a20d05" defer></script>
   <script src="screening-games.js?v=f9cab0caa2" defer></script>
-  <script src="screening-room.js?v=b85dcd05c2" defer></script>
+  <script src="screening-room.js?v=0beea6c2a2" defer></script>
 </head>
 <body data-page="screening">
   <a class="skip" href="#screening-content">Skip to Cinema Lab</a>
@@ -71,6 +71,21 @@
         <a class="sr-journey-hero-credit" href="awards.html?edition=2020-2026&amp;film=the-brutalist">The Brutalist <span>· 2024</span></a>
       </div>
     </section>
+    <section id="screening-palette-cover" class="sr-journey-hero sr-palette-hero" aria-labelledby="sr-palette-cover-title" hidden>
+      <div class="sr-journey-hero-art"></div>
+      <div class="section-shell sr-journey-hero-caption sr-palette-hero-caption">
+        <div class="sr-palette-hero-copy">
+          <p class="sr-land-eyebrow">CINEMA LAB · CHROMATIC STUDY</p>
+          <h1 id="sr-palette-cover-title">Color Palette</h1>
+          <p class="sr-palette-hero-sub">Every scene of a film compressed into a single chronological colour timeline — read the light from opening shot to final cut.</p>
+          <p class="sr-land-framework">280+ FILMS · FULL-RUNTIME BARCODES · CONNECTED CREDITS</p>
+          <div class="sr-land-hero-actions">
+            <button type="button" class="sr-primary" data-palette-start>Start quiz</button>
+          </div>
+        </div>
+        <a class="sr-journey-hero-credit" href="awards.html?edition=2010-2019&amp;film=la-la-land">La La Land <span>· 2016</span></a>
+      </div>
+    </section>
     <div class="section-shell screening-page" id="screening-play" hidden>
     <div class="screening-intro">
       <h1><a href="screening-room.html">Cinema Lab.</a></h1>
@@ -84,6 +99,7 @@
     </nav>
     <nav class="screening-quiz-navigation" aria-label="Cinema quizzes" hidden>
       <a href="screening-room.html?mode=frame" data-screening-mode="frame">Guess the Frame</a>
+      <a href="screening-room.html?mode=palette" data-screening-mode="palette">Color Palette</a>
       <a href="screening-room.html?mode=memory" data-screening-mode="memory">Cinema Memory</a>
       <a href="screening-room.html?mode=signature" data-screening-mode="signature">Visual Signature</a>
       <a href="screening-room.html?mode=winner" data-screening-mode="winner">Guess the Winner</a>
@@ -95,6 +111,7 @@
       <label for="sr-mobile-quiz-mode">Quiz</label>
       <select id="sr-mobile-quiz-mode">
         <option value="frame">Guess the Frame</option>
+        <option value="palette">Color Palette</option>
         <option value="memory">Cinema Memory</option>
         <option value="signature">Visual Signature</option>
         <option value="winner">Guess the Winner</option>

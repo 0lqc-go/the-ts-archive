@@ -9,6 +9,18 @@
     ? require('./screening-challenge-bank.js') : globalThis.ArchiveScreeningChallenge;
   const gameBank = typeof module !== 'undefined' && module.exports
     ? require('./screening-games-bank.js') : globalThis.ArchiveScreeningGamesBank;
+  let defaultPaletteLibrary = globalThis.ArchivePaletteLibrary || null;
+  if (!defaultPaletteLibrary && typeof module !== 'undefined' && module.exports) {
+    try { defaultPaletteLibrary = require('./content/palette-library.json'); } catch {}
+  }
+  const paletteScopes = [
+    ['all', 'All cinema'],
+    ['archive', 'In the archive'],
+    ['2020s', '2020s'],
+    ['2010s', '2010s'],
+    ['classics', 'Classics'],
+    ['animation', 'Animation']
+  ];
   // Additional scene-specific stills already in the curated galleries.
   // These are explicit, not guessed from a film's generic background.
   const sceneArtwork = new Map([
@@ -167,7 +179,7 @@
     return {path: item.path, width, height, source: item.source || '', label: item.label || ''};
   }
 
-  function makeArchive(models) {
+  function makeArchive(models, paletteLibrary = defaultPaletteLibrary) {
     const films = new Map(), awards = new Map(), ballotEditions = new Map(), memory = [];
     for (const model of models) {
       const id = model.edition.id;
@@ -300,6 +312,45 @@
       const entry=curatedStill(selection), [primary,secondary,note]=tasteReadings[id][index];
       return entry ? {...entry, taste:{primary,secondary,note}} : null;
     }).filter(Boolean)})).filter(pair => pair.entries.length === 2);
+    const paletteMap = new Map();
+    for (const row of paletteLibrary?.films ?? []) {
+      if (!row?.id || !row.title || !row.stripes) continue;
+      const linked = row.archiveKey ? films.get(row.archiveKey) : null;
+      const film = linked || {
+        key: row.id,
+        slug: row.id.split('/').at(-1),
+        editionId: row.era || 'cinema',
+        period: String(row.year || ''),
+        title: row.title,
+        year: row.year,
+        poster: row.poster || '',
+        frames: [],
+        wins: [],
+        mentions: [],
+        tags: [],
+        external: true,
+        href: `https://letterboxd.com/search/${encodeURIComponent(`${row.title} ${row.year || ''}`.trim())}/`
+      };
+      paletteMap.set(row.id, {
+        id: row.id,
+        film,
+        inArchive: Boolean(linked),
+        era: row.era || (row.year >= 2020 ? '2020s' : row.year >= 2010 ? '2010s' : 'classics'),
+        animated: Boolean(row.animated),
+        director: row.director || '',
+        cinematographer: row.cinematographer || '',
+        composer: row.composer || '',
+        swatches: Array.isArray(row.swatches) ? row.swatches : [],
+        stripes: row.stripes,
+        threads: Array.isArray(row.threads) ? row.threads : [],
+        close: Array.isArray(row.close) ? row.close : [],
+        closeArchive: Array.isArray(row.closeArchive) ? row.closeArchive : [],
+        closeEra: Array.isArray(row.closeEra) ? row.closeEra : [],
+        closeAnim: Array.isArray(row.closeAnim) ? row.closeAnim : []
+      });
+    }
+    archive.palettes = [...paletteMap.values()];
+    archive.paletteById = paletteMap;
     return archive;
   }
 
@@ -401,7 +452,73 @@
     return {...question, choices:shuffle([question.correct, ...distractors], random)};
   }
 
+  function inPaletteScope(entry, scope) {
+    if (!scope || scope === 'all') return true;
+    if (scope === 'archive') return entry.inArchive;
+    if (scope === 'animation') return entry.animated;
+    if (['2020s', '2010s', 'classics'].includes(scope)) return entry.era === scope;
+    return entry.inArchive && entry.film.editionId === scope;
+  }
+
   function quizPool(archive, mode, {scope='all', category='all', difficulty='classic', random=Math.random} = {}) {
+    if (mode === 'palette') {
+      const eligible = (archive.palettes ?? []).filter(entry => inPaletteScope(entry, scope));
+      const eligibleMap = new Map(eligible.map(entry => [entry.id, entry]));
+      return unique(eligible.flatMap(entry => {
+        const validThreads = (entry.threads ?? []).map(thread => {
+          const peers = unique(
+            (thread.peers ?? [])
+              .map(id => eligibleMap.get(id))
+              .filter(peer => peer && peer.id !== entry.id && normal(peer.film.title) !== normal(entry.film.title)),
+            peer => normal(peer.film.title)
+          );
+          const archivePeers = peers.filter(peer => peer.inArchive);
+          return peers.length >= 2 ? {
+            role: thread.role,
+            name: thread.name,
+            label: thread.label,
+            peers,
+            archivePeers
+          } : null;
+        }).filter(Boolean);
+        if (!validThreads.length) return [];
+        const pureArchiveThreads = entry.inArchive ? validThreads.filter(t => t.archivePeers.length >= 2) : [];
+        const candidateThreads = pureArchiveThreads.length && (scope === 'archive' || random() < 0.78)
+          ? pureArchiveThreads
+          : validThreads;
+        const chosenThread = shuffle(candidateThreads, random)[0];
+        const peerPool = pureArchiveThreads.includes(chosenThread) ? chosenThread.archivePeers : chosenThread.peers;
+        const pickedPeers = [...shuffle(peerPool.slice(0, 3), random), ...peerPool.slice(3)].slice(0, 2);
+        if (pickedPeers.length < 2) return [];
+        const toChoice = item => ({
+          key: item.id,
+          label: item.film.title,
+          year: item.film.year,
+          poster: item.film.poster || '',
+          film: item.film,
+          inArchive: item.inArchive,
+          stripes: item.stripes,
+          swatches: item.swatches
+        });
+        const correct = toChoice(entry);
+        const choices = shuffle([correct, ...pickedPeers.map(toChoice)], random);
+        return [{
+          key: `palette/${entry.id}`,
+          film: entry.film,
+          paletteEntry: entry,
+          thread: {
+            role: chosenThread.role,
+            name: chosenThread.name,
+            label: chosenThread.label
+          },
+          marker: chosenThread.label,
+          prompt: 'Read the colour timeline.',
+          answerKind: 'palette',
+          correct,
+          choices
+        }];
+      }), question => question.key);
+    }
     const challenge=difficulty==='challenge' && Boolean(challengeBank);
     const choiceCount=challenge?4:3;
     if (mode === 'winner') {
@@ -456,6 +573,37 @@
     return shuffle(queue,random);
   }
 
+  function drawQuizQuestions(archive, mode, {scope='all',category='all',difficulty='classic',length=5,random=Math.random,history={},excludeKeys=null,allowCycleRollover=true} = {}) {
+    const pool = quizPool(archive,mode,{scope,category,difficulty,random});
+    if (!pool.length || length<=0) return [];
+    const excluded = excludeKeys instanceof Set ? excludeKeys : new Set(excludeKeys || []);
+    const exposure = question=>Number.isSafeInteger(history[question.key]) && history[question.key]>=0 ? history[question.key] : 0;
+    let remaining = pool.filter(question=>!excluded.has(question.key));
+    const queue = [];
+    while (queue.length < length && remaining.length) {
+      const floor = Math.min(...remaining.map(exposure));
+      const available = shuffle(remaining.filter(question=>exposure(question)===floor),random);
+      const pickedKeys = new Set();
+      const addWhere = predicate => {
+        if (queue.length>=length) return;
+        const question=available.find(item=>predicate(item)&&!pickedKeys.has(item.key)&&!queue.some(q=>q.key===item.key||q.film.key===item.film.key));
+        if (question) { queue.push(question); pickedKeys.add(question.key); }
+      };
+      if (mode==='memory' && category==='all') for (const type of shuffle(memoryTypes,random)) addWhere(q=>q.subtype===type);
+      if (scope==='all') for (const id of shuffle(unique(available.map(q=>q.film.editionId)),random)) {
+        if (!queue.some(q=>q.film.editionId===id)) addWhere(q=>q.film.editionId===id);
+      }
+      for (const question of available) addWhere(q=>q.key===question.key);
+      for (const question of available) {
+        if (queue.length>=length) break;
+        if (!pickedKeys.has(question.key)&&!queue.some(q=>q.key===question.key)) { queue.push(question); pickedKeys.add(question.key); }
+      }
+      if (!allowCycleRollover) break;
+      remaining = remaining.filter(question=>!pickedKeys.has(question.key));
+    }
+    return shuffle(queue,random);
+  }
+
   const dailyDateFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'});
   function dailyDateKey(date=new Date()) {
     const parts=Object.fromEntries(dailyDateFormatter.formatToParts(date).map(part=>[part.type,part.value]));
@@ -473,7 +621,7 @@
   function dailyQuiz(archive,dateKey=dailyDateKey()) {
     const ordinal=Math.floor(Date.parse(dateKey+'T00:00:00Z')/86400000);
     if (!Number.isFinite(ordinal)) return [];
-    const slots=[['frame','all'],['memory','dialogue'],['memory','signature'],['memory','details'],['winner','all']];
+    const slots=[['frame','all'],['memory','dialogue'],['memory','signature'],['memory','details'],['palette','all']];
     return slots.flatMap(([mode,category])=>{
       const id=mode+'/'+category;
       const pool=quizPool(archive,mode,{category,difficulty:'challenge',random:seededRandom('daily-options/'+dateKey+'/'+id)}).sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
@@ -727,7 +875,7 @@
     return result;
   }
 
-  const API = {makeArchive, makeQuiz, quizPool, dailyFrame, dailyDateKey,dailyQuiz,nextGamePuzzle, cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms, memoryTypes, shuffle};
+  const API = {makeArchive, makeQuiz, drawQuizQuestions, quizPool, dailyFrame, dailyDateKey,dailyQuiz,nextGamePuzzle, cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms, memoryTypes, paletteScopes, shuffle};
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else window.ArchiveScreeningData = API;
 })();

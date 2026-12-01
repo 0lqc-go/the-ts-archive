@@ -88,11 +88,56 @@ for(const name of ['editor','connections']){
   }
   assert.equal(history[data.nextGamePuzzle(pool,history).id],1);
 }
+const fs = require('node:fs'), path = require('node:path');
+const repoDir = path.join(__dirname, '..'), siteDir = path.join(repoDir, '1-Site');
+const localAssetExists = rel => Boolean(rel) && (
+  fs.existsSync(path.join(siteDir, rel)) ||
+  (/^assets\/films\/[^/]+\.(webp|jpg|png)$/.test(rel) && fs.existsSync(path.join(repoDir, '2-Artwork', 'films', path.basename(rel))))
+);
+assert.ok(archive.palettes.length>=275, 'Expected at least 275 full-film palettes');
+assert.ok(archive.palettes.filter(p=>p.inArchive).length>=75, 'Expected >=75 archive palettes');
+assert.ok(archive.palettes.filter(p=>!p.inArchive).length>=200, 'Expected >=200 world-cinema palettes');
+assert.ok(archive.palettes.every(p => localAssetExists(p.film.poster)), 'Every palette film must have a local poster');
+counts.palette={};
+for(const [scope] of data.paletteScopes){
+  const pool=data.quizPool(archive,'palette',{scope});
+  assert.ok(pool.length>=30, 'Palette scope too small: '+scope);
+  if(scope==='archive') assert.ok(pool.length>=55, 'Expected rich set of archive-together palette questions');
+  const pKeys=new Set(pool.map(q=>q.key)), pHist={};
+  assert.equal(pKeys.size,pool.length);
+  for(const q of pool){
+    assert.equal(q.answerKind,'palette');
+    assert.equal(q.choices.length,3,'Color Palette must always offer 3 connected film cards');
+    assert.ok(q.thread?.label && /^(Directed by|Featuring|Music by|Photographed by) /.test(q.thread.label), 'Missing verified credit thread on '+q.key);
+    assert.equal(new Set(q.choices.map(c=>c.key)).size,3);
+    assert.equal(new Set(q.choices.map(c=>c.label.toLowerCase())).size,3);
+    assert.equal(q.choices.filter(c=>c.key===q.correct.key).length,1);
+    assert.equal(Buffer.from(q.paletteEntry.stripes,'base64').length,960);
+    assert.equal(q.paletteEntry.swatches.length,6);
+    if(scope==='archive') assert.ok(q.choices.every(c=>c.inArchive), 'Archive scope choices must all belong to the archive');
+    for(const c of q.choices){
+      assert.equal(Buffer.from(c.stripes,'base64').length,960);
+      assert.ok(localAssetExists(c.poster), 'Missing local poster on choice '+c.key);
+    }
+  }
+  let rem=pool.length;
+  while(rem){
+    const round=data.makeQuiz(archive,'palette',{scope,history:pHist});
+    assert.equal(round.length,Math.min(rem,5));
+    for(const q of round){
+      assert.equal(pHist[q.key],undefined,'Palette question repeated before cycle ended');
+      pHist[q.key]=1;
+    }
+    rem-=round.length;
+  }
+  counts.palette[scope]=pool.length;
+}
 const date='2026-11-28', dailyQuiz=data.dailyQuiz(archive,date);
 assert.equal(dailyQuiz.length,5);
 assert.deepEqual(dailyQuiz.map(q=>[q.key,q.choices.map(c=>c.key)]),data.dailyQuiz(archive,date).map(q=>[q.key,q.choices.map(c=>c.key)]));
-assert.ok(dailyQuiz[0].hard&&dailyQuiz[1].subtype==='dialogue'&&dailyQuiz[2].subtype==='signature'&&dailyQuiz[3].subtype==='details'&&dailyQuiz[4].answerKind==='winner');
-const rotations=[counts.challenge.frame,counts.challenge.dialogue,counts.challenge.signature,counts.challenge.details,counts.challenge.winner];
+assert.ok(dailyQuiz[0].hard&&dailyQuiz[1].subtype==='dialogue'&&dailyQuiz[2].subtype==='signature'&&dailyQuiz[3].subtype==='details'&&dailyQuiz[4].answerKind==='palette');
+assert.ok(dailyQuiz[4].thread?.label && dailyQuiz[4].choices.length===3 && dailyQuiz[4].choices.every(c=>localAssetExists(c.poster)));
+const rotations=[counts.challenge.frame,counts.challenge.dialogue,counts.challenge.signature,counts.challenge.details,counts.palette.all];
 const seen=rotations.map(()=>new Set());
 for(let day=0;day<Math.max(...rotations);day++){
   const key=new Date(Date.parse(date+'T00:00:00Z')+day*86400000).toISOString().slice(0,10);
@@ -141,6 +186,13 @@ for(const [d,slug] of decSchedule){
   assert.ok(!item.film.external,d);
 }
 assert.ok(!data.dailyFrame(archive,new Date('2026-12-12T00:00:00+03:00')).film.external);
-console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history and daily frame.');
-console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes');
+const multiBatch = data.drawQuizQuestions(archive, 'palette', {scope: 'archive', length: 15, history: {}});
+assert.equal(multiBatch.length, 15, '3-player palette match must draw 15 unique questions');
+assert.equal(new Set(multiBatch.map(q => q.key)).size, 15);
+const excluded = new Set(multiBatch.map(q => q.key));
+const multiHistory = Object.fromEntries(multiBatch.map(q => [q.key, 1]));
+const [swapped] = data.drawQuizQuestions(archive, 'palette', {scope: 'archive', length: 1, history: multiHistory, excludeKeys: excluded});
+assert.ok(swapped && !excluded.has(swapped.key), 'Replacement skip must draw a fresh unseen question');
+console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame and '+archive.palettes.length+' full-film colour palettes.');
+console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes · Palettes: '+archive.palettes.length);
 console.log(JSON.stringify(counts,null,2));
