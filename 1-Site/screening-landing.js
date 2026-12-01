@@ -21,16 +21,20 @@
     "lab-atlas": ["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0.webp",[1920,1033],[["assets/gallery/2020-2026/thumbs/nightmare-alley-2021-c982028b7ab0-320w.webp",320],["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0-768w.webp",768],["assets/gallery/2020-2026/nightmare-alley-2021/c982028b7ab0.webp",1920]]],
     "lab-threads": ["assets/gallery/2020-2026/past-lives/ce9babcac378.webp",[1920,1038],[["assets/gallery/2020-2026/thumbs/past-lives-ce9babcac378-320w.webp",320],["assets/gallery/2020-2026/past-lives/ce9babcac378-768w.webp",768],["assets/gallery/2020-2026/past-lives/ce9babcac378.webp",1920]]],
     "lab-reel": ["assets/gallery/2010-2019/her/5b65ceb780f1.webp",[1280,688],[["assets/gallery/2010-2019/thumbs/her-5b65ceb780f1-320w.webp",320],["assets/gallery/2010-2019/her/5b65ceb780f1-768w.webp",768],["assets/gallery/2010-2019/her/5b65ceb780f1.webp",1280]]],
+    "fragments-cover": ["assets/films/responsive/phantom-thread-daily-frame-20261128-960w.webp",[1920,1080],[["assets/films/responsive/phantom-thread-daily-frame-20261128-640w.webp",640],["assets/films/responsive/phantom-thread-daily-frame-20261128-960w.webp",960],["assets/films/responsive/phantom-thread-daily-frame-20261128-1280w.webp",1280],["assets/films/phantom-thread-daily-frame-20261128.webp",1920]]],
+    "night-cover": ["assets/films/responsive/the-grand-budapest-hotel-wide-960w.webp",[1680,945],[["assets/films/responsive/the-grand-budapest-hotel-wide-640w.webp",640],["assets/films/responsive/the-grand-budapest-hotel-wide-960w.webp",960],["assets/films/responsive/the-grand-budapest-hotel-wide-1280w.webp",1280],["assets/films/the-grand-budapest-hotel-wide.webp",1680]]],
   };
   const cover={ref:'babylon-2022-wide.webp',film:'Babylon',year:2022,slug:'babylon-2022',edition:'2020-2026',position:'58% 45%'};
   const games=[
     ['frame','Guess the Frame','Recognize the film through a single still.','eaf64409575d.webp','Image recognition'],
+    ['fragments','Fragments','Three clues. One film. Read what stays behind.','fragments-cover','Progressive clues'],
     ['palette','Color Palette','Read the full film compressed into a colour timeline.','palette-cover','Chromatic timeline'],
     ['memory','Cinema Memory','Scenes, dialogue, music and cinematic connections.','memory-her','Film knowledge'],
     ['signature','Visual Signature','Read the eye behind the image.','680fd3349108.webp','Directors & cinematographers'],
     ['winner','Guess the Winner','Recall the archive’s award selections.','9503aa1ca9e8.webp','The archive awards'],
     ['editor','The Editor','Put the frames back in screen order.','inception-curator-frame-14.webp','Sequence puzzles'],
-    ['connections','Connections','Discover the credits linking nine films.','connections-burning','Credit connections']
+    ['connections','Connections','Discover the credits linking nine films.','connections-burning','Credit connections'],
+    ['night','Cinema Night','Mix Cinema Lab challenges in one rotating group match.','night-cover','Group & mixed match']
   ];
   const explore=[
     ['matchup','This or That','Choose between two cinematic moments.','matchup-llewyn-davis'],
