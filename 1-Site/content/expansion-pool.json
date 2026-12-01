@@ -1,0 +1,3317 @@
+{
+  "version": 1,
+  "source": "T.S. Archive database + watched.csv Letterboxd export",
+  "collectedAt": "2026-12-01",
+  "count": 147,
+  "films": [
+    {
+      "id": "2010-2019/1917",
+      "slug": "1917",
+      "title": "1917",
+      "year": 2019,
+      "inArchive": true,
+      "archiveKey": "2010-2019/1917",
+      "inWatched": true,
+      "poster": "assets/films/1917-poster.webp",
+      "directors": [
+        "Sam Mendes"
+      ],
+      "genres": [
+        "Drama",
+        "War",
+        "History"
+      ],
+      "rating": 4.13,
+      "ratingCount": 2063132,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/1917/",
+      "href": "awards.html?edition=2010-2019&film=1917"
+    },
+    {
+      "id": "2010-2019/anna-karenina-2012",
+      "slug": "anna-karenina-2012",
+      "title": "Anna Karenina",
+      "year": 2012,
+      "inArchive": true,
+      "archiveKey": "2010-2019/anna-karenina-2012",
+      "inWatched": true,
+      "poster": "assets/films/anna-karenina-2012-curator-poster-20261126.webp",
+      "directors": [
+        "Joe Wright"
+      ],
+      "genres": [
+        "Romance",
+        "History",
+        "Drama"
+      ],
+      "rating": 3.58,
+      "ratingCount": 243290,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/anna-karenina-2012/",
+      "href": "awards.html?edition=2010-2019&film=anna-karenina-2012"
+    },
+    {
+      "id": "2010-2019/arrival-2016",
+      "slug": "arrival-2016",
+      "title": "Arrival",
+      "year": 2016,
+      "inArchive": true,
+      "archiveKey": "2010-2019/arrival-2016",
+      "inWatched": true,
+      "poster": "assets/films/arrival-2016-poster.webp",
+      "directors": [
+        "Denis Villeneuve"
+      ],
+      "genres": [
+        "Mystery",
+        "Science Fiction",
+        "Drama"
+      ],
+      "rating": 4.14,
+      "ratingCount": 2842207,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/arrival-2016/",
+      "href": "awards.html?edition=2010-2019&film=arrival-2016"
+    },
+    {
+      "id": "2010-2019/avengers-endgame",
+      "slug": "avengers-endgame",
+      "title": "Avengers: Endgame",
+      "year": 2019,
+      "inArchive": true,
+      "archiveKey": "2010-2019/avengers-endgame",
+      "inWatched": true,
+      "poster": "assets/films/avengers-endgame-poster.webp",
+      "directors": [
+        "Anthony Russo",
+        "Joe Russo"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Action",
+        "Adventure"
+      ],
+      "rating": 4.04,
+      "ratingCount": 4324687,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/avengers-endgame/",
+      "href": "awards.html?edition=2010-2019&film=avengers-endgame"
+    },
+    {
+      "id": "2010-2019/avengers-infinity-war",
+      "slug": "avengers-infinity-war",
+      "title": "Avengers: Infinity War",
+      "year": 2018,
+      "inArchive": true,
+      "archiveKey": "2010-2019/avengers-infinity-war",
+      "inWatched": true,
+      "poster": "assets/films/avengers-infinity-war-poster.webp",
+      "directors": [
+        "Anthony Russo",
+        "Joe Russo"
+      ],
+      "genres": [
+        "Action",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "rating": 4.1,
+      "ratingCount": 4249311,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/avengers-infinity-war/",
+      "href": "awards.html?edition=2010-2019&film=avengers-infinity-war"
+    },
+    {
+      "id": "2010-2019/before-midnight",
+      "slug": "before-midnight",
+      "title": "Before Midnight",
+      "year": 2013,
+      "inArchive": true,
+      "archiveKey": "2010-2019/before-midnight",
+      "inWatched": true,
+      "poster": "assets/films/before-midnight-curator-poster-20261126.webp",
+      "directors": [
+        "Richard Linklater"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.0,
+      "ratingCount": 623562,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/before-midnight/",
+      "href": "awards.html?edition=2010-2019&film=before-midnight"
+    },
+    {
+      "id": "2010-2019/black-swan",
+      "slug": "black-swan",
+      "title": "Black Swan",
+      "year": 2010,
+      "inArchive": true,
+      "archiveKey": "2010-2019/black-swan",
+      "inWatched": true,
+      "poster": "assets/films/black-swan-curator-poster-20261126.jpg",
+      "directors": [
+        "Darren Aronofsky"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Horror"
+      ],
+      "rating": 4.17,
+      "ratingCount": 3542720,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/black-swan/",
+      "href": "awards.html?edition=2010-2019&film=black-swan"
+    },
+    {
+      "id": "2010-2019/blade-runner-2049",
+      "slug": "blade-runner-2049",
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "inArchive": true,
+      "archiveKey": "2010-2019/blade-runner-2049",
+      "inWatched": true,
+      "poster": "assets/films/blade-runner-2049-curator-poster-20261126.webp",
+      "directors": [
+        "Denis Villeneuve"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Drama"
+      ],
+      "rating": 4.1,
+      "ratingCount": 2444435,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/blade-runner-2049/",
+      "href": "awards.html?edition=2010-2019&film=blade-runner-2049"
+    },
+    {
+      "id": "2010-2019/burning-2018",
+      "slug": "burning-2018",
+      "title": "Burning",
+      "year": 2018,
+      "inArchive": true,
+      "archiveKey": "2010-2019/burning-2018",
+      "inWatched": true,
+      "poster": "assets/films/burning-2018-poster.webp",
+      "directors": [
+        "Lee Chang-dong"
+      ],
+      "genres": [
+        "Thriller",
+        "Mystery",
+        "Drama"
+      ],
+      "rating": 4.03,
+      "ratingCount": 348238,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/burning-2018/",
+      "href": "awards.html?edition=2010-2019&film=burning-2018"
+    },
+    {
+      "id": "2010-2019/coco-2017",
+      "slug": "coco-2017",
+      "title": "Coco",
+      "year": 2017,
+      "inArchive": true,
+      "archiveKey": "2010-2019/coco-2017",
+      "inWatched": true,
+      "poster": "assets/films/coco-2017-poster.webp",
+      "directors": [
+        "Lee Unkrich"
+      ],
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Music"
+      ],
+      "rating": 4.13,
+      "ratingCount": 3468754,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/coco-2017/",
+      "href": "awards.html?edition=2010-2019&film=coco-2017"
+    },
+    {
+      "id": "2010-2019/drive-2011",
+      "slug": "drive-2011",
+      "title": "Drive",
+      "year": 2011,
+      "inArchive": true,
+      "archiveKey": "2010-2019/drive-2011",
+      "inWatched": true,
+      "poster": "assets/films/drive-2011-poster.webp",
+      "directors": [
+        "Nicolas Winding Refn"
+      ],
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Crime"
+      ],
+      "rating": 3.91,
+      "ratingCount": 2184338,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/drive-2011/",
+      "href": "awards.html?edition=2010-2019&film=drive-2011"
+    },
+    {
+      "id": "2010-2019/dunkirk-2017",
+      "slug": "dunkirk-2017",
+      "title": "Dunkirk",
+      "year": 2017,
+      "inArchive": true,
+      "archiveKey": "2010-2019/dunkirk-2017",
+      "inWatched": true,
+      "poster": "assets/films/dunkirk-2017-poster.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Action",
+        "History",
+        "War"
+      ],
+      "rating": 3.77,
+      "ratingCount": 2081371,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/dunkirk-2017/",
+      "href": "awards.html?edition=2010-2019&film=dunkirk-2017"
+    },
+    {
+      "id": "2010-2019/first-man",
+      "slug": "first-man",
+      "title": "First Man",
+      "year": 2018,
+      "inArchive": true,
+      "archiveKey": "2010-2019/first-man",
+      "inWatched": true,
+      "poster": "assets/films/first-man-poster.webp",
+      "directors": [
+        "Damien Chazelle"
+      ],
+      "genres": [
+        "History",
+        "Drama"
+      ],
+      "rating": 3.69,
+      "ratingCount": 353776,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/first-man/",
+      "href": "awards.html?edition=2010-2019&film=first-man"
+    },
+    {
+      "id": "2010-2019/gone-girl",
+      "slug": "gone-girl",
+      "title": "Gone Girl",
+      "year": 2014,
+      "inArchive": true,
+      "archiveKey": "2010-2019/gone-girl",
+      "inWatched": true,
+      "poster": "assets/films/gone-girl-poster.webp",
+      "directors": [
+        "David Fincher"
+      ],
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "rating": 4.07,
+      "ratingCount": 3424844,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/gone-girl/",
+      "href": "awards.html?edition=2010-2019&film=gone-girl"
+    },
+    {
+      "id": "2010-2019/her",
+      "slug": "her",
+      "title": "Her",
+      "year": 2013,
+      "inArchive": true,
+      "archiveKey": "2010-2019/her",
+      "inWatched": true,
+      "poster": "assets/films/her-poster.webp",
+      "directors": [
+        "Spike Jonze"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Romance",
+        "Drama"
+      ],
+      "rating": 3.95,
+      "ratingCount": 2377068,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/her/",
+      "href": "awards.html?edition=2010-2019&film=her"
+    },
+    {
+      "id": "2010-2019/inception",
+      "slug": "inception",
+      "title": "Inception",
+      "year": 2010,
+      "inArchive": true,
+      "archiveKey": "2010-2019/inception",
+      "inWatched": true,
+      "poster": "assets/films/inception-curator-poster-20261126.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Action",
+        "Science Fiction",
+        "Crime"
+      ],
+      "rating": 4.24,
+      "ratingCount": 4655366,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/inception/",
+      "href": "awards.html?edition=2010-2019&film=inception"
+    },
+    {
+      "id": "2010-2019/inside-llewyn-davis",
+      "slug": "inside-llewyn-davis",
+      "title": "Inside Llewyn Davis",
+      "year": 2013,
+      "inArchive": true,
+      "archiveKey": "2010-2019/inside-llewyn-davis",
+      "inWatched": true,
+      "poster": "assets/films/inside-llewyn-davis-curator-poster-20261126.webp",
+      "directors": [
+        "Joel Coen",
+        "Ethan Coen"
+      ],
+      "genres": [
+        "Music",
+        "Drama"
+      ],
+      "rating": 4.02,
+      "ratingCount": 403719,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/inside-llewyn-davis/",
+      "href": "awards.html?edition=2010-2019&film=inside-llewyn-davis"
+    },
+    {
+      "id": "2010-2019/interstellar",
+      "slug": "interstellar",
+      "title": "Interstellar",
+      "year": 2014,
+      "inArchive": true,
+      "archiveKey": "2010-2019/interstellar",
+      "inWatched": true,
+      "poster": "assets/films/interstellar-poster.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Drama",
+        "Adventure"
+      ],
+      "rating": 4.46,
+      "ratingCount": 6743387,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/interstellar/",
+      "href": "awards.html?edition=2010-2019&film=interstellar"
+    },
+    {
+      "id": "2010-2019/la-la-land",
+      "slug": "la-la-land",
+      "title": "La La Land",
+      "year": 2016,
+      "inArchive": true,
+      "archiveKey": "2010-2019/la-la-land",
+      "inWatched": true,
+      "poster": "assets/films/la-la-land-poster.webp",
+      "directors": [
+        "Damien Chazelle"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Romance"
+      ],
+      "rating": 4.13,
+      "ratingCount": 5466692,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/la-la-land/",
+      "href": "awards.html?edition=2010-2019&film=la-la-land"
+    },
+    {
+      "id": "2010-2019/le-samourai",
+      "slug": "le-samourai",
+      "title": "Le Samouraï",
+      "year": 1967,
+      "inArchive": true,
+      "archiveKey": "2010-2019/le-samourai",
+      "inWatched": true,
+      "poster": "assets/films/le-samourai-poster.webp",
+      "directors": [
+        "Jean-Pierre Melville"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Crime"
+      ],
+      "rating": 4.21,
+      "ratingCount": 242046,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/le-samourai/",
+      "href": "awards.html?edition=2010-2019&film=le-samourai"
+    },
+    {
+      "id": "2010-2019/little-women-2019",
+      "slug": "little-women-2019",
+      "title": "Little Women",
+      "year": 2019,
+      "inArchive": true,
+      "archiveKey": "2010-2019/little-women-2019",
+      "inWatched": true,
+      "poster": "assets/films/little-women-2019-poster.webp",
+      "directors": [
+        "Greta Gerwig"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.2,
+      "ratingCount": 3157391,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/little-women-2019/",
+      "href": "awards.html?edition=2010-2019&film=little-women-2019"
+    },
+    {
+      "id": "2010-2019/manchester-by-the-sea",
+      "slug": "manchester-by-the-sea",
+      "title": "Manchester by the Sea",
+      "year": 2016,
+      "inArchive": true,
+      "archiveKey": "2010-2019/manchester-by-the-sea",
+      "inWatched": true,
+      "poster": "assets/films/manchester-by-the-sea-poster.webp",
+      "directors": [
+        "Kenneth Lonergan"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.14,
+      "ratingCount": 1234674,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/manchester-by-the-sea/",
+      "href": "awards.html?edition=2010-2019&film=manchester-by-the-sea"
+    },
+    {
+      "id": "2010-2019/midnight-in-paris",
+      "slug": "midnight-in-paris",
+      "title": "Midnight in Paris",
+      "year": 2011,
+      "inArchive": true,
+      "archiveKey": "2010-2019/midnight-in-paris",
+      "inWatched": true,
+      "poster": "assets/films/midnight-in-paris-poster.webp",
+      "directors": [
+        "Woody Allen"
+      ],
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Romance"
+      ],
+      "rating": 3.71,
+      "ratingCount": 927739,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/midnight-in-paris/",
+      "href": "awards.html?edition=2010-2019&film=midnight-in-paris"
+    },
+    {
+      "id": "2010-2019/moneyball",
+      "slug": "moneyball",
+      "title": "Moneyball",
+      "year": 2011,
+      "inArchive": true,
+      "archiveKey": "2010-2019/moneyball",
+      "inWatched": true,
+      "poster": "assets/films/moneyball-poster.webp",
+      "directors": [
+        "Bennett Miller"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 3.93,
+      "ratingCount": 935533,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/moneyball/",
+      "href": "awards.html?edition=2010-2019&film=moneyball"
+    },
+    {
+      "id": "2010-2019/moonlight-2016",
+      "slug": "moonlight-2016",
+      "title": "Moonlight",
+      "year": 2016,
+      "inArchive": true,
+      "archiveKey": "2010-2019/moonlight-2016",
+      "inWatched": true,
+      "poster": "assets/films/moonlight-2016-poster.webp",
+      "directors": [
+        "Barry Jenkins"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.2,
+      "ratingCount": 1645638,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/moonlight-2016/",
+      "href": "awards.html?edition=2010-2019&film=moonlight-2016"
+    },
+    {
+      "id": "2010-2019/nightcrawler",
+      "slug": "nightcrawler",
+      "title": "Nightcrawler",
+      "year": 2014,
+      "inArchive": true,
+      "archiveKey": "2010-2019/nightcrawler",
+      "inWatched": true,
+      "poster": "assets/films/nightcrawler-poster.webp",
+      "directors": [
+        "Dan Gilroy"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 4.04,
+      "ratingCount": 2031339,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/nightcrawler/",
+      "href": "awards.html?edition=2010-2019&film=nightcrawler"
+    },
+    {
+      "id": "2010-2019/nocturnal-animals",
+      "slug": "nocturnal-animals",
+      "title": "Nocturnal Animals",
+      "year": 2016,
+      "inArchive": true,
+      "archiveKey": "2010-2019/nocturnal-animals",
+      "inWatched": true,
+      "poster": "assets/films/nocturnal-animals-poster.webp",
+      "directors": [
+        "Tom Ford"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 3.7,
+      "ratingCount": 728903,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/nocturnal-animals/",
+      "href": "awards.html?edition=2010-2019&film=nocturnal-animals"
+    },
+    {
+      "id": "2010-2019/oslo-august-31st",
+      "slug": "oslo-august-31st",
+      "title": "Oslo, August 31st",
+      "year": 2011,
+      "inArchive": true,
+      "archiveKey": "2010-2019/oslo-august-31st",
+      "inWatched": true,
+      "poster": "assets/films/oslo-august-31st-curator-poster-20261126.webp",
+      "directors": [
+        "Joachim Trier"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.1,
+      "ratingCount": 147636,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/oslo-august-31st/",
+      "href": "awards.html?edition=2010-2019&film=oslo-august-31st"
+    },
+    {
+      "id": "2010-2019/phantom-thread",
+      "slug": "phantom-thread",
+      "title": "Phantom Thread",
+      "year": 2017,
+      "inArchive": true,
+      "archiveKey": "2010-2019/phantom-thread",
+      "inWatched": true,
+      "poster": "assets/films/phantom-thread-poster.webp",
+      "directors": [
+        "Paul Thomas Anderson"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.17,
+      "ratingCount": 705519,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/phantom-thread/",
+      "href": "awards.html?edition=2010-2019&film=phantom-thread"
+    },
+    {
+      "id": "2010-2019/prisoners",
+      "slug": "prisoners",
+      "title": "Prisoners",
+      "year": 2013,
+      "inArchive": true,
+      "archiveKey": "2010-2019/prisoners",
+      "inWatched": true,
+      "poster": "assets/films/prisoners-poster.webp",
+      "directors": [
+        "Denis Villeneuve"
+      ],
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Drama"
+      ],
+      "rating": 4.35,
+      "ratingCount": 2631232,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/prisoners/",
+      "href": "awards.html?edition=2010-2019&film=prisoners"
+    },
+    {
+      "id": "2010-2019/shutter-island",
+      "slug": "shutter-island",
+      "title": "Shutter Island",
+      "year": 2010,
+      "inArchive": true,
+      "archiveKey": "2010-2019/shutter-island",
+      "inWatched": true,
+      "poster": "assets/films/shutter-island-poster.webp",
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "genres": [
+        "Mystery",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 4.21,
+      "ratingCount": 3981081,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/shutter-island/",
+      "href": "awards.html?edition=2010-2019&film=shutter-island"
+    },
+    {
+      "id": "2010-2019/sicario-2015",
+      "slug": "sicario-2015",
+      "title": "Sicario",
+      "year": 2015,
+      "inArchive": true,
+      "archiveKey": "2010-2019/sicario-2015",
+      "inWatched": true,
+      "poster": "assets/films/sicario-2015-poster.webp",
+      "directors": [
+        "Denis Villeneuve"
+      ],
+      "genres": [
+        "Action",
+        "Thriller",
+        "Crime"
+      ],
+      "rating": 4.01,
+      "ratingCount": 1081109,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/sicario-2015/",
+      "href": "awards.html?edition=2010-2019&film=sicario-2015"
+    },
+    {
+      "id": "2010-2019/steve-jobs",
+      "slug": "steve-jobs",
+      "title": "Steve Jobs",
+      "year": 2015,
+      "inArchive": true,
+      "archiveKey": "2010-2019/steve-jobs",
+      "inWatched": true,
+      "poster": "assets/films/steve-jobs-poster.webp",
+      "directors": [
+        "Danny Boyle"
+      ],
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "rating": 3.65,
+      "ratingCount": 258814,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/steve-jobs/",
+      "href": "awards.html?edition=2010-2019&film=steve-jobs"
+    },
+    {
+      "id": "2010-2019/the-dark-knight-rises",
+      "slug": "the-dark-knight-rises",
+      "title": "The Dark Knight Rises",
+      "year": 2012,
+      "inArchive": true,
+      "archiveKey": "2010-2019/the-dark-knight-rises",
+      "inWatched": false,
+      "poster": "assets/films/the-dark-knight-rises-poster.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Action"
+      ],
+      "rating": 3.83,
+      "ratingCount": 2372024,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-dark-knight-rises/",
+      "href": "awards.html?edition=2010-2019&film=the-dark-knight-rises"
+    },
+    {
+      "id": "2010-2019/the-grand-budapest-hotel",
+      "slug": "the-grand-budapest-hotel",
+      "title": "The Grand Budapest Hotel",
+      "year": 2014,
+      "inArchive": true,
+      "archiveKey": "2010-2019/the-grand-budapest-hotel",
+      "inWatched": true,
+      "poster": "assets/films/the-grand-budapest-hotel-poster.webp",
+      "directors": [
+        "Wes Anderson"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "rating": 4.23,
+      "ratingCount": 3588359,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-grand-budapest-hotel/",
+      "href": "awards.html?edition=2010-2019&film=the-grand-budapest-hotel"
+    },
+    {
+      "id": "2010-2019/the-handmaiden",
+      "slug": "the-handmaiden",
+      "title": "The Handmaiden",
+      "year": 2016,
+      "inArchive": true,
+      "archiveKey": "2010-2019/the-handmaiden",
+      "inWatched": true,
+      "poster": "assets/films/the-handmaiden-poster.webp",
+      "directors": [
+        "Park Chan-wook"
+      ],
+      "genres": [
+        "Thriller",
+        "Romance",
+        "Drama"
+      ],
+      "rating": 4.39,
+      "ratingCount": 898881,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-handmaiden/",
+      "href": "awards.html?edition=2010-2019&film=the-handmaiden"
+    },
+    {
+      "id": "2010-2019/the-master-2012",
+      "slug": "the-master-2012",
+      "title": "The Master",
+      "year": 2012,
+      "inArchive": true,
+      "archiveKey": "2010-2019/the-master-2012",
+      "inWatched": true,
+      "poster": "assets/films/the-master-2012-poster.webp",
+      "directors": [
+        "Paul Thomas Anderson"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 3.97,
+      "ratingCount": 507792,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-master-2012/",
+      "href": "awards.html?edition=2010-2019&film=the-master-2012"
+    },
+    {
+      "id": "2010-2019/the-social-network",
+      "slug": "the-social-network",
+      "title": "The Social Network",
+      "year": 2010,
+      "inArchive": true,
+      "archiveKey": "2010-2019/the-social-network",
+      "inWatched": true,
+      "poster": "assets/films/the-social-network-poster.webp",
+      "directors": [
+        "David Fincher"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 3.92,
+      "ratingCount": 2970074,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-social-network/",
+      "href": "awards.html?edition=2010-2019&film=the-social-network"
+    },
+    {
+      "id": "2010-2019/the-wolf-of-wall-street",
+      "slug": "the-wolf-of-wall-street",
+      "title": "The Wolf of Wall Street",
+      "year": 2013,
+      "inArchive": true,
+      "archiveKey": "2010-2019/the-wolf-of-wall-street",
+      "inWatched": true,
+      "poster": "assets/films/the-wolf-of-wall-street-poster.webp",
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Crime"
+      ],
+      "rating": 4.0,
+      "ratingCount": 4553738,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-wolf-of-wall-street/",
+      "href": "awards.html?edition=2010-2019&film=the-wolf-of-wall-street"
+    },
+    {
+      "id": "2010-2019/three-colours-red",
+      "slug": "three-colours-red",
+      "title": "Three Colours: Red",
+      "year": 1994,
+      "inArchive": true,
+      "archiveKey": "2010-2019/three-colours-red",
+      "inWatched": true,
+      "poster": "assets/films/three-colours-red-poster.webp",
+      "directors": [
+        "Krzysztof Kieślowski"
+      ],
+      "genres": [
+        "Mystery",
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.33,
+      "ratingCount": 213363,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/three-colours-red/",
+      "href": "awards.html?edition=2010-2019&film=three-colours-red"
+    },
+    {
+      "id": "2010-2019/uncut-gems",
+      "slug": "uncut-gems",
+      "title": "Uncut Gems",
+      "year": 2019,
+      "inArchive": true,
+      "archiveKey": "2010-2019/uncut-gems",
+      "inWatched": true,
+      "poster": "assets/films/uncut-gems-poster.webp",
+      "directors": [
+        "Josh Safdie",
+        "Benny Safdie"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "rating": 3.96,
+      "ratingCount": 1856920,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/uncut-gems/",
+      "href": "awards.html?edition=2010-2019&film=uncut-gems"
+    },
+    {
+      "id": "2010-2019/whiplash-2014",
+      "slug": "whiplash-2014",
+      "title": "Whiplash",
+      "year": 2014,
+      "inArchive": true,
+      "archiveKey": "2010-2019/whiplash-2014",
+      "inWatched": true,
+      "poster": "assets/films/whiplash-2014-poster.webp",
+      "directors": [
+        "Damien Chazelle"
+      ],
+      "genres": [
+        "Drama",
+        "Music",
+        "Thriller"
+      ],
+      "rating": 4.42,
+      "ratingCount": 5038389,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/whiplash-2014/",
+      "href": "awards.html?edition=2010-2019&film=whiplash-2014"
+    },
+    {
+      "id": "2010-2019/your-name",
+      "slug": "your-name",
+      "title": "Your Name.",
+      "year": 2016,
+      "inArchive": true,
+      "archiveKey": "2010-2019/your-name",
+      "inWatched": true,
+      "poster": "assets/films/your-name-poster.webp",
+      "directors": [
+        "Makoto Shinkai"
+      ],
+      "genres": [
+        "Romance",
+        "Animation",
+        "Drama"
+      ],
+      "rating": 4.24,
+      "ratingCount": 1771552,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/your-name/",
+      "href": "awards.html?edition=2010-2019&film=your-name"
+    },
+    {
+      "id": "2020-2026/a-complete-unknown",
+      "slug": "a-complete-unknown",
+      "title": "A Complete Unknown",
+      "year": 2024,
+      "inArchive": true,
+      "archiveKey": "2020-2026/a-complete-unknown",
+      "inWatched": true,
+      "poster": "assets/films/a-complete-unknown-poster.webp",
+      "directors": [
+        "James Mangold"
+      ],
+      "genres": [
+        "Drama",
+        "Music"
+      ],
+      "rating": 3.56,
+      "ratingCount": 1114361,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/a-complete-unknown/",
+      "href": "awards.html?edition=2020-2026&film=a-complete-unknown"
+    },
+    {
+      "id": "2020-2026/aftersun",
+      "slug": "aftersun",
+      "title": "Aftersun",
+      "year": 2022,
+      "inArchive": true,
+      "archiveKey": "2020-2026/aftersun",
+      "inWatched": true,
+      "poster": "assets/films/aftersun-poster.webp",
+      "directors": [
+        "Charlotte Wells"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.21,
+      "ratingCount": 1761875,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/aftersun/",
+      "href": "awards.html?edition=2020-2026&film=aftersun"
+    },
+    {
+      "id": "2020-2026/anatomy-of-a-fall",
+      "slug": "anatomy-of-a-fall",
+      "title": "Anatomy of a Fall",
+      "year": 2023,
+      "inArchive": true,
+      "archiveKey": "2020-2026/anatomy-of-a-fall",
+      "inWatched": true,
+      "poster": "assets/films/anatomy-of-a-fall-poster.webp",
+      "directors": [
+        "Justine Triet"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 4.12,
+      "ratingCount": 1602713,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/anatomy-of-a-fall/",
+      "href": "awards.html?edition=2020-2026&film=anatomy-of-a-fall"
+    },
+    {
+      "id": "2020-2026/asteroid-city",
+      "slug": "asteroid-city",
+      "title": "Asteroid City",
+      "year": 2023,
+      "inArchive": true,
+      "archiveKey": "2020-2026/asteroid-city",
+      "inWatched": true,
+      "poster": "assets/films/asteroid-city-poster.webp",
+      "directors": [
+        "Wes Anderson"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "rating": 3.47,
+      "ratingCount": 1151069,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/asteroid-city/",
+      "href": "awards.html?edition=2020-2026&film=asteroid-city"
+    },
+    {
+      "id": "2020-2026/babylon-2022",
+      "slug": "babylon-2022",
+      "title": "Babylon",
+      "year": 2022,
+      "inArchive": true,
+      "archiveKey": "2020-2026/babylon-2022",
+      "inWatched": true,
+      "poster": "assets/films/babylon-2022-poster.webp",
+      "directors": [
+        "Damien Chazelle"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "rating": 3.88,
+      "ratingCount": 1149290,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/babylon-2022/",
+      "href": "awards.html?edition=2020-2026&film=babylon-2022"
+    },
+    {
+      "id": "2020-2026/challengers",
+      "slug": "challengers",
+      "title": "Challengers",
+      "year": 2024,
+      "inArchive": true,
+      "archiveKey": "2020-2026/challengers",
+      "inWatched": true,
+      "poster": "assets/films/challengers-poster.webp",
+      "directors": [
+        "Luca Guadagnino"
+      ],
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "rating": 3.8,
+      "ratingCount": 3066237,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/challengers/",
+      "href": "awards.html?edition=2020-2026&film=challengers"
+    },
+    {
+      "id": "2020-2026/decision-to-leave",
+      "slug": "decision-to-leave",
+      "title": "Decision to Leave",
+      "year": 2022,
+      "inArchive": true,
+      "archiveKey": "2020-2026/decision-to-leave",
+      "inWatched": true,
+      "poster": "assets/films/decision-to-leave-poster.webp",
+      "directors": [
+        "Park Chan-wook"
+      ],
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Romance"
+      ],
+      "rating": 4.0,
+      "ratingCount": 435880,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/decision-to-leave/",
+      "href": "awards.html?edition=2020-2026&film=decision-to-leave"
+    },
+    {
+      "id": "2020-2026/drive-my-car",
+      "slug": "drive-my-car",
+      "title": "Drive My Car",
+      "year": 2021,
+      "inArchive": true,
+      "archiveKey": "2020-2026/drive-my-car",
+      "inWatched": true,
+      "poster": "assets/films/drive-my-car-poster.webp",
+      "directors": [
+        "Ryusuke Hamaguchi"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.21,
+      "ratingCount": 406203,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/drive-my-car/",
+      "href": "awards.html?edition=2020-2026&film=drive-my-car"
+    },
+    {
+      "id": "2020-2026/dune-2021",
+      "slug": "dune-2021",
+      "title": "Dune",
+      "year": 2021,
+      "inArchive": true,
+      "archiveKey": "2020-2026/dune-2021",
+      "inWatched": true,
+      "poster": "assets/films/dune-2021-poster.webp",
+      "directors": [
+        "Denis Villeneuve"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Adventure"
+      ],
+      "rating": 3.9,
+      "ratingCount": 4704841,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/dune-2021/",
+      "href": "awards.html?edition=2020-2026&film=dune-2021"
+    },
+    {
+      "id": "2020-2026/dune-part-two",
+      "slug": "dune-part-two",
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "inArchive": true,
+      "archiveKey": "2020-2026/dune-part-two",
+      "inWatched": true,
+      "poster": "assets/films/dune-part-two-poster.webp",
+      "directors": [
+        "Denis Villeneuve"
+      ],
+      "genres": [
+        "Adventure",
+        "Science Fiction"
+      ],
+      "rating": 4.38,
+      "ratingCount": 3864886,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/dune-part-two/",
+      "href": "awards.html?edition=2020-2026&film=dune-part-two"
+    },
+    {
+      "id": "2020-2026/killers-of-the-flower-moon",
+      "slug": "killers-of-the-flower-moon",
+      "title": "Killers of the Flower Moon",
+      "year": 2023,
+      "inArchive": true,
+      "archiveKey": "2020-2026/killers-of-the-flower-moon",
+      "inWatched": true,
+      "poster": "assets/films/killers-of-the-flower-moon-poster.webp",
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "genres": [
+        "Crime",
+        "History",
+        "Drama"
+      ],
+      "rating": 4.02,
+      "ratingCount": 1274407,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/killers-of-the-flower-moon/",
+      "href": "awards.html?edition=2020-2026&film=killers-of-the-flower-moon"
+    },
+    {
+      "id": "2020-2026/la-chimera",
+      "slug": "la-chimera",
+      "title": "La Chimera",
+      "year": 2023,
+      "inArchive": true,
+      "archiveKey": "2020-2026/la-chimera",
+      "inWatched": true,
+      "poster": "assets/films/la-chimera-poster.webp",
+      "directors": [
+        "Alice Rohrwacher"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Fantasy"
+      ],
+      "rating": 4.09,
+      "ratingCount": 339052,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/la-chimera/",
+      "href": "awards.html?edition=2020-2026&film=la-chimera"
+    },
+    {
+      "id": "2020-2026/one-battle-after-another",
+      "slug": "one-battle-after-another",
+      "title": "One Battle After Another",
+      "year": 2025,
+      "inArchive": true,
+      "archiveKey": "2020-2026/one-battle-after-another",
+      "inWatched": true,
+      "poster": "assets/films/one-battle-after-another-poster.webp",
+      "directors": [
+        "Paul Thomas Anderson"
+      ],
+      "genres": [
+        "Thriller",
+        "Comedy",
+        "Action"
+      ],
+      "rating": 4.11,
+      "ratingCount": 2953547,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/one-battle-after-another/",
+      "href": "awards.html?edition=2020-2026&film=one-battle-after-another"
+    },
+    {
+      "id": "2020-2026/oppenheimer-2023",
+      "slug": "oppenheimer-2023",
+      "title": "Oppenheimer",
+      "year": 2023,
+      "inArchive": true,
+      "archiveKey": "2020-2026/oppenheimer-2023",
+      "inWatched": true,
+      "poster": "assets/films/oppenheimer-2023-poster.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "War",
+        "Drama",
+        "History"
+      ],
+      "rating": 4.15,
+      "ratingCount": 4806627,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/oppenheimer-2023/",
+      "href": "awards.html?edition=2020-2026&film=oppenheimer-2023"
+    },
+    {
+      "id": "2020-2026/past-lives",
+      "slug": "past-lives",
+      "title": "Past Lives",
+      "year": 2023,
+      "inArchive": true,
+      "archiveKey": "2020-2026/past-lives",
+      "inWatched": true,
+      "poster": "assets/films/past-lives-poster.webp",
+      "directors": [
+        "Celine Song"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.16,
+      "ratingCount": 1924528,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/past-lives/",
+      "href": "awards.html?edition=2020-2026&film=past-lives"
+    },
+    {
+      "id": "2020-2026/poor-things-2023",
+      "slug": "poor-things-2023",
+      "title": "Poor Things",
+      "year": 2023,
+      "inArchive": true,
+      "archiveKey": "2020-2026/poor-things-2023",
+      "inWatched": true,
+      "poster": "assets/films/poor-things-2023-poster.webp",
+      "directors": [
+        "Yorgos Lanthimos"
+      ],
+      "genres": [
+        "Romance",
+        "Science Fiction",
+        "Comedy"
+      ],
+      "rating": 3.91,
+      "ratingCount": 2721606,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/poor-things-2023/",
+      "href": "awards.html?edition=2020-2026&film=poor-things-2023"
+    },
+    {
+      "id": "2020-2026/sentimental-value-2025",
+      "slug": "sentimental-value-2025",
+      "title": "Sentimental Value",
+      "year": 2025,
+      "inArchive": true,
+      "archiveKey": "2020-2026/sentimental-value-2025",
+      "inWatched": true,
+      "poster": "assets/films/sentimental-value-2025-poster.webp",
+      "directors": [
+        "Joachim Trier"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.15,
+      "ratingCount": 1078828,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/sentimental-value-2025/",
+      "href": "awards.html?edition=2020-2026&film=sentimental-value-2025"
+    },
+    {
+      "id": "2020-2026/tar-2022",
+      "slug": "tar-2022",
+      "title": "TÁR",
+      "year": 2022,
+      "inArchive": true,
+      "archiveKey": "2020-2026/tar-2022",
+      "inWatched": true,
+      "poster": "assets/films/tar-2022-poster.webp",
+      "directors": [
+        "Todd Field"
+      ],
+      "genres": [
+        "Music",
+        "Drama"
+      ],
+      "rating": 3.92,
+      "ratingCount": 653673,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/tar-2022/",
+      "href": "awards.html?edition=2020-2026&film=tar-2022"
+    },
+    {
+      "id": "2020-2026/tenet",
+      "slug": "tenet",
+      "title": "Tenet",
+      "year": 2020,
+      "inArchive": true,
+      "archiveKey": "2020-2026/tenet",
+      "inWatched": true,
+      "poster": "assets/films/tenet-poster.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Action",
+        "Thriller"
+      ],
+      "rating": 3.47,
+      "ratingCount": 2006405,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/tenet/",
+      "href": "awards.html?edition=2020-2026&film=tenet"
+    },
+    {
+      "id": "2020-2026/the-banshees-of-inisherin",
+      "slug": "the-banshees-of-inisherin",
+      "title": "The Banshees of Inisherin",
+      "year": 2022,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-banshees-of-inisherin",
+      "inWatched": true,
+      "poster": "assets/films/the-banshees-of-inisherin-poster.webp",
+      "directors": [
+        "Martin McDonagh"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "rating": 4.12,
+      "ratingCount": 1266770,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-banshees-of-inisherin/",
+      "href": "awards.html?edition=2020-2026&film=the-banshees-of-inisherin"
+    },
+    {
+      "id": "2020-2026/the-batman",
+      "slug": "the-batman",
+      "title": "The Batman",
+      "year": 2022,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-batman",
+      "inWatched": true,
+      "poster": "assets/films/the-batman-poster.webp",
+      "directors": [
+        "Matt Reeves"
+      ],
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "rating": 4.06,
+      "ratingCount": 4475253,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-batman/",
+      "href": "awards.html?edition=2020-2026&film=the-batman"
+    },
+    {
+      "id": "2020-2026/the-brutalist",
+      "slug": "the-brutalist",
+      "title": "The Brutalist",
+      "year": 2024,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-brutalist",
+      "inWatched": true,
+      "poster": "assets/films/the-brutalist-poster.webp",
+      "directors": [
+        "Brady Corbet"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 3.89,
+      "ratingCount": 820350,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-brutalist/",
+      "href": "awards.html?edition=2020-2026&film=the-brutalist"
+    },
+    {
+      "id": "2020-2026/the-count-of-monte-cristo-2024",
+      "slug": "the-count-of-monte-cristo-2024",
+      "title": "The Count of Monte Cristo",
+      "year": 2024,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-count-of-monte-cristo-2024",
+      "inWatched": true,
+      "poster": "assets/films/the-count-of-monte-cristo-2024-poster.webp",
+      "directors": [
+        "Alexandre de La Patellière",
+        "Matthieu Delaporte"
+      ],
+      "genres": [
+        "Drama",
+        "Action",
+        "Adventure"
+      ],
+      "rating": 4.09,
+      "ratingCount": 414926,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-count-of-monte-cristo-2024/",
+      "href": "awards.html?edition=2020-2026&film=the-count-of-monte-cristo-2024"
+    },
+    {
+      "id": "2020-2026/the-french-dispatch-of-the-liberty-kansas",
+      "slug": "the-french-dispatch-of-the-liberty-kansas",
+      "title": "The French Dispatch",
+      "year": 2021,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-french-dispatch-of-the-liberty-kansas",
+      "inWatched": true,
+      "poster": "assets/films/the-french-dispatch-of-the-liberty-kansas-poster.webp",
+      "directors": [
+        "Wes Anderson"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "rating": 3.66,
+      "ratingCount": 1055260,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-french-dispatch-of-the-liberty-kansas/",
+      "href": "awards.html?edition=2020-2026&film=the-french-dispatch-of-the-liberty-kansas"
+    },
+    {
+      "id": "2020-2026/the-menu-2022",
+      "slug": "the-menu-2022",
+      "title": "The Menu",
+      "year": 2022,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-menu-2022",
+      "inWatched": true,
+      "poster": "assets/films/the-menu-2022-poster.webp",
+      "directors": [
+        "Mark Mylod"
+      ],
+      "genres": [
+        "Comedy",
+        "Horror"
+      ],
+      "rating": 3.53,
+      "ratingCount": 3501914,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-menu-2022/",
+      "href": "awards.html?edition=2020-2026&film=the-menu-2022"
+    },
+    {
+      "id": "2020-2026/the-power-of-the-dog",
+      "slug": "the-power-of-the-dog",
+      "title": "The Power of the Dog",
+      "year": 2021,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-power-of-the-dog",
+      "inWatched": true,
+      "poster": "assets/films/the-power-of-the-dog-poster.webp",
+      "directors": [
+        "Jane Campion"
+      ],
+      "genres": [
+        "Western",
+        "Drama"
+      ],
+      "rating": 3.67,
+      "ratingCount": 526686,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-power-of-the-dog/",
+      "href": "awards.html?edition=2020-2026&film=the-power-of-the-dog"
+    },
+    {
+      "id": "2020-2026/the-worst-person-in-the-world",
+      "slug": "the-worst-person-in-the-world",
+      "title": "The Worst Person in the World",
+      "year": 2021,
+      "inArchive": true,
+      "archiveKey": "2020-2026/the-worst-person-in-the-world",
+      "inWatched": true,
+      "poster": "assets/films/the-worst-person-in-the-world-poster.webp",
+      "directors": [
+        "Joachim Trier"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "Comedy"
+      ],
+      "rating": 4.07,
+      "ratingCount": 1115653,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-worst-person-in-the-world/",
+      "href": "awards.html?edition=2020-2026&film=the-worst-person-in-the-world"
+    },
+    {
+      "id": "2020-2026/tick-tick-boom-2021",
+      "slug": "tick-tick-boom-2021",
+      "title": "tick, tick... BOOM!",
+      "year": 2021,
+      "inArchive": true,
+      "archiveKey": "2020-2026/tick-tick-boom-2021",
+      "inWatched": true,
+      "poster": "assets/films/tick-tick-boom-2021-poster.webp",
+      "directors": [
+        "Lin-Manuel Miranda"
+      ],
+      "genres": [
+        "Drama",
+        "Music"
+      ],
+      "rating": 3.86,
+      "ratingCount": 932976,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/tick-tick-boom-2021/",
+      "href": "awards.html?edition=2020-2026&film=tick-tick-boom-2021"
+    },
+    {
+      "id": "watched/2001-a-space-odyssey-1968",
+      "slug": "2001-a-space-odyssey-1968",
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/2001-a-space-odyssey-1968.webp",
+      "directors": [
+        "Stanley Kubrick"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Adventure",
+        "Mystery"
+      ],
+      "rating": 4.23,
+      "ratingCount": 1672666,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/2001-a-space-odyssey/",
+      "href": "https://letterboxd.com/film/2001-a-space-odyssey/"
+    },
+    {
+      "id": "watched/500-days-of-summer-2009",
+      "slug": "500-days-of-summer-2009",
+      "title": "(500) Days of Summer",
+      "year": 2009,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/500-days-of-summer-2009.webp",
+      "directors": [
+        "Marc Webb"
+      ],
+      "genres": [
+        "Romance",
+        "Comedy",
+        "Drama"
+      ],
+      "rating": 3.65,
+      "ratingCount": 3555163,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/500-days-of-summer/",
+      "href": "https://letterboxd.com/film/500-days-of-summer/"
+    },
+    {
+      "id": "watched/a-beautiful-mind-2001",
+      "slug": "a-beautiful-mind-2001",
+      "title": "A Beautiful Mind",
+      "year": 2001,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/a-beautiful-mind-2001.webp",
+      "directors": [
+        "Ron Howard"
+      ],
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "rating": 3.89,
+      "ratingCount": 703705,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/a-beautiful-mind/",
+      "href": "https://letterboxd.com/film/a-beautiful-mind/"
+    },
+    {
+      "id": "watched/amadeus-1984",
+      "slug": "amadeus-1984",
+      "title": "Amadeus",
+      "year": 1984,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/amadeus-1984.webp",
+      "directors": [
+        "Miloš Forman"
+      ],
+      "genres": [
+        "Drama",
+        "History",
+        "Music"
+      ],
+      "rating": 4.37,
+      "ratingCount": 618880,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/amadeus/",
+      "href": "https://letterboxd.com/film/amadeus/"
+    },
+    {
+      "id": "watched/american-beauty-1999",
+      "slug": "american-beauty-1999",
+      "title": "American Beauty",
+      "year": 1999,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/american-beauty-1999.webp",
+      "directors": [
+        "Sam Mendes"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 3.94,
+      "ratingCount": 1282008,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/american-beauty/",
+      "href": "https://letterboxd.com/film/american-beauty/"
+    },
+    {
+      "id": "watched/army-of-shadows-1969",
+      "slug": "army-of-shadows-1969",
+      "title": "Army of Shadows",
+      "year": 1969,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/army-of-shadows-1969.webp",
+      "directors": [
+        "Jean-Pierre Melville"
+      ],
+      "genres": [
+        "Thriller",
+        "Drama"
+      ],
+      "rating": 4.35,
+      "ratingCount": 73733,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/army-of-shadows/",
+      "href": "https://letterboxd.com/film/army-of-shadows/"
+    },
+    {
+      "id": "watched/atonement-2007",
+      "slug": "atonement-2007",
+      "title": "Atonement",
+      "year": 2007,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/atonement-2007.webp",
+      "directors": [
+        "Joe Wright"
+      ],
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "rating": 4.03,
+      "ratingCount": 862705,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/atonement/",
+      "href": "https://letterboxd.com/film/atonement/"
+    },
+    {
+      "id": "watched/baby-driver-2017",
+      "slug": "baby-driver-2017",
+      "title": "Baby Driver",
+      "year": 2017,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/baby-driver-2017.webp",
+      "directors": [
+        "Edgar Wright"
+      ],
+      "genres": [
+        "Crime",
+        "Action"
+      ],
+      "rating": 3.71,
+      "ratingCount": 3344927,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/baby-driver/",
+      "href": "https://letterboxd.com/film/baby-driver/"
+    },
+    {
+      "id": "watched/barry-lyndon-1975",
+      "slug": "barry-lyndon-1975",
+      "title": "Barry Lyndon",
+      "year": 1975,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/barry-lyndon-1975.webp",
+      "directors": [
+        "Stanley Kubrick"
+      ],
+      "genres": [
+        "Drama",
+        "History"
+      ],
+      "rating": 4.42,
+      "ratingCount": 498035,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/barry-lyndon/",
+      "href": "https://letterboxd.com/film/barry-lyndon/"
+    },
+    {
+      "id": "watched/batman-begins-2005",
+      "slug": "batman-begins-2005",
+      "title": "Batman Begins",
+      "year": 2005,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/batman-begins-2005.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Crime",
+        "Action",
+        "Drama"
+      ],
+      "rating": 3.85,
+      "ratingCount": 2489006,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/batman-begins/",
+      "href": "https://letterboxd.com/film/batman-begins/"
+    },
+    {
+      "id": "watched/before-sunrise-1995",
+      "slug": "before-sunrise-1995",
+      "title": "Before Sunrise",
+      "year": 1995,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/before-sunrise-1995.webp",
+      "directors": [
+        "Richard Linklater"
+      ],
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "rating": 4.29,
+      "ratingCount": 1684877,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/before-sunrise/",
+      "href": "https://letterboxd.com/film/before-sunrise/"
+    },
+    {
+      "id": "watched/before-sunset-2004",
+      "slug": "before-sunset-2004",
+      "title": "Before Sunset",
+      "year": 2004,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/before-sunset-2004.webp",
+      "directors": [
+        "Richard Linklater"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.31,
+      "ratingCount": 1015727,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/before-sunset/",
+      "href": "https://letterboxd.com/film/before-sunset/"
+    },
+    {
+      "id": "watched/birdman-2014",
+      "slug": "birdman-2014",
+      "title": "Birdman",
+      "year": 2014,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/birdman-or-the-unexpected-virtue-of-ignorance-2014.webp",
+      "directors": [
+        "Alejandro G. Iñárritu"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "rating": 4.0,
+      "ratingCount": 1297762,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/birdman-or-the-unexpected-virtue-of-ignorance/",
+      "href": "https://letterboxd.com/film/birdman-or-the-unexpected-virtue-of-ignorance/"
+    },
+    {
+      "id": "watched/blade-runner-1982",
+      "slug": "blade-runner-1982",
+      "title": "Blade Runner",
+      "year": 1982,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/blade-runner-the-final-cut-1982.webp",
+      "directors": [
+        "Ridley Scott"
+      ],
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Science Fiction"
+      ],
+      "rating": 4.09,
+      "ratingCount": 1606440,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/blade-runner/",
+      "href": "https://letterboxd.com/film/blade-runner/"
+    },
+    {
+      "id": "watched/bugonia-2025",
+      "slug": "bugonia-2025",
+      "title": "Bugonia",
+      "year": 2025,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/bugonia-2025.webp",
+      "directors": [
+        "Yorgos Lanthimos"
+      ],
+      "genres": [
+        "Thriller",
+        "Science Fiction",
+        "Comedy"
+      ],
+      "rating": 3.83,
+      "ratingCount": 2201228,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/bugonia/",
+      "href": "https://letterboxd.com/film/bugonia/"
+    },
+    {
+      "id": "watched/call-me-by-your-name-2017",
+      "slug": "call-me-by-your-name-2017",
+      "title": "Call Me by Your Name",
+      "year": 2017,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/call-me-by-your-name-2017.webp",
+      "directors": [
+        "Luca Guadagnino"
+      ],
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "rating": 3.85,
+      "ratingCount": 3430829,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/call-me-by-your-name/",
+      "href": "https://letterboxd.com/film/call-me-by-your-name/"
+    },
+    {
+      "id": "watched/catch-me-if-you-can-2002",
+      "slug": "catch-me-if-you-can-2002",
+      "title": "Catch Me If You Can",
+      "year": 2002,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/catch-me-if-you-can-2002.webp",
+      "directors": [
+        "Steven Spielberg"
+      ],
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "rating": 4.06,
+      "ratingCount": 2808959,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/catch-me-if-you-can-2002/",
+      "href": "https://letterboxd.com/film/catch-me-if-you-can-2002/"
+    },
+    {
+      "id": "watched/chungking-express-1994",
+      "slug": "chungking-express-1994",
+      "title": "Chungking Express",
+      "year": 1994,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/chungking-express-1994.webp",
+      "directors": [
+        "Wong Kar-Wai"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.27,
+      "ratingCount": 875168,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/chungking-express/",
+      "href": "https://letterboxd.com/film/chungking-express/"
+    },
+    {
+      "id": "watched/cold-war-2018",
+      "slug": "cold-war-2018",
+      "title": "Cold War",
+      "year": 2018,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/cold-war-2018.webp",
+      "directors": [
+        "Paweł Pawlikowski"
+      ],
+      "genres": [
+        "Romance",
+        "Music",
+        "Drama"
+      ],
+      "rating": 4.05,
+      "ratingCount": 195343,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/cold-war-2018/",
+      "href": "https://letterboxd.com/film/cold-war-2018/"
+    },
+    {
+      "id": "watched/dead-poets-society-1989",
+      "slug": "dead-poets-society-1989",
+      "title": "Dead Poets Society",
+      "year": 1989,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/dead-poets-society-1989.webp",
+      "directors": [
+        "Peter Weir"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.36,
+      "ratingCount": 4256546,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/dead-poets-society/",
+      "href": "https://letterboxd.com/film/dead-poets-society/"
+    },
+    {
+      "id": "watched/eternal-sunshine-of-the-spotless-mind-2004",
+      "slug": "eternal-sunshine-of-the-spotless-mind-2004",
+      "title": "Eternal Sunshine of the Spotless Mind",
+      "year": 2004,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/eternal-sunshine-of-the-spotless-mind-2004.webp",
+      "directors": [
+        "Michel Gondry"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Romance",
+        "Drama"
+      ],
+      "rating": 4.24,
+      "ratingCount": 3965662,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/eternal-sunshine-of-the-spotless-mind/",
+      "href": "https://letterboxd.com/film/eternal-sunshine-of-the-spotless-mind/"
+    },
+    {
+      "id": "watched/eyes-wide-shut-1999",
+      "slug": "eyes-wide-shut-1999",
+      "title": "Eyes Wide Shut",
+      "year": 1999,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/eyes-wide-shut-1999.webp",
+      "directors": [
+        "Stanley Kubrick"
+      ],
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Mystery"
+      ],
+      "rating": 3.98,
+      "ratingCount": 1705159,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/eyes-wide-shut/",
+      "href": "https://letterboxd.com/film/eyes-wide-shut/"
+    },
+    {
+      "id": "watched/fight-club-1999",
+      "slug": "fight-club-1999",
+      "title": "Fight Club",
+      "year": 1999,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/fight-club-1999.webp",
+      "directors": [
+        "David Fincher"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 4.27,
+      "ratingCount": 6396183,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/fight-club/",
+      "href": "https://letterboxd.com/film/fight-club/"
+    },
+    {
+      "id": "watched/gattaca-1997",
+      "slug": "gattaca-1997",
+      "title": "Gattaca",
+      "year": 1997,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/gattaca-1997.webp",
+      "directors": [
+        "Andrew Niccol"
+      ],
+      "genres": [
+        "Drama",
+        "Science Fiction"
+      ],
+      "rating": 3.82,
+      "ratingCount": 433309,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/gattaca/",
+      "href": "https://letterboxd.com/film/gattaca/"
+    },
+    {
+      "id": "watched/good-will-hunting-1997",
+      "slug": "good-will-hunting-1997",
+      "title": "Good Will Hunting",
+      "year": 1997,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/good-will-hunting-1997.webp",
+      "directors": [
+        "Gus Van Sant"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.39,
+      "ratingCount": 3814854,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/good-will-hunting/",
+      "href": "https://letterboxd.com/film/good-will-hunting/"
+    },
+    {
+      "id": "watched/goodfellas-1990",
+      "slug": "goodfellas-1990",
+      "title": "GoodFellas",
+      "year": 1990,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/goodfellas-1990.webp",
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "rating": 4.46,
+      "ratingCount": 2457301,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/goodfellas/",
+      "href": "https://letterboxd.com/film/goodfellas/"
+    },
+    {
+      "id": "watched/heat-1995",
+      "slug": "heat-1995",
+      "title": "Heat",
+      "year": 1995,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/heat-1995.webp",
+      "directors": [
+        "Michael Mann"
+      ],
+      "genres": [
+        "Crime",
+        "Action",
+        "Drama"
+      ],
+      "rating": 4.33,
+      "ratingCount": 1371719,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/heat-1995/",
+      "href": "https://letterboxd.com/film/heat-1995/"
+    },
+    {
+      "id": "watched/in-the-mood-for-love-2000",
+      "slug": "in-the-mood-for-love-2000",
+      "title": "In the Mood for Love",
+      "year": 2000,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/in-the-mood-for-love-2000.webp",
+      "directors": [
+        "Wong Kar-Wai"
+      ],
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "rating": 4.37,
+      "ratingCount": 1137521,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/in-the-mood-for-love/",
+      "href": "https://letterboxd.com/film/in-the-mood-for-love/"
+    },
+    {
+      "id": "watched/inglourious-basterds-2009",
+      "slug": "inglourious-basterds-2009",
+      "title": "Inglourious Basterds",
+      "year": 2009,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/inglourious-basterds-2009.webp",
+      "directors": [
+        "Quentin Tarantino"
+      ],
+      "genres": [
+        "War",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 4.37,
+      "ratingCount": 4124562,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/inglourious-basterds/",
+      "href": "https://letterboxd.com/film/inglourious-basterds/"
+    },
+    {
+      "id": "watched/insomnia-2002",
+      "slug": "insomnia-2002",
+      "title": "Insomnia",
+      "year": 2002,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/insomnia-2002.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "rating": 3.55,
+      "ratingCount": 463041,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/insomnia-2002/",
+      "href": "https://letterboxd.com/film/insomnia-2002/"
+    },
+    {
+      "id": "watched/jojo-rabbit-2019",
+      "slug": "jojo-rabbit-2019",
+      "title": "Jojo Rabbit",
+      "year": 2019,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/jojo-rabbit-2019.webp",
+      "directors": [
+        "Taika Waititi"
+      ],
+      "genres": [
+        "War",
+        "Comedy",
+        "Drama"
+      ],
+      "rating": 4.04,
+      "ratingCount": 2426288,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/jojo-rabbit/",
+      "href": "https://letterboxd.com/film/jojo-rabbit/"
+    },
+    {
+      "id": "watched/l-a-confidential-1997",
+      "slug": "l-a-confidential-1997",
+      "title": "L.A. Confidential",
+      "year": 1997,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/l-a-confidential-1997.webp",
+      "directors": [
+        "Curtis Hanson"
+      ],
+      "genres": [
+        "Mystery",
+        "Crime",
+        "Thriller"
+      ],
+      "rating": 4.1,
+      "ratingCount": 459529,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/la-confidential/",
+      "href": "https://letterboxd.com/film/la-confidential/"
+    },
+    {
+      "id": "watched/le-cercle-rouge-1970",
+      "slug": "le-cercle-rouge-1970",
+      "title": "Le Cercle Rouge",
+      "year": 1970,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/le-cercle-rouge-1970.webp",
+      "directors": [
+        "Jean-Pierre Melville"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Crime"
+      ],
+      "rating": 4.21,
+      "ratingCount": 76083,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/le-cercle-rouge/",
+      "href": "https://letterboxd.com/film/le-cercle-rouge/"
+    },
+    {
+      "id": "watched/lost-highway-1997",
+      "slug": "lost-highway-1997",
+      "title": "Lost Highway",
+      "year": 1997,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/lost-highway-1997.webp",
+      "directors": [
+        "David Lynch"
+      ],
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 4.12,
+      "ratingCount": 507232,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/lost-highway/",
+      "href": "https://letterboxd.com/film/lost-highway/"
+    },
+    {
+      "id": "watched/lost-in-translation-2003",
+      "slug": "lost-in-translation-2003",
+      "title": "Lost in Translation",
+      "year": 2003,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/lost-in-translation-2003.webp",
+      "directors": [
+        "Sofia Coppola"
+      ],
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Drama"
+      ],
+      "rating": 3.74,
+      "ratingCount": 1659524,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/lost-in-translation/",
+      "href": "https://letterboxd.com/film/lost-in-translation/"
+    },
+    {
+      "id": "watched/magnolia-1999",
+      "slug": "magnolia-1999",
+      "title": "Magnolia",
+      "year": 1999,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/magnolia-1999.webp",
+      "directors": [
+        "Paul Thomas Anderson"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.23,
+      "ratingCount": 676741,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/magnolia/",
+      "href": "https://letterboxd.com/film/magnolia/"
+    },
+    {
+      "id": "watched/memento-2000",
+      "slug": "memento-2000",
+      "title": "Memento",
+      "year": 2000,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/memento-2000.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Thriller",
+        "Mystery"
+      ],
+      "rating": 4.18,
+      "ratingCount": 2297055,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/memento/",
+      "href": "https://letterboxd.com/film/memento/"
+    },
+    {
+      "id": "watched/millennium-actress-2001",
+      "slug": "millennium-actress-2001",
+      "title": "Millennium Actress",
+      "year": 2001,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/millennium-actress-2001.webp",
+      "directors": [
+        "Satoshi Kon"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "Animation"
+      ],
+      "rating": 4.24,
+      "ratingCount": 180672,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/millennium-actress/",
+      "href": "https://letterboxd.com/film/millennium-actress/"
+    },
+    {
+      "id": "watched/mulholland-drive-2001",
+      "slug": "mulholland-drive-2001",
+      "title": "Mulholland Drive",
+      "year": 2001,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/mulholland-drive-2001.webp",
+      "directors": [
+        "David Lynch"
+      ],
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "rating": 4.26,
+      "ratingCount": 1460782,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/mulholland-drive/",
+      "href": "https://letterboxd.com/film/mulholland-drive/"
+    },
+    {
+      "id": "watched/parasite-2019",
+      "slug": "parasite-2019",
+      "title": "Parasite",
+      "year": 2019,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/parasite-2019.webp",
+      "directors": [
+        "Bong Joon Ho"
+      ],
+      "genres": [
+        "Thriller",
+        "Comedy",
+        "Drama"
+      ],
+      "rating": 4.51,
+      "ratingCount": 6081675,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/parasite-2019/",
+      "href": "https://letterboxd.com/film/parasite-2019/"
+    },
+    {
+      "id": "watched/paris-texas-1984",
+      "slug": "paris-texas-1984",
+      "title": "Paris, Texas",
+      "year": 1984,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/paris-texas-1984.webp",
+      "directors": [
+        "Wim Wenders"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.36,
+      "ratingCount": 839526,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/paris-texas/",
+      "href": "https://letterboxd.com/film/paris-texas/"
+    },
+    {
+      "id": "watched/portrait-of-a-lady-on-fire-2019",
+      "slug": "portrait-of-a-lady-on-fire-2019",
+      "title": "Portrait of a Lady on Fire",
+      "year": 2019,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/portrait-of-a-lady-on-fire-2019.webp",
+      "directors": [
+        "Céline Sciamma"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.43,
+      "ratingCount": 1222659,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/portrait-of-a-lady-on-fire/",
+      "href": "https://letterboxd.com/film/portrait-of-a-lady-on-fire/"
+    },
+    {
+      "id": "watched/pride-and-prejudice-2005",
+      "slug": "pride-and-prejudice-2005",
+      "title": "Pride & Prejudice",
+      "year": 2005,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/pride-and-prejudice-2005.webp",
+      "directors": [
+        "Joe Wright"
+      ],
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "rating": 4.15,
+      "ratingCount": 2422272,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/pride-prejudice/",
+      "href": "https://letterboxd.com/film/pride-prejudice/"
+    },
+    {
+      "id": "watched/pulp-fiction-1994",
+      "slug": "pulp-fiction-1994",
+      "title": "Pulp Fiction",
+      "year": 1994,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/pulp-fiction-1994.webp",
+      "directors": [
+        "Quentin Tarantino"
+      ],
+      "genres": [
+        "Comedy",
+        "Thriller",
+        "Crime"
+      ],
+      "rating": 4.23,
+      "ratingCount": 4751666,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/pulp-fiction/",
+      "href": "https://letterboxd.com/film/pulp-fiction/"
+    },
+    {
+      "id": "watched/punch-drunk-love-2002",
+      "slug": "punch-drunk-love-2002",
+      "title": "Punch-Drunk Love",
+      "year": 2002,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/punch-drunk-love-2002.webp",
+      "directors": [
+        "Paul Thomas Anderson"
+      ],
+      "genres": [
+        "Drama",
+        "Romance",
+        "Comedy"
+      ],
+      "rating": 3.96,
+      "ratingCount": 778258,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/punch-drunk-love/",
+      "href": "https://letterboxd.com/film/punch-drunk-love/"
+    },
+    {
+      "id": "watched/purple-noon-1960",
+      "slug": "purple-noon-1960",
+      "title": "Purple Noon",
+      "year": 1960,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/purple-noon-1960.webp",
+      "directors": [
+        "René Clément"
+      ],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 4.04,
+      "ratingCount": 86563,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/purple-noon/",
+      "href": "https://letterboxd.com/film/purple-noon/"
+    },
+    {
+      "id": "watched/ratatouille-2007",
+      "slug": "ratatouille-2007",
+      "title": "Ratatouille",
+      "year": 2007,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/ratatouille-2007.webp",
+      "directors": [
+        "Brad Bird"
+      ],
+      "genres": [
+        "Family",
+        "Fantasy",
+        "Animation"
+      ],
+      "rating": 4.23,
+      "ratingCount": 4226943,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/ratatouille/",
+      "href": "https://letterboxd.com/film/ratatouille/"
+    },
+    {
+      "id": "watched/saltburn-2023",
+      "slug": "saltburn-2023",
+      "title": "Saltburn",
+      "year": 2023,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/saltburn-2023.webp",
+      "directors": [
+        "Emerald Fennell"
+      ],
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Thriller"
+      ],
+      "rating": 3.35,
+      "ratingCount": 3346951,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/saltburn/",
+      "href": "https://letterboxd.com/film/saltburn/"
+    },
+    {
+      "id": "watched/saving-private-ryan-1998",
+      "slug": "saving-private-ryan-1998",
+      "title": "Saving Private Ryan",
+      "year": 1998,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/saving-private-ryan-1998.webp",
+      "directors": [
+        "Steven Spielberg"
+      ],
+      "genres": [
+        "History",
+        "Drama",
+        "War"
+      ],
+      "rating": 4.26,
+      "ratingCount": 1665769,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/saving-private-ryan/",
+      "href": "https://letterboxd.com/film/saving-private-ryan/"
+    },
+    {
+      "id": "watched/se7en-1995",
+      "slug": "se7en-1995",
+      "title": "Se7en",
+      "year": 1995,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/se7en-1995.webp",
+      "directors": [
+        "David Fincher"
+      ],
+      "genres": [
+        "Mystery",
+        "Crime",
+        "Thriller"
+      ],
+      "rating": 4.39,
+      "ratingCount": 4215040,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/se7en/",
+      "href": "https://letterboxd.com/film/se7en/"
+    },
+    {
+      "id": "watched/solaris-1972",
+      "slug": "solaris-1972",
+      "title": "Solaris",
+      "year": 1972,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/solaris-1972.webp",
+      "directors": [
+        "Andrei Tarkovsky"
+      ],
+      "genres": [
+        "Mystery",
+        "Science Fiction",
+        "Drama"
+      ],
+      "rating": 4.22,
+      "ratingCount": 231895,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/solaris/",
+      "href": "https://letterboxd.com/film/solaris/"
+    },
+    {
+      "id": "watched/soul-2020",
+      "slug": "soul-2020",
+      "title": "Soul",
+      "year": 2020,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/soul-2020.webp",
+      "directors": [
+        "Pete Docter"
+      ],
+      "genres": [
+        "Music",
+        "Drama",
+        "Family"
+      ],
+      "rating": 3.95,
+      "ratingCount": 2740945,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/soul-2020/",
+      "href": "https://letterboxd.com/film/soul-2020/"
+    },
+    {
+      "id": "watched/spider-man-2-2004",
+      "slug": "spider-man-2-2004",
+      "title": "Spider-Man 2",
+      "year": 2004,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/spider-man-2-2004.webp",
+      "directors": [
+        "Sam Raimi"
+      ],
+      "genres": [
+        "Action",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "rating": 3.95,
+      "ratingCount": 2741490,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/spider-man-2/",
+      "href": "https://letterboxd.com/film/spider-man-2/"
+    },
+    {
+      "id": "watched/spider-man-across-the-spider-verse-2023",
+      "slug": "spider-man-across-the-spider-verse-2023",
+      "title": "Spider-Man: Across the Spider-Verse",
+      "year": 2023,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/spider-man-across-the-spider-verse-2023.webp",
+      "directors": [
+        "Justin K. Thompson",
+        "Kemp Powers"
+      ],
+      "genres": [
+        "Animation",
+        "Science Fiction",
+        "Adventure"
+      ],
+      "rating": 4.4,
+      "ratingCount": 4287816,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/spider-man-across-the-spider-verse/",
+      "href": "https://letterboxd.com/film/spider-man-across-the-spider-verse/"
+    },
+    {
+      "id": "watched/spider-man-into-the-spider-verse-2018",
+      "slug": "spider-man-into-the-spider-verse-2018",
+      "title": "Spider-Man: Into the Spider-Verse",
+      "year": 2018,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/spider-man-into-the-spider-verse-2018.webp",
+      "directors": [
+        "Bob Persichetti",
+        "Peter Ramsey"
+      ],
+      "genres": [
+        "Adventure",
+        "Animation",
+        "Action"
+      ],
+      "rating": 4.39,
+      "ratingCount": 5194543,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/spider-man-into-the-spider-verse/",
+      "href": "https://letterboxd.com/film/spider-man-into-the-spider-verse/"
+    },
+    {
+      "id": "watched/stalker-1979",
+      "slug": "stalker-1979",
+      "title": "Stalker",
+      "year": 1979,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/stalker-1979.webp",
+      "directors": [
+        "Andrei Tarkovsky"
+      ],
+      "genres": [
+        "Drama",
+        "Science Fiction"
+      ],
+      "rating": 4.39,
+      "ratingCount": 421545,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/stalker/",
+      "href": "https://letterboxd.com/film/stalker/"
+    },
+    {
+      "id": "watched/suzume-2022",
+      "slug": "suzume-2022",
+      "title": "Suzume",
+      "year": 2022,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/suzume-2022.webp",
+      "directors": [
+        "Makoto Shinkai"
+      ],
+      "genres": [
+        "Fantasy",
+        "Animation",
+        "Adventure"
+      ],
+      "rating": 3.83,
+      "ratingCount": 479940,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/suzume/",
+      "href": "https://letterboxd.com/film/suzume/"
+    },
+    {
+      "id": "watched/taxi-driver-1976",
+      "slug": "taxi-driver-1976",
+      "title": "Taxi Driver",
+      "year": 1976,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/taxi-driver-1976.webp",
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "rating": 4.1,
+      "ratingCount": 2669625,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/taxi-driver/",
+      "href": "https://letterboxd.com/film/taxi-driver/"
+    },
+    {
+      "id": "watched/the-big-short-2015",
+      "slug": "the-big-short-2015",
+      "title": "The Big Short",
+      "year": 2015,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/the-big-short-2015.webp",
+      "directors": [
+        "Adam McKay"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "rating": 3.86,
+      "ratingCount": 1217595,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-big-short/",
+      "href": "https://letterboxd.com/film/the-big-short/"
+    },
+    {
+      "id": "watched/the-dark-knight-2008",
+      "slug": "the-dark-knight-2008",
+      "title": "The Dark Knight",
+      "year": 2008,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/the-dark-knight-2008.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Thriller",
+        "Action",
+        "Crime"
+      ],
+      "rating": 4.5,
+      "ratingCount": 5068114,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-dark-knight/",
+      "href": "https://letterboxd.com/film/the-dark-knight/"
+    },
+    {
+      "id": "watched/the-departed-2006",
+      "slug": "the-departed-2006",
+      "title": "The Departed",
+      "year": 2006,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/the-departed-2006.webp",
+      "directors": [
+        "Martin Scorsese"
+      ],
+      "genres": [
+        "Thriller",
+        "Crime",
+        "Drama"
+      ],
+      "rating": 4.35,
+      "ratingCount": 1837470,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-departed/",
+      "href": "https://letterboxd.com/film/the-departed/"
+    },
+    {
+      "id": "watched/the-godfather-1972",
+      "slug": "the-godfather-1972",
+      "title": "The Godfather",
+      "year": 1972,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/the-godfather-1972.webp",
+      "directors": [
+        "Francis Ford Coppola"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "rating": 4.51,
+      "ratingCount": 3075411,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-godfather/",
+      "href": "https://letterboxd.com/film/the-godfather/"
+    },
+    {
+      "id": "watched/the-holdovers-2023",
+      "slug": "the-holdovers-2023",
+      "title": "The Holdovers",
+      "year": 2023,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/the-holdovers-2023.webp",
+      "directors": [
+        "Alexander Payne"
+      ],
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "rating": 4.27,
+      "ratingCount": 1683582,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-holdovers/",
+      "href": "https://letterboxd.com/film/the-holdovers/"
+    },
+    {
+      "id": "watched/the-prestige-2006",
+      "slug": "the-prestige-2006",
+      "title": "The Prestige",
+      "year": 2006,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/the-prestige-2006.webp",
+      "directors": [
+        "Christopher Nolan"
+      ],
+      "genres": [
+        "Science Fiction",
+        "Drama",
+        "Mystery"
+      ],
+      "rating": 4.31,
+      "ratingCount": 2347318,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-prestige/",
+      "href": "https://letterboxd.com/film/the-prestige/"
+    },
+    {
+      "id": "watched/the-secret-life-of-walter-mitty-2013",
+      "slug": "the-secret-life-of-walter-mitty-2013",
+      "title": "The Secret Life of Walter Mitty",
+      "year": 2013,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/the-secret-life-of-walter-mitty-2013.webp",
+      "directors": [
+        "Ben Stiller"
+      ],
+      "genres": [
+        "Comedy",
+        "Fantasy",
+        "Drama"
+      ],
+      "rating": 3.9,
+      "ratingCount": 990113,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-secret-life-of-walter-mitty-2013/",
+      "href": "https://letterboxd.com/film/the-secret-life-of-walter-mitty-2013/"
+    },
+    {
+      "id": "watched/the-shawshank-redemption-1994",
+      "slug": "the-shawshank-redemption-1994",
+      "title": "The Shawshank Redemption",
+      "year": 1994,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/the-shawshank-redemption-1994.webp",
+      "directors": [
+        "Frank Darabont"
+      ],
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "rating": 4.6,
+      "ratingCount": 3286328,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-shawshank-redemption/",
+      "href": "https://letterboxd.com/film/the-shawshank-redemption/"
+    },
+    {
+      "id": "watched/the-talented-mr-ripley-1999",
+      "slug": "the-talented-mr-ripley-1999",
+      "title": "The Talented Mr. Ripley",
+      "year": 1999,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/the-talented-mr-ripley-1999.webp",
+      "directors": [
+        "Anthony Minghella"
+      ],
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "rating": 3.88,
+      "ratingCount": 713582,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-talented-mr-ripley/",
+      "href": "https://letterboxd.com/film/the-talented-mr-ripley/"
+    },
+    {
+      "id": "watched/the-usual-suspects-1995",
+      "slug": "the-usual-suspects-1995",
+      "title": "The Usual Suspects",
+      "year": 1995,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/the-usual-suspects-1995.webp",
+      "directors": [
+        "Bryan Singer"
+      ],
+      "genres": [
+        "Thriller",
+        "Drama",
+        "Crime"
+      ],
+      "rating": 4.08,
+      "ratingCount": 1180330,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/the-usual-suspects/",
+      "href": "https://letterboxd.com/film/the-usual-suspects/"
+    },
+    {
+      "id": "watched/there-will-be-blood-2007",
+      "slug": "there-will-be-blood-2007",
+      "title": "There Will Be Blood",
+      "year": 2007,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/there-will-be-blood-2007.webp",
+      "directors": [
+        "Paul Thomas Anderson"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.46,
+      "ratingCount": 1470576,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/there-will-be-blood/",
+      "href": "https://letterboxd.com/film/there-will-be-blood/"
+    },
+    {
+      "id": "watched/three-colours-blue-1993",
+      "slug": "three-colours-blue-1993",
+      "title": "Three Colours: Blue",
+      "year": 1993,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/three-colours-blue-1993.webp",
+      "directors": [
+        "Krzysztof Kieślowski"
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "rating": 4.13,
+      "ratingCount": 290875,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/three-colours-blue/",
+      "href": "https://letterboxd.com/film/three-colours-blue/"
+    },
+    {
+      "id": "watched/three-colours-white-1994",
+      "slug": "three-colours-white-1994",
+      "title": "Three Colours: White",
+      "year": 1994,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/three-colours-white-1994.webp",
+      "directors": [
+        "Krzysztof Kieślowski"
+      ],
+      "genres": [
+        "Drama",
+        "Mystery",
+        "Comedy"
+      ],
+      "rating": 3.82,
+      "ratingCount": 175883,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/three-colours-white/",
+      "href": "https://letterboxd.com/film/three-colours-white/"
+    },
+    {
+      "id": "watched/toy-story-1995",
+      "slug": "toy-story-1995",
+      "title": "Toy Story",
+      "year": 1995,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/toy-story-1995.webp",
+      "directors": [
+        "John Lasseter"
+      ],
+      "genres": [
+        "Adventure",
+        "Comedy",
+        "Animation"
+      ],
+      "rating": 4.11,
+      "ratingCount": 2858454,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/toy-story/",
+      "href": "https://letterboxd.com/film/toy-story/"
+    },
+    {
+      "id": "watched/up-2009",
+      "slug": "up-2009",
+      "title": "Up",
+      "year": 2009,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/up-2009.webp",
+      "directors": [
+        "Pete Docter"
+      ],
+      "genres": [
+        "Adventure",
+        "Family",
+        "Animation"
+      ],
+      "rating": 4.1,
+      "ratingCount": 3429410,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/up/",
+      "href": "https://letterboxd.com/film/up/"
+    },
+    {
+      "id": "watched/weathering-with-you-2019",
+      "slug": "weathering-with-you-2019",
+      "title": "Weathering with You",
+      "year": 2019,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/palettes/weathering-with-you-2019.webp",
+      "directors": [
+        "Makoto Shinkai"
+      ],
+      "genres": [
+        "Fantasy",
+        "Animation",
+        "Romance"
+      ],
+      "rating": 3.73,
+      "ratingCount": 341487,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/weathering-with-you/",
+      "href": "https://letterboxd.com/film/weathering-with-you/"
+    },
+    {
+      "id": "watched/wind-river-2017",
+      "slug": "wind-river-2017",
+      "title": "Wind River",
+      "year": 2017,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/wind-river-2017.webp",
+      "directors": [
+        "Taylor Sheridan"
+      ],
+      "genres": [
+        "Mystery",
+        "Thriller",
+        "Crime"
+      ],
+      "rating": 3.84,
+      "ratingCount": 386197,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/wind-river-2017/",
+      "href": "https://letterboxd.com/film/wind-river-2017/"
+    },
+    {
+      "id": "watched/zodiac-2007",
+      "slug": "zodiac-2007",
+      "title": "Zodiac",
+      "year": 2007,
+      "inArchive": false,
+      "archiveKey": "",
+      "inWatched": true,
+      "poster": "assets/expansion/posters/zodiac-2007.webp",
+      "directors": [
+        "David Fincher"
+      ],
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "rating": 4.03,
+      "ratingCount": 2297484,
+      "collectedAt": "2026-12-01",
+      "letterboxdUrl": "https://letterboxd.com/film/zodiac/",
+      "href": "https://letterboxd.com/film/zodiac/"
+    }
+  ]
+}

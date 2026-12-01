@@ -1,0 +1,1086 @@
+/* The T.S. Archive — Cinema Lab Expansion
+   Warm charcoal, ivory typography, muted bronze accents, editorial serif headings,
+   and expressive visual compositions for the 6 new games, Daily Mix, and reorganized hub. */
+
+/* ==========================================================================
+   01. Cinema Lab Hub — Featured Sessions & Grouped Directory
+   ========================================================================== */
+.sr-land-featured-wrap {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(14px, 2.2vw, 24px);
+}
+.sr-land-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+.sr-land-featured-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 36%, var(--hairline));
+  border-radius: 5px;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 84%, var(--ink)), var(--panel));
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.sr-land-featured-card:hover,
+.sr-land-featured-card:focus-visible {
+  border-color: var(--paper-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(10, 8, 6, .34);
+}
+.sr-land-featured-art {
+  position: relative;
+  display: block;
+  aspect-ratio: 16/8.6;
+  overflow: hidden;
+  background: var(--image-matte);
+}
+.sr-land-featured-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .42s cubic-bezier(.22, .61, .36, 1);
+}
+.sr-land-featured-card:hover .sr-land-featured-art img {
+  transform: scale(1.03);
+}
+.sr-land-featured-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--panel) 94%, transparent) 0%, color-mix(in srgb, var(--panel) 25%, transparent) 44%, transparent 78%);
+  pointer-events: none;
+}
+.sr-land-featured-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: rgba(20, 17, 14, .82);
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 48%, transparent);
+  color: var(--paper-accent);
+  font: 600 .67rem/1.1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+.sr-land-featured-copy {
+  display: grid;
+  gap: 6px;
+  padding: clamp(14px, 1.8vw, 20px) clamp(15px, 2vw, 22px) clamp(16px, 2vw, 22px);
+  min-width: 0;
+}
+.sr-land-featured-copy strong {
+  font: 400 clamp(1.65rem, 2.4vw, 2.25rem)/1.04 var(--serif);
+  color: var(--text);
+  letter-spacing: -.01em;
+}
+.sr-land-featured-card:hover .sr-land-featured-copy strong {
+  color: var(--paper-accent);
+}
+.sr-land-featured-copy p {
+  margin: 0;
+  color: var(--text-subtle);
+  font: 400 .9rem/1.46 var(--body);
+}
+.sr-land-featured-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font: 500 .76rem/1.2 var(--body);
+  color: var(--paper-accent);
+}
+.sr-land-group {
+  display: grid;
+  gap: 12px;
+  padding-top: clamp(12px, 1.8vw, 20px);
+  border-top: 1px solid color-mix(in srgb, var(--hairline) 85%, transparent);
+}
+.sr-land-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.sr-land-group-head h3 {
+  margin: 0;
+  font: 500 .78rem/1.2 var(--body);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--paper-accent);
+}
+.sr-land-group-head span {
+  color: var(--muted);
+  font: 400 .83rem/1.35 var(--body);
+}
+.sr-land-social-grid .sr-land-art {
+  aspect-ratio: 2.05;
+}
+.sr-land-social-grid .sr-land-card-title strong {
+  font: 400 clamp(1.26rem, 1.7vw, 1.6rem)/1.12 var(--serif);
+}
+.sr-land-hero-secondary {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+  border-radius: 4px;
+  background: rgba(20, 17, 14, .46);
+  color: var(--text);
+  font: 500 .88rem/1.3 var(--body);
+  backdrop-filter: blur(4px);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.sr-land-hero-secondary:hover,
+.sr-land-hero-secondary:focus-visible {
+  border-color: var(--paper-accent);
+  color: var(--paper-accent);
+  background: rgba(20, 17, 14, .72);
+}
+
+/* ==========================================================================
+   02. Shared Expansion Stage Helpers & Daily Mix Badge
+   ========================================================================== */
+.sr-daily-mix-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 42%, var(--hairline));
+  background: color-mix(in srgb, var(--paper-accent) 13%, var(--ink));
+  color: var(--paper-accent);
+  font: 600 .69rem/1.15 var(--body);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.sr-exp-choice-btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.sr-exp-choice-num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--ink) 55%, var(--panel));
+  color: var(--muted);
+  font: 600 .72rem/1 var(--body);
+  font-style: normal;
+  flex: none;
+}
+.sr-answer:hover:not(:disabled) .sr-exp-choice-num {
+  border-color: var(--paper-accent);
+  color: var(--paper-accent);
+}
+.sr-exp-choice-copy {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.sr-exp-choice-copy strong {
+  font: 500 .98rem/1.3 var(--body);
+  color: inherit;
+}
+.sr-exp-choice-copy small {
+  color: var(--muted);
+  font: 400 .8rem/1.2 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   03. Guess the Cast — Three faces. One film.
+   ========================================================================== */
+.sr-cast-stage {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  animation: srQuickEnter .18s ease-out both;
+}
+.sr-cast-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 18px);
+}
+.sr-cast-portrait-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 28%, var(--hairline));
+  border-radius: 5px;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 84%, var(--ink)), var(--deep));
+  min-width: 0;
+}
+.sr-cast-portrait-frame {
+  position: relative;
+  aspect-ratio: 3/3.75;
+  overflow: hidden;
+  background: var(--deep);
+}
+.sr-cast-portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.sr-cast-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 17, 14, .76) 0%, transparent 42%);
+  pointer-events: none;
+}
+.sr-cast-portrait-idx {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: rgba(18, 15, 13, .78);
+  border: 1px solid rgba(255, 255, 255, .15);
+  color: var(--paper-accent);
+  font: 600 .66rem/1 var(--body);
+  letter-spacing: .06em;
+  backdrop-filter: blur(4px);
+}
+.sr-cast-portrait-meta {
+  display: grid;
+  gap: 2px;
+  padding: 11px 13px 12px;
+  border-top: 1px solid var(--hairline);
+}
+.sr-cast-portrait-meta strong {
+  font: 400 clamp(1.08rem, 1.65vw, 1.38rem)/1.12 var(--serif);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.sr-cast-portrait-meta small {
+  color: var(--muted);
+  font: 400 .74rem/1.25 var(--body);
+}
+.sr-cast-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ==========================================================================
+   04. Badly Explained — Great films. Terrible explanations.
+   ========================================================================== */
+.sr-badly-stage {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  animation: srQuickEnter .18s ease-out both;
+}
+.sr-badly-card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: clamp(26px, 4.2vw, 52px) clamp(22px, 4vw, 48px);
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 34%, var(--hairline));
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 12% 10%, color-mix(in srgb, var(--paper-accent) 11%, transparent), transparent 56%),
+    linear-gradient(145deg, color-mix(in srgb, var(--panel) 84%, var(--ink)), color-mix(in srgb, var(--ink) 88%, var(--panel)));
+  overflow: hidden;
+}
+.sr-badly-card::before {
+  content: "“";
+  position: absolute;
+  top: -12px;
+  right: clamp(16px, 2.5vw, 32px);
+  font: 400 clamp(6.5rem, 12vw, 10rem)/.85 var(--serif);
+  color: color-mix(in srgb, var(--paper-accent) 12%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.sr-badly-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper-accent);
+  font: 600 .72rem/1.2 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.sr-badly-quote {
+  margin: 0;
+  max-width: 34ch;
+  font: 400 clamp(1.75rem, 3.25vw, 2.8rem)/1.14 var(--serif);
+  letter-spacing: -.012em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.sr-badly-sub {
+  margin: 0;
+  color: var(--muted);
+  font: 400 .84rem/1.4 var(--body);
+}
+
+/* ==========================================================================
+   05. Guess the Review — One review. Which film?
+   ========================================================================== */
+.sr-review-stage {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  animation: srQuickEnter .18s ease-out both;
+}
+.sr-review-card {
+  display: grid;
+  gap: 16px;
+  padding: clamp(22px, 3.4vw, 40px) clamp(20px, 3.4vw, 38px);
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 30%, var(--hairline));
+  border-left: 3px solid var(--paper-accent);
+  border-radius: 5px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--panel) 80%, var(--ink)), color-mix(in srgb, var(--ink) 86%, var(--panel)));
+}
+.sr-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sr-review-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--paper-accent);
+  font: 600 .71rem/1.2 var(--body);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.sr-review-tone {
+  color: var(--muted);
+  font: 500 .74rem/1.2 var(--body);
+  padding: 3px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 55%, var(--panel));
+}
+.sr-review-text {
+  margin: 0;
+  font: 400 clamp(1.55rem, 2.8vw, 2.35rem)/1.2 var(--serif);
+  font-style: italic;
+  color: var(--text);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.sr-review-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font: 400 .76rem/1.3 var(--body);
+  color: var(--muted);
+}
+.sr-review-stars {
+  color: #67b978;
+  letter-spacing: .08em;
+  font-size: .88rem;
+}
+
+/* ==========================================================================
+   06. Higher or Lower — Which film ranks higher?
+   ========================================================================== */
+.sr-hl-stage {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  animation: srQuickEnter .18s ease-out both;
+}
+.sr-hl-streak-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 10px 15px;
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 34%, var(--hairline));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--panel) 66%, var(--ink));
+}
+.sr-hl-streak-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.sr-hl-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.sr-hl-stat small {
+  color: var(--muted);
+  font: 500 .7rem/1 var(--body);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sr-hl-stat b {
+  font: 400 clamp(1.45rem, 2.2vw, 1.85rem)/1 var(--serif);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sr-hl-stat.is-accent b {
+  color: var(--paper-accent);
+}
+.sr-hl-source-note {
+  color: var(--muted);
+  font: 400 .74rem/1.3 var(--body);
+}
+.sr-hl-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(12px, 2.4vw, 24px);
+  align-items: stretch;
+}
+.sr-hl-vs {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 52%, var(--hairline));
+  background: color-mix(in srgb, var(--panel) 84%, var(--ink));
+  color: var(--paper-accent);
+  font: 600 .78rem/1 var(--display);
+  letter-spacing: .1em;
+}
+.sr-hl-card {
+  display: grid;
+  grid-template-columns: minmax(112px, 168px) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 22px);
+  align-items: center;
+  padding: clamp(13px, 2vw, 20px);
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--panel) 82%, var(--ink)), color-mix(in srgb, var(--ink) 86%, var(--panel)));
+  min-width: 0;
+  transition: border-color .2s ease, background .2s ease;
+}
+.sr-hl-card.is-reference {
+  border-color: color-mix(in srgb, var(--paper-accent) 34%, var(--hairline));
+}
+.sr-hl-card.is-hit {
+  border-color: #7ea381;
+  background: linear-gradient(155deg, color-mix(in srgb, #7ea381 12%, var(--panel)), color-mix(in srgb, var(--ink) 86%, var(--panel)));
+}
+.sr-hl-card.is-miss {
+  border-color: #b07668;
+  background: linear-gradient(155deg, color-mix(in srgb, #b07668 12%, var(--panel)), color-mix(in srgb, var(--ink) 86%, var(--panel)));
+}
+.sr-hl-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  background: var(--deep);
+}
+.sr-hl-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sr-hl-info {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  align-content: center;
+}
+.sr-hl-role {
+  color: var(--paper-accent);
+  font: 600 .68rem/1.1 var(--body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.sr-hl-info h3 {
+  margin: 0;
+  font: 400 clamp(1.38rem, 2.3vw, 1.95rem)/1.08 var(--serif);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.sr-hl-meta {
+  color: var(--muted);
+  font: 400 .8rem/1.35 var(--body);
+}
+.sr-hl-rating-box {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+  padding: 10px 13px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--ink) 64%, var(--panel));
+  width: fit-content;
+  min-width: 128px;
+}
+.sr-hl-rating-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font: 400 clamp(1.9rem, 3vw, 2.55rem)/1 var(--serif);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sr-hl-rating-value .sr-hl-star {
+  color: #67b978;
+  font-size: .72em;
+}
+.sr-hl-rating-value small {
+  font: 400 .95rem/1 var(--body);
+  color: var(--muted);
+}
+.sr-hl-rating-sub {
+  color: var(--muted);
+  font: 400 .71rem/1.25 var(--body);
+}
+.sr-hl-rating-box.is-hidden .sr-hl-rating-value {
+  color: var(--paper-accent);
+}
+.sr-hl-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.sr-hl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 11px 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--panel) 72%, var(--ink));
+  color: var(--text);
+  font: 600 .92rem/1.2 var(--body);
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .14s;
+}
+.sr-hl-btn:hover:not(:disabled) {
+  border-color: var(--paper-accent);
+  background: color-mix(in srgb, var(--paper-accent) 14%, var(--panel));
+  transform: translateY(-1px);
+}
+.sr-hl-btn:disabled {
+  cursor: default;
+  opacity: .75;
+}
+.sr-hl-btn.is-correct {
+  border-color: #7ea381;
+  background: color-mix(in srgb, #7ea381 18%, var(--panel));
+  color: #d6ebd7;
+  opacity: 1;
+}
+.sr-hl-btn.is-incorrect {
+  border-color: #b07668;
+  background: color-mix(in srgb, #b07668 18%, var(--panel));
+  color: #f0cbc1;
+  opacity: 1;
+}
+.sr-hl-verdict-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 13px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--panel) 66%, var(--ink));
+}
+.sr-hl-verdict-bar.is-hit {
+  border-color: color-mix(in srgb, #7ea381 52%, var(--hairline));
+}
+.sr-hl-verdict-bar.is-miss {
+  border-color: color-mix(in srgb, #b07668 52%, var(--hairline));
+}
+.sr-hl-verdict-copy {
+  display: grid;
+  gap: 3px;
+}
+.sr-hl-verdict-copy strong {
+  font: 500 .96rem/1.3 var(--body);
+  color: var(--text);
+}
+.sr-hl-verdict-copy span {
+  font: 400 .83rem/1.35 var(--body);
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   07. Blind Ranking — Five films. No second chances.
+   ========================================================================== */
+.sr-social-shell {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  animation: srQuickEnter .18s ease-out both;
+}
+.sr-social-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 9px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--panel) 54%, var(--ink));
+}
+.sr-social-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.sr-social-unscored-pill {
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 34%, var(--hairline));
+  color: var(--paper-accent);
+  font: 500 .69rem/1.1 var(--body);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.sr-rank-board {
+  display: grid;
+  grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr);
+  gap: clamp(18px, 3vw, 34px);
+  align-items: start;
+}
+.sr-rank-draw-card {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 42%, var(--hairline));
+  border-radius: 5px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--panel) 84%, var(--ink)), var(--deep));
+  text-align: center;
+  justify-items: center;
+}
+.sr-rank-draw-poster {
+  width: min(100%, 220px);
+  aspect-ratio: 2/3;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  background: var(--deep);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .4);
+}
+.sr-rank-draw-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sr-rank-draw-copy {
+  display: grid;
+  gap: 4px;
+}
+.sr-rank-draw-copy h3 {
+  margin: 0;
+  font: 400 clamp(1.5rem, 2.4vw, 2rem)/1.08 var(--serif);
+  color: var(--text);
+}
+.sr-rank-draw-copy p {
+  margin: 0;
+  color: var(--muted);
+  font: 400 .83rem/1.4 var(--body);
+}
+.sr-rank-slots {
+  display: grid;
+  gap: 9px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sr-rank-slot {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 76px;
+  padding: 9px 14px;
+  border: 1px solid var(--surface-border);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--panel) 54%, var(--ink));
+  color: var(--text);
+  text-align: left;
+  transition: border-color .15s, background .15s, transform .14s;
+}
+button.sr-rank-slot:hover:not(:disabled) {
+  border-color: var(--paper-accent);
+  background: color-mix(in srgb, var(--paper-accent) 13%, var(--panel));
+  transform: translateX(2px);
+  cursor: pointer;
+}
+.sr-rank-slot.is-locked {
+  border-color: color-mix(in srgb, var(--paper-accent) 32%, var(--hairline));
+  background: color-mix(in srgb, var(--panel) 78%, var(--ink));
+}
+.sr-rank-slot.is-rank-1.is-locked {
+  border-color: var(--paper-accent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--paper-accent) 14%, var(--panel)), color-mix(in srgb, var(--panel) 80%, var(--ink)));
+}
+.sr-rank-num {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--ink) 64%, var(--panel));
+  font: 400 1.45rem/1 var(--serif);
+  color: var(--paper-accent);
+}
+.sr-rank-slot.is-rank-1 .sr-rank-num {
+  border-color: var(--paper-accent);
+  background: color-mix(in srgb, var(--paper-accent) 18%, var(--ink));
+}
+.sr-rank-slot-film {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.sr-rank-slot-film img {
+  width: 38px;
+  height: 57px;
+  border-radius: 2px;
+  object-fit: cover;
+  border: 1px solid var(--surface-border);
+  flex: none;
+}
+.sr-rank-slot-film strong {
+  display: block;
+  font: 500 .97rem/1.25 var(--body);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.sr-rank-slot-film small {
+  display: block;
+  color: var(--muted);
+  font: 400 .78rem/1.3 var(--body);
+  margin-top: 2px;
+}
+.sr-rank-slot-empty {
+  color: var(--muted);
+  font: 400 .88rem/1.3 var(--body);
+}
+.sr-rank-slot-cta {
+  color: var(--paper-accent);
+  font: 500 .75rem/1.1 var(--body);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sr-rank-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.sr-rank-player-col {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--panel) 62%, var(--ink));
+}
+.sr-rank-player-col h3 {
+  margin: 0 0 4px;
+  font: 400 1.35rem/1.1 var(--serif);
+  color: var(--paper-accent);
+}
+
+/* ==========================================================================
+   08. One Has to Go — Three films. Sacrifice one.
+   ========================================================================== */
+.sr-sac-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vw, 24px);
+}
+.sr-sac-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--panel) 62%, var(--ink));
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: transform .22s cubic-bezier(.22, .61, .36, 1), border-color .22s ease, opacity .35s ease, filter .35s ease, box-shadow .22s ease;
+}
+.sr-sac-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: var(--paper-accent);
+  box-shadow: 0 14px 30px rgba(8, 6, 5, .42);
+}
+.sr-sac-card:disabled {
+  cursor: default;
+}
+.sr-sac-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--deep);
+}
+.sr-sac-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter .38s ease, transform .38s ease;
+}
+.sr-sac-stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 13, 11, .58);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .32s ease;
+}
+.sr-sac-stamp span {
+  padding: 7px 14px;
+  border: 1.5px solid #d48d7e;
+  border-radius: 3px;
+  background: rgba(25, 18, 16, .88);
+  color: #f2bfb3;
+  font: 600 .78rem/1 var(--body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+}
+.sr-sac-card.is-sacrificed {
+  border-color: color-mix(in srgb, #a36759 54%, var(--hairline));
+  transform: scale(.96);
+  opacity: .72;
+}
+.sr-sac-card.is-sacrificed .sr-sac-poster img {
+  filter: grayscale(.92) brightness(.48) contrast(1.08);
+  transform: scale(.98);
+}
+.sr-sac-card.is-sacrificed .sr-sac-stamp {
+  opacity: 1;
+}
+.sr-sac-card.is-survivor {
+  border-color: color-mix(in srgb, var(--paper-accent) 72%, var(--hairline));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper-accent) 10%, var(--panel)), color-mix(in srgb, var(--panel) 72%, var(--ink)));
+}
+.sr-sac-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 .68rem/1.1 var(--body);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sr-sac-card.is-survivor .sr-sac-badge {
+  color: var(--paper-accent);
+}
+.sr-sac-card.is-sacrificed .sr-sac-badge {
+  color: #dca193;
+}
+.sr-sac-copy {
+  display: grid;
+  gap: 3px;
+}
+.sr-sac-copy strong {
+  font: 400 clamp(1.18rem, 1.8vw, 1.52rem)/1.12 var(--serif);
+  color: var(--text);
+}
+.sr-sac-copy small {
+  color: var(--muted);
+  font: 400 .79rem/1.3 var(--body);
+}
+.sr-sac-tally-list {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--panel) 62%, var(--ink));
+}
+.sr-sac-tally-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+  font-size: .86rem;
+}
+.sr-sac-tally-row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Balanced 2x5 grid for the 10 Cinema Night competitive modes */
+.sr-night-modes-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ==========================================================================
+   09. Responsive Breakpoints (Tablet & 390px Mobile)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .sr-hl-arena {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sr-hl-vs {
+    width: 36px;
+    height: 36px;
+    margin-inline: auto;
+  }
+  .sr-rank-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sr-cast-choices-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .sr-night-modes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sr-land-featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sr-land-featured-art {
+    aspect-ratio: 16/9.4;
+  }
+  .sr-land-featured-copy {
+    padding: 12px 13px 14px;
+  }
+  .sr-cast-triptych {
+    gap: 7px;
+  }
+  .sr-cast-portrait-meta {
+    padding: 7px 8px 9px;
+  }
+  .sr-cast-portrait-meta strong {
+    font-size: .95rem;
+  }
+  .sr-cast-portrait-meta small {
+    font-size: .65rem;
+  }
+  .sr-cast-portrait-idx {
+    top: 6px;
+    left: 6px;
+    padding: 2px 5px;
+    font-size: .58rem;
+  }
+  .sr-badly-card {
+    padding: 22px 16px;
+  }
+  .sr-badly-quote {
+    font-size: clamp(1.42rem, 6.2vw, 1.95rem);
+  }
+  .sr-review-card {
+    padding: 18px 15px;
+  }
+  .sr-review-text {
+    font-size: clamp(1.26rem, 5.4vw, 1.65rem);
+  }
+  .sr-hl-card {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px;
+  }
+  .sr-hl-info h3 {
+    font-size: 1.25rem;
+  }
+  .sr-hl-rating-box {
+    min-width: 108px;
+    padding: 7px 10px;
+  }
+  .sr-hl-rating-value {
+    font-size: 1.65rem;
+  }
+  .sr-hl-btn {
+    min-height: 44px;
+    font-size: .86rem;
+    padding: 9px 10px;
+  }
+  .sr-rank-draw-poster {
+    width: 148px;
+  }
+  .sr-rank-slot {
+    min-height: 64px;
+    padding: 7px 10px;
+    gap: 10px;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+  }
+  .sr-rank-num {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+  }
+  .sr-sac-trio {
+    gap: 7px;
+  }
+  .sr-sac-card {
+    padding: 7px;
+    gap: 7px;
+  }
+  .sr-sac-copy strong {
+    font-size: .96rem;
+    line-height: 1.15;
+  }
+  .sr-sac-copy small {
+    font-size: .68rem;
+  }
+  .sr-sac-stamp span {
+    padding: 4px 7px;
+    font-size: .6rem;
+    letter-spacing: .1em;
+  }
+}
