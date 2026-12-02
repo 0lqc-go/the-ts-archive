@@ -27,7 +27,8 @@ const screening = require(path.join(root,'screening-data.js'));
 
 async function main() {
   const modelsForShelf = catalog.editions.map(ed => ({edition: ed, data: read(ed.content)}));
-  const shelfOrder = ['three-colours-red','a-short-film-about-love','succession','titanic-1997','le-samourai','f1-2025','the-blacklist'];
+  const shelfOrder = ['past-lives','three-colours-red','a-short-film-about-love','succession','titanic-1997','le-samourai','f1-2025','the-blacklist'];
+  const shelfPinned = new Set(['past-lives']);
   const shelfItems = [];
   for (const {edition, data} of modelsForShelf) {
     const featuredInEdition = new Set();
@@ -37,7 +38,7 @@ async function main() {
     for (const a of data.actors || []) for (const s of a.films || []) featuredInEdition.add(s);
     if (data.watch) for (const s of data.watch.films || []) featuredInEdition.add(s);
     for (const [slug, info] of Object.entries(data.films || {})) {
-      if (featuredInEdition.has(slug) || info.shelfHidden) continue;
+      if ((featuredInEdition.has(slug) && !shelfPinned.has(slug)) || info.shelfHidden) continue;
       const poster = data.media?.films?.[slug]?.poster;
       const stills = (data.galleries?.[slug] || []).length;
       if (!poster) continue;
