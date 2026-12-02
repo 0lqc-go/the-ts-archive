@@ -1,15 +1,15 @@
 /* Screening Room programme — wide archival gutter and cinematic cover. */
-body[data-page="screening"]:is(.sr-landing-page,.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .masthead {
+body[data-page="screening"]:is(.sr-landing-page,.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .masthead {
   margin-bottom:calc(-1 * var(--header));background:transparent;border-bottom:0;isolation:isolate;
   backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 1px 9px #14110ec0;
 }
-body[data-page="screening"]:is(.sr-landing-page,.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .masthead::before {
+body[data-page="screening"]:is(.sr-landing-page,.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .masthead::before {
   content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;
   background:linear-gradient(to bottom,color-mix(in srgb,var(--ink) 84%,transparent),color-mix(in srgb,var(--ink) 36%,transparent) 55%,transparent);
 }
-body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-directory-page.sr-journey-scrolled,.sr-threads-directory-page.sr-journey-scrolled,.sr-palette-intro-page.sr-journey-scrolled) .masthead {background:color-mix(in srgb,var(--ink) 94%,transparent);}
-body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-directory-page.sr-journey-scrolled,.sr-threads-directory-page.sr-journey-scrolled,.sr-palette-intro-page.sr-journey-scrolled) .masthead::before {opacity:0;}
-:is(.sr-landing-page,.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) footer {background:var(--ink);}
+body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-directory-page.sr-journey-scrolled,.sr-threads-directory-page.sr-journey-scrolled,.sr-palette-intro-page.sr-journey-scrolled,.sr-night-intro-page.sr-journey-scrolled) .masthead {background:color-mix(in srgb,var(--ink) 94%,transparent);}
+body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-directory-page.sr-journey-scrolled,.sr-threads-directory-page.sr-journey-scrolled,.sr-palette-intro-page.sr-journey-scrolled,.sr-night-intro-page.sr-journey-scrolled) .masthead::before {opacity:0;}
+:is(.sr-landing-page,.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) footer {background:var(--ink);}
 #screening-landing {--sr-landing-bg:var(--ink);min-width:0;}
 .sr-land-hero {height:clamp(420px,43vw,690px);isolation:isolate;position:relative;overflow:hidden;background:var(--sr-landing-bg);}
 .sr-land-hero-art,.sr-land-hero-art::after {position:absolute;inset:0;}
@@ -102,15 +102,16 @@ body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-
 .sr-journey-hero h1 {font:600 clamp(3rem,5.35vw,4.65rem)/1 var(--display);letter-spacing:-.015em;color:var(--text);margin:0;}
 .sr-journey-hero-credit {flex:none;color:var(--text-subtle);font:400 .77rem/1.4 var(--body);padding-bottom:3px;text-align:right;}
 .sr-journey-hero-credit:hover {color:var(--paper-accent);}
-:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .screening-intro {display:none;}
-body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .screening-page {padding-top:clamp(10px,1.15vw,20px);}
-body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .screening-activity {padding-top:clamp(22px,2.2vw,32px);}
+:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .screening-intro {display:none;}
+body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .screening-page {padding-top:clamp(10px,1.15vw,20px);}
+body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .screening-activity {padding-top:clamp(22px,2.2vw,32px);}
 .sr-threads-hero .sr-journey-hero-art img {object-position:62% 24%;}
 .sr-threads-hero-copy {display:grid;gap:4px;max-width:600px;}
 .sr-threads-hero-copy .sr-land-eyebrow {margin-bottom:4px;}
 .sr-threads-hero-sub {margin:4px 0 0;color:var(--text-subtle);font:400 clamp(.92rem,1.15vw,1.06rem)/1.45 var(--body);}
 .sr-palette-hero {height:clamp(455px,44vw,690px);}
 .sr-palette-hero .sr-journey-hero-art img {object-position:56% 35%;}
+.sr-night-hero .sr-journey-hero-art img {object-position:56% 20%;}
 .sr-palette-hero .sr-journey-hero-art::after {background:
   linear-gradient(to top,var(--ink) 0%,color-mix(in srgb,var(--ink) 96%,transparent) 9%,color-mix(in srgb,var(--ink) 76%,transparent) 24%,color-mix(in srgb,var(--ink) 38%,transparent) 45%,transparent 76%),
   linear-gradient(90deg,color-mix(in srgb,var(--ink) 78%,transparent) 0%,color-mix(in srgb,var(--ink) 42%,transparent) 38%,transparent 72%),
@@ -133,6 +134,7 @@ body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-
   .sr-journey-hero-art img {object-position:50% 50%;}
   .sr-threads-hero .sr-journey-hero-art img {object-position:58% 22%;}
   .sr-palette-hero .sr-journey-hero-art img {object-position:58% 36%;}
+  .sr-night-hero .sr-journey-hero-art img {object-position:54% 20%;}
   .sr-journey-hero-art::after {background:linear-gradient(to top,var(--ink),color-mix(in srgb,var(--ink) 89%,transparent) 12%,color-mix(in srgb,var(--ink) 39%,transparent) 32%,transparent 66%),linear-gradient(to bottom,color-mix(in srgb,var(--ink) 35%,transparent),transparent 28%);}
   .sr-palette-hero .sr-journey-hero-art::after {background:linear-gradient(to top,var(--ink) 0%,color-mix(in srgb,var(--ink) 94%,transparent) 16%,color-mix(in srgb,var(--ink) 56%,transparent) 45%,color-mix(in srgb,var(--ink) 16%,transparent) 74%,transparent 92%),linear-gradient(to bottom,color-mix(in srgb,var(--ink) 40%,transparent),transparent 26%);}
   .sr-journey-hero-caption {bottom:17px;gap:4px;display:grid;}
@@ -141,8 +143,8 @@ body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-
   .sr-palette-hero-copy .sr-land-framework {display:none;}
   .sr-palette-hero-copy .sr-land-hero-actions {margin-top:10px;}
   .sr-journey-hero-credit {font-size:var(--m-meta,.69rem);text-align:left;padding:0;}
-  body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .screening-page {padding-top:11px;}
-  body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .screening-activity {padding-top:18px;}
+  body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .screening-page {padding-top:11px;}
+  body:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .screening-activity {padding-top:18px;}
 }
 @media(max-width:932px) and (pointer:coarse) and (max-height:500px) and (orientation:landscape) {
   .sr-journey-hero {height:clamp(280px,83svh,375px);}

@@ -269,7 +269,7 @@
   }
 
   function updateJourneyMasthead(){
-    const hasHero=document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page');
+    const hasHero=document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page')||document.body.classList.contains('sr-night-intro-page');
     document.body.classList.toggle('sr-journey-scrolled',hasHero&&scrollY>36);
   }
   function setJourneyDirectoryCover(show){
@@ -307,6 +307,19 @@
       const art=$('.sr-journey-hero-art',cover);
       if(art&&!art.firstElementChild){
         art.innerHTML='<img src="assets/films/la-la-land-city-of-stars-curator.webp" srcset="assets/films/responsive/la-la-land-city-of-stars-curator-640w.webp 640w, assets/films/responsive/la-la-land-city-of-stars-curator-960w.webp 960w, assets/films/responsive/la-la-land-city-of-stars-curator-1280w.webp 1280w, assets/films/la-la-land-city-of-stars-curator.webp 1920w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1920" height="754" alt="" decoding="async" fetchpriority="high" loading="eager">';
+      }
+    }
+    updateJourneyMasthead();
+  }
+  function setNightIntroCover(show){
+    const cover=$('#screening-night-cover');
+    if(!cover)return;
+    cover.hidden=!show;
+    document.body.classList.toggle('sr-night-intro-page',show);
+    if(show){
+      const art=$('.sr-journey-hero-art',cover);
+      if(art&&!art.firstElementChild){
+        art.innerHTML='<img src="assets/films/the-handmaiden-wide.webp" srcset="assets/films/responsive/the-handmaiden-wide-640w.webp 640w, assets/films/responsive/the-handmaiden-wide-960w.webp 960w, assets/films/responsive/the-handmaiden-wide-1280w.webp 1280w, assets/films/the-handmaiden-wide.webp 1920w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1920" height="1080" alt="" decoding="async" fetchpriority="high" loading="eager">';
       }
     }
     updateJourneyMasthead();
@@ -708,6 +721,7 @@
     function startCinemaNight() {
       syncPlayerNameInputs(activity);
       nightStarted = true;
+      setNightIntroCover(false);
       const pCount = effectivePlayerCount('night');
       try {
         const url = new URL(location.href);
@@ -735,6 +749,9 @@
     }
     for (const heroStart of $$('#screening-palette-cover [data-palette-start]')) {
       heroStart.addEventListener('click', startPaletteQuiz);
+    }
+    for (const heroStart of $$('#screening-night-cover [data-night-hero-start]')) {
+      heroStart.addEventListener('click', startCinemaNight);
     }
     function getDailySession(){
       if(dailySession)return dailySession;
@@ -841,7 +858,7 @@
 
     function switchMode(next, updateURL = true) {
       if (!Object.hasOwn(nameOfMode, next)) return;
-      const hasSectionHero=()=>document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page');
+      const hasSectionHero=()=>document.body.classList.contains('sr-journey-directory-page')||document.body.classList.contains('sr-threads-directory-page')||document.body.classList.contains('sr-palette-intro-page')||document.body.classList.contains('sr-night-intro-page');
       const wasSectionHero=hasSectionHero();
       if(mode==='matchup'&&next!=='matchup') releaseTasteCard();
       if(next==='daily'&&dailySession?.date!==data.dailyDateKey())dailySession=null;
@@ -1726,6 +1743,19 @@
       });
     }
 
+    const nightModeArt = {
+      fragments: 'assets/films/responsive/phantom-thread-daily-frame-20261128-640w.webp',
+      frame: 'assets/gallery/2010-2019/1917/eaf64409575d-768w.webp',
+      palette: 'assets/films/responsive/screening-palette-cover-640w.webp',
+      cast: 'assets/films/responsive/oppenheimer-2023-film-file-640w.webp',
+      badly: 'assets/films/responsive/la-chimera-film-file-640w.webp',
+      review: 'assets/films/responsive/the-social-network-wide-640w.webp',
+      higher: 'assets/films/responsive/interstellar-wide-640w.webp',
+      memory: 'assets/films/responsive/screening-memory-her-640w.webp',
+      signature: 'assets/gallery/2010-2019/blade-runner-2049/680fd3349108-768w.webp',
+      winner: 'assets/gallery/2020-2026/dune-part-two/9503aa1ca9e8-768w.webp'
+    };
+
     function renderNightIntro() {
       const nightModes = data.cinemaNightModes || [];
       const pCount = effectivePlayerCount('night');
@@ -1737,76 +1767,116 @@
       const totalRounds = effectiveRounds * pCount;
       const maxPerPlayer = effectiveRounds * 4;
       const roundPresets = [
-        [5, 'Quick Night · 5'],
-        [8, 'Classic Night · 8'],
-        [12, 'Extended Night · 12']
+        [5, 'Quick'],
+        [8, 'Classic'],
+        [12, 'Extended']
       ];
+      const paceLabel = roundPresets.find(([r]) => r === nightConfig.rounds)?.[1] || 'Classic';
       const themeList = data.themedNights || [];
-      activity.innerHTML = `<div class="sr-palette-intro sr-night-intro">
-        <div class="sr-palette-intro-panel sr-night-intro-panel">
-          <div class="sr-palette-intro-copy">
-            <p class="screening-kicker">Cinema Lab · Group &amp; Mixed Session${theme.id !== 'all' ? ` · ${esc(theme.label)}` : ''}</p>
-            <h2 tabindex="-1" class="sr-fragments-guide-title">Cinema Night.</h2>
-            <p class="sr-fragments-guide-lead">${esc(theme.id !== 'all' && theme.desc ? theme.desc + '.' : 'Mix up to ten Cinema Lab visual, trivia, ratings, and fragment challenges into one rotating match.')}</p>
-            <div class="sr-night-config-block">
-              <div class="sr-night-config-row">
-                <span class="sr-night-label">Players</span>
-                ${playersControlMarkup('intro', 'night')}
+      const activeNames = Array.from({length: pCount}, (_, idx) => (playerConfig.names[idx] || '').trim() || `Player ${idx + 1}`);
+      const ctaLabel = pCount > 1 ? `Start ${pCount}-player Cinema Night` : 'Start solo Cinema Night';
+      const heroStartBtn = $('#screening-night-cover [data-night-hero-start]');
+      if (heroStartBtn) {
+        heroStartBtn.textContent = pCount > 1 ? `Start ${pCount}-player Night` : 'Start Cinema Night';
+        heroStartBtn.disabled = capInfo.maxRounds === 0;
+      }
+
+      activity.innerHTML = `<section class="sr-cn-shell" id="sr-night-builder" aria-labelledby="sr-cn-heading">
+        <div class="sr-cn-main">
+          <div class="sr-cn-essentials">
+            <div class="sr-cn-block">
+              <div class="sr-cn-block-head">
+                <h2 id="sr-cn-heading" tabindex="-1">The room.</h2>
               </div>
-              ${pCount > 1 ? `<div class="sr-player-names-grid" data-count="${pCount}" role="group" aria-label="Player names">
-                ${Array.from({length: pCount}, (_, idx) => `<label class="sr-player-input-field"><span>Player ${idx + 1}</span><input type="text" dir="auto" maxlength="22" data-player-name-index="${idx}" value="${esc(playerConfig.names[idx])}" placeholder="Player ${idx + 1}"></label>`).join('')}
-              </div>` : ''}
-              <div class="sr-night-config-row">
-                <span class="sr-night-label">Session length</span>
-                <div class="sr-segment" role="group" aria-label="Rounds per player">
-                  ${roundPresets.map(([r, label]) => {
-                    const unsupported = capInfo.maxRounds > 0 && r > capInfo.maxRounds;
-                    return `<button type="button" data-night-rounds="${r}" aria-pressed="${nightConfig.rounds === r}"${unsupported ? ` title="This theme supports up to ${capInfo.maxRounds} rounds for ${pCount} players"` : ''}>${esc(label)}</button>`;
-                  }).join('')}
-                </div>
-              </div>
-              ${themeList.length > 1 ? `<div class="sr-night-config-row sr-night-theme-row">
-                <span class="sr-night-label">Theme</span>
-                <div class="sr-night-theme-pills" role="group" aria-label="Cinema Night theme">
-                  ${themeList.map(([id, label]) => `<button type="button" class="sr-filter-chip" data-night-theme="${esc(id)}" aria-pressed="${nightConfig.theme === id}">${esc(label)}</button>`).join('')}
-                </div>
+              ${playersControlMarkup('intro', 'night')}
+              ${pCount > 1 ? `<div class="sr-cn-roster" data-count="${pCount}" role="group" aria-label="Player names">
+                ${Array.from({length: pCount}, (_, idx) => `<label class="sr-cn-player-field"><span aria-hidden="true">0${idx + 1}</span><input type="text" dir="auto" maxlength="22" data-player-name-index="${idx}" value="${esc(playerConfig.names[idx])}" placeholder="Player ${idx + 1}" aria-label="Player ${idx + 1} name"></label>`).join('')}
               </div>` : ''}
             </div>
-            <div class="sr-night-finalcut-card${nightConfig.finalCut ? ' is-enabled' : ''}">
-              <div class="sr-night-finalcut-copy">
-                <div class="sr-night-finalcut-head">
-                  <span class="sr-night-finalcut-eyebrow">Optional Finale</span>
-                  <strong>The Final Cut</strong>
-                </div>
-                <p><em>It’s not over until the credits roll.</em> Two final shared challenges with secret wagers up to 50% of your score — a comeback chance without erasing earlier rounds.</p>
+
+            <div class="sr-cn-block">
+              <div class="sr-cn-block-head">
+                <h3>Length.</h3>
+                <span class="sr-cn-unit">${pCount > 1 ? 'Rounds / player' : 'Rounds'}</span>
               </div>
-              <div class="sr-segment sr-night-finalcut-switch" role="group" aria-label="Include The Final Cut finale">
+              <div class="sr-cn-length-grid" role="group" aria-label="Rounds per player">
+                ${roundPresets.map(([r, label]) => {
+                  const unsupported = capInfo.maxRounds > 0 && r > capInfo.maxRounds;
+                  return `<button type="button" class="sr-cn-length-tile" data-night-rounds="${r}" aria-pressed="${nightConfig.rounds === r}"${unsupported ? ` title="Supports up to ${capInfo.maxRounds} rounds for this selection"` : ''}><b>${r}</b><span>${esc(label)}</span></button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="sr-cn-programme">
+            <div class="sr-cn-block-head">
+              <h3>The programme.</h3>
+              <div class="sr-cn-prog-meta">
+                <span class="sr-cn-prog-count">${nightConfig.modes.length} / ${nightModes.length}</span>
+                ${nightConfig.modes.length < nightModes.length ? '<button type="button" class="sr-text-action sr-cn-all-btn" data-night-select-all>All</button>' : ''}
+              </div>
+            </div>
+            <div class="sr-cn-bill-grid" role="group" aria-label="Select Cinema Lab challenges to include">
+              ${nightModes.map(([id, label]) => {
+                const enabled = nightConfig.modes.includes(id);
+                const artSrc = nightModeArt[id] || '';
+                return `<button type="button" class="sr-cn-bill-card${enabled ? ' is-enabled' : ''}" data-night-toggle="${esc(id)}" aria-pressed="${enabled}">
+                  <span class="sr-cn-bill-art">
+                    ${artSrc ? `<img src="${esc(artSrc)}" alt="" width="320" height="200" loading="eager" decoding="async">` : ''}
+                    <i class="sr-cn-bill-mark" aria-hidden="true">${enabled ? '✓' : '+'}</i>
+                  </span>
+                  <span class="sr-cn-bill-title">${esc(label)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${themeList.length > 1 ? `<div class="sr-cn-secondary">
+            <span class="sr-cn-secondary-label">Focus</span>
+            <div class="sr-night-theme-pills" role="group" aria-label="Cinema Night theme">
+              ${themeList.map(([id, label]) => `<button type="button" class="sr-filter-chip" data-night-theme="${esc(id)}" aria-pressed="${nightConfig.theme === id}">${esc(label)}</button>`).join('')}
+            </div>
+          </div>` : ''}
+        </div>
+
+        <aside class="sr-cn-ticket" aria-label="Evening screening summary">
+          <div class="sr-cn-ticket-head">
+            <span class="sr-cn-ticket-eyebrow">Tonight’s screening</span>
+            <strong class="sr-cn-ticket-title">${pCount > 1 ? `${pCount} Players · ${esc(paceLabel)}` : `Solo · ${esc(paceLabel)}`}</strong>
+            ${theme.id !== 'all' ? `<span class="sr-cn-ticket-theme">${esc(theme.label)}</span>` : ''}
+          </div>
+
+          ${pCount > 1 ? `<div class="sr-cn-ticket-roster" data-cn-ticket-roster>${activeNames.map(n => `<span><bdi>${esc(n)}</bdi></span>`).join('')}</div>` : ''}
+
+          <div class="sr-cn-ticket-metrics">
+            <div><b>${effectiveRounds}</b><span>${pCount > 1 ? 'Each' : 'Rounds'}</span></div>
+            <div><b>${nightConfig.modes.length}</b><span>Games</span></div>
+            <div><b>${pCount > 1 ? totalRounds : maxPerPlayer}</b><span>${pCount > 1 ? 'Total' : 'Max pts'}</span></div>
+          </div>
+
+          <div class="sr-cn-finalcut${nightConfig.finalCut ? ' is-enabled' : ''}">
+            <div class="sr-cn-finalcut-row">
+              <div class="sr-cn-finalcut-title">
+                <strong>The Final Cut</strong>
+                <span class="sr-cn-finalcut-state">${nightConfig.finalCut ? '+2 wager rounds' : 'Off'}</span>
+              </div>
+              <div class="sr-segment sr-cn-finalcut-switch" role="group" aria-label="Include The Final Cut finale">
                 <button type="button" data-night-finalcut="on" aria-pressed="${Boolean(nightConfig.finalCut)}">On</button>
                 <button type="button" data-night-finalcut="off" aria-pressed="${!nightConfig.finalCut}">Off</button>
               </div>
             </div>
-            <div class="sr-night-modes-section">
-              <div class="sr-night-modes-head">
-                <span class="sr-night-label">Included challenges (${nightConfig.modes.length} of ${nightModes.length})</span>
-                <small>Every round is normalized to 4 points max so progressive and binary games carry equal weight. Unscored social games stay separate.</small>
-              </div>
-              <div class="sr-night-modes-grid" role="group" aria-label="Select Cinema Lab challenges to include">
-                ${nightModes.map(([id, label, desc]) => {
-                  const enabled = nightConfig.modes.includes(id);
-                  return `<button type="button" class="sr-night-mode-card${enabled ? ' is-enabled' : ''}" data-night-toggle="${esc(id)}" aria-pressed="${enabled}">
-                    <span class="sr-night-mode-top"><strong>${esc(label)}</strong><i class="sr-night-mode-check" aria-hidden="true">${enabled ? '✓' : '+'}</i></span>
-                    <small>${esc(desc)}</small>
-                  </button>`;
-                }).join('')}
-              </div>
-            </div>
-            <p class="sr-palette-intro-facts"><strong>${pCount > 1 ? `${pCount} players · ${effectiveRounds} rounds each (${totalRounds} questions)` : `Solo session · ${effectiveRounds} mixed rounds`}</strong> · Up to ${maxPerPlayer} regular pts${nightConfig.finalCut ? ' + 2 Final Cut wager rounds' : ''}${capInfo.maxRounds < nightConfig.rounds && capInfo.maxRounds > 0 ? ` · Capped at ${capInfo.maxRounds} rounds for this theme` : ''}</p>
+            <details class="sr-cn-finalcut-details">
+              <summary>How it works</summary>
+              <p>Two shared finale challenges where each player secretly wagers up to 50% of their score — a comeback chance without erasing earlier rounds.</p>
+            </details>
           </div>
-          <div class="sr-palette-intro-cta">
-            <button type="button" class="sr-primary sr-palette-start-btn" data-night-start${capInfo.maxRounds === 0 ? ' disabled' : ''}>${pCount > 1 ? `Start ${pCount}-player Cinema Night` : 'Start solo Cinema Night'}</button>
+
+          <div class="sr-cn-ticket-cta">
+            <button type="button" class="sr-primary sr-cn-start-btn" data-night-start${capInfo.maxRounds === 0 ? ' disabled' : ''}>${esc(ctaLabel)}</button>
+            ${capInfo.maxRounds < nightConfig.rounds && capInfo.maxRounds > 0 ? `<p class="sr-cn-cap-note">Capped at ${capInfo.maxRounds} rounds for this focus</p>` : ''}
           </div>
-        </div>
-      </div>`;
+        </aside>
+      </section>`;
 
       for (const input of $$('[data-player-name-index]', activity)) {
         input.addEventListener('input', () => {
@@ -1814,6 +1884,11 @@
           if (idx >= 0 && idx < MAX_PLAYERS) {
             playerConfig.names[idx] = input.value.slice(0, 22);
             persistPlayers();
+            const rosterEl = $('[data-cn-ticket-roster]', activity);
+            if (rosterEl) {
+              const liveNames = Array.from({length: pCount}, (_, i) => (playerConfig.names[i] || '').trim() || `Player ${i + 1}`);
+              rosterEl.innerHTML = liveNames.map(n => `<span><bdi>${esc(n)}</bdi></span>`).join('');
+            }
           }
         });
       }
@@ -1874,6 +1949,12 @@
           $(`[data-night-finalcut="${next ? 'on' : 'off'}"]`, activity)?.focus({preventScroll: true});
         });
       }
+      $('[data-night-select-all]', activity)?.addEventListener('click', () => {
+        syncPlayerNameInputs(activity);
+        nightConfig.modes = [...allNightModes];
+        persistNightConfig();
+        renderNightIntro();
+      });
       for (const card of $$('[data-night-toggle]', activity)) {
         card.addEventListener('click', () => {
           syncPlayerNameInputs(activity);
@@ -3626,6 +3707,7 @@
       const sp=new URLSearchParams(location.search);
       setThreadsDirectoryCover(mode==='threads'&&!sp.get('person')&&!sp.get('credit')&&!sp.get('film'));
       setPaletteIntroCover(mode==='palette'&&!paletteStarted);
+      setNightIntroCover(mode==='night'&&!nightStarted);
       research?.enter(mode);
       if(researchModes.has(mode)&&research){research.render(mode);return;}
       if (mode === 'ballot') renderBallot();
@@ -4204,6 +4286,7 @@
       setJourneyDirectoryCover(params.get('mode')==='journeys'&&!params.get('journey'));
       setThreadsDirectoryCover(params.get('mode')==='threads'&&!params.get('person')&&!params.get('credit')&&!params.get('film'));
       setPaletteIntroCover(params.get('mode')==='palette'&&params.get('play')!=='1');
+      setNightIntroCover(params.get('mode')==='night'&&params.get('play')!=='1');
       addEventListener('scroll',updateJourneyMasthead,{passive:true});
       getContext().then(initRoom).catch(error => site.showError(error));
     }
