@@ -1428,6 +1428,11 @@ body[data-award-view] .film-file-header h2 { font: 600 var(--type-dialog)/1.25 v
   min-height: clamp(535px, 76svh, 760px);
   background: var(--ink);
 }
+/* On the home page, preserve the 1280:690 opening still on wide screens.
+   The editorial/award covers keep their existing dimensions. */
+body[data-page="home"] .archive-hero {
+  min-height: max(clamp(535px, 76svh, 760px), 53.9vw);
+}
 :is(.archive-hero, .archive-list-hero) .hero-shade {
   background: linear-gradient(to top, var(--ink) 0%, color-mix(in srgb, var(--ink) 96.08%, transparent) 10%, color-mix(in srgb, var(--ink) 77.65%, transparent) 24%, color-mix(in srgb, var(--ink) 39.61%, transparent) 43%, color-mix(in srgb, var(--ink) 7.06%, transparent) 62%, transparent 78%),
               linear-gradient(90deg, #11131935 0%, transparent 58%);

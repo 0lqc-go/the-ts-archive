@@ -75,6 +75,7 @@
 
   /* Home and editorial covers: keep the film full bleed, expose content sooner. */
   :is(.archive-hero,.archive-list-hero) { min-height: clamp(285px, 40svh, 365px); }
+  body[data-page="home"] .archive-hero { min-height: clamp(360px, 50svh, 440px); }
   :is(.archive-hero,.archive-list-hero) h1 { font-size: var(--m-hero); line-height: .99; }
   :is(.archive-hero,.archive-list-hero) .hero-title { padding-top: 56px; padding-bottom: 44px; }
   :is(.archive-hero,.archive-list-hero) .hero-bottom { gap: 5px; margin-top: 8px; }
