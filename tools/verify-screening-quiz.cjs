@@ -133,18 +133,39 @@ for(const [scope] of data.paletteScopes){
   counts.palette[scope]=pool.length;
 }
 const date='2026-11-28', dailyQuiz=data.dailyQuiz(archive,date);
-assert.equal(dailyQuiz.length,5);
-assert.deepEqual(dailyQuiz.map(q=>[q.key,q.choices.map(c=>c.key)]),data.dailyQuiz(archive,date).map(q=>[q.key,q.choices.map(c=>c.key)]));
-assert.ok(dailyQuiz[0].hard&&dailyQuiz[1].subtype==='dialogue'&&dailyQuiz[2].subtype==='signature'&&dailyQuiz[3].subtype==='details'&&dailyQuiz[4].answerKind==='palette');
-assert.ok(dailyQuiz[4].thread?.label && dailyQuiz[4].choices.length===3 && dailyQuiz[4].choices.every(c=>localAssetExists(c.poster)));
-const rotations=[counts.challenge.frame,counts.challenge.dialogue,counts.challenge.signature,counts.challenge.details,counts.palette.all];
-const seen=rotations.map(()=>new Set());
-for(let day=0;day<Math.max(...rotations);day++){
-  const key=new Date(Date.parse(date+'T00:00:00Z')+day*86400000).toISOString().slice(0,10);
-  data.dailyQuiz(archive,key).forEach((q,index)=>{
-    if(day<rotations[index]){assert.ok(!seen[index].has(q.key),'Daily slot repeated before its rotation ended');seen[index].add(q.key);}
-  });
+assert.equal(dailyQuiz.length,5,'Daily Mix must contain 5 questions');
+assert.deepEqual(dailyQuiz.map(q=>[q.key,q.choices.map(c=>c.key)]),data.dailyQuiz(archive,date).map(q=>[q.key,q.choices.map(c=>c.key)]),'Daily Mix must be deterministic for a given date');
+assert.equal(new Set(dailyQuiz.map(q=>q.dailyModeId)).size,5,'Daily Mix must draw from 5 distinct games');
+const eligibleDailyIds=new Set(data.dailyMixEligibleModes.map(([id])=>id));
+assert.equal(eligibleDailyIds.size,10,'Expected 10 eligible competitive Daily Mix games');
+for (const forbidden of ['ranking','sacrifice','matchup']) {
+  assert.ok(!eligibleDailyIds.has(forbidden),'Unscored social game must not appear in Daily Mix: '+forbidden);
 }
+const checkDailySet = (dayKey) => {
+  const qs = data.dailyQuiz(archive, dayKey);
+  assert.equal(qs.length, 5, 'Daily Mix length on ' + dayKey);
+  assert.equal(new Set(qs.map(q => q.dailyModeId)).size, 5, 'Daily Mix distinct games on ' + dayKey);
+  const usedFilmIds = new Set();
+  for (const q of qs) {
+    assert.ok(eligibleDailyIds.has(q.dailyModeId), 'Unexpected Daily Mix mode ' + q.dailyModeId);
+    assert.equal(q.maxPoints, 1, 'Daily Mix must normalize every question to 1 point');
+    const fKeys = data.questionFilmKeys(q);
+    for (const fk of fKeys) {
+      assert.ok(!usedFilmIds.has(fk), 'Repeated film ' + fk + ' in Daily Mix on ' + dayKey);
+      usedFilmIds.add(fk);
+    }
+    if (q.answerKind === 'palette') {
+      assert.ok(q.thread?.label && q.choices.length === 3 && q.choices.every(c => localAssetExists(c.poster)));
+    }
+  }
+  return qs;
+};
+const dailyModesSeen = new Set();
+for (let day = 0; day < 30; day++) {
+  const key = new Date(Date.parse(date + 'T00:00:00Z') + day * 86400000).toISOString().slice(0, 10);
+  checkDailySet(key).forEach(q => dailyModesSeen.add(q.dailyModeId));
+}
+assert.equal(dailyModesSeen.size, 10, 'Daily Mix should rotate across all 10 eligible competitive games within 30 days');
 assert.equal(data.dailyDateKey(new Date('2026-11-28T20:59:59Z')),'2026-11-28');
 assert.equal(data.dailyDateKey(new Date('2026-11-28T21:00:00Z')),'2026-11-29');
 assert.equal(counts.challenge.details,Object.values(bank.details).flat().length);
@@ -253,21 +274,156 @@ assert.notEqual(fragMulti[0].format, 'word', 'Opening Fragments round should lea
 const broadHits = data.searchCatalogTitles(archive, 'the', 5);
 assert.equal(broadHits.length, 5);
 
-// --- Cinema Night & The Final Cut verification ---
-const nightBatch = data.drawCinemaNightQuestions(archive, {playerCount: 3, perPlayer: 6, history: {}});
-assert.equal(nightBatch.length, 18, '3-player 6-round Cinema Night must draw 18 questions');
-assert.equal(new Set(nightBatch.map(q => q.key)).size, 18, 'Cinema Night questions must not repeat');
-assert.equal(new Set(nightBatch.map(q => q.nightMode)).size, 6, '6-round Cinema Night with all modes must include all 6 modes incl. Fragments');
-assert.ok(nightBatch.some(q => q.nightMode === 'fragments'), 'Cinema Night must include Fragments');
-assert.ok(nightBatch.every(q => q.maxPoints === 4), 'Every Cinema Night round must normalize maxPoints to 4');
-// Each round slice of 3 players should share the same mode for fairness
-for (let r = 0; r < 6; r++) {
-  const slice = nightBatch.slice(r * 3, r * 3 + 3);
-  assert.equal(new Set(slice.map(q => q.nightMode)).size, 1, 'Players in same Cinema Night round must play same challenge type');
+// --- Cinema Lab Expansion verification (strictly T.S. Archive ∪ watched-pool.md) ---
+const normTitle = s => data.normalizeFilmTitle(s || '');
+const allowedTitles = new Set();
+for (const edition of catalog.editions) {
+  const ed = require('../1-Site/content/' + edition.id + '.json');
+  for (const f of Object.values(ed.films || {})) allowedTitles.add(normTitle(f.title));
 }
-const nightFiltered = data.drawCinemaNightQuestions(archive, {modes: ['fragments', 'palette'], playerCount: 2, perPlayer: 4, history: {}});
+const watchedRaw = fs.readFileSync(path.join(repoDir, 'tools', 'watched-pool.md'), 'utf8');
+for (const line of watchedRaw.split(/\r?\n/)) {
+  const m = line.match(/^\|\s*\d+\s*\|\s*[^|]+\|\s*([^|]+?)\s*\|\s*(\d{4})\s*\|/);
+  if (m) allowedTitles.add(normTitle(m[1]));
+}
+const inAllowedPool = title => {
+  const n = normTitle(title);
+  if (allowedTitles.has(n)) return true;
+  for (const allowed of allowedTitles) {
+    if (allowed.startsWith(n + ' or ')) return true;
+  }
+  return false;
+};
+assert.ok(archive.expansionFilms.size >= 140, 'Expected rich approved expansion film pool');
+for (const film of archive.expansionFilms.values()) {
+  assert.ok(inAllowedPool(film.title), 'Film outside approved pool (T.S. Archive ∪ watched.csv): ' + film.title);
+  assert.ok(localAssetExists(film.poster), 'Missing local poster for expansion film: ' + film.title + ' -> ' + film.poster);
+}
+
+// 1. Guess the Cast
+const castPool = data.quizPool(archive, 'cast');
+assert.ok(castPool.length >= 40, 'Expected >=40 curated Guess the Cast questions, got ' + castPool.length);
+counts.cast = castPool.length;
+for (const q of castPool) {
+  assert.equal(q.answerKind, 'cast');
+  assert.equal(q.actors.length, 3);
+  assert.equal(q.choices.length, 3);
+  assert.equal(new Set(q.choices.map(c => c.key)).size, 3);
+  assert.equal(q.choices.filter(c => c.key === q.correct.key).length, 1);
+  for (const actor of q.actors) {
+    assert.ok(actor.name && actor.portrait, 'Missing actor metadata on ' + q.key);
+    assert.ok(localAssetExists(actor.portrait), 'Missing local portrait for ' + actor.name + ': ' + actor.portrait);
+  }
+}
+
+// 2. Badly Explained
+const badlyPool = data.quizPool(archive, 'badly');
+assert.ok(badlyPool.length >= 40, 'Expected >=40 curated Badly Explained questions, got ' + badlyPool.length);
+counts.badly = badlyPool.length;
+for (const q of badlyPool) {
+  assert.equal(q.answerKind, 'badly');
+  assert.ok(q.clue && q.clue.length >= 20, 'Short/missing Badly Explained clue on ' + q.key);
+  assert.equal(q.choices.length, 3);
+  assert.equal(new Set(q.choices.map(c => c.key)).size, 3);
+  assert.equal(q.choices.filter(c => c.key === q.correct.key).length, 1);
+}
+
+// 3. Guess the Review
+const reviewPool = data.quizPool(archive, 'review');
+assert.ok(reviewPool.length >= 30, 'Expected >=30 curated Guess the Review questions, got ' + reviewPool.length);
+counts.review = reviewPool.length;
+for (const q of reviewPool) {
+  assert.equal(q.answerKind, 'review');
+  assert.ok(q.review && q.review.length >= 20, 'Short/missing review text on ' + q.key);
+  assert.equal(q.sourceType, 'editorial', 'Review clues must be honestly typed as editorial');
+  assert.ok(q.attribution && q.attribution.includes('Editorial') && !q.attribution.includes('@'), 'Review attribution must not fabricate usernames: ' + q.attribution);
+  assert.equal(q.choices.length, 3);
+  assert.equal(new Set(q.choices.map(c => c.key)).size, 3);
+  assert.equal(q.choices.filter(c => c.key === q.correct.key).length, 1);
+}
+
+// 4. Higher or Lower
+const higherPool = data.quizPool(archive, 'higher');
+assert.ok(higherPool.length >= 50, 'Expected >=50 verified Higher or Lower pairs, got ' + higherPool.length);
+counts.higher = higherPool.length;
+for (const q of higherPool) {
+  assert.equal(q.answerKind, 'higher');
+  assert.equal(typeof q.leftFilm.rating, 'number');
+  assert.equal(typeof q.rightFilm.rating, 'number');
+  assert.notEqual(q.leftFilm.rating.toFixed(2), q.rightFilm.rating.toFixed(2), 'Higher/Lower pair has equal rounded ratings: ' + q.key);
+  assert.equal(q.correct.key, q.rightFilm.rating > q.leftFilm.rating ? 'higher' : 'lower');
+  assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(q.collectedAt), 'Missing snapshot date on ' + q.key);
+  assert.equal(q.choices.length, 2);
+}
+
+// Cycle integrity across all 4 new competitive quiz modes
+for (const newMode of ['cast', 'badly', 'review', 'higher']) {
+  const pool = data.quizPool(archive, newMode);
+  const seenKeys = {};
+  let remaining = pool.length;
+  while (remaining) {
+    const batch = data.makeQuiz(archive, newMode, {history: seenKeys});
+    assert.equal(batch.length, Math.min(remaining, 5));
+    for (const q of batch) {
+      assert.equal(seenKeys[q.key], undefined, newMode + ' repeated before cycle ended');
+      seenKeys[q.key] = 1;
+    }
+    remaining -= batch.length;
+  }
+}
+
+// 5. Blind Ranking (Unscored Social)
+assert.ok(archive.blindRankings.length >= 20, 'Expected >=20 Blind Ranking sets, got ' + archive.blindRankings.length);
+counts.blindRankings = archive.blindRankings.length;
+for (const set of archive.blindRankings) {
+  assert.equal(set.films.length, 5);
+  assert.equal(new Set(set.films.map(f => f.id)).size, 5, 'Duplicate film in Blind Ranking set ' + set.id);
+  assert.ok(set.films.every(f => localAssetExists(f.poster)));
+}
+
+// 6. One Has to Go (Unscored Social)
+assert.ok(archive.sacrifices.length >= 30, 'Expected >=30 One Has to Go dilemmas, got ' + archive.sacrifices.length);
+counts.sacrifices = archive.sacrifices.length;
+for (const dilemma of archive.sacrifices) {
+  assert.equal(dilemma.films.length, 3);
+  assert.equal(new Set(dilemma.films.map(f => f.id)).size, 3, 'Duplicate film in Sacrifice dilemma ' + dilemma.id);
+  assert.ok(dilemma.films.every(f => localAssetExists(f.poster)));
+}
+
+// --- Cinema Night (10 competitive modes) & The Final Cut verification ---
+const nightModeIds = data.cinemaNightModes.map(([id]) => id);
+assert.equal(nightModeIds.length, 10, 'Cinema Night must include all 10 competitive modes');
+for (const required of ['fragments','frame','palette','cast','badly','review','higher','memory','signature','winner']) {
+  assert.ok(nightModeIds.includes(required), 'Cinema Night missing mode: ' + required);
+}
+for (const excluded of ['ranking','sacrifice','matchup']) {
+  assert.ok(!nightModeIds.includes(excluded), 'Unscored social game must not appear in Cinema Night: ' + excluded);
+}
+
+for (const [pCount, perPlayer] of [[1, 5], [2, 8], [3, 10], [8, 12]]) {
+  const batch = data.drawCinemaNightQuestions(archive, {playerCount: pCount, perPlayer, history: {}});
+  assert.equal(batch.length, pCount * perPlayer, `${pCount}P x ${perPlayer} Cinema Night expected ${pCount * perPlayer} questions`);
+  assert.equal(new Set(batch.map(q => q.key)).size, batch.length, `Cinema Night ${pCount}P x ${perPlayer} repeated a question`);
+  assert.ok(batch.every(q => q.maxPoints === 4), 'Every Cinema Night round must normalize maxPoints to 4');
+  // Verify no film repeats across the entire session (including both films of Higher/Lower pairs)
+  const sessionFilms = new Set();
+  for (const q of batch) {
+    for (const fk of data.questionFilmKeys(q)) {
+      assert.ok(!sessionFilms.has(fk), `Repeated film ${fk} in ${pCount}P x ${perPlayer} Cinema Night`);
+      sessionFilms.add(fk);
+    }
+  }
+  for (let r = 0; r < perPlayer; r++) {
+    const slice = batch.slice(r * pCount, r * pCount + pCount);
+    assert.equal(new Set(slice.map(q => q.nightMode)).size, 1, 'Players in same Cinema Night round must play same challenge type');
+  }
+}
+
+const nightBatch = data.drawCinemaNightQuestions(archive, {playerCount: 3, perPlayer: 10, history: {}});
+assert.equal(new Set(nightBatch.map(q => q.nightMode)).size, 10, '10-round Cinema Night with all modes must cover all 10 modes');
+const nightFiltered = data.drawCinemaNightQuestions(archive, {modes: ['cast', 'badly', 'review', 'higher'], playerCount: 2, perPlayer: 4, history: {}});
 assert.equal(nightFiltered.length, 8);
-assert.ok(nightFiltered.every(q => ['fragments', 'palette'].includes(q.nightMode)));
+assert.ok(nightFiltered.every(q => ['cast', 'badly', 'review', 'higher'].includes(q.nightMode)));
 
 // Final Cut wager bounds & comeback progression (5 -> 7 -> 10 overtaking 8)
 assert.equal(data.finalCutMaxWager(0), 0);
@@ -286,16 +442,16 @@ assert.equal(comebackScore, 10);
 assert.ok(comebackScore > 8, 'Trailing player with 5 pts must be able to overtake leader with 8 pts across 2 Final Cut challenges');
 
 const fcUsedKeys = new Set(nightBatch.map(q => q.key));
-const fcUsedFilms = new Set(nightBatch.map(q => q.film.key));
+const fcUsedFilms = new Set(nightBatch.flatMap(q => data.questionFilmKeys(q)));
 const fcDrawn = data.drawFinalCutQuestions(archive, {excludeKeys: fcUsedKeys, excludeFilms: fcUsedFilms, count: 2, history: {}});
 assert.equal(fcDrawn.length, 2, 'Final Cut must draw 2 challenges');
 assert.notEqual(fcDrawn[0].key, fcDrawn[1].key, 'Final Cut challenges must be distinct');
 assert.notEqual(fcDrawn[0].nightMode, fcDrawn[1].nightMode, 'Final Cut challenges should cover distinct categories when available');
-assert.ok(fcDrawn.every(q => !fcUsedKeys.has(q.key) && !fcUsedFilms.has(q.film.key)), 'Final Cut must not repeat regular-round films');
-fcDrawn.forEach(q => { fcUsedKeys.add(q.key); fcUsedFilms.add(q.film.key); });
+assert.ok(fcDrawn.every(q => !fcUsedKeys.has(q.key) && !data.questionFilmKeys(q).some(k => fcUsedFilms.has(k))), 'Final Cut must not repeat regular-round films');
+fcDrawn.forEach(q => { fcUsedKeys.add(q.key); data.questionFilmKeys(q).forEach(k => fcUsedFilms.add(k)); });
 const tbQ = data.drawTiebreakerQuestion(archive, {excludeKeys: fcUsedKeys, excludeFilms: fcUsedFilms, history: {}});
-assert.ok(tbQ && !fcUsedKeys.has(tbQ.key) && !fcUsedFilms.has(tbQ.film.key), 'Tiebreaker must draw a fresh unseen question');
+assert.ok(tbQ && !fcUsedKeys.has(tbQ.key) && !data.questionFilmKeys(tbQ).some(k => fcUsedFilms.has(k)), 'Tiebreaker must draw a fresh unseen question');
 
-console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, daily rotation, shared history, daily frame, '+archive.palettes.length+' full-film colour palettes, '+archive.fragments.length+' Fragments entries, Cinema Night, and The Final Cut.');
-console.log('Editor: '+archive.editor.length+' sequences · Connections: '+archive.connections.length+' boards · Double Feature: '+archive.doubleFeatures.length+' programmes · Palettes: '+archive.palettes.length+' · Fragments: '+archive.fragments.length);
+console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, Daily Mix (Today\'s Five), shared history, daily frame, '+archive.palettes.length+' palettes, '+archive.fragments.length+' Fragments, 6 expansion games ('+castPool.length+' Cast, '+badlyPool.length+' Badly Explained, '+reviewPool.length+' Reviews, '+higherPool.length+' Higher/Lower, '+archive.blindRankings.length+' Blind Rankings, '+archive.sacrifices.length+' One Has to Go), 10-mode Cinema Night, and The Final Cut.');
+console.log('Editor: '+archive.editor.length+' · Connections: '+archive.connections.length+' · Double Feature: '+archive.doubleFeatures.length+' · Palettes: '+archive.palettes.length+' · Fragments: '+archive.fragments.length+' · Expansion Pool: '+archive.expansionFilms.size+' films');
 console.log(JSON.stringify(counts,null,2));

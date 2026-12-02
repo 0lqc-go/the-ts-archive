@@ -11,9 +11,15 @@
     ? require('./screening-games-bank.js') : globalThis.ArchiveScreeningGamesBank;
   const fragmentsBank = typeof module !== 'undefined' && module.exports
     ? require('./screening-fragments-bank.js') : globalThis.ArchiveFragmentsBank;
+  const expansionBank = typeof module !== 'undefined' && module.exports
+    ? require('./screening-expansion-bank.js') : globalThis.ArchiveExpansionBank;
   let defaultPaletteLibrary = globalThis.ArchivePaletteLibrary || null;
   if (!defaultPaletteLibrary && typeof module !== 'undefined' && module.exports) {
     try { defaultPaletteLibrary = require('./content/palette-library.json'); } catch {}
+  }
+  let defaultExpansionPool = globalThis.ArchiveExpansionPool || null;
+  if (!defaultExpansionPool && typeof module !== 'undefined' && module.exports) {
+    try { defaultExpansionPool = require('./content/expansion-pool.json'); } catch {}
   }
   const paletteScopes = [
     ['all', 'All cinema'],
@@ -24,13 +30,147 @@
     ['animation', 'Animation']
   ];
   const fragmentScopes = paletteScopes;
+  const sourceFilters = [
+    ['all', 'Combined'],
+    ['archive', 'Archive Only'],
+    ['watched', 'Watched Library']
+  ];
+  const thematicCollections = [
+    ['all', 'All Cinema'],
+    ['world', 'World Cinema'],
+    ['auteurs', 'The Auteurs'],
+    ['love', 'Love & Longing'],
+    ['psychological', 'Psychological Cinema'],
+    ['modern', 'Modern Classics'],
+    ['2020s', 'The 2020s'],
+    ['2010s', 'The 2010s'],
+    ['2000s', 'The 2000s'],
+    ['classics', 'Classics (<2000)'],
+    ['animation', 'Animation']
+  ];
+  const fragmentFormatFilters = [
+    ['all', 'All Clues'],
+    ['emoji', 'Emoji Only'],
+    ['visual', 'Visual Only'],
+    ['mixed', 'Mixed'],
+    ['word', 'Words']
+  ];
+  const castTierFilters = [
+    ['all', 'All Ensembles'],
+    ['leading', 'Leading Cast'],
+    ['mixed', 'Mixed Difficulty'],
+    ['supporting', 'Supporting Cast']
+  ];
+  const ratingGapFilters = [
+    ['all', 'All Comparisons'],
+    ['razor', 'Razor Close (≤0.15★)'],
+    ['close', 'Close (≤0.25★)'],
+    ['wide', 'Surprise Gaps (>0.25★)']
+  ];
+  const rankingCategoryFilters = [
+    ['all', 'All Sets'],
+    ['directors', 'Directors'],
+    ['decades', 'Decades'],
+    ['genres', 'Genres'],
+    ['themes', 'Themes'],
+    ['world', 'World Cinema']
+  ];
+  const sacrificeCategoryFilters = [
+    ['all', 'All Dilemmas'],
+    ['directors', 'Directors'],
+    ['genres', 'Genres'],
+    ['themes', 'Themes'],
+    ['trilogies', 'Trilogies & Eras']
+  ];
+  const themedNights = [
+    ['all', 'All Cinema', 'Every film across archive & watched library', {source: 'all', collection: 'all'}],
+    ['auteurs', 'The Auteurs', 'Nolan, Villeneuve, PTA, Fincher, Scorsese & Kubrick', {source: 'all', collection: 'auteurs'}],
+    ['psychological', 'Psychological Cinema', 'Obsession, identity, paranoia & dark thrillers', {source: 'all', collection: 'psychological'}],
+    ['world', 'World Cinema', 'International masters across Europe & Asia', {source: 'all', collection: 'world'}],
+    ['love', 'Love & Longing', 'Yearning, heartbreak & romantic classics', {source: 'all', collection: 'love'}],
+    ['modern', 'Modern Classics', 'Landmark 21st-century cinema', {source: 'all', collection: 'modern'}],
+    ['2010s', 'The 2010s', 'A defining decade of modern film', {source: 'all', collection: '2010s'}],
+    ['2000s', 'The 2000s', 'Turn-of-the-century essentials', {source: 'all', collection: '2000s'}],
+    ['archive', 'Archive Only', 'Strictly films honoured in The T.S. Archive', {source: 'archive', collection: 'all'}]
+  ];
+  const AUTEUR_DIRECTORS = new Set([
+    'christopher nolan','denis villeneuve','paul thomas anderson','martin scorsese','david fincher',
+    'damien chazelle','stanley kubrick','wong kar-wai','wong kar wai','park chan-wook','bong joon ho',
+    'quentin tarantino','wes anderson','joachim trier','krzysztof kieslowski','david lynch',
+    'andrei tarkovsky','hayao miyazaki','satoshi kon','jean-pierre melville','celine sciamma',
+    'greta gerwig','yorgos lanthimos','barry jenkins','joel coen','ethan coen','steven spielberg',
+    'darren aronofsky','spike jonze','richard linklater','robert eggers','ari aster','sean baker',
+    'francis ford coppola','ridley scott','akira kurosawa','ingmar bergman','federico fellini',
+    'michael haneke','asghar farhadi','edward yang','wim wenders','lee chang-dong','hirokazu kore-eda',
+    'ryusuke hamaguchi','thomas vinterberg','justine triet','jonathan glazer','milos forman',
+    'alfonso cuaron','alejandro gonzalez inarritu','todd field','brady corbet','charlotte wells','celine song'
+  ]);
+  const WORLD_CINEMA_TITLES = new Set([
+    'parasite','oldboy','memories of murder','burning','decision to leave','in the mood for love',
+    'chungking express','fallen angels','the worst person in the world','oslo august 31st',
+    'sentimental value','another round','the hunt','a separation','anatomy of a fall',
+    'portrait of a lady on fire','three colours blue','three colours white','three colours red',
+    'a short film about love','le samourai','le cercle rouge','army of shadows','cold war',
+    'la haine','the piano teacher','amelie','cinema paradiso','la dolce vita','8 1 2','spirited away',
+    'your name','millennium actress','perfect blue','grave of the fireflies','howls moving castle',
+    'princess mononoke','the boy and the heron','solaris','stalker','come and see',
+    'all quiet on the western front','godzilla minus one','the zone of interest','drive my car',
+    'incendies','city of god','pans labyrinth','roma','purple noon','paris texas','seven samurai',
+    'rashomon','ikiru','persona','bicycle thieves','the 400 blows','breathless','the lives of others',
+    'the handmaiden','shoplifters','monster','past lives','close','akira','paprika','ghost in the shell',
+    'my neighbor totoro','the wind rises','porco rosso','kikis delivery service','whisper of the heart',
+    'the tale of the princess kaguya','life is beautiful','crouching tiger hidden dragon','yi yi'
+  ]);
+  const LOVE_LONGING_TITLES = new Set([
+    'la la land','her','past lives','in the mood for love','chungking express',
+    'eternal sunshine of the spotless mind','before sunrise','before sunset','before midnight',
+    'portrait of a lady on fire','call me by your name','phantom thread','atonement',
+    'pride and prejudice','little women','the worst person in the world','lost in translation',
+    '500 days of summer','about time','marriage story','cold war','punch drunk love',
+    'blue valentine','carol','brokeback mountain','aftersun','titanic','the notebook',
+    'challengers','anora','amelie','your name','a short film about love','three colours red',
+    'three colours white','the souvenir','anna karenina','moonlight','millennium actress',
+    'paris texas','the shape of water','silver linings playbook','brief encounter','casablanca',
+    'roman holiday','the apartment','wall e','up','sing street','once','the perks of being a wallflower',
+    'good will hunting','dead poets society'
+  ]);
+  const PSYCHOLOGICAL_TITLES = new Set([
+    'black swan','whiplash','shutter island','memento','fight club','se7en','zodiac','gone girl',
+    'mulholland drive','lost highway','eyes wide shut','the shining','taxi driver','american psycho',
+    'nightcrawler','prisoners','enemy','inception','the prestige','the lighthouse','perfect blue',
+    'oldboy','burning','the master','there will be blood','tar','the piano teacher',
+    'nocturnal animals','the talented mr ripley','joker','anatomy of a fall','parasite',
+    'the power of the dog','uncut gems','good time','oslo august 31st','the truman show',
+    'donnie darko','requiem for a dream','birdman','drive','the silence of the lambs','vertigo',
+    'a clockwork orange','2001 a space odyssey','solaris','stalker','the usual suspects','insomnia',
+    'american beauty','the novice','the banshees of inisherin','get out','hereditary','midsommar',
+    'the menu','ex machina','annihilation','poor things','bugonia','blade runner 2049','blade runner',
+    'tenet','oppenheimer','a beautiful mind','psycho','rear window','chinatown','blue velvet',
+    'full metal jacket','apocalypse now','the machinist'
+  ]);
   const cinemaNightModes = [
     ['fragments', 'Fragments', 'Three clues, one film'],
     ['frame', 'Guess the Frame', 'Single film still'],
     ['palette', 'Color Palette', 'Chromatic timeline'],
+    ['cast', 'Guess the Cast', 'Three faces, one film'],
+    ['badly', 'Badly Explained', 'Terrible plot summaries'],
+    ['review', 'Guess the Review', 'One review, which film'],
+    ['higher', 'Higher or Lower', 'Letterboxd ratings duel'],
     ['memory', 'Cinema Memory', 'Dialogue, music & scenes'],
     ['signature', 'Visual Signature', 'Eye behind the camera'],
     ['winner', 'Guess the Winner', 'Archive award selections']
+  ];
+  const dailyMixEligibleModes = [
+    ['frame', 'Guess the Frame'],
+    ['palette', 'Color Palette'],
+    ['fragments', 'Fragments'],
+    ['cast', 'Guess the Cast'],
+    ['badly', 'Badly Explained'],
+    ['review', 'Guess the Review'],
+    ['higher', 'Higher or Lower'],
+    ['memory', 'Cinema Memory'],
+    ['signature', 'Visual Signature'],
+    ['winner', 'Guess the Winner']
   ];
   // Additional scene-specific stills already in the curated galleries.
   // These are explicit, not guessed from a film's generic background.
@@ -190,7 +330,7 @@
     return {path: item.path, width, height, source: item.source || '', label: item.label || ''};
   }
 
-  function makeArchive(models, paletteLibrary = defaultPaletteLibrary) {
+  function makeArchive(models, paletteLibrary = defaultPaletteLibrary, expansionPool = defaultExpansionPool) {
     const films = new Map(), awards = new Map(), ballotEditions = new Map(), memory = [];
     for (const model of models) {
       const id = model.edition.id;
@@ -415,6 +555,134 @@
     archive.fragmentById = fragmentMap;
     archive.fragmentStickers = fragmentsBank?.STICKERS || fragmentsBank?.PICTOGRAMS || {};
     archive.fragmentPictograms = fragmentsBank?.PICTOGRAMS || archive.fragmentStickers;
+
+    // Shared Cinema Lab Expansion pool (exclusively T.S. Archive ∪ watched.csv)
+    const expFilms = new Map();
+    for (const row of expansionPool?.films ?? []) {
+      if (!row?.id || !row.title) continue;
+      const linked = row.archiveKey ? films.get(row.archiveKey) : null;
+      const filmObj = {
+        id: row.id,
+        key: linked ? linked.key : row.id,
+        slug: linked ? linked.slug : row.slug,
+        editionId: linked ? linked.editionId : (row.year >= 2020 ? '2020-2026' : row.year >= 2010 ? '2010-2019' : 'classics'),
+        period: linked ? linked.period : String(row.year || ''),
+        title: row.title,
+        year: row.year,
+        poster: row.poster || linked?.poster || '',
+        frames: linked?.frames || [],
+        wins: linked?.wins || [],
+        mentions: linked?.mentions || [],
+        tags: linked?.tags || [],
+        directors: Array.isArray(row.directors) ? row.directors : [],
+        genres: Array.isArray(row.genres) ? row.genres : [],
+        rating: typeof row.rating === 'number' ? row.rating : null,
+        ratingCount: Number.isFinite(row.ratingCount) ? row.ratingCount : null,
+        collectedAt: row.collectedAt || expansionPool?.collectedAt || expansionBank?.COLLECTED_AT || '2026-12-01',
+        letterboxdUrl: row.letterboxdUrl || '',
+        inArchive: Boolean(linked || row.inArchive),
+        inWatched: Boolean(row.inWatched),
+        external: !linked,
+        href: linked ? linked.href : (row.href || row.letterboxdUrl || '')
+      };
+      expFilms.set(row.id, filmObj);
+      if (!allKnownFilms.has(row.id)) {
+        allKnownFilms.set(row.id, {
+          id: row.id,
+          film: filmObj,
+          inArchive: filmObj.inArchive,
+          era: row.year >= 2020 ? '2020s' : (row.year >= 2010 ? '2010s' : 'classics'),
+          animated: (row.genres || []).includes('Animation'),
+          director: filmObj.directors[0] || ''
+        });
+      }
+    }
+    archive.expansionFilms = expFilms;
+    archive.expansionCollectedAt = expansionPool?.collectedAt || expansionBank?.COLLECTED_AT || '2026-12-01';
+
+    // Cross-enrich archive, palette, and fragment films with verified genres/directors/inWatched/rating
+    const expByCanonical = new Map();
+    for (const f of expFilms.values()) {
+      const cid = canonicalFilmId(f);
+      if (cid) expByCanonical.set(cid, f);
+    }
+    const enrichFilm = (f, extraDirector = '') => {
+      if (!f) return;
+      const matched = expByCanonical.get(canonicalFilmId(f));
+      if (matched) {
+        if (!f.directors?.length) f.directors = [...matched.directors];
+        if (!f.genres?.length) f.genres = [...matched.genres];
+        if (typeof f.inWatched !== 'boolean') f.inWatched = matched.inWatched;
+        if (typeof f.rating !== 'number' && typeof matched.rating === 'number') f.rating = matched.rating;
+      } else {
+        if (!f.directors?.length && extraDirector) f.directors = [extraDirector];
+        if (!Array.isArray(f.genres)) f.genres = [];
+        if (typeof f.inWatched !== 'boolean') f.inWatched = false;
+      }
+      if (typeof f.inArchive !== 'boolean') f.inArchive = !f.external;
+    };
+    for (const f of archive.filmList) enrichFilm(f);
+    for (const p of archive.palettes) enrichFilm(p.film, p.director || '');
+    for (const fr of archive.fragments) enrichFilm(fr.film, fr.director || '');
+
+    archive.castPuzzles = (expansionBank?.CAST ?? []).map(row => {
+      const film = expFilms.get(row.filmId);
+      const distractors = (row.distractors ?? []).map(id => expFilms.get(id)).filter(Boolean);
+      if (!film || distractors.length !== 2 || !Array.isArray(row.actors) || row.actors.length !== 3) return null;
+      return {id: row.id, film, actors: row.actors, distractors, connection: row.connection || '', castTier: row.castTier || 'mixed'};
+    }).filter(Boolean);
+
+    archive.badlyExplained = (expansionBank?.BADLY ?? []).map(row => {
+      const film = expFilms.get(row.filmId);
+      const distractors = (row.distractors ?? []).map(id => expFilms.get(id)).filter(Boolean);
+      if (!film || distractors.length !== 2 || !row.clue) return null;
+      return {id: row.id, film, clue: row.clue, tag: row.tag || 'Badly Explained', distractors};
+    }).filter(Boolean);
+
+    archive.reviewPuzzles = (expansionBank?.REVIEWS ?? []).map(row => {
+      const film = expFilms.get(row.filmId);
+      const distractors = (row.distractors ?? []).map(id => expFilms.get(id)).filter(Boolean);
+      if (!film || distractors.length !== 2 || !row.review) return null;
+      return {
+        id: row.id,
+        film,
+        review: row.review,
+        tone: row.tone || '',
+        stars: row.stars || null,
+        sourceType: row.sourceType || 'editorial',
+        attribution: row.attribution || 'Editorial review clue · The T.S. Archive',
+        context: row.context || '',
+        distractors
+      };
+    }).filter(Boolean);
+
+    archive.higherLower = (expansionBank?.HIGHER ?? []).map(row => {
+      const left = expFilms.get(row.leftId);
+      const right = expFilms.get(row.rightId);
+      if (!left || !right || left.rating === null || right.rating === null) return null;
+      if (left.rating.toFixed(2) === right.rating.toFixed(2)) return null;
+      return {
+        id: row.id,
+        left,
+        right,
+        ratingGap: Number(Math.abs(left.rating - right.rating).toFixed(2)),
+        theme: row.theme || 'Letterboxd comparison',
+        collectedAt: row.collectedAt || archive.expansionCollectedAt
+      };
+    }).filter(Boolean);
+
+    archive.blindRankings = (expansionBank?.RANKINGS ?? []).map(row => {
+      const list = (row.films ?? []).map(id => expFilms.get(id)).filter(Boolean);
+      if (list.length !== 5) return null;
+      return {id: row.id, title: row.title, subtitle: row.subtitle || '', category: row.category || 'Curated Set', films: list};
+    }).filter(Boolean);
+
+    archive.sacrifices = (expansionBank?.SACRIFICES ?? []).map(row => {
+      const list = (row.films ?? []).map(id => expFilms.get(id)).filter(Boolean);
+      if (list.length !== 3) return null;
+      return {id: row.id, category: row.category || 'Cinema Dilemma', prompt: row.prompt || '', films: list};
+    }).filter(Boolean);
+
     archive.catalogDirectory = [...allKnownFilms.values()]
       .map(item => {
         const frag = fragmentMap.get(item.id);
@@ -533,12 +801,217 @@
     if (scope === 'archive') return entry.inArchive;
     if (scope === 'animation') return entry.animated;
     if (['2020s', '2010s', 'classics'].includes(scope)) return entry.era === scope;
+    if (['world', 'auteurs', 'love', 'psychological', 'modern', '2000s'].includes(scope)) {
+      return filmInCollection(entry.film, scope, entry.director || '', entry.animated);
+    }
     return entry.inArchive && entry.film.editionId === scope;
   }
 
-  function quizPool(archive, mode, {scope='all', category='all', difficulty='classic', random=Math.random} = {}) {
+  function normKey(s) {
+    return normalizeFilmTitle(s || '');
+  }
+
+  function filmInCollection(film, collection, extraDirector = '', isAnimated = false) {
+    if (!collection || collection === 'all') return true;
+    if (!film) return false;
+    const yr = Number(film.year) || 0;
+    const titleKey = normKey(film.title);
+    const dirs = [...(film.directors || []), extraDirector].filter(Boolean).map(d => normKey(d));
+    const genres = (film.genres || []).map(g => g.toLowerCase());
+    if (collection === 'archive') return Boolean(film.inArchive);
+    if (collection === 'watched') return Boolean(film.inWatched);
+    if (collection === '2020s') return yr >= 2020;
+    if (collection === '2010s') return yr >= 2010 && yr < 2020;
+    if (collection === '2000s') return yr >= 2000 && yr < 2010;
+    if (collection === 'classics') return yr > 0 && yr < 2000;
+    if (collection === 'animation') return Boolean(isAnimated || genres.includes('animation'));
+    if (collection === 'world') return WORLD_CINEMA_TITLES.has(titleKey);
+    if (collection === 'auteurs') return dirs.some(d => AUTEUR_DIRECTORS.has(d));
+    if (collection === 'love') return LOVE_LONGING_TITLES.has(titleKey) || genres.includes('romance');
+    if (collection === 'psychological') return PSYCHOLOGICAL_TITLES.has(titleKey);
+    if (collection === 'modern') return yr >= 2000 && (Boolean(film.inArchive) || (typeof film.rating === 'number' && film.rating >= 4.05));
+    return film.editionId === collection;
+  }
+
+  function filmMatchesFilters(film, {source = 'all', collection = 'all', genre = 'all', director = 'all'} = {}, extra = {}) {
+    if (!film) return false;
+    if (source === 'archive' && !film.inArchive) return false;
+    if (source === 'watched' && !film.inWatched) return false;
+    if (collection && collection !== 'all' && !filmInCollection(film, collection, extra.director || '', extra.animated)) return false;
+    if (genre && genre !== 'all') {
+      const genres = (film.genres || []).map(g => g.toLowerCase());
+      if (!genres.includes(genre.toLowerCase())) return false;
+    }
+    if (director && director !== 'all') {
+      const dirs = [...(film.directors || []), extra.director || ''].filter(Boolean).map(d => d.toLowerCase());
+      if (!dirs.includes(director.toLowerCase())) return false;
+    }
+    return true;
+  }
+
+  function canonicalFilmId(film) {
+    if (!film) return '';
+    const title = normalizeFilmTitle(film.title || '');
+    return title ? `${title}|${film.year || ''}` : (film.key || '');
+  }
+
+  function questionFilmKeys(question) {
+    if (!question) return [];
+    const out = new Set();
+    const addFilm = f => {
+      if (!f) return;
+      const cid = canonicalFilmId(f);
+      if (cid) out.add(cid);
+      if (f.key) out.add(f.key);
+    };
+    if (question.leftFilm || question.rightFilm) {
+      addFilm(question.leftFilm);
+      addFilm(question.rightFilm);
+    } else if (Array.isArray(question.films) && question.films.length) {
+      question.films.forEach(addFilm);
+    } else {
+      addFilm(question.film);
+    }
+    return [...out];
+  }
+
+  function quizPool(archive, mode, opts = {}) {
+    const {
+      scope = 'all',
+      category = 'all',
+      difficulty = 'classic',
+      source = 'all',
+      collection = 'all',
+      genre = 'all',
+      director = 'all',
+      format = 'all',
+      castTier = 'all',
+      ratingGap = 'all',
+      visualLens = 'frame',
+      random = Math.random
+    } = opts;
+    const effectiveCollection = collection !== 'all' ? collection : (scope !== 'all' && !['2010-2019', '2020-2026'].includes(scope) ? scope : 'all');
+    const filmFilter = {source: source !== 'all' ? source : (scope === 'archive' ? 'archive' : 'all'), collection: effectiveCollection === 'archive' ? 'all' : effectiveCollection, genre, director};
+
+    if (mode === 'frame' && visualLens === 'signature') {
+      return quizPool(archive, 'signature', {...opts, visualLens: 'frame'});
+    }
+
+    if (mode === 'cast') {
+      const toChoice = f => ({key: f.key, label: f.title, year: f.year, poster: f.poster || '', film: f, inArchive: f.inArchive});
+      const eligible = (archive.castPuzzles ?? []).filter(entry => {
+        if (castTier !== 'all' && entry.castTier !== castTier) return false;
+        return filmMatchesFilters(entry.film, filmFilter);
+      });
+      return unique(eligible.map(entry => {
+        const correct = toChoice(entry.film);
+        const choices = shuffle([correct, ...entry.distractors.map(toChoice)], random);
+        return {
+          key: `cast/${entry.id}`,
+          film: entry.film,
+          actors: entry.actors,
+          castTier: entry.castTier || 'mixed',
+          connection: entry.connection,
+          marker: entry.connection || 'Three faces. One film.',
+          prompt: 'Which film unites these three actors?',
+          answerKind: 'cast',
+          maxPoints: 4,
+          correct,
+          choices
+        };
+      }), q => q.key);
+    }
+    if (mode === 'badly') {
+      const toChoice = f => ({key: f.key, label: f.title, year: f.year, poster: f.poster || '', film: f, inArchive: f.inArchive});
+      const eligible = (archive.badlyExplained ?? []).filter(entry => filmMatchesFilters(entry.film, filmFilter));
+      return unique(eligible.map(entry => {
+        const correct = toChoice(entry.film);
+        const choices = shuffle([correct, ...entry.distractors.map(toChoice)], random);
+        return {
+          key: `badly/${entry.id}`,
+          film: entry.film,
+          clue: entry.clue,
+          tag: entry.tag,
+          marker: entry.tag || 'Badly Explained',
+          prompt: 'Which film is being badly explained?',
+          answerKind: 'badly',
+          maxPoints: 4,
+          correct,
+          choices
+        };
+      }), q => q.key);
+    }
+    if (mode === 'review') {
+      const toChoice = f => ({key: f.key, label: f.title, year: f.year, poster: f.poster || '', film: f, inArchive: f.inArchive});
+      const eligible = (archive.reviewPuzzles ?? []).filter(entry => filmMatchesFilters(entry.film, filmFilter));
+      return unique(eligible.map(entry => {
+        const correct = toChoice(entry.film);
+        const choices = shuffle([correct, ...entry.distractors.map(toChoice)], random);
+        return {
+          key: `review/${entry.id}`,
+          film: entry.film,
+          review: entry.review,
+          tone: entry.tone,
+          stars: entry.stars,
+          sourceType: entry.sourceType,
+          attribution: entry.attribution,
+          context: entry.context,
+          marker: entry.tone || 'Editorial review clue',
+          prompt: 'Which film is this review describing?',
+          answerKind: 'review',
+          maxPoints: 4,
+          correct,
+          choices
+        };
+      }), q => q.key);
+    }
+    if (mode === 'higher') {
+      const eligible = (archive.higherLower ?? []).filter(entry => {
+        const gap = typeof entry.ratingGap === 'number' ? entry.ratingGap : Math.abs(entry.left.rating - entry.right.rating);
+        if (ratingGap === 'razor' && gap > 0.15) return false;
+        if (ratingGap === 'close' && gap > 0.25) return false;
+        if (ratingGap === 'wide' && gap <= 0.25) return false;
+        if (filmFilter.source === 'archive' && !(entry.left.inArchive && entry.right.inArchive)) return false;
+        if (filmFilter.source === 'watched' && !(entry.left.inWatched && entry.right.inWatched)) return false;
+        const fSub = {source: 'all', collection: filmFilter.collection, genre: filmFilter.genre, director: filmFilter.director};
+        if (fSub.collection !== 'all' || fSub.genre !== 'all' || fSub.director !== 'all') {
+          return filmMatchesFilters(entry.left, fSub) || filmMatchesFilters(entry.right, fSub);
+        }
+        return true;
+      });
+      return unique(eligible.map(entry => {
+        const swap = random() < 0.5;
+        const leftFilm = swap ? entry.right : entry.left;
+        const rightFilm = swap ? entry.left : entry.right;
+        const isHigher = rightFilm.rating > leftFilm.rating;
+        const correct = isHigher ? {key: 'higher', label: 'Higher'} : {key: 'lower', label: 'Lower'};
+        return {
+          key: `higher/${entry.id}`,
+          film: rightFilm,
+          leftFilm,
+          rightFilm,
+          ratingGap: entry.ratingGap,
+          filmKeys: [leftFilm.key, rightFilm.key],
+          theme: entry.theme,
+          collectedAt: entry.collectedAt,
+          marker: entry.theme || 'Letterboxd comparison',
+          prompt: `Does ${rightFilm.title} rank higher or lower?`,
+          answerKind: 'higher',
+          maxPoints: 4,
+          correct,
+          choices: [{key: 'higher', label: 'Higher'}, {key: 'lower', label: 'Lower'}]
+        };
+      }), q => q.key);
+    }
     if (mode === 'fragments') {
-      const eligible = (archive.fragments ?? []).filter(entry => inPaletteScope(entry, scope));
+      const eligible = (archive.fragments ?? []).filter(entry => {
+        if (!inPaletteScope(entry, scope)) return false;
+        if (format === 'emoji' && entry.format !== 'emoji') return false;
+        if (format === 'visual' && entry.format !== 'emoji' && entry.format !== 'sticker') return false;
+        if (format === 'mixed' && entry.format !== 'mixed') return false;
+        if (format === 'word' && entry.format !== 'word') return false;
+        return filmMatchesFilters(entry.film, filmFilter, {director: entry.director, animated: entry.animated});
+      });
       return unique(eligible.map(entry => {
         const toChoice = item => ({
           key: item.id,
@@ -569,13 +1042,22 @@
       }), question => question.key);
     }
     if (mode === 'palette') {
-      const eligible = (archive.palettes ?? []).filter(entry => inPaletteScope(entry, scope));
-      const eligibleMap = new Map(eligible.map(entry => [entry.id, entry]));
+      const allPalettes = archive.palettes ?? [];
+      const isClassicScope = ['all', 'archive', '2020s', '2010s', 'classics', 'animation'].includes(scope) && filmFilter.source === (scope === 'archive' ? 'archive' : 'all') && filmFilter.collection === (['all','archive'].includes(scope) ? 'all' : scope) && filmFilter.genre === 'all' && filmFilter.director === 'all';
+      const eligible = allPalettes.filter(entry => {
+        if (!inPaletteScope(entry, scope)) return false;
+        return filmMatchesFilters(entry.film, filmFilter, {director: entry.director, animated: entry.animated});
+      });
+      // For classic palette scopes keep peer scoping identical; for thematic/genre/director filters draw verified peers from full/source-valid pool so credit threads stay intact.
+      const peerSource = isClassicScope
+        ? eligible
+        : allPalettes.filter(entry => filmFilter.source === 'archive' ? entry.inArchive : filmFilter.source === 'watched' ? entry.film.inWatched : true);
+      const peerMap = new Map(peerSource.map(entry => [entry.id, entry]));
       return unique(eligible.flatMap(entry => {
         const validThreads = (entry.threads ?? []).map(thread => {
           const peers = unique(
             (thread.peers ?? [])
-              .map(id => eligibleMap.get(id))
+              .map(id => peerMap.get(id))
               .filter(peer => peer && peer.id !== entry.id && normal(peer.film.title) !== normal(entry.film.title)),
             peer => normal(peer.film.title)
           );
@@ -590,7 +1072,7 @@
         }).filter(Boolean);
         if (!validThreads.length) return [];
         const pureArchiveThreads = entry.inArchive ? validThreads.filter(t => t.archivePeers.length >= 2) : [];
-        const candidateThreads = pureArchiveThreads.length && (scope === 'archive' || random() < 0.78)
+        const candidateThreads = pureArchiveThreads.length && (scope === 'archive' || filmFilter.source === 'archive' || random() < 0.78)
           ? pureArchiveThreads
           : validThreads;
         const chosenThread = shuffle(candidateThreads, random)[0];
@@ -628,10 +1110,13 @@
     }
     const challenge=difficulty==='challenge' && Boolean(challengeBank);
     const choiceCount=challenge?4:3;
+    const editionScope = ['2010-2019', '2020-2026'].includes(scope) ? scope : 'all';
+    const hasExtraArchiveFilter = filmFilter.collection !== 'all' || filmFilter.genre !== 'all' || filmFilter.director !== 'all' || filmFilter.source === 'watched';
     if (mode === 'winner') {
-      const pool = [...archive.ballotEditions.values()].filter(edition => inScope(edition.id,scope)).flatMap(edition => edition.awards.filter(award => !negativeAwards.has(award.id) && award.candidates.length >= choiceCount).map(award => {
+      const pool = [...archive.ballotEditions.values()].filter(edition => inScope(edition.id, editionScope)).flatMap(edition => edition.awards.filter(award => !negativeAwards.has(award.id) && award.candidates.length >= choiceCount).map(award => {
         const candidate = award.candidates.find(item => item.key === award.archiveKey);
         if (!candidate?.films.length) return null;
+        if (hasExtraArchiveFilter && !candidate.films.some(f => filmMatchesFilters(f, filmFilter))) return null;
         const choices = shuffle([candidate, ...shuffle(award.candidates.filter(item => item.key !== award.archiveKey),random).slice(0,choiceCount-1)],random).map(item => ({key:item.key,label:item.title,candidate:item}));
         return {key:`winner/${award.key}`,award,film:candidate.films[0],candidate,marker:edition.period,prompt:'Guess the winner.',correct:{key:candidate.key,label:candidate.title},answerKind:'winner',choices};
       }).filter(Boolean));
@@ -641,23 +1126,30 @@
     if (mode === 'frame') {
       // Stable keys are shared where the two levels overlap. Challenge uses
       // the visually audited list, and Classic retains the wider old pool.
-      pool = challengeFramePool(archive,scope,challenge&&Boolean(gameBank));
+      pool = challengeFramePool(archive, editionScope, challenge&&Boolean(gameBank));
+      if (hasExtraArchiveFilter) pool = pool.filter(q => filmMatchesFilters(q.film, filmFilter));
     } else if (mode === 'memory' || mode === 'signature') {
       const selected=mode==='signature'?'signature':category;
-      const base = archive.memory.filter(question => (question.answerKind==='pair'?question.films.every(film=>inScope(film.editionId,scope)):inScope(question.film.editionId,scope)) && (selected === 'all' ? question.subtype!=='signature' : question.subtype === selected));
+      const base = archive.memory.filter(question => (question.answerKind==='pair'?question.films.every(film=>inScope(film.editionId, editionScope)):inScope(question.film.editionId, editionScope)) && (selected === 'all' ? question.subtype!=='signature' : question.subtype === selected));
       pool = base.map(question=>challengeMemoryQuestion(archive,question) || (challenge?null:question)).filter(Boolean);
       if (challenge) {
-        const hardPaths=new Set(challengeFramePool(archive,scope,true).map(question=>question.frame.path));
+        const hardPaths=new Set(challengeFramePool(archive, editionScope, true).map(question=>question.frame.path));
         pool=pool.map(question=>question.subtype==='scenes'&&question.frame&&!hardPaths.has(question.frame.path)?{...question,frame:null}:question);
       }
       // Never ask for a film whose own title gives away the answer.
       pool = pool.filter(question=>question.answerKind!=='film' || !normal(question.clue).includes(normal(question.film.title)));
+      if (hasExtraArchiveFilter) {
+        pool = pool.filter(q => q.answerKind === 'pair'
+          ? q.films.some(f => filmMatchesFilters(f, filmFilter))
+          : filmMatchesFilters(q.film, filmFilter));
+      }
     }
-    return unique(pool,question=>question.key).map(question=>questionChoices(archive,question,scope,random,challenge)).filter(Boolean);
+    return unique(pool,question=>question.key).map(question=>questionChoices(archive,question, editionScope, random, challenge)).filter(Boolean);
   }
 
-  function makeQuiz(archive, mode, {scope='all',category='all',difficulty='classic',length=5,random=Math.random,history={}} = {}) {
-    const pool = quizPool(archive,mode,{scope,category,difficulty,random});
+  function makeQuiz(archive, mode, opts = {}) {
+    const {scope='all',category='all',length=5,random=Math.random,history={}} = opts;
+    const pool = quizPool(archive, mode, {...opts, random});
     if (!pool.length || length<=0) return [];
     const exposure = question=>Number.isSafeInteger(history[question.key]) && history[question.key]>=0 ? history[question.key] : 0;
     const floor = Math.min(...pool.map(exposure));
@@ -680,8 +1172,9 @@
     return shuffle(queue,random);
   }
 
-  function drawQuizQuestions(archive, mode, {scope='all',category='all',difficulty='classic',length=5,random=Math.random,history={},excludeKeys=null,allowCycleRollover=true} = {}) {
-    const pool = quizPool(archive,mode,{scope,category,difficulty,random});
+  function drawQuizQuestions(archive, mode, opts = {}) {
+    const {scope='all',category='all',length=5,random=Math.random,history={},excludeKeys=null,allowCycleRollover=true} = opts;
+    const pool = quizPool(archive, mode, {...opts, random});
     if (!pool.length || length<=0) return [];
     const excluded = excludeKeys instanceof Set ? excludeKeys : new Set(excludeKeys || []);
     const exposure = question=>Number.isSafeInteger(history[question.key]) && history[question.key]>=0 ? history[question.key] : 0;
@@ -728,13 +1221,58 @@
   function dailyQuiz(archive,dateKey=dailyDateKey()) {
     const ordinal=Math.floor(Date.parse(dateKey+'T00:00:00Z')/86400000);
     if (!Number.isFinite(ordinal)) return [];
-    const slots=[['frame','all'],['memory','dialogue'],['memory','signature'],['memory','details'],['palette','all']];
-    return slots.flatMap(([mode,category])=>{
-      const id=mode+'/'+category;
-      const pool=quizPool(archive,mode,{category,difficulty:'challenge',random:seededRandom('daily-options/'+dateKey+'/'+id)}).sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
-      const ordered=shuffle(pool,seededRandom('daily-order-v1/'+id));
-      return ordered.length?[ordered[((ordinal%ordered.length)+ordered.length)%ordered.length]]:[];
-    });
+    const labelMap=Object.fromEntries(dailyMixEligibleModes);
+    const visualPool=['frame','palette','fragments'];
+    const triviaPool=['cast','badly','review','higher'];
+    const classicPool=['memory','signature','winner'];
+    const visualChoices=shuffle(visualPool,seededRandom('daily-mix-v2/vis/'+Math.floor(ordinal/3)));
+    const visStart=((ordinal%3)+3)%3;
+    const pickedVisual=[visualChoices[visStart%3],visualChoices[(visStart+1)%3]];
+    const triviaChoices=shuffle(triviaPool,seededRandom('daily-mix-v2/tri/'+Math.floor(ordinal/4)));
+    const triStart=((ordinal%4)+4)%4;
+    const pickedTrivia=[triviaChoices[triStart%4],triviaChoices[(triStart+1)%4]];
+    const fifthPool=[...classicPool,visualChoices[(visStart+2)%3],triviaChoices[(triStart+2)%4]];
+    const fifthOrdered=shuffle(fifthPool,seededRandom('daily-mix-v2/fifth/'+Math.floor(ordinal/fifthPool.length)));
+    const pickedFifth=fifthOrdered[((ordinal%fifthOrdered.length)+fifthOrdered.length)%fifthOrdered.length];
+    const slotModes=shuffle([...pickedVisual,...pickedTrivia,pickedFifth],seededRandom('daily-mix-v2/order/'+dateKey));
+    const fallbackModes=dailyMixEligibleModes.map(([id])=>id).filter(id=>!slotModes.includes(id));
+
+    const usedFilms=new Set();
+    const usedModes=new Set();
+    const out=[];
+
+    const drawForMode=(modeId)=>{
+      const rndOpts=seededRandom('daily-mix-v2/opts/'+dateKey+'/'+modeId);
+      const rawPool=modeId==='fragments'
+        ? quizPool(archive,'fragments',{scope:'all',random:rndOpts}).filter(q=>q.format!=='word')
+        : quizPool(archive,modeId,{scope:'all',category:'all',difficulty:modeId==='frame'||modeId==='memory'||modeId==='signature'?'challenge':'classic',random:rndOpts});
+      const sorted=[...rawPool].sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
+      const ordered=shuffle(sorted,seededRandom('daily-mix-v2/deck/'+modeId));
+      if (!ordered.length) return null;
+      const baseIdx=((ordinal%ordered.length)+ordered.length)%ordered.length;
+      for (let step=0; step<ordered.length; step++) {
+        const candidate=ordered[(baseIdx+step)%ordered.length];
+        const fKeys=questionFilmKeys(candidate);
+        if (fKeys.some(k=>usedFilms.has(k))) continue;
+        for (const k of fKeys) usedFilms.add(k);
+        usedModes.add(modeId);
+        return {
+          ...candidate,
+          dailyModeId: modeId,
+          dailyModeLabel: labelMap[modeId] || candidate.marker || modeId,
+          maxPoints: 1
+        };
+      }
+      return null;
+    };
+
+    for (const modeId of [...slotModes, ...fallbackModes]) {
+      if (out.length >= 5) break;
+      if (usedModes.has(modeId)) continue;
+      const q=drawForMode(modeId);
+      if (q) out.push(q);
+    }
+    return out;
   }
 
   function nextGamePuzzle(puzzles,history={},random=Math.random) {
@@ -1122,18 +1660,19 @@
     }));
   }
 
-  function drawFragmentsQuestions(archive, {scope = 'all', playerCount = 1, perPlayer = 5, random = Math.random, history = {}, excludeKeys = null, allowCycleRollover = true} = {}) {
-    const pool = quizPool(archive, 'fragments', {scope, random});
+  function drawFragmentsQuestions(archive, opts = {}) {
+    const {scope = 'all', source = 'all', collection = 'all', genre = 'all', director = 'all', format = 'all', playerCount = 1, perPlayer = 5, random = Math.random, history = {}, excludeKeys = null, excludeFilms = null, allowCycleRollover = true} = opts;
+    const pool = quizPool(archive, 'fragments', {scope, source, collection, genre, director, format, random});
     const count = Math.max(1, playerCount);
     const totalNeeded = Math.max(0, perPlayer * count);
     if (!pool.length || !totalNeeded) return [];
     const excluded = excludeKeys instanceof Set ? new Set(excludeKeys) : new Set(excludeKeys || []);
     const exposure = q => Number.isSafeInteger(history[q.key]) && history[q.key] >= 0 ? history[q.key] : 0;
     const picked = [];
-    const usedFilms = new Set();
+    const usedFilms = excludeFilms instanceof Set ? new Set(excludeFilms) : new Set(excludeFilms || []);
 
     const pickOne = (preferredDifficulty, avoidWord) => {
-      let candidates = pool.filter(q => !excluded.has(q.key) && !usedFilms.has(q.film.key));
+      let candidates = pool.filter(q => !excluded.has(q.key) && !questionFilmKeys(q).some(k => usedFilms.has(k)));
       if (!candidates.length && allowCycleRollover) {
         candidates = pool.filter(q => !picked.some(p => p.key === q.key));
       }
@@ -1148,7 +1687,7 @@
         fresh[0];
       if (!chosen) return null;
       excluded.add(chosen.key);
-      usedFilms.add(chosen.film.key);
+      for (const k of questionFilmKeys(chosen)) usedFilms.add(k);
       picked.push(chosen);
       return chosen;
     };
@@ -1161,14 +1700,122 @@
         const prevOverall = picked[picked.length - 1];
         const prevForPlayer = r > 0 ? picked[(r - 1) * count + p] : null;
         // Start with a visual fragment and avoid clustering text-only clues back-to-back.
-        const avoidWord = r === 0 || prevOverall?.format === 'word' || prevForPlayer?.format === 'word';
+        const avoidWord = format === 'word' ? false : (r === 0 || prevOverall?.format === 'word' || prevForPlayer?.format === 'word');
         if (!pickOne(targetDiff, avoidWord)) break;
       }
     }
     return picked;
   }
 
-  function drawCinemaNightQuestions(archive, {modes = null, playerCount = 2, perPlayer = 5, difficulty = 'challenge', random = Math.random, history = {}} = {}) {
+  function filterBlindRankings(archive, group = 'all') {
+    const all = archive?.blindRankings ?? [];
+    if (!group || group === 'all') return all;
+    return all.filter(set => {
+      const cat = String(set.category || '').toLowerCase();
+      if (group === 'directors') return cat.includes('director');
+      if (group === 'decades') return cat.includes('decade');
+      if (group === 'genres') return cat.includes('genre');
+      if (group === 'world') return cat.includes('world');
+      if (group === 'themes') return cat.includes('thematic') || cat.includes('unexpected');
+      return true;
+    });
+  }
+
+  function filterSacrifices(archive, group = 'all') {
+    const all = archive?.sacrifices ?? [];
+    if (!group || group === 'all') return all;
+    const genreCats = new Set(['sci-fi triad','crime canon','electric crime','modern romance','literary romance','animation classics','french noir','war & immersion','surreal cinema','edge of your seat']);
+    const trilogyCats = new Set(['trilogy dilemma','masked legends','1990s titans']);
+    const directorCats = new Set(['director dilemma','oslo & beyond']);
+    return all.filter(d => {
+      const cat = String(d.category || '').toLowerCase();
+      if (group === 'directors') return directorCats.has(cat);
+      if (group === 'genres') return genreCats.has(cat);
+      if (group === 'trilogies') return trilogyCats.has(cat);
+      if (group === 'themes') return !directorCats.has(cat) && !genreCats.has(cat) && !trilogyCats.has(cat);
+      return true;
+    });
+  }
+
+  function gameFilterOptions(archive, mode, currentOpts = {}) {
+    const baseOpts = {difficulty: currentOpts.difficulty || 'classic', visualLens: currentOpts.visualLens || 'frame', random: () => 0.42};
+    const basePool = quizPool(archive, mode, baseOpts);
+    const currentPool = quizPool(archive, mode, {...currentOpts, random: () => 0.42});
+    const films = basePool.flatMap(q => q.leftFilm ? [q.leftFilm, q.rightFilm] : (q.films || [q.film])).filter(Boolean);
+
+    // Sources: only show source switcher when both archive and non-archive watched items exist in this game
+    const hasArchive = basePool.some(q => q.leftFilm ? (q.leftFilm.inArchive && q.rightFilm.inArchive) : Boolean(q.film?.inArchive));
+    const hasNonArchive = basePool.some(q => q.leftFilm ? (!q.leftFilm.inArchive || !q.rightFilm.inArchive) : !q.film?.inArchive);
+    const sources = (hasArchive && hasNonArchive) ? sourceFilters : [];
+
+    // Collections: only expose collections with >= 3 genuine questions in this game
+    const collections = [['all', 'All Cinema']];
+    for (const [key, label] of thematicCollections) {
+      if (key === 'all') continue;
+      const count = quizPool(archive, mode, {...baseOpts, collection: key}).length;
+      if (count >= 3) collections.push([key, `${label} (${count})`]);
+    }
+
+    // Genres: only expose genres with >= 3 genuine questions
+    const genreCounts = new Map();
+    for (const q of basePool) {
+      const qGenres = new Set((q.leftFilm ? [...(q.leftFilm.genres || []), ...(q.rightFilm.genres || [])] : (q.film?.genres || [])));
+      for (const g of qGenres) genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
+    }
+    const genres = [['all', 'All Genres'], ...[...genreCounts.entries()]
+      .filter(([, n]) => n >= 3)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8)
+      .map(([g, n]) => [g, `${g} (${n})`])];
+
+    // Directors: only expose directors with >= 3 genuine questions
+    const dirCounts = new Map();
+    for (const q of basePool) {
+      const qDirs = new Set((q.leftFilm ? [...(q.leftFilm.directors || []), ...(q.rightFilm.directors || [])] : (q.film?.directors || [])));
+      for (const d of qDirs) dirCounts.set(d, (dirCounts.get(d) || 0) + 1);
+    }
+    const directors = [['all', 'All Directors'], ...[...dirCounts.entries()]
+      .filter(([, n]) => n >= 3)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8)
+      .map(([d, n]) => [d, `${d} (${n})`])];
+
+    return {
+      totalBase: basePool.length,
+      eligibleCount: currentPool.length,
+      sources,
+      collections: collections.length > 1 ? collections : [],
+      genres: genres.length > 1 ? genres : [],
+      directors: directors.length > 1 ? directors : []
+    };
+  }
+
+  function cinemaNightMaxRounds(archive, {modes = null, playerCount = 2, difficulty = 'challenge', source = 'all', collection = 'all', genre = 'all', director = 'all'} = {}) {
+    const validModes = cinemaNightModes.map(([id]) => id);
+    const activeModes = Array.isArray(modes) && modes.length ? modes.filter(m => validModes.includes(m)) : validModes;
+    if (!activeModes.length || playerCount <= 0) return {maxRounds: 0, totalEligible: 0, activeModeCounts: {}};
+    const filterOpts = {scope: 'all', category: 'all', difficulty, source, collection, genre, director, random: () => 0.42};
+    const seenFilms = new Set();
+    let totalEligible = 0;
+    const activeModeCounts = {};
+    for (const m of activeModes) {
+      const pool = quizPool(archive, m, filterOpts);
+      activeModeCounts[m] = pool.length;
+      for (const q of pool) {
+        const fKeys = questionFilmKeys(q);
+        if (!fKeys.some(k => seenFilms.has(k))) {
+          totalEligible++;
+          fKeys.forEach(k => seenFilms.add(k));
+        }
+      }
+    }
+    // Simulate a clean draw up to 12 rounds to get an honest achievable cap
+    const sample = drawCinemaNightQuestions(archive, {modes: activeModes, playerCount, perPlayer: 12, difficulty, source, collection, genre, director, random: () => 0.42});
+    const maxRounds = Math.floor(sample.length / playerCount);
+    return {maxRounds, totalEligible, activeModeCounts};
+  }
+
+  function drawCinemaNightQuestions(archive, {modes = null, playerCount = 2, perPlayer = 5, difficulty = 'challenge', source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}} = {}) {
     const validModes = cinemaNightModes.map(([id]) => id);
     const activeModes = Array.isArray(modes) && modes.length
       ? modes.filter(m => validModes.includes(m))
@@ -1191,30 +1838,36 @@
         if (candidateMode === 'fragments') {
           const drawn = drawFragmentsQuestions(archive, {
             scope: 'all',
+            source,
+            collection,
+            genre,
+            director,
             playerCount,
             perPlayer: 1,
             random,
             history,
             excludeKeys: usedKeys,
-            allowCycleRollover: true
-          }).filter(q => !usedFilms.has(q.film.key));
+            excludeFilms: usedFilms,
+            allowCycleRollover: false
+          });
           if (drawn.length === playerCount) {
             roundBatch = drawn;
             chosenMode = candidateMode;
             break;
           }
         } else {
-          const pool = quizPool(archive, candidateMode, {scope: 'all', category: 'all', difficulty, random})
-            .filter(q => !usedKeys.has(q.key) && !usedFilms.has(q.film.key));
+          const pool = quizPool(archive, candidateMode, {scope: 'all', category: 'all', difficulty, source, collection, genre, director, random})
+            .filter(q => !usedKeys.has(q.key) && !questionFilmKeys(q).some(k => usedFilms.has(k)));
           if (pool.length >= playerCount) {
             const exposure = q => Number.isSafeInteger(history[q.key]) && history[q.key] >= 0 ? history[q.key] : 0;
             const ordered = [...shuffle(pool, random)].sort((a, b) => exposure(a) - exposure(b));
             const batch = [];
             const batchFilms = new Set();
             for (const item of ordered) {
-              if (batchFilms.has(item.film.key)) continue;
+              const fKeys = questionFilmKeys(item);
+              if (fKeys.some(k => batchFilms.has(k))) continue;
               batch.push(item);
-              batchFilms.add(item.film.key);
+              for (const k of fKeys) batchFilms.add(k);
               if (batch.length === playerCount) break;
             }
             if (batch.length === playerCount) {
@@ -1226,9 +1879,10 @@
         }
       }
 
+      if (!roundBatch.length) break;
       for (const q of roundBatch) {
         usedKeys.add(q.key);
-        usedFilms.add(q.film.key);
+        for (const k of questionFilmKeys(q)) usedFilms.add(k);
         questions.push({
           ...q,
           nightMode: chosenMode,
@@ -1245,13 +1899,13 @@
     return balance > 0 ? Math.max(1, Math.floor(balance / 2)) : 0;
   }
 
-  function drawSingleAccessibleNightQuestion(archive, modeId, {usedKeys, usedFilms, random, history}) {
+  function drawSingleAccessibleNightQuestion(archive, modeId, {usedKeys, usedFilms, random, history, source = 'all', collection = 'all', genre = 'all', director = 'all'}) {
     const modeLabels = Object.fromEntries(cinemaNightModes.map(([id, label]) => [id, label]));
     const exposure = q => Number.isSafeInteger(history[q.key]) && history[q.key] >= 0 ? history[q.key] : 0;
     const rawPool = modeId === 'fragments'
-      ? quizPool(archive, 'fragments', {scope: 'all', random})
-      : quizPool(archive, modeId, {scope: 'all', category: 'all', difficulty: 'classic', random});
-    let candidates = rawPool.filter(q => !usedKeys.has(q.key) && !usedFilms.has(q.film.key));
+      ? quizPool(archive, 'fragments', {scope: 'all', source, collection, genre, director, random})
+      : quizPool(archive, modeId, {scope: 'all', category: 'all', difficulty: 'classic', source, collection, genre, director, random});
+    let candidates = rawPool.filter(q => !usedKeys.has(q.key) && !questionFilmKeys(q).some(k => usedFilms.has(k)));
     if (!candidates.length) candidates = rawPool.filter(q => !usedKeys.has(q.key));
     if (!candidates.length) return null;
     if (modeId === 'fragments') {
@@ -1264,7 +1918,7 @@
     const chosen = shuffle(candidates.filter(q => exposure(q) === floor), random)[0] || shuffle(candidates, random)[0];
     if (!chosen) return null;
     usedKeys.add(chosen.key);
-    usedFilms.add(chosen.film.key);
+    for (const k of questionFilmKeys(chosen)) usedFilms.add(k);
     return {
       ...chosen,
       nightMode: modeId,
@@ -1272,7 +1926,7 @@
     };
   }
 
-  function drawFinalCutQuestions(archive, {modes = null, excludeKeys = null, excludeFilms = null, count = 2, random = Math.random, history = {}} = {}) {
+  function drawFinalCutQuestions(archive, {modes = null, excludeKeys = null, excludeFilms = null, count = 2, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}} = {}) {
     const validModes = cinemaNightModes.map(([id]) => id);
     const preferred = Array.isArray(modes) && modes.length
       ? modes.filter(m => validModes.includes(m))
@@ -1290,22 +1944,22 @@
     for (const m of modeOrder) {
       if (picked.length >= count) break;
       if (usedModes.has(m)) continue;
-      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history});
+      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history, source, collection, genre, director});
       if (q) {
         picked.push({...q, finalCut: true});
         usedModes.add(m);
       }
     }
-    // Fallback if only one category had remaining questions.
+    // Fallback if only one category had remaining questions within the chosen filter.
     for (const m of modeOrder) {
       if (picked.length >= count) break;
-      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history});
+      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history, source, collection, genre, director});
       if (q) picked.push({...q, finalCut: true});
     }
     return picked;
   }
 
-  function drawTiebreakerQuestion(archive, {modes = null, excludeKeys = null, excludeFilms = null, random = Math.random, history = {}} = {}) {
+  function drawTiebreakerQuestion(archive, {modes = null, excludeKeys = null, excludeFilms = null, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}} = {}) {
     const validModes = cinemaNightModes.map(([id]) => id);
     const preferred = Array.isArray(modes) && modes.length
       ? modes.filter(m => validModes.includes(m))
@@ -1317,7 +1971,7 @@
     const usedKeys = excludeKeys instanceof Set ? new Set(excludeKeys) : new Set(excludeKeys || []);
     const usedFilms = excludeFilms instanceof Set ? new Set(excludeFilms) : new Set(excludeFilms || []);
     for (const m of modeOrder) {
-      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history});
+      const q = drawSingleAccessibleNightQuestion(archive, m, {usedKeys, usedFilms, random, history, source, collection, genre, director});
       if (q) return {...q, tiebreaker: true};
     }
     return null;
@@ -1325,11 +1979,14 @@
 
   const API = {
     makeArchive, makeQuiz, drawQuizQuestions, drawFragmentsQuestions, drawCinemaNightQuestions,
-    finalCutMaxWager, drawFinalCutQuestions, drawTiebreakerQuestion,
-    quizPool, dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle,
+    cinemaNightMaxRounds, finalCutMaxWager, drawFinalCutQuestions, drawTiebreakerQuestion,
+    quizPool, gameFilterOptions, filterBlindRankings, filterSacrifices, filmInCollection, filmMatchesFilters,
+    dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle,
     cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms,
-    normalizeFilmTitle, matchFragmentGuess, searchCatalogTitles,
-    memoryTypes, paletteScopes, fragmentScopes, cinemaNightModes, shuffle
+    normalizeFilmTitle, matchFragmentGuess, searchCatalogTitles, questionFilmKeys,
+    memoryTypes, paletteScopes, fragmentScopes, sourceFilters, thematicCollections,
+    fragmentFormatFilters, castTierFilters, ratingGapFilters, rankingCategoryFilters, sacrificeCategoryFilters,
+    themedNights, cinemaNightModes, dailyMixEligibleModes, shuffle
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else window.ArchiveScreeningData = API;
