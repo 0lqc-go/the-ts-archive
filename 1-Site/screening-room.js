@@ -645,10 +645,16 @@
       });
     }
     let socialGames = null;
+    function resolvePosterSrc(film) {
+      if (!film?.poster) return '';
+      return asset.select(imageMedia, film.poster, 260, 1).src || film.poster;
+    }
     function getSocialGames() {
       if (!socialGames && window.ArchiveSocialGames) {
         socialGames = window.ArchiveSocialGames.create({
           archive, activity, data, esc, focusHeading,
+          poster,
+          resolvePosterSrc,
           getPlayers: activePlayers,
           playersControlMarkup,
           bindPlayerControls,
@@ -776,8 +782,8 @@
     }
     function dailyBanner(session){
       const st = readDailyStreak();
-      const streakChip = st.current > 0 ? `<span class="sr-daily-streak-pill">${st.current}-day streak</span>` : '';
-      return `<div class="sr-daily-banner"><div class="sr-daily-banner-head"><strong>Daily Mix — Today’s Five · <time datetime="${esc(session.date)}">${esc(session.date)}</time></strong>${streakChip}</div><p>Five distinct games · New mix at midnight, Baghdad time.</p></div>`;
+      const streakChip = st.current > 0 ? `<span class="sr-daily-streak-pill">${st.current}d streak</span>` : '';
+      return `<div class="sr-daily-banner"><div class="sr-daily-banner-head"><strong>Daily Mix · <time datetime="${esc(session.date)}">${esc(session.date)}</time></strong>${streakChip}</div></div>`;
     }
     function syncQuizHistory() {
       try {
@@ -1141,12 +1147,14 @@
     }
 
     const customizableModes = new Set(['frame','fragments','palette','cast','badly','review','higher','memory','signature','winner']);
+    const filterIconSvg = '<svg class="sr-filter-icon-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/><circle cx="6" cy="4" r="1.5" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r="1.5" fill="currentColor" stroke="none"/><circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>';
 
     function customizeButtonMarkup() {
       if (!customizableModes.has(mode)) return '';
-      const active = customizeOpen || hasCustomFilter(mode);
+      const hasFilter = hasCustomFilter(mode);
+      const active = customizeOpen || hasFilter;
       const summary = filterSummaryText(mode);
-      return `<button type="button" class="sr-customize-toggle${active ? ' is-active' : ''}" data-quiz-customize aria-expanded="${customizeOpen}">Customize${summary ? ` · ${esc(summary)}` : ''}</button>`;
+      return `<button type="button" class="sr-customize-toggle sr-filter-icon-btn${active ? ' is-active' : ''}" data-quiz-customize aria-expanded="${customizeOpen}" aria-label="Filter questions" title="Filter questions">${filterIconSvg}${summary ? `<span class="sr-filter-summary">${esc(summary)}</span>` : ''}${hasFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>`;
     }
 
     function customizeDrawerMarkup() {
@@ -1224,9 +1232,7 @@
       if (mode === 'fragments') return fragmentsFilters(scope);
       if (mode === 'night') return nightFilters();
       if (['cast', 'badly', 'review', 'higher'].includes(mode)) {
-        const mf = getModeFilter(mode);
-        const poolCount = data.quizPool(archive, mode, {...mf}).length;
-        return `<div class="sr-quiz-filters">${customizeButtonMarkup()}<span class="sr-filter-sep" aria-hidden="true"></span><span class="sr-night-pool-tag">${poolCount} ${mode === 'higher' ? 'pairs' : 'questions'}</span><span class="sr-filter-sep" aria-hidden="true"></span>${playersControlMarkup('toolbar', mode)}</div>`;
+        return `<div class="sr-quiz-filters">${customizeButtonMarkup()}<span class="sr-filter-sep" aria-hidden="true"></span>${playersControlMarkup('toolbar', mode)}</div>`;
       }
       const decade = select('Decade','sr-decade',[['all','All decades'],...catalog.editions.map(edition=>[edition.id,edition.period])],scope);
       const players = playersControlMarkup('toolbar');
@@ -2118,41 +2124,47 @@
       return new Intl.DateTimeFormat('en', {month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(ts));
     }
 
+    const romanIdx = ['I', 'II', 'III'];
+
+    function posterChoiceCardMarkup(choice, idx, {choiceAttr = 'data-answer', selectedKey = null, isFc = false} = {}) {
+      const picked = isFc && selectedKey === choice.key;
+      return `<button type="button" class="sr-answer sr-palette-card${isFc ? ' sr-fc-choice' : ''}${picked ? ' is-selected' : ''}" ${choiceAttr}="${esc(choice.key)}"${isFc ? ` aria-pressed="${picked}"` : ''}><span class="sr-palette-card-art">${paletteCardPoster(choice.film || choice)}<span class="sr-palette-card-index" aria-hidden="true">${idx + 1}</span></span><span class="sr-palette-card-copy"><strong class="sr-palette-choice-title">${esc(choice.label)}</strong><small class="sr-palette-choice-year">${esc(choice.year)}</small></span><span class="sr-answer-state" aria-hidden="true">${picked ? 'Selected' : ''}</span></button>`;
+    }
+
     function castStageMarkup(question) {
-      return `<div class="sr-cast-triptych" role="group" aria-label="Three actors from one film">
-        ${(question.actors || []).map((actor, idx) => `<article class="sr-cast-portrait-card">
-          <div class="sr-cast-portrait-frame">
-            <img src="${esc(actor.portrait)}" alt="${esc(actor.name)}" width="260" height="325" loading="eager" decoding="async">
-            <span class="sr-cast-portrait-idx" aria-hidden="true">0${idx + 1}</span>
-          </div>
-          <div class="sr-cast-portrait-meta">
-            <strong>${esc(actor.name)}</strong>
-            <small>Featured cast</small>
-          </div>
-        </article>`).join('')}
+      return `<div class="sr-cast-panel">
+        <div class="sr-palette-meta-bar">
+          <span class="sr-palette-eyebrow">Ensemble</span>
+          <span class="sr-cast-meta-tag">${esc(question.connection || 'Three faces · One film')}</span>
+        </div>
+        <div class="sr-cast-triptych" role="group" aria-label="Three actors from one film">
+          ${(question.actors || []).map((actor, idx) => `<figure class="sr-cast-portrait-card">
+            <div class="sr-cast-portrait-frame">
+              <img src="${esc(actor.portrait)}" alt="${esc(actor.name)}" width="240" height="300" loading="eager" decoding="async">
+              <span class="sr-cast-portrait-idx" aria-hidden="true">${romanIdx[idx] || idx + 1}</span>
+            </div>
+            <figcaption class="sr-cast-portrait-meta"><strong>${esc(actor.name)}</strong></figcaption>
+          </figure>`).join('')}
+        </div>
       </div>`;
     }
 
     function badlyStageMarkup(question) {
-      return `<div class="sr-badly-card">
-        <span class="sr-badly-tag">Badly Explained · ${esc(question.tag || 'Plot summary')}</span>
+      return `<div class="sr-editorial-clue-panel sr-badly-panel">
+        ${question.tag ? `<span class="sr-editorial-clue-tag">${esc(question.tag)}</span>` : ''}
         <p class="sr-badly-quote">“${esc(question.clue)}”</p>
-        <p class="sr-badly-sub">Great films. Terrible explanations.</p>
       </div>`;
     }
 
     function reviewStageMarkup(question) {
       const stars = formatStars(question.stars);
-      return `<div class="sr-review-card">
+      return `<div class="sr-editorial-clue-panel sr-review-panel">
         <div class="sr-review-head">
-          <span class="sr-review-badge">${esc(question.attribution || 'Editorial review clue · The T.S. Archive')}</span>
-          ${question.tone ? `<span class="sr-review-tone">${esc(question.tone)}</span>` : ''}
+          ${stars ? `<span class="sr-review-stars" aria-label="${esc(question.stars)} out of 5">${stars}</span>` : ''}
+          ${question.tone ? `<span class="sr-editorial-clue-tag">${esc(question.tone)}</span>` : ''}
         </div>
         <p class="sr-review-text">“${esc(question.review)}”</p>
-        <div class="sr-review-foot">
-          <span>Original Archive clue · Not a scraped user post</span>
-          ${stars ? `<span class="sr-review-stars" aria-label="Editorial mood ${esc(question.stars)} out of 5">${stars}</span>` : ''}
-        </div>
+        <span class="sr-review-sig">Editorial clue</span>
       </div>`;
     }
 
@@ -2174,12 +2186,11 @@
         <article class="sr-hl-card is-reference">
           <span class="sr-hl-poster">${poster(left)}</span>
           <div class="sr-hl-info">
-            <span class="sr-hl-role">Reference</span>
             <h3>${esc(left.title)}</h3>
             <span class="sr-hl-meta">${esc(left.year)}${left.directors?.[0] ? ` · ${esc(left.directors[0])}` : ''}</span>
             <div class="sr-hl-rating-box">
               <span class="sr-hl-rating-value"><span class="sr-hl-star" aria-hidden="true">★</span>${left.rating.toFixed(2)}<small>/5</small></span>
-              <span class="sr-hl-rating-sub">Letterboxd avg · ${esc(snap)}</span>
+              <span class="sr-hl-rating-sub">Letterboxd · ${esc(snap)}</span>
             </div>
           </div>
         </article>
@@ -2187,13 +2198,12 @@
         <article class="sr-hl-card${rightClass}">
           <span class="sr-hl-poster">${poster(right)}</span>
           <div class="sr-hl-info">
-            <span class="sr-hl-role">Challenger</span>
             <h3>${esc(right.title)}</h3>
             <span class="sr-hl-meta">${esc(right.year)}${right.directors?.[0] ? ` · ${esc(right.directors[0])}` : ''}</span>
-            <div class="sr-hl-rating-box${revealed ? '' : ' is-hidden'}">
-              <span class="sr-hl-rating-value">${revealed ? `<span class="sr-hl-star" aria-hidden="true">★</span>${right.rating.toFixed(2)}<small>/5</small>` : '? . ??'}</span>
-              <span class="sr-hl-rating-sub">${revealed ? `${diffText} vs ${left.title}` : 'Higher or lower?'}</span>
-            </div>
+            ${revealed ? `<div class="sr-hl-rating-box">
+              <span class="sr-hl-rating-value"><span class="sr-hl-star" aria-hidden="true">★</span>${right.rating.toFixed(2)}<small>/5</small></span>
+              <span class="sr-hl-rating-sub">${esc(diffText)}</span>
+            </div>` : ''}
             <div class="sr-hl-controls" role="group" aria-label="Predict Higher or Lower">
               <button type="button" class="sr-hl-btn${btnState('higher')}" ${choiceAttr}="higher"${revealed ? ' disabled' : ''}${choiceAttr === 'data-fc-choice' ? ` aria-pressed="${selectedKey === 'higher'}"` : ''}>Higher ▲<span class="sr-answer-state" aria-hidden="true"></span></button>
               <button type="button" class="sr-hl-btn${btnState('lower')}" ${choiceAttr}="lower"${revealed ? ' disabled' : ''}${choiceAttr === 'data-fc-choice' ? ` aria-pressed="${selectedKey === 'lower'}"` : ''}>Lower ▼<span class="sr-answer-state" aria-hidden="true"></span></button>
@@ -2271,16 +2281,18 @@
             ? badlyStageMarkup(question)
             : reviewStageMarkup(question);
         return `<div class="sr-fc-question-body">
-          <h3 class="sr-fc-prompt-title">${esc(question.prompt)}</h3>
-          ${stage}
-          <div class="sr-answer-list sr-cast-choices-grid sr-fc-choice-list" role="group" aria-label="Select your answer">
-            ${question.choices.map((choice, idx) => `<button type="button" class="sr-answer sr-exp-choice-btn sr-fc-choice${selectedKey === choice.key ? ' is-selected' : ''}" data-fc-choice="${esc(choice.key)}" aria-pressed="${selectedKey === choice.key}"><i class="sr-exp-choice-num" aria-hidden="true">${idx + 1}</i><span class="sr-exp-choice-copy"><strong>${esc(choice.label)}</strong><small>${esc(choice.year)}</small></span><span class="sr-answer-state" aria-hidden="true">${selectedKey === choice.key ? 'Selected' : ''}</span></button>`).join('')}
+          <div class="sr-question-grid sr-palette-grid sr-exp-split-grid">
+            ${stage}
+            <div>
+              <div class="sr-answer-list sr-palette-cards sr-fc-choice-list" role="group" aria-label="Select a film">
+                ${question.choices.map((choice, idx) => posterChoiceCardMarkup(choice, idx, {choiceAttr: 'data-fc-choice', selectedKey, isFc: true})).join('')}
+              </div>
+            </div>
           </div>
         </div>`;
       }
       if (question.answerKind === 'higher') {
         return `<div class="sr-fc-question-body">
-          <h3 class="sr-fc-prompt-title">${esc(question.prompt)}</h3>
           ${higherArenaMarkup(question, {revealed: false, choiceAttr: 'data-fc-choice', selectedKey})}
         </div>`;
       }
@@ -2890,32 +2902,41 @@
       const skipTitle = skipIsConclude ? 'Skip to reveal answer (0 pts)' : 'Swap for a fresh question — no penalty';
       const isHigher = question.answerKind === 'higher';
       const hintText = isHigher
-        ? `Keys 1 / ↑ Higher · 2 / ↓ Lower${skipIsConclude ? ' · S to skip' : ' · S to swap'}`
-        : `Keys 1–${question.choices.length}${skipIsConclude ? ' · S to skip' : ' · S to swap'}`;
-      const modeKicker = isNight && question.nightModeLabel
-        ? `<p class="screening-kicker">Cinema Night · ${esc(question.nightModeLabel)} · 4 pts</p>`
-        : isDaily && question.dailyModeLabel
-          ? `<p class="screening-kicker">Today’s Five · 0${session.index + 1}/05 · ${esc(question.dailyModeLabel)}</p>`
-          : `<p class="screening-kicker">${esc(nameOfMode[mode] || question.marker)} · ${esc(question.marker)}</p>`;
+        ? `↑ Higher · ↓ Lower${skipIsConclude ? ' · S to skip' : ' · S to swap'}`
+        : `1–${question.choices.length}${skipIsConclude ? ' · S to skip' : ' · S to swap'}`;
+      const modeTitle = {cast: 'Guess the Cast', badly: 'Badly Explained', review: 'Guess the Review', higher: 'Higher or Lower'}[question.answerKind] || nameOfMode[mode] || 'Cinema Lab';
+      const headingKicker = isNight
+        ? `<p class="screening-kicker">Cinema Night · 4 pts</p>`
+        : isDaily
+          ? `<p class="screening-kicker">Today’s Five · 0${session.index + 1}/05</p>`
+          : (isHigher && question.theme ? `<p class="screening-kicker">${esc(question.theme)}</p>` : '');
       const answered = session.index < session.answers.length;
       const answerKey = answered ? session.answers[session.index] : null;
-      const stageCls = question.answerKind === 'cast' ? 'sr-cast-stage'
-        : question.answerKind === 'badly' ? 'sr-badly-stage'
-        : question.answerKind === 'review' ? 'sr-review-stage'
-        : 'sr-hl-stage';
-      const bodyMarkup = isHigher
-        ? `<div data-hl-arena-host>${higherArenaMarkup(question, {revealed: answered, answerKey, choiceAttr: 'data-answer'})}</div>`
-        : `${question.answerKind === 'cast' ? castStageMarkup(question) : question.answerKind === 'badly' ? badlyStageMarkup(question) : reviewStageMarkup(question)}
-           <div class="sr-answer-list sr-cast-choices-grid" role="group" aria-label="Choose an answer">
-             ${question.choices.map((choice, idx) => `<button type="button" class="sr-answer sr-exp-choice-btn" data-answer="${esc(choice.key)}"><i class="sr-exp-choice-num" aria-hidden="true">${idx + 1}</i><span class="sr-exp-choice-copy"><strong>${esc(choice.label)}</strong><small>${esc(choice.year)}</small></span><span class="sr-answer-state" aria-hidden="true"></span></button>`).join('')}
-           </div>`;
-      activity.innerHTML = `${quizTopbar(session)}${versusBanner(session)}
-        <div class="${stageCls}">
-          <div class="sr-quiz-heading"><div>${modeKicker}<h2 tabindex="-1" id="sr-question-title">${esc(question.prompt)}</h2></div></div>
-          ${bodyMarkup}
-          <div class="sr-quiz-actions"><span class="sr-quiz-hint" data-quiz-hint aria-hidden="true">${esc(hintText)}</span><div class="sr-quiz-action-btns"><button type="button" class="sr-text-action sr-skip-btn" data-quiz-skip title="${esc(skipTitle)}"${skipDisabled ? ' disabled' : ''}>${skipIsConclude ? '' : swapIcon}<span>Skip</span></button><button type="button" class="sr-primary" data-quiz-next hidden>${esc(nextButtonLabel(session))}</button></div></div>
-          <div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div>
-        </div>`;
+      const actionsMarkup = `<div class="sr-quiz-actions"><span class="sr-quiz-hint" data-quiz-hint aria-hidden="true">${esc(hintText)}</span><div class="sr-quiz-action-btns"><button type="button" class="sr-text-action sr-skip-btn" data-quiz-skip title="${esc(skipTitle)}"${skipDisabled ? ' disabled' : ''}>${skipIsConclude ? '' : swapIcon}<span>Skip</span></button><button type="button" class="sr-primary" data-quiz-next hidden>${esc(nextButtonLabel(session))}</button></div></div><div class="sr-feedback" aria-live="polite" aria-atomic="true" hidden></div>`;
+
+      if (isHigher) {
+        activity.innerHTML = `${quizTopbar(session)}${versusBanner(session)}
+          <div class="sr-hl-stage">
+            <div class="sr-quiz-heading sr-exp-heading"><div>${headingKicker}<h2 tabindex="-1" id="sr-question-title">${esc(modeTitle)}.</h2></div></div>
+            <div data-hl-arena-host>${higherArenaMarkup(question, {revealed: answered, answerKey, choiceAttr: 'data-answer'})}</div>
+            ${actionsMarkup}
+          </div>`;
+      } else {
+        const leftStage = question.answerKind === 'cast'
+          ? castStageMarkup(question)
+          : question.answerKind === 'badly'
+            ? badlyStageMarkup(question)
+            : reviewStageMarkup(question);
+        activity.innerHTML = `${quizTopbar(session)}${versusBanner(session)}
+          <div class="sr-quiz-heading sr-exp-heading"><div>${headingKicker}<h2 tabindex="-1" id="sr-question-title">${esc(modeTitle)}.</h2></div></div>
+          <div class="sr-question-grid sr-palette-grid sr-exp-split-grid" aria-labelledby="sr-question-title">
+            ${leftStage}
+            <div class="sr-exp-choices-col">
+              <div class="sr-answer-list sr-palette-cards" role="group" aria-label="Choose a film">${question.choices.map((choice, idx) => posterChoiceCardMarkup(choice, idx)).join('')}</div>
+              ${actionsMarkup}
+            </div>
+          </div>`;
+      }
       round2?.stageCut(activity, `quiz:${mode}:${question.key}:${session.index}`, '.sr-quiz-heading h2');
       bindQuestionControls(session);
     }

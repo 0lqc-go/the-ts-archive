@@ -60,7 +60,9 @@
     } catch {}
   }
 
-  function create({archive, activity, data, esc, focusHeading, getPlayers, playersControlMarkup, bindPlayerControls, strongRandom, getHigherFilters, setHigherFilters, onRecord}) {
+  const filterIconSvg = '<svg class="sr-filter-icon-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/><circle cx="6" cy="4" r="1.5" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r="1.5" fill="currentColor" stroke="none"/><circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>';
+
+  function create({archive, activity, data, esc, focusHeading, poster, resolvePosterSrc, getPlayers, playersControlMarkup, bindPlayerControls, strongRandom, getHigherFilters, setHigherFilters, onRecord}) {
     const collectedAt = archive.expansionCollectedAt || '2026-12-01';
     const snapshotLabel = (() => {
       const d = Date.parse(collectedAt + 'T00:00:00Z');
@@ -68,9 +70,12 @@
       return new Intl.DateTimeFormat('en', {month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(d));
     })();
 
-    const posterTag = (film, cls = '') => film?.poster
-      ? `<img${cls ? ` class="${cls}"` : ''} src="${esc(film.poster)}" alt="" width="260" height="390" loading="eager" decoding="async">`
-      : `<span class="${cls} sr-poster-placeholder" aria-hidden="true"></span>`;
+    const posterUrl = film => (resolvePosterSrc ? resolvePosterSrc(film) : '') || film?.poster || '';
+    const posterTag = (film, cls = '') => poster
+      ? poster(film, cls)
+      : (film?.poster
+        ? `<img${cls ? ` class="${cls}"` : ''} src="${esc(posterUrl(film))}" alt="" width="260" height="390" loading="eager" decoding="async">`
+        : `<span class="${cls} sr-poster-placeholder" aria-hidden="true"></span>`);
 
     // =========================================================================
     // 1. BLIND RANKING (Unscored Social — filterable by category group)
@@ -125,10 +130,10 @@
       };
 
       const board = state.boards[0];
-      const imgs = await loadImages(board.map(f => f?.poster));
+      const imgs = await loadImages(board.map(f => posterUrl(f)));
 
       text('THE T.S. ARCHIVE', pad, 74, 30, fg, 'Barlow Condensed', 700);
-      text('CINEMA LAB · BLIND RANKING · UNSCORED', pad, 120, 20, accent, 'DM Sans', 600);
+      text('CINEMA LAB · BLIND RANKING', pad, 120, 20, accent, 'DM Sans', 600);
       text(state.set.title, pad, 198, 72, fg, 'Instrument Serif', 400, 1080 - 2 * pad);
       text(state.set.subtitle, pad, 238, 23, muted, 'DM Sans', 400, 1080 - 2 * pad);
 
@@ -147,7 +152,7 @@
 
         text(`#${idx + 1}`, pad + 26, y + 76, 48, idx === 0 ? accent : muted, 'Instrument Serif', 400);
         const px = pad + 112, py = y + 12, pw = 66, ph = 98;
-        drawCover(ctx, imgs.get(film?.poster), px, py, pw, ph);
+        drawCover(ctx, imgs.get(posterUrl(film)), px, py, pw, ph);
         ctx.strokeStyle = '#574e44';
         ctx.lineWidth = 1;
         ctx.strokeRect(px, py, pw, ph);
@@ -194,7 +199,6 @@
 
       const topbar = `<div class="sr-social-topbar" role="region" aria-label="Blind Ranking controls">
         <div class="sr-social-controls">
-          <span class="sr-social-unscored-pill">Unscored</span>
           <label class="sr-field" for="sr-rank-set"><span>Set</span><span class="sr-select-wrap"><select class="sr-select" id="sr-rank-set" aria-label="Choose Blind Ranking set">
             ${rankingSets.map((s, idx) => `<option value="${idx}"${idx === rankSetIdx ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}
           </select></span></label>
@@ -281,8 +285,7 @@
           </div>
           <div class="sr-rank-board">
             <div class="sr-rank-draw-card">
-              <span class="sr-social-unscored-pill">${st.drawCursor + 1} / 5</span>
-              <div class="sr-rank-draw-poster">${posterTag(activeFilm)}</div>
+              <div class="sr-rank-draw-poster">${posterTag(activeFilm)}<span class="sr-palette-card-index" aria-hidden="true">${st.drawCursor + 1}/5</span></div>
               <div class="sr-rank-draw-copy">
                 <h3>${esc(activeFilm.title)}</h3>
                 <p>${esc(activeFilm.year)}${activeFilm.directors?.[0] ? ` · ${esc(activeFilm.directors[0])}` : ''}</p>
@@ -293,11 +296,11 @@
                 ? `<li class="sr-rank-slot is-locked${idx === 0 ? ' is-rank-1' : ''}">
                     <span class="sr-rank-num">#${idx + 1}</span>
                     <div class="sr-rank-slot-film">${posterTag(placed)}<div><strong>${esc(placed.title)}</strong><small>${esc(placed.year)}</small></div></div>
-                    <span class="sr-rank-slot-cta">Locked</span>
+                    <span class="sr-rank-slot-cta" aria-hidden="true">✓</span>
                   </li>`
-                : `<li><button type="button" class="sr-rank-slot${idx === 0 ? ' is-rank-1' : ''}" data-rank-slot="${idx}">
+                : `<li><button type="button" class="sr-rank-slot${idx === 0 ? ' is-rank-1' : ''}" data-rank-slot="${idx}" aria-label="Place in rank ${idx + 1}">
                     <span class="sr-rank-num">#${idx + 1}</span>
-                    <span class="sr-rank-slot-empty">Slot #${idx + 1}</span>
+                    <span class="sr-rank-slot-rail" aria-hidden="true"></span>
                     <span class="sr-rank-slot-cta">Place</span>
                   </button></li>`
               ).join('')}
@@ -444,7 +447,7 @@
       const eliminated = st.dilemma.films.find(f => f.id === elimId) || st.dilemma.films[2];
       const survivors = st.dilemma.films.filter(f => f.id !== eliminated.id);
 
-      const imgs = await loadImages(st.dilemma.films.map(f => f.poster));
+      const imgs = await loadImages(st.dilemma.films.map(f => posterUrl(f)));
 
       text('THE T.S. ARCHIVE', pad, 74, 30, fg, 'Barlow Condensed', 700);
       text(`CINEMA LAB · ONE HAS TO GO · ${st.dilemma.category.toUpperCase()}`, pad, 120, 20, accent, 'DM Sans', 600);
@@ -472,7 +475,7 @@
         const px = x + 14, py = topY + 14, pw = colW - 28, ph = Math.round(pw * 1.5);
         ctx.save();
         if (isGone) ctx.filter = 'grayscale(90%) brightness(46%)';
-        drawCover(ctx, imgs.get(film.poster), px, py, pw, ph);
+        drawCover(ctx, imgs.get(posterUrl(film)), px, py, pw, ph);
         ctx.restore();
 
         if (isGone) {
@@ -494,7 +497,7 @@
       ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(pad, 982); ctx.lineTo(1080 - pad, 982); ctx.stroke();
       const foot = st.players.length > 1
-        ? `${st.players.length}-player group verdict · Unscored`
+        ? `${st.players.length}-player group verdict`
         : 'Three films. Sacrifice one.';
       text(foot, pad, 1028, 24, fg, 'Instrument Serif', 400);
       ctx.textAlign = 'right';
@@ -534,7 +537,6 @@
 
       const topbar = `<div class="sr-social-topbar" role="region" aria-label="One Has to Go controls">
         <div class="sr-social-controls">
-          <span class="sr-social-unscored-pill">Unscored</span>
           <span class="sr-night-pool-tag">${sacPos + 1} / ${sacrificeDeck.length}</span>
           <button type="button" class="sr-text-action" data-sac-next>Next</button>
           <span class="sr-filter-sep" aria-hidden="true"></span>
@@ -567,13 +569,12 @@
             const isSacrificed = st.complete && (multi ? (votes.length === maxVotes && maxVotes > 0) : soloPick === film.id);
             const isSurvivor = st.complete && !isSacrificed;
             const cls = isSacrificed ? ' is-sacrificed' : isSurvivor ? ' is-survivor' : '';
-            const badge = st.complete
+            const statusText = st.complete
               ? (isSacrificed ? (multi ? `Cut · ${votes.length}` : 'Sacrificed') : (multi ? `Survives · ${votes.length}` : 'Survives'))
-              : `0${idx + 1}`;
+              : '';
             return `<button type="button" class="sr-sac-card${cls}" data-sac-pick="${esc(film.id)}"${st.complete ? ' disabled' : ''}>
-              <span class="sr-sac-poster">${posterTag(film)}<span class="sr-sac-stamp" aria-hidden="true"><span>Sacrificed</span></span></span>
-              <span class="sr-sac-badge"><span>${esc(badge)}</span>${!st.complete ? '<span class="sr-sac-cut-cue" aria-hidden="true">Cut ✕</span>' : ''}</span>
-              <span class="sr-sac-copy"><strong>${esc(film.title)}</strong><small>${esc(film.year)}${film.directors?.[0] ? ` · ${esc(film.directors[0])}` : ''}</small></span>
+              <span class="sr-sac-poster">${posterTag(film)}<span class="sr-palette-card-index" aria-hidden="true">${idx + 1}</span>${!st.complete ? '<span class="sr-sac-hover-cut" aria-hidden="true">✕</span>' : ''}<span class="sr-sac-stamp" aria-hidden="true"><span>Sacrificed</span></span></span>
+              <span class="sr-sac-copy"><strong>${esc(film.title)}</strong><small>${esc(film.year)}${film.directors?.[0] ? ` · ${esc(film.directors[0])}` : ''}</small>${statusText ? `<span class="sr-sac-verdict-tag">${esc(statusText)}</span>` : ''}</span>
             </button>`;
           }).join('')}
         </div>
@@ -691,12 +692,12 @@
         }
         if (sampleFilms.length >= 4) break;
       }
-      const imgs = await loadImages(sampleFilms.map(f => f.poster));
+      const imgs = await loadImages(sampleFilms.map(f => posterUrl(f)));
       const posterW = 166, posterH = 249, pGap = 22, posterY = 112;
       const startX = pad;
       sampleFilms.forEach((f, idx) => {
         const px = startX + idx * (posterW + pGap);
-        drawCover(ctx, imgs.get(f.poster), px, posterY, posterW, posterH);
+        drawCover(ctx, imgs.get(posterUrl(f)), px, posterY, posterW, posterH);
         ctx.strokeStyle = '#51483d';
         ctx.lineWidth = 1.4;
         ctx.strokeRect(px, posterY, posterW, posterH);
@@ -779,7 +780,7 @@
       const topbar = `<div class="sr-quiz-topbar-wrap">
         <div class="sr-quiz-topbar" role="region" aria-label="Higher or Lower controls">
           <div class="sr-quiz-filters">
-            <button type="button" class="sr-customize-toggle${hlCustomizeOpen || hasCustom ? ' is-active' : ''}" data-hl-customize aria-expanded="${hlCustomizeOpen}">Customize${activeSummary ? ` · ${esc(activeSummary)}` : ''}</button>
+            <button type="button" class="sr-customize-toggle sr-filter-icon-btn${hlCustomizeOpen || hasCustom ? ' is-active' : ''}" data-hl-customize aria-expanded="${hlCustomizeOpen}" aria-label="Filter pairs" title="Filter pairs">${filterIconSvg}${activeSummary ? `<span class="sr-filter-summary">${esc(activeSummary)}</span>` : ''}${hasCustom ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>
             <span class="sr-filter-sep" aria-hidden="true"></span>
             ${playersControlMarkup('toolbar', 'higher')}
           </div>
@@ -840,17 +841,16 @@
         const diffText = `${diff >= 0 ? '+' : '−'}${Math.abs(diff).toFixed(2)}`;
         activity.innerHTML = `<section class="sr-hl-stage">
           ${topbar}
-          <div class="sr-quiz-heading sr-heading-tight">
+          <div class="sr-quiz-heading sr-exp-heading">
             <div>
               <p class="screening-kicker">${esc(q.theme)}</p>
-              <h2 tabindex="-1">Does ${esc(right.title)} rank higher or lower?</h2>
+              <h2 tabindex="-1">Higher or Lower.</h2>
             </div>
           </div>
           <div class="sr-hl-arena">
             <article class="sr-hl-card is-reference">
               <span class="sr-hl-poster">${posterTag(left)}</span>
               <div class="sr-hl-info">
-                <span class="sr-hl-role">Reference</span>
                 <h3>${esc(left.title)}</h3>
                 <span class="sr-hl-meta">${esc(left.year)}${left.directors?.[0] ? ` · ${esc(left.directors[0])}` : ''}</span>
                 <div class="sr-hl-rating-box">
@@ -863,13 +863,12 @@
             <article class="sr-hl-card${rightStateClass}">
               <span class="sr-hl-poster">${posterTag(right)}</span>
               <div class="sr-hl-info">
-                <span class="sr-hl-role">Challenger</span>
                 <h3>${esc(right.title)}</h3>
                 <span class="sr-hl-meta">${esc(right.year)}${right.directors?.[0] ? ` · ${esc(right.directors[0])}` : ''}</span>
-                <div class="sr-hl-rating-box${revealed ? '' : ' is-hidden'}">
-                  <span class="sr-hl-rating-value">${revealed ? `<span class="sr-hl-star" aria-hidden="true">★</span>${right.rating.toFixed(2)}<small>/5</small>` : '? . ??'}</span>
-                  <span class="sr-hl-rating-sub">${revealed ? `${diffText} vs ${left.title}` : 'Higher or lower?'}</span>
-                </div>
+                ${revealed ? `<div class="sr-hl-rating-box">
+                  <span class="sr-hl-rating-value"><span class="sr-hl-star" aria-hidden="true">★</span>${right.rating.toFixed(2)}<small>/5</small></span>
+                  <span class="sr-hl-rating-sub">${esc(diffText)}</span>
+                </div>` : ''}
                 <div class="sr-hl-controls" role="group" aria-label="Predict Higher or Lower">
                   <button type="button" class="sr-hl-btn${revealed && q.correct.key === 'higher' ? ' is-correct' : revealed && run.answered === 'higher' && !run.hit ? ' is-incorrect' : ''}" data-hl-pick="higher"${revealed ? ' disabled' : ''}>Higher ▲</button>
                   <button type="button" class="sr-hl-btn${revealed && q.correct.key === 'lower' ? ' is-correct' : revealed && run.answered === 'lower' && !run.hit ? ' is-incorrect' : ''}" data-hl-pick="lower"${revealed ? ' disabled' : ''}>Lower ▼</button>
