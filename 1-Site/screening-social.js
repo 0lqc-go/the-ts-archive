@@ -221,7 +221,7 @@
       const topbar = `<div class="sr-quiz-topbar-wrap">
         <div class="sr-social-topbar" role="region" aria-label="Blind Ranking controls">
           <div class="sr-social-controls">
-            <button type="button" class="sr-customize-toggle sr-filter-icon-btn${rankDrawerOpen || hasRankFilter ? ' is-active' : ''}" data-rank-drawer aria-expanded="${rankDrawerOpen}" aria-label="Choose deck or filter themes" title="Choose deck or filter themes">${filterIconSvg}${activeGroupLabel ? `<span class="sr-filter-summary">${esc(activeGroupLabel)}</span>` : ''}${hasRankFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>
+            <button type="button" class="sr-customize-toggle sr-filter-icon-btn${rankDrawerOpen || hasRankFilter ? ' is-active' : ''}" data-rank-drawer aria-expanded="${rankDrawerOpen}" aria-label="Choose deck or filter themes" title="Choose deck or filter themes">${filterIconSvg}${activeGroupLabel ? `<span class="sr-filter-summary">${esc(activeGroupLabel)}</span>` : '<span class="sr-filter-label">Deck</span>'}${hasRankFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>
             <button type="button" class="sr-filter-icon-btn" data-rank-shuffle title="Shuffle deck" aria-label="Shuffle deck">${shuffleIconSvg}<span>Shuffle</span></button>
             <span class="sr-filter-sep" aria-hidden="true"></span>
             ${playersControlMarkup('toolbar', 'ranking')}
@@ -581,7 +581,7 @@
       const topbar = `<div class="sr-quiz-topbar-wrap">
         <div class="sr-social-topbar" role="region" aria-label="One Has to Go controls">
           <div class="sr-social-controls">
-            <button type="button" class="sr-customize-toggle sr-filter-icon-btn${sacDrawerOpen || hasSacFilter ? ' is-active' : ''}" data-sac-drawer aria-expanded="${sacDrawerOpen}" aria-label="Filter dilemmas" title="Filter dilemmas">${filterIconSvg}${activeGroupLabel ? `<span class="sr-filter-summary">${esc(activeGroupLabel)}</span>` : ''}${hasSacFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>
+            <button type="button" class="sr-customize-toggle sr-filter-icon-btn${sacDrawerOpen || hasSacFilter ? ' is-active' : ''}" data-sac-drawer aria-expanded="${sacDrawerOpen}" aria-label="Filter dilemmas" title="Filter dilemmas">${filterIconSvg}${activeGroupLabel ? `<span class="sr-filter-summary">${esc(activeGroupLabel)}</span>` : '<span class="sr-filter-label">Themes</span>'}${hasSacFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>
             <button type="button" class="sr-filter-icon-btn" data-sac-next title="Next dilemma" aria-label="Next dilemma"><span>Next →</span></button>
             <span class="sr-filter-sep" aria-hidden="true"></span>
             ${playersControlMarkup('toolbar', 'sacrifice')}

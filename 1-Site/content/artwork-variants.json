@@ -953,8 +953,8 @@
       450
     ],
     "assets/films/the-worst-person-in-the-world-wide.webp": [
-      1920,
-      1080
+      2560,
+      1440
     ],
     "assets/films/thelma-2017-poster.webp": [
       300,
@@ -1549,8 +1549,8 @@
       533
     ],
     "assets/films/anna-karenina-2012-daily-frame-20261130.webp": [
-      1024,
-      576
+      3840,
+      2160
     ],
     "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-640w.webp": [
       640,
@@ -1573,12 +1573,12 @@
       264
     ],
     "assets/films/three-colours-red-daily-20261201.png": [
-      1024,
-      510
+      1920,
+      957
     ],
     "assets/gallery/2010-2019/thumbs/three-colours-red-daily-20261201-320w.webp": [
       320,
-      159
+      160
     ],
     "assets/films/responsive/three-colours-red-daily-20261201-640w.webp": [
       640,
@@ -2419,6 +2419,802 @@
     "assets/films/responsive/f1-2025-still-05-1280w.webp": [
       1280,
       653
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/gallery/2020-2026/thumbs/the-worst-person-in-the-world-36108dc4d816-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/responsive/three-colours-red-daily-20261201-1280w.webp": [
+      1280,
+      638
+    ],
+    "assets/films/interstellar-lab-bookshelf.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/interstellar-lab-bookshelf-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/interstellar-lab-bookshelf-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/interstellar-lab-bookshelf-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/interstellar-lab-bookshelf-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/black-swan-lab-black-swan.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/black-swan-lab-black-swan-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/black-swan-lab-black-swan-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/black-swan-lab-black-swan-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/black-swan-lab-black-swan-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/phantom-thread-lab-mushroom.webp": [
+      2735,
+      1538
+    ],
+    "assets/gallery/2010-2019/thumbs/phantom-thread-lab-mushroom-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/responsive/phantom-thread-lab-mushroom-1920w.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/dune-2021-lab-gesserit.webp": [
+      1920,
+      804
+    ],
+    "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp": [
+      320,
+      134
+    ],
+    "assets/films/responsive/dune-2021-lab-gesserit-640w.webp": [
+      640,
+      268
+    ],
+    "assets/films/responsive/dune-2021-lab-gesserit-960w.webp": [
+      960,
+      402
+    ],
+    "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp": [
+      1280,
+      536
+    ],
+    "assets/films/the-beast-2023-lab-beast.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/the-beast-2023-lab-beast-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/the-beast-2023-lab-beast-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/aftersun-lab-aftersun.webp": [
+      1440,
+      810
+    ],
+    "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/aftersun-lab-aftersun-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/aftersun-lab-aftersun-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/aftersun-lab-aftersun-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/pulp-fiction-1994-poster.webp": [
+      1200,
+      1800
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-176w.webp": [
+      176,
+      264
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-320w.webp": [
+      320,
+      480
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-480w.webp": [
+      480,
+      720
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-640w.webp": [
+      640,
+      960
+    ],
+    "assets/films/responsive/pulp-fiction-1994-poster-960w.webp": [
+      960,
+      1440
+    ],
+    "assets/films/pulp-fiction-1994-lab-dance.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-dance-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-dance-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-dance-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-dance-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680.webp": [
+      1920,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-640w.webp": [
+      640,
+      270
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-960w.webp": [
+      960,
+      405
+    ],
+    "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-1280w.webp": [
+      1280,
+      540
+    ],
+    "assets/films/titanic-1997-poster.webp": [
+      452,
+      678
+    ],
+    "assets/films/responsive/titanic-1997-poster-176w.webp": [
+      176,
+      264
+    ],
+    "assets/films/responsive/titanic-1997-poster-320w.webp": [
+      320,
+      480
+    ],
+    "assets/films/titanic-1997-lab-jack-rose.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-jack-rose-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/titanic-1997-lab-jack-rose-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/titanic-1997-lab-jack-rose-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/titanic-1997-lab-jack-rose-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-1.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-1-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-main2.webp": [
+      1440,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-main2-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-01.webp": [
+      1920,
+      817
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-01-320w.webp": [
+      320,
+      136
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-640w.webp": [
+      640,
+      272
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-960w.webp": [
+      960,
+      408
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-1280w.webp": [
+      1280,
+      545
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-10.webp": [
+      1920,
+      817
+    ],
+    "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-10-320w.webp": [
+      320,
+      136
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-640w.webp": [
+      640,
+      272
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-960w.webp": [
+      960,
+      408
+    ],
+    "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-1280w.webp": [
+      1280,
+      545
+    ],
+    "assets/films/tokyo-godfathers-2003-poster.webp": [
+      1200,
+      1750
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-176w.webp": [
+      176,
+      257
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-320w.webp": [
+      320,
+      467
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-480w.webp": [
+      480,
+      700
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-640w.webp": [
+      640,
+      933
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-poster-960w.webp": [
+      960,
+      1400
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-art.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-art-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65.webp": [
+      1920,
+      1036
+    ],
+    "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-640w.webp": [
+      640,
+      345
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/past-lives-lab-carousel-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/past-lives-lab-carousel-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/past-lives-lab-carousel-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/past-lives-lab-carousel.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/hamnet-lab-audience-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/hamnet-lab-audience-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/hamnet-lab-audience-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/hamnet-lab-audience.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1920w.webp": [
+      1920,
+      1080
+    ],
+    "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-2560w.webp": [
+      2560,
+      1440
+    ],
+    "assets/films/responsive/lost-in-translation-2003-176w.webp": [
+      176,
+      264
+    ],
+    "assets/palettes/lost-in-translation-2003.webp": [
+      220,
+      330
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-karaoke-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-karaoke-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-karaoke-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-karaoke-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/lost-in-translation-2003-lab-karaoke.webp": [
+      1920,
+      1080
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-18-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-18-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-18-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-18-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-18.webp": [
+      1920,
+      1037
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-35-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-35-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-35-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-35-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-35.webp": [
+      1920,
+      1037
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-104-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-104-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-104-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-104-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-104.webp": [
+      1920,
+      1037
+    ],
+    "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-173-320w.webp": [
+      320,
+      173
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-173-640w.webp": [
+      640,
+      346
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-173-960w.webp": [
+      960,
+      518
+    ],
+    "assets/films/responsive/lost-in-translation-2003-lab-sl-173-1280w.webp": [
+      1280,
+      691
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-173.webp": [
+      1920,
+      1037
+    ],
+    "assets/films/responsive/se7en-1995-176w.webp": [
+      176,
+      264
+    ],
+    "assets/palettes/se7en-1995.webp": [
+      220,
+      330
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-detectives-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/se7en-1995-lab-detectives-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/se7en-1995-lab-detectives-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/se7en-1995-lab-detectives-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/se7en-1995-lab-detectives.webp": [
+      1440,
+      810
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-14-320w.webp": [
+      320,
+      136
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-14-640w.webp": [
+      640,
+      272
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-14-960w.webp": [
+      960,
+      408
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-14-1280w.webp": [
+      1280,
+      544
+    ],
+    "assets/films/se7en-1995-lab-sl-14.webp": [
+      1920,
+      816
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-27-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-27-640w.webp": [
+      640,
+      267
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-27-960w.webp": [
+      960,
+      400
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-27-1280w.webp": [
+      1280,
+      533
+    ],
+    "assets/films/se7en-1995-lab-sl-27.webp": [
+      1920,
+      800
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-53-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-53-640w.webp": [
+      640,
+      267
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-53-960w.webp": [
+      960,
+      400
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-53-1280w.webp": [
+      1280,
+      533
+    ],
+    "assets/films/se7en-1995-lab-sl-53.webp": [
+      1920,
+      800
+    ],
+    "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-145-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-145-640w.webp": [
+      640,
+      267
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-145-960w.webp": [
+      960,
+      400
+    ],
+    "assets/films/responsive/se7en-1995-lab-sl-145-1280w.webp": [
+      1280,
+      533
+    ],
+    "assets/films/se7en-1995-lab-sl-145.webp": [
+      1920,
+      800
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-176w.webp": [
+      176,
+      252
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-320w.webp": [
+      320,
+      457
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-480w.webp": [
+      480,
+      686
+    ],
+    "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-640w.webp": [
+      640,
+      915
+    ],
+    "assets/films/a-short-film-about-love-poster-curator-20261202.webp": [
+      1000,
+      1429
     ]
   },
   "variants": {
@@ -5836,6 +6632,10 @@
     ],
     "assets/films/the-worst-person-in-the-world-wide.webp": [
       {
+        "src": "assets/gallery/2020-2026/thumbs/the-worst-person-in-the-world-36108dc4d816-320w.webp",
+        "width": 320
+      },
+      {
         "src": "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp",
         "width": 640
       },
@@ -5848,8 +6648,12 @@
         "width": 1280
       },
       {
-        "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+        "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp",
         "width": 1920
+      },
+      {
+        "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+        "width": 2560
       }
     ],
     "assets/films/thelma-2017-poster.webp": [
@@ -7008,6 +7812,22 @@
       {
         "src": "assets/films/anna-karenina-2012-daily-frame-20261130.webp",
         "width": 1024
+      },
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-2560w.webp",
+        "width": 2560
+      },
+      {
+        "src": "assets/films/anna-karenina-2012-daily-frame-20261130.webp",
+        "width": 3840
       }
     ],
     "assets/films/three-colours-red-poster.webp": [
@@ -7046,8 +7866,12 @@
         "width": 960
       },
       {
+        "src": "assets/films/responsive/three-colours-red-daily-20261201-1280w.webp",
+        "width": 1280
+      },
+      {
         "src": "assets/films/three-colours-red-daily-20261201.png",
-        "width": 1024
+        "width": 1920
       }
     ],
     "assets/films/three-colours-red-daily-20261207.jpg": [
@@ -7956,6 +8780,844 @@
       {
         "src": "assets/films/a-short-film-about-love-still-11.png",
         "width": 1024
+      }
+    ],
+    "assets/films/interstellar-lab-bookshelf.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/interstellar-lab-bookshelf-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/interstellar-lab-bookshelf-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/interstellar-lab-bookshelf-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/interstellar-lab-bookshelf-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/interstellar-lab-bookshelf.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/black-swan-lab-black-swan.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/black-swan-lab-black-swan-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/black-swan-lab-black-swan-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/black-swan-lab-black-swan-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/black-swan-lab-black-swan-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/black-swan-lab-black-swan.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/phantom-thread-lab-mushroom.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/phantom-thread-lab-mushroom-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/phantom-thread-lab-mushroom-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/phantom-thread-lab-mushroom.webp",
+        "width": 2735
+      }
+    ],
+    "assets/films/dune-2021-lab-gesserit.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/dune-2021-lab-gesserit-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/dune-2021-lab-gesserit-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/dune-2021-lab-gesserit.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/the-beast-2023-lab-beast.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/the-beast-2023-lab-beast-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/the-beast-2023-lab-beast-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/the-beast-2023-lab-beast.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/aftersun-lab-aftersun.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/aftersun-lab-aftersun-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/aftersun-lab-aftersun-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/aftersun-lab-aftersun-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/aftersun-lab-aftersun.webp",
+        "width": 1440
+      }
+    ],
+    "assets/films/pulp-fiction-1994-poster.webp": [
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-poster-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-poster.webp",
+        "width": 1200
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-dance.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-dance-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-dance.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-570.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-210.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-140.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/pulp-fiction-1994-lab-pulp-fiction-1994-sm-680.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-poster.webp": [
+      {
+        "src": "assets/films/responsive/titanic-1997-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/titanic-1997-poster.webp",
+        "width": 452
+      }
+    ],
+    "assets/films/titanic-1997-lab-jack-rose.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-jack-rose-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-jack-rose-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-jack-rose-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-jack-rose-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-jack-rose.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-1.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-1-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-1-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-titanic-1.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-titanic-main2.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-titanic-main2-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-titanic-main2-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-titanic-main2.webp",
+        "width": 1440
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-01.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-01-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-fg-01.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/titanic-1997-lab-titanic-1997-fg-10.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-titanic-1997-fg-10-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/titanic-1997-lab-titanic-1997-fg-10-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/titanic-1997-lab-titanic-1997-fg-10.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-poster.webp": [
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-poster-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-poster.webp",
+        "width": 1200
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-art.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-art-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-art-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-art.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-01.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-25.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-41.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/tokyo-godfathers-2003-lab-tokyo-godfathers-2003-fg-65.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/past-lives-lab-carousel.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-lab-carousel-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-lab-carousel-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/past-lives-lab-carousel-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/past-lives-lab-carousel.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/hamnet-lab-audience.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/hamnet-lab-audience-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/hamnet-lab-audience-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/hamnet-lab-audience-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/hamnet-lab-audience.webp",
+        "width": 1920
+      }
+    ],
+    "assets/palettes/lost-in-translation-2003.webp": [
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/palettes/lost-in-translation-2003.webp",
+        "width": 220
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-karaoke.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-karaoke-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-karaoke.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-18.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-18-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-18-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-18-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-18-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-18.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-35.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-35-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-35-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-35-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-35-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-35.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-104.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-104-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-104-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-104-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-104-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-104.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/lost-in-translation-2003-lab-sl-173.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-sl-173-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-173-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-173-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/lost-in-translation-2003-lab-sl-173-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/lost-in-translation-2003-lab-sl-173.webp",
+        "width": 1920
+      }
+    ],
+    "assets/palettes/se7en-1995.webp": [
+      {
+        "src": "assets/films/responsive/se7en-1995-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/palettes/se7en-1995.webp",
+        "width": 220
+      }
+    ],
+    "assets/films/se7en-1995-lab-detectives.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-detectives-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-detectives-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-detectives-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-detectives-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-detectives.webp",
+        "width": 1440
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-14.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-14-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-14-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-14-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-14-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-14.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-27.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-27-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-27-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-27-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-27-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-27.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-53.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-53-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-53-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-53-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-53-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-53.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/se7en-1995-lab-sl-145.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-sl-145-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-145-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-145-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/se7en-1995-lab-sl-145-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/se7en-1995-lab-sl-145.webp",
+        "width": 1920
+      }
+    ],
+    "assets/films/a-short-film-about-love-poster-curator-20261202.webp": [
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/a-short-film-about-love-poster-curator-20261202-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/a-short-film-about-love-poster-curator-20261202.webp",
+        "width": 1000
       }
     ]
   }

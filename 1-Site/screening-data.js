@@ -527,12 +527,15 @@
       });
     }
 
+    // Keep existing curated question IDs/distractors valid when a film from
+    // the cinema palette library later receives a full archive dossier.
+    const resolveKnownFilm = id => allKnownFilms.get(id) || allKnownFilms.get(paletteMap.get(id)?.film?.key);
     const fragmentMap = new Map();
     for (const row of fragmentsBank?.ENTRIES ?? []) {
-      const resolved = allKnownFilms.get(row.id);
+      const resolved = resolveKnownFilm(row.id);
       if (!resolved || !Array.isArray(row.clues) || row.clues.length !== 3) continue;
       const distractorEntries = unique(
-        (row.distractors ?? []).map(dId => allKnownFilms.get(dId)).filter(d => d && d.id !== resolved.id && normal(d.film.title) !== normal(resolved.film.title)),
+        (row.distractors ?? []).map(resolveKnownFilm).filter(d => d && d.id !== resolved.id && normal(d.film.title) !== normal(resolved.film.title)),
         d => normal(d.film.title)
       );
       if (distractorEntries.length < 3) continue;
@@ -636,7 +639,7 @@
       const film = expFilms.get(row.filmId);
       const distractors = (row.distractors ?? []).map(id => expFilms.get(id)).filter(Boolean);
       if (!film || distractors.length !== 2 || !row.clue) return null;
-      return {id: row.id, film, clue: row.clue, tag: row.tag || 'Badly Explained', distractors};
+      return {id: row.id, film, clue: row.clue, challengeClue: row.challengeClue || row.clue, tag: row.tag || 'Badly Explained', distractors};
     }).filter(Boolean);
 
     archive.reviewPuzzles = (expansionBank?.REVIEWS ?? []).map(row => {
@@ -647,6 +650,7 @@
         id: row.id,
         film,
         review: row.review,
+        challengeReview: row.challengeReview || row.review,
         tone: row.tone || '',
         stars: row.stars || null,
         sourceType: row.sourceType || 'editorial',
@@ -930,7 +934,7 @@
         return {
           key: `badly/${entry.id}`,
           film: entry.film,
-          clue: entry.clue,
+          clue: difficulty === 'challenge' ? entry.challengeClue : entry.clue,
           tag: entry.tag,
           marker: entry.tag || 'Badly Explained',
           prompt: 'Which film is being badly explained?',
@@ -950,7 +954,7 @@
         return {
           key: `review/${entry.id}`,
           film: entry.film,
-          review: entry.review,
+          review: difficulty === 'challenge' ? entry.challengeReview : entry.review,
           tone: entry.tone,
           stars: entry.stars,
           sourceType: entry.sourceType,

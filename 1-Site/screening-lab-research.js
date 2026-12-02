@@ -313,8 +313,11 @@
       const q=M.personKey(peopleQuery);
       const qLower=peopleQuery.trim().toLowerCase();
       let list=getRankedWorks().filter(item=>{
-        if(worksScope==='2020-2026'&&item.film.editionId!=='2020-2026')return false;
-        if(worksScope==='2010-2019'&&item.film.editionId!=='2010-2019')return false;
+        // Shelf entries have an internal edition key for their film-file route.
+        // A date tab is about the actual release year, not that storage key.
+        const year=Number(item.film.year);
+        if(worksScope==='2020-2026'&&!(year>=2020&&year<=2026))return false;
+        if(worksScope==='2010-2019'&&!(year>=2010&&year<=2019))return false;
         if(worksScope==='shelf'&&!item.isShelf)return false;
         if(!q)return true;
         return M.personKey(item.film.title).includes(q)||String(item.yearLabel).toLowerCase().includes(qLower)||M.personKey(item.director).includes(q);

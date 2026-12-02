@@ -900,7 +900,8 @@ body[data-page="home"] .home-threads-card h2 {
 /* Editorial v2 — 06: The Curator's Shelf & Film Wall — compact Letterboxd poster proportions */
 .curator-shelf-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 148px));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 148px);
   gap: 13px;
 }
 .curator-shelf-card {
@@ -940,7 +941,7 @@ body[data-page="awards"] .film-wall {
     gap: 28px;
   }
   .curator-shelf-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-columns: minmax(0, 1fr);
     gap: 10px;
   }
 }

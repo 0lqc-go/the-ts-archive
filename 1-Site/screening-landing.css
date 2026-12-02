@@ -7,7 +7,7 @@ body[data-page="screening"]:is(.sr-landing-page,.sr-journey-directory-page,.sr-t
   content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;
   background:linear-gradient(to bottom,color-mix(in srgb,var(--ink) 84%,transparent),color-mix(in srgb,var(--ink) 36%,transparent) 55%,transparent);
 }
-body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-directory-page.sr-journey-scrolled,.sr-threads-directory-page.sr-journey-scrolled,.sr-palette-intro-page.sr-journey-scrolled,.sr-fragments-intro-page.sr-journey-scrolled,.sr-night-intro-page.sr-journey-scrolled) .masthead {background:color-mix(in srgb,var(--ink) 94%,transparent);}
+body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-directory-page.sr-journey-scrolled,.sr-threads-directory-page.sr-journey-scrolled,.sr-palette-intro-page.sr-journey-scrolled,.sr-fragments-intro-page.sr-journey-scrolled,.sr-night-intro-page.sr-journey-scrolled) .masthead {background:var(--ink);border-bottom:1px solid var(--hairline);}
 body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-directory-page.sr-journey-scrolled,.sr-threads-directory-page.sr-journey-scrolled,.sr-palette-intro-page.sr-journey-scrolled,.sr-fragments-intro-page.sr-journey-scrolled,.sr-night-intro-page.sr-journey-scrolled) .masthead::before {opacity:0;}
 :is(.sr-landing-page,.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-fragments-intro-page,.sr-night-intro-page) footer {background:var(--ink);}
 #screening-landing {--sr-landing-bg:var(--ink);min-width:0;}
@@ -50,7 +50,8 @@ body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-
 
 /* The editorial programme: the still occupies the
    right of the cover, and activities read as horizontal entries. */
-#screening-landing[data-layout="programme"] .sr-land-hero {height:clamp(470px,41vw,680px);}
+#screening-landing[data-layout="programme"] .sr-land-hero {height:clamp(540px,47vw,830px);}
+#screening-landing[data-layout="programme"] .sr-land-content {padding-top:clamp(24px,2.4vw,48px);}
 #screening-landing[data-layout="programme"] .sr-land-hero-art {inset-inline-start:20%;}
 #screening-landing[data-layout="programme"] .sr-land-hero-art::after {background:
   linear-gradient(90deg,var(--sr-landing-bg) 0%,color-mix(in srgb,var(--sr-landing-bg) 83%,transparent) 12%,color-mix(in srgb,var(--sr-landing-bg) 40%,transparent) 37%,transparent 66%),
@@ -76,6 +77,7 @@ body[data-page="screening"]:is(.sr-landing-page.sr-landing-scrolled,.sr-journey-
   .sr-land-card small {font-size:.76rem;}
   .sr-land-card-meta {font-size:.67rem;}
   #screening-landing[data-layout="programme"] .sr-land-hero {height:clamp(445px,115vw,550px);}
+  #screening-landing[data-layout="programme"] .sr-land-content {padding-top:18px;}
   #screening-landing[data-layout="programme"] .sr-land-hero-art {inset-inline-start:0;}
   #screening-landing[data-layout="programme"] .sr-land-hero-art::after {background:linear-gradient(to top,var(--sr-landing-bg),color-mix(in srgb,var(--sr-landing-bg) 84%,transparent) 25%,color-mix(in srgb,var(--sr-landing-bg) 37%,transparent) 56%,transparent 86%);}
   #screening-landing[data-layout="programme"] .sr-land-grid {grid-template-columns:1fr;gap:4px;}

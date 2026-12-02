@@ -3067,6 +3067,89 @@
     }
   ]
 };
+  // A second, manually curated reading of every plot/review clue. Challenge
+  // omits celebrity names, conspicuous objects and direct title giveaways;
+  // the original Classic questions remain available for casual players.
+  const challengePlots = {
+    'badly-whiplash': 'A student treats a car accident as a scheduling inconvenience and still tries to make the gig.',
+    'badly-interstellar': 'A father takes a job so far from home that one unexpectedly short delay costs him his children’s entire youth.',
+    'badly-parasite': 'One household turns a private tutoring appointment into a very ambitious family recruitment plan.',
+    'badly-ratatouille': 'A restaurant puts its least qualified employee under the direction of a consultant who cannot appear in public.',
+    'badly-inception': 'A team takes an extremely roundabout approach to convincing a businessman to make one ordinary career decision.',
+    'badly-her': 'An employee who writes other people’s intimate letters discovers his own relationship has an unusually large mailing list.',
+    'badly-phantom-thread': 'A perfectionist finally learns to accept being looked after, although his partner’s methods would alarm a restaurant inspector.',
+    'badly-banshees': 'A man attempts a very small social reset; an avoidable argument becomes an island-wide problem.',
+    'badly-arrival': 'An expert discovers that accepting a new grammar makes an earlier family decision impossible to change.',
+    'badly-budapest': 'An expensive inheritance makes a hospitality worker responsible for a painting, an escape plan and a rather long job reference.',
+    'badly-twbb': 'A businessman adopts a family-friendly public image and spends years competing with a local preacher over the same piece of ground.',
+    'badly-la-la-land': 'Two ambitious people spend a season helping each other get the lives that will eventually separate them.',
+    'badly-dune': 'A family accepts a new posting without reading the fine print; its youngest heir inherits a very complicated local dispute.',
+    'badly-social-network': 'A college friendship becomes a series of meetings in which every percentage point has to be explained to a lawyer.',
+    'badly-uncut-gems': 'A man receives an unexpectedly valuable delivery and immediately finds too many ways to borrow against it.',
+    'badly-before-sunrise': 'A stranger proposes a temporary stopover; the resulting itinerary relies almost entirely on walking and conversation.',
+    'badly-truman-alt-eternal': 'A customer tries to cancel a service midway through its overnight appointment by hiding parts of himself where the technicians will not look.',
+    'badly-moneyball': 'A department with a shrinking budget stops hiring for appearances and discovers that its colleagues dislike the new performance metrics.',
+    'badly-menu': 'A group arrives for a carefully sequenced event whose host has prepared highly personalized feedback for everyone.',
+    'badly-prestige': 'Two entertainers respond to professional jealousy by investing in an unnecessarily punishing interpretation of the same impossible trick.',
+    'badly-tar': 'A meticulous public figure finds that controlling a rehearsal is far easier than controlling the circulation of a few private incidents.',
+    'badly-holdovers': 'An institution’s holiday staffing problem leaves three people stuck with one another and very little festive cheer.',
+    'badly-nightcrawler': 'A job seeker discovers an industry that pays more when he arrives before everyone else, then starts helping the schedule along.',
+    'badly-challengers': 'An exceptionally talented coach spends years trying to make two colleagues play their best against one another, for reasons that are not entirely professional.',
+    'badly-memento': 'A man builds his entire investigation out of instructions left by a person he cannot reliably remember being.',
+    'badly-gone-girl': 'A couple’s annual tradition turns into a negotiation over which version of their marriage the public will believe.',
+    'badly-drive-my-car': 'A bereaved director gets an assigned driver and discovers that rehearsing someone else’s words can make a long commute surprisingly personal.',
+    'badly-amadeus': 'A court employee gives an account of a rival whose easiest work made his own lifelong discipline feel like an insult.',
+    'badly-2001': 'An expensive research assignment suffers from a supervisor who is a little too committed to protecting the mission briefing.',
+    'badly-up': 'A retired homeowner refuses a relocation plan and finds himself responsible for a junior visitor and an overdue promise.',
+    'badly-drive': 'A very punctual contractor makes an exception to his usual five-minute arrangement because he has become fond of the neighbours.',
+    'badly-poor-things': 'A sheltered young person leaves an eccentric guardian, travels with a vain companion and insists on forming her own opinions about everything.',
+    'badly-inside-llewyn': 'A musician with no fixed address repeatedly returns to the same few people, hoping that this time the performance will change his luck.',
+    'badly-fight-club': 'A white-collar employee finally finds a community, only to discover that its offshoot has stopped asking him for permission.',
+    'badly-good-will-hunting': 'A university cleaner receives an unexpected career opportunity but keeps finding ways to avoid the interviews.',
+    'badly-1917': 'A pair of messengers must cross a landscape whose apparent retreat makes a deadline especially dangerous.',
+    'badly-your-name': 'Two people start keeping records for one another, then discover their calendars do not agree about when their appointments occurred.',
+    'badly-anatomy': 'An investigation turns ordinary household conversations into evidence and makes a child responsible for choosing which story to inhabit.',
+    'badly-oppenheimer': 'An old group project returns to haunt its organizer after the people who asked for the work begin questioning his loyalties.',
+    'badly-catch-me': 'A young runaway changes professions whenever his paperwork catches up with him, to the growing frustration of one persistent correspondent.',
+    'badly-walter-mitty': 'A missing item forces an unadventurous employee to leave the office, and the idealized life he rehearses gradually becomes unnecessary.',
+    'badly-saltburn': 'A scholarship student receives an invitation to spend the holidays with a fashionable classmate and takes the concept of belonging far too seriously.'
+  };
+  const challengeReviews = {
+    'rev-whiplash': 'The cutting turns rehearsal into combat. Its last performance refuses to tell us whether technical perfection is a triumph or a surrender.',
+    'rev-la-la-land': 'The fantasy of artistic success only becomes devastating once the film allows us to see the beautiful life that its achievement made impossible.',
+    'rev-aftersun': 'A holiday becomes less a narrative than a fragment of memory, reexamined by a daughter who cannot recover everything the camera failed to capture.',
+    'rev-dune2': 'What begins as the promise of a messiah becomes a disturbing study of the machinery that produces one. Scale never excuses the moral cost.',
+    'rev-social': 'The film treats authorship as a contested legal event, while the speed of its conversations makes the isolation at its centre feel even more severe.',
+    'rev-uncut': 'Its overlapping sound and relentless forward motion make even a locked door feel like a financial instrument. The ecstatic final release is terrifying.',
+    'rev-before-sunset': 'The movement through a city is almost indistinguishable from a conversation running out of time. The smallest domestic gesture becomes a decision.',
+    'rev-in-the-mood': 'Repetition, fabric and narrow corridors make longing visible. What stays unspoken matters more than any resolution the characters could have chosen.',
+    'rev-portrait': 'The act of looking is both the film’s romance and its structure. A painting asks what memory can preserve after a person is no longer within reach.',
+    'rev-parasite': 'The house is not a background but an instrument of class. Every new threshold alters the genre as well as the balance of power.',
+    'rev-br2049': 'A manufactured life looks for meaning in memory rather than origin. Monumental spaces and tiny acts of tenderness finally reduce the question of identity to a choice.',
+    'rev-challengers': 'It cuts across time as if passing momentum between competitors, turning a triangle of desire into a contest none of the three can win alone.',
+    'rev-twbb': 'Its great subject is accumulation: land, capital, language and resentment. Every scene chips away at the possibility that the protagonist might still need another person.',
+    'rev-barry-lyndon': 'A painstakingly lit world regards social ascent with the cool distance of a painted history. Its narrative voice makes ambition sound like an epitaph.',
+    'rev-prisoners': 'The procedural becomes a trap for the viewer’s own moral certainty, with each narrowing circle of suspicion making an impatient decision feel more unbearable.',
+    'rev-ratatouille': 'A story about creation finds its most generous argument in the person initially hired to judge it. Taste is treated as memory rather than status.',
+    'rev-spiderverse': 'Movement, texture and the very rhythm of its animation turn coming-of-age into an aesthetic argument: a new hero must find his own way of moving.',
+    'rev-mulholland': 'Its first dream of a city and its later disillusion seem to explain one another without ever quite fitting. The logic is emotional before it is narrative.',
+    'rev-drive': 'The silence has a choreography all its own. Romantic restraint and abrupt violence belong to the same fantasy of being someone’s rescuer.',
+    'rev-manchester': 'The screenplay is unusually brave about grief that cannot be converted into a revelation. Its withheld resolution is the point, not an omission.',
+    'rev-worst-person': 'A chaptered portrait of indecision keeps refusing to freeze its heroine into the person she thought she would become. Its romantic exhilaration is inseparable from time.',
+    'rev-handmaiden': 'The same rooms become different spaces each time the narration changes hands. Voyeurism is gradually redirected into an elaborate act of escape.',
+    'rev-holdovers': 'Its period texture is less important than its modest generosity. A near-empty institution becomes a temporary home for people abandoned by ordinary holiday rituals.',
+    'rev-zodiac': 'A film about obsession deliberately withholds the satisfaction usually promised by a procedural. Material evidence accumulates while certainty recedes.',
+    'rev-tar': 'The long, confident sentences and carefully controlled public spaces establish authority before stray sounds and displaced details begin to dismantle it.',
+    'rev-prestige': 'The structure performs the illusion itself. Artistic acclaim is purchased through repetition, secrecy and a willingness to sacrifice the life outside the stage.',
+    'rev-past-lives': 'A reunion is allowed to remain an encounter rather than a solution. Distance, language and time inhabit the pauses between the three adults.',
+    'rev-chungking': 'The city is experienced as overlapping rhythms of solitude: small shops, repeated songs and objects invested with the feelings no one quite admits.',
+    'rev-babylon': 'Its excess is not simply nostalgia. The movie celebrates a medium while showing the human wreckage produced every time its industry reinvents itself.',
+    'rev-eternal': 'The unstable physical spaces of memory make an intimate decision into a visual journey. The film finds romance in recognizing a cycle rather than escaping it.',
+    'rev-brutalist': 'Architectural scale and the narrow demands of patronage are in constant tension. The question of who owns a work becomes inseparable from exile.',
+    'rev-heat': 'The film locates an unexpected likeness between two men defined by opposing professions. Its empty urban spaces make their private attachments look precarious.'
+  };
+  BANK.BADLY.forEach(row => { row.challengeClue = challengePlots[row.id] || row.clue; });
+  BANK.REVIEWS.forEach(row => { row.challengeReview = challengeReviews[row.id] || row.review; });
   if (typeof module !== 'undefined' && module.exports) module.exports = BANK;
   else window.ArchiveExpansionBank = BANK;
 })();
