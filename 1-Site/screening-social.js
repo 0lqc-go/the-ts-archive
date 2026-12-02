@@ -61,6 +61,7 @@
   }
 
   const filterIconSvg = '<svg class="sr-filter-icon-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/><circle cx="6" cy="4" r="1.5" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r="1.5" fill="currentColor" stroke="none"/><circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>';
+  const shuffleIconSvg = '<svg class="sr-filter-icon-svg" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h2.2l5.6 6h3.2M11.6 9.1 13.5 11l-1.9 1.9M2.5 11h2.2l1.6-1.7M9.2 6.2 10.3 5h3.2M11.6 3.1 13.5 5l-1.9 1.9"/></svg>';
 
   function create({archive, activity, data, esc, focusHeading, poster, resolvePosterSrc, getPlayers, playersControlMarkup, bindPlayerControls, strongRandom, getHigherFilters, setHigherFilters, onRecord}) {
     const collectedAt = archive.expansionCollectedAt || '2026-12-01';
@@ -85,6 +86,7 @@
     const getRankingSets = () => (data.filterBlindRankings ? data.filterBlindRankings(archive, rankGroup) : (archive.blindRankings || []));
     let rankSetIdx = 0;
     let rankState = null;
+    let rankDrawerOpen = false;
 
     function initRankState(setIndex = rankSetIdx) {
       const sets = getRankingSets();
@@ -192,22 +194,42 @@
       const st = rankState;
       const multi = st.players.length > 1;
       const groups = data.rankingCategoryFilters || [['all', 'All Sets']];
+      const activeGroupLabel = rankGroup !== 'all' ? (groups.find(([k]) => k === rankGroup)?.[1] || rankGroup) : '';
+      const hasRankFilter = rankGroup !== 'all';
 
-      const groupRow = `<div class="sr-social-pills" role="group" aria-label="Filter ranking themes">
-        ${groups.map(([key, label]) => `<button type="button" class="sr-filter-chip" data-rank-group="${esc(key)}" aria-pressed="${rankGroup === key}">${esc(label)}</button>`).join('')}
-      </div>`;
-
-      const topbar = `<div class="sr-social-topbar" role="region" aria-label="Blind Ranking controls">
-        <div class="sr-social-controls">
-          <label class="sr-field" for="sr-rank-set"><span>Set</span><span class="sr-select-wrap"><select class="sr-select" id="sr-rank-set" aria-label="Choose Blind Ranking set">
-            ${rankingSets.map((s, idx) => `<option value="${idx}"${idx === rankSetIdx ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}
-          </select></span></label>
-          <button type="button" class="sr-text-action" data-rank-shuffle>Shuffle</button>
-          <span class="sr-filter-sep" aria-hidden="true"></span>
-          ${playersControlMarkup('toolbar', 'ranking')}
+      const deckDrawer = rankDrawerOpen ? `<div class="sr-customize-drawer" role="region" aria-label="Choose Blind Ranking deck and theme">
+        <div class="sr-customize-grid">
+          <div class="sr-customize-row">
+            <span class="sr-customize-label">Theme</span>
+            <div class="sr-customize-pills" role="group" aria-label="Filter ranking themes">
+              ${groups.map(([key, label]) => `<button type="button" class="sr-filter-chip" data-rank-group="${esc(key)}" aria-pressed="${rankGroup === key}">${esc(label)}</button>`).join('')}
+            </div>
+          </div>
+          <div class="sr-customize-row">
+            <span class="sr-customize-label">Deck</span>
+            <span class="sr-select-wrap"><select class="sr-select" id="sr-rank-set" aria-label="Choose Blind Ranking set">
+              ${rankingSets.map((s, idx) => `<option value="${idx}"${idx === rankSetIdx ? ' selected' : ''}>${esc(s.title)}</option>`).join('')}
+            </select></span>
+          </div>
         </div>
-        ${!st.complete ? `<span class="sr-progress"><span class="sr-progress-track" aria-hidden="true">${Array.from({length: 5}, (_, i) => `<span class="sr-progress-dot${i < st.drawCursor ? ' is-done' : i === st.drawCursor ? ' is-current' : ''}"></span>`).join('')}</span><span class="sr-progress-count"><b>${Math.min(5, st.drawCursor + 1)}</b><span>/5</span></span></span>` : ''}
-      </div>${groupRow}`;
+        <div class="sr-customize-foot">
+          <span class="sr-customize-count">${rankingSets.length} curated ${rankingSets.length === 1 ? 'deck' : 'decks'}</span>
+          ${hasRankFilter ? '<button type="button" class="sr-text-action" data-rank-group="all">Reset theme</button>' : ''}
+        </div>
+      </div>` : '';
+
+      const topbar = `<div class="sr-quiz-topbar-wrap">
+        <div class="sr-social-topbar" role="region" aria-label="Blind Ranking controls">
+          <div class="sr-social-controls">
+            <button type="button" class="sr-customize-toggle sr-filter-icon-btn${rankDrawerOpen || hasRankFilter ? ' is-active' : ''}" data-rank-drawer aria-expanded="${rankDrawerOpen}" aria-label="Choose deck or filter themes" title="Choose deck or filter themes">${filterIconSvg}${activeGroupLabel ? `<span class="sr-filter-summary">${esc(activeGroupLabel)}</span>` : ''}${hasRankFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>
+            <button type="button" class="sr-filter-icon-btn" data-rank-shuffle title="Shuffle deck" aria-label="Shuffle deck">${shuffleIconSvg}<span>Shuffle</span></button>
+            <span class="sr-filter-sep" aria-hidden="true"></span>
+            ${playersControlMarkup('toolbar', 'ranking')}
+          </div>
+          ${!st.complete ? `<span class="sr-progress"><span class="sr-progress-track" aria-hidden="true">${Array.from({length: 5}, (_, i) => `<span class="sr-progress-dot${i < st.drawCursor ? ' is-done' : i === st.drawCursor ? ' is-current' : ''}"></span>`).join('')}</span><span class="sr-progress-count"><b>${Math.min(5, st.drawCursor + 1)}</b><span>/5</span></span></span>` : ''}
+        </div>
+        ${deckDrawer}
+      </div>`;
 
       if (st.complete) {
         const consensus = multi ? (() => {
@@ -277,7 +299,7 @@
         const activeName = st.players[st.playerCursor];
         activity.innerHTML = `<section class="sr-social-shell">
           ${topbar}
-          <div class="sr-quiz-heading sr-heading-tight">
+          <div class="sr-quiz-heading sr-heading-tight sr-editorial-quiz-heading">
             <div>
               <p class="screening-kicker">${esc(st.set.category)}${multi ? ` · ${esc(activeName)}` : ''}</p>
               <h2 tabindex="-1">${esc(st.set.title)}.</h2>
@@ -285,11 +307,12 @@
           </div>
           <div class="sr-rank-board">
             <div class="sr-rank-draw-card">
-              <div class="sr-rank-draw-poster">${posterTag(activeFilm)}<span class="sr-palette-card-index" aria-hidden="true">${st.drawCursor + 1}/5</span></div>
+              <div class="sr-rank-draw-poster">${posterTag(activeFilm)}<span class="sr-palette-card-index" aria-hidden="true">0${st.drawCursor + 1}/05</span></div>
               <div class="sr-rank-draw-copy">
                 <h3>${esc(activeFilm.title)}</h3>
                 <p>${esc(activeFilm.year)}${activeFilm.directors?.[0] ? ` · ${esc(activeFilm.directors[0])}` : ''}</p>
               </div>
+              <span class="sr-quiz-hint" aria-hidden="true">Keys 1–5 to place</span>
             </div>
             <ol class="sr-rank-slots" aria-label="Choose a ranking slot from 1 to 5">
               ${board.map((placed, idx) => placed
@@ -301,7 +324,7 @@
                 : `<li><button type="button" class="sr-rank-slot${idx === 0 ? ' is-rank-1' : ''}" data-rank-slot="${idx}" aria-label="Place in rank ${idx + 1}">
                     <span class="sr-rank-num">#${idx + 1}</span>
                     <span class="sr-rank-slot-rail" aria-hidden="true"></span>
-                    <span class="sr-rank-slot-cta">Place</span>
+                    <span class="sr-rank-slot-cta">${idx === 0 ? 'Crown #1' : 'Place'}</span>
                   </button></li>`
               ).join('')}
             </ol>
@@ -310,6 +333,11 @@
       }
 
       bindPlayerControls(activity, () => { initRankState(rankSetIdx); renderRanking(); });
+      $('[data-rank-drawer]', activity)?.addEventListener('click', () => {
+        rankDrawerOpen = !rankDrawerOpen;
+        renderRanking();
+        $('[data-rank-drawer]', activity)?.focus({preventScroll: true});
+      });
       for (const chip of $$('[data-rank-group]', activity)) {
         chip.addEventListener('click', () => {
           const next = chip.dataset.rankGroup;
@@ -321,6 +349,7 @@
       }
       $('#sr-rank-set', activity)?.addEventListener('change', e => {
         initRankState(Number(e.target.value));
+        rankDrawerOpen = false;
         renderRanking();
         focusHeading(activity);
       });
@@ -399,6 +428,7 @@
     let sacrificeDeck = getSacrificeSets();
     let sacPos = 0;
     let sacState = null;
+    let sacDrawerOpen = false;
 
     function initSacrificeState(pos = sacPos) {
       if (!sacrificeDeck.length) { sacState = null; return; }
@@ -530,29 +560,47 @@
       }
       const maxVotes = st.complete ? Math.max(...[...tally.values()].map(arr => arr.length)) : 0;
       const groups = data.sacrificeCategoryFilters || [['all', 'All Dilemmas']];
+      const hasSacFilter = sacGroup !== 'all';
+      const activeGroupLabel = hasSacFilter ? (groups.find(([k]) => k === sacGroup)?.[1] || sacGroup) : '';
 
-      const groupRow = `<div class="sr-social-pills" role="group" aria-label="Filter dilemmas">
-        ${groups.map(([key, label]) => `<button type="button" class="sr-filter-chip" data-sac-group="${esc(key)}" aria-pressed="${sacGroup === key}">${esc(label)}</button>`).join('')}
-      </div>`;
-
-      const topbar = `<div class="sr-social-topbar" role="region" aria-label="One Has to Go controls">
-        <div class="sr-social-controls">
-          <span class="sr-night-pool-tag">${sacPos + 1} / ${sacrificeDeck.length}</span>
-          <button type="button" class="sr-text-action" data-sac-next>Next</button>
-          <span class="sr-filter-sep" aria-hidden="true"></span>
-          ${playersControlMarkup('toolbar', 'sacrifice')}
+      const sacDrawer = sacDrawerOpen ? `<div class="sr-customize-drawer" role="region" aria-label="Filter One Has to Go dilemmas">
+        <div class="sr-customize-grid">
+          <div class="sr-customize-row">
+            <span class="sr-customize-label">Theme</span>
+            <div class="sr-customize-pills" role="group" aria-label="Filter dilemmas">
+              ${groups.map(([key, label]) => `<button type="button" class="sr-filter-chip" data-sac-group="${esc(key)}" aria-pressed="${sacGroup === key}">${esc(label)}</button>`).join('')}
+            </div>
+          </div>
         </div>
-        ${multi && !st.complete ? `<span class="sr-progress"><span class="sr-progress-count"><b>${st.playerCursor + 1}</b><span>/${st.players.length}</span></span></span>` : ''}
-      </div>${groupRow}`;
+        <div class="sr-customize-foot">
+          <span class="sr-customize-count">${sacrificeDeck.length} curated ${sacrificeDeck.length === 1 ? 'dilemma' : 'dilemmas'}</span>
+          ${hasSacFilter ? '<button type="button" class="sr-text-action" data-sac-group="all">Reset theme</button>' : ''}
+        </div>
+      </div>` : '';
+
+      const topbar = `<div class="sr-quiz-topbar-wrap">
+        <div class="sr-social-topbar" role="region" aria-label="One Has to Go controls">
+          <div class="sr-social-controls">
+            <button type="button" class="sr-customize-toggle sr-filter-icon-btn${sacDrawerOpen || hasSacFilter ? ' is-active' : ''}" data-sac-drawer aria-expanded="${sacDrawerOpen}" aria-label="Filter dilemmas" title="Filter dilemmas">${filterIconSvg}${activeGroupLabel ? `<span class="sr-filter-summary">${esc(activeGroupLabel)}</span>` : ''}${hasSacFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>
+            <button type="button" class="sr-filter-icon-btn" data-sac-next title="Next dilemma" aria-label="Next dilemma"><span>Next →</span></button>
+            <span class="sr-filter-sep" aria-hidden="true"></span>
+            ${playersControlMarkup('toolbar', 'sacrifice')}
+          </div>
+          ${multi && !st.complete
+            ? `<span class="sr-progress"><span class="sr-progress-count"><b>P${st.playerCursor + 1}</b><span>/${st.players.length}</span></span></span>`
+            : `<span class="sr-progress"><span class="sr-progress-count"><b>${String(sacPos + 1).padStart(2, '0')}</b><span>/${String(sacrificeDeck.length).padStart(2, '0')}</span></span></span>`}
+        </div>
+        ${sacDrawer}
+      </div>`;
 
       const headingTitle = st.complete
         ? (multi ? 'Group verdict.' : 'Sacrifice locked.')
         : (multi ? `${esc(st.players[st.playerCursor])} — cut one.` : 'One has to go.');
 
-      activity.innerHTML = `<section class="sr-social-shell">
+      activity.innerHTML = `<section class="sr-social-shell sr-sac-stage">
         ${topbar}
-        <div class="sr-quiz-heading sr-heading-tight">
-          <div>
+        <div class="sr-sac-heading${st.complete ? ' is-complete' : ''}">
+          <div class="sr-sac-heading-copy">
             <p class="screening-kicker">${esc(st.dilemma.category)} · ${esc(st.dilemma.prompt)}</p>
             <h2 tabindex="-1">${headingTitle}</h2>
           </div>
@@ -573,11 +621,12 @@
               ? (isSacrificed ? (multi ? `Cut · ${votes.length}` : 'Sacrificed') : (multi ? `Survives · ${votes.length}` : 'Survives'))
               : '';
             return `<button type="button" class="sr-sac-card${cls}" data-sac-pick="${esc(film.id)}"${st.complete ? ' disabled' : ''}>
-              <span class="sr-sac-poster">${posterTag(film)}<span class="sr-palette-card-index" aria-hidden="true">${idx + 1}</span>${!st.complete ? '<span class="sr-sac-hover-cut" aria-hidden="true">✕</span>' : ''}<span class="sr-sac-stamp" aria-hidden="true"><span>Sacrificed</span></span></span>
+              <span class="sr-sac-poster">${posterTag(film)}<span class="sr-palette-card-index" aria-hidden="true">${idx + 1}</span>${!st.complete ? '<span class="sr-sac-hover-cut" aria-hidden="true">Cut ✕</span>' : ''}<span class="sr-sac-stamp" aria-hidden="true"><span>Sacrificed</span></span></span>
               <span class="sr-sac-copy"><strong>${esc(film.title)}</strong><small>${esc(film.year)}${film.directors?.[0] ? ` · ${esc(film.directors[0])}` : ''}</small>${statusText ? `<span class="sr-sac-verdict-tag">${esc(statusText)}</span>` : ''}</span>
             </button>`;
           }).join('')}
         </div>
+        ${!st.complete ? '<p class="sr-sac-hint" aria-hidden="true">Keys 1–3 to sacrifice one film</p>' : ''}
         ${st.complete && multi ? `<div class="sr-sac-tally-list" aria-label="Group votes">
           <span class="screening-kicker">Choices</span>
           ${st.dilemma.films.map(film => {
@@ -588,6 +637,11 @@
       </section>`;
 
       bindPlayerControls(activity, () => { initSacrificeState(sacPos); renderSacrifice(); });
+      $('[data-sac-drawer]', activity)?.addEventListener('click', () => {
+        sacDrawerOpen = !sacDrawerOpen;
+        renderSacrifice();
+        $('[data-sac-drawer]', activity)?.focus({preventScroll: true});
+      });
       for (const chip of $$('[data-sac-group]', activity)) {
         chip.addEventListener('click', () => {
           const next = chip.dataset.sacGroup;
@@ -777,6 +831,9 @@
         </div>
       </div>` : '';
 
+      const trailCount = Math.min(8, Math.max(5, run.streak));
+      const trailPips = `<span class="sr-hl-trail" aria-hidden="true">${Array.from({length: trailCount}, (_, i) => `<i class="${i < run.streak ? 'is-lit' : ''}"></i>`).join('')}</span>`;
+
       const topbar = `<div class="sr-quiz-topbar-wrap">
         <div class="sr-quiz-topbar" role="region" aria-label="Higher or Lower controls">
           <div class="sr-quiz-filters">
@@ -785,6 +842,7 @@
             ${playersControlMarkup('toolbar', 'higher')}
           </div>
           <div class="sr-hl-streak-bar sr-hl-streak-compact" role="status">
+            ${trailPips}
             <span class="sr-hl-stat is-accent"><small>Streak</small><b>${run.streak}</b></span>
             <span class="sr-hl-stat"><small>Best</small><b>${hlBest}</b></span>
           </div>

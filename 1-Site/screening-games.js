@@ -75,18 +75,22 @@
       if (!puzzle) {activity.innerHTML='<p class="sr-empty">No editing sequences are available yet.</p>';return;}
       const keys=puzzle.frames.map(item=>item.id);
       const correct=r.order.filter((key,index)=>key===keys[index]).length;
-      const note=r.done?(r.solved?'Sequence reconstructed.':'The original sequence.'):r.checked?`${correct} of ${keys.length} in place. Try again.`:'Drag a frame into place. On touchscreens, tap two frames to swap.';
+      const attemptsLeft=Math.max(0,3-r.attempts);
+      const note=r.done?(r.solved?'Sequence reconstructed.':'Original cut.'):r.checked?`${correct} of ${keys.length} in place.`:'Drag or tap two frames to swap.';
+      const pipsMarkup = r.done
+        ? `<span class="sr-editor-done-pill${r.solved?' is-solved':''}">${r.solved?'Cut locked':'Revealed'}</span>`
+        : `<div class="sr-pips-meter" role="img" aria-label="${attemptsLeft} of 3 attempts left"><span class="sr-pips-label">Attempts</span><span class="sr-pips-dots" aria-hidden="true">${Array.from({length:3},(_,i)=>`<i class="${i<attemptsLeft?'is-live':''}"></i>`).join('')}</span></div>`;
       activity.innerHTML=`<section class="sr-game sr-editor">
-        <header class="sr-game-heading"><div><p class="screening-kicker">The Editor · ${r.done?'Review':'Screen order'}</p><h2 tabindex="-1">${esc(puzzle.film.title)}.</h2><p>Arrange the stills as they appear in the film, from first to last.</p></div><span class="sr-game-meta">${r.done?'Sequence complete':`${3-r.attempts} attempts left`}</span></header>
+        <header class="sr-game-heading sr-editor-heading"><div><p class="screening-kicker">The Editor · ${r.done?'Original cut':'Chronological order'}</p><h2 tabindex="-1">${esc(puzzle.film.title)}.</h2></div>${pipsMarkup}</header>
         <ol class="sr-editor-grid" style="--editor-count:${keys.length}" aria-label="Film sequence">${r.order.map((id,index)=>{
           const item=puzzle.frames.find(frame=>frame.id===id);
           const mark=(r.done||r.checked)&&keys[index]===id;
           return `<li class="sr-editor-card${mark?' is-placed':''}">
             <button type="button" class="sr-editor-frame" data-editor-tile="${esc(id)}" draggable="${!r.done}" aria-label="Frame at position ${index+1}${r.done?', '+esc(item.caption):''}" aria-pressed="${editorSelected===id}"${r.done?' disabled':''}>${puzzleStill(item.frame,`Frame ${index+1}`)}<span class="sr-editor-number">${String(index+1).padStart(2,'0')}</span>${mark?'<span class="sr-editor-mark" aria-hidden="true">✓</span>':''}</button>
-            ${r.done?`<p class="sr-editor-caption">${esc(item.caption)}</p>`:`<div class="sr-editor-moves"><button type="button" class="sr-text-action" aria-label="Move frame ${index+1} earlier" data-editor-move="${esc(id)}" data-step="-1"${index===0?' disabled':''}>← Earlier</button><button type="button" class="sr-text-action" aria-label="Move frame ${index+1} later" data-editor-move="${esc(id)}" data-step="1"${index===keys.length-1?' disabled':''}>Later →</button></div>`}
+            ${r.done?`<p class="sr-editor-caption">${esc(item.caption)}</p>`:`<div class="sr-editor-stepper"><button type="button" class="sr-editor-nudge" aria-label="Move frame ${index+1} earlier" data-editor-move="${esc(id)}" data-step="-1"${index===0?' disabled':''}>‹</button><span class="sr-editor-slot-tag" aria-hidden="true">${String(index+1).padStart(2,'0')} / ${String(keys.length).padStart(2,'0')}</span><button type="button" class="sr-editor-nudge" aria-label="Move frame ${index+1} later" data-editor-move="${esc(id)}" data-step="1"${index===keys.length-1?' disabled':''}>›</button></div>`}
           </li>`;
         }).join('')}</ol>
-        <div class="sr-game-actions"><p role="status">${esc(note)}</p><div>${r.done?'<button type="button" class="sr-primary" data-editor-next>New sequence</button>':'<button type="button" class="sr-text-action" data-editor-reveal>Reveal order</button><button type="button" class="sr-primary" data-editor-check>Check order</button>'}</div></div>
+        <div class="sr-game-actions"><p role="status">${esc(note)}</p><div>${r.done?'<button type="button" class="sr-primary" data-editor-next>New sequence</button>':'<button type="button" class="sr-text-action" data-editor-reveal>Reveal</button><button type="button" class="sr-primary" data-editor-check>Check cut</button>'}</div></div>
       </section>`;
       function swap(a,b){
         const x=r.order.indexOf(a),y=r.order.indexOf(b);
@@ -164,33 +168,55 @@
       if(!puzzle){activity.innerHTML='<p class="sr-empty">No connection boards are available yet.</p>';return;}
       const revealed=puzzle.groups.filter(group=>r.done||r.solved.includes(group.id));
       const remaining=r.order.filter(key=>!revealed.some(group=>group.films.some(film=>film.key===key)));
-      const note=r.done?(r.solved.length===3?'All three connections found.':`${r.solved.length} of 3 groups found. The remaining links are revealed.`):connectionMessage||'Select three films that share an intended credit.';
+      const livesLeft=Math.max(0,4-r.mistakes);
+      const roleHint=puzzle.category==='Cast'?'Shared performer':puzzle.category==='Directors'?'Shared director':puzzle.category==='Composers'?'Shared composer':'Shared cinematographer';
+      const note=r.done?(r.solved.length===3?'All three threads found.':`${r.solved.length} of 3 threads found.`):connectionMessage||`Pick 3 films · ${roleHint}`;
+      const mistakesMarkup = r.done
+        ? `<span class="sr-editor-done-pill${r.solved.length===3?' is-solved':''}">${r.solved.length} / 3 found</span>`
+        : `<div class="sr-pips-meter" role="img" aria-label="${livesLeft} mistakes remaining"><span class="sr-pips-label">Mistakes</span><span class="sr-pips-dots" aria-hidden="true">${Array.from({length:4},(_,i)=>`<i class="${i<livesLeft?'is-live':''}"></i>`).join('')}</span></div>`;
+      const selDots = () => Array.from({length:3},(_,i)=>`<i class="${i<groupSelection.size?'is-filled':''}"></i>`).join('');
       activity.innerHTML=`<section class="sr-game sr-connections">
-        <header class="sr-game-heading"><div><p class="screening-kicker">Connections · ${esc(puzzle.category)}</p><h2 tabindex="-1">Find the threads.</h2><p>Make three groups of three. Each group shares a ${puzzle.category==='Cast'?'performer':puzzle.category==='Directors'?'director':puzzle.category==='Composers'?'composer':'cinematographer'}.</p></div><span class="sr-game-meta">${r.done?`${r.solved.length} of 3 found`:`${4-r.mistakes} mistakes remaining`}</span></header>
-        <div class="sr-connection-revealed" aria-label="Revealed groups">${revealed.map(group=>`<article class="sr-connection-group${r.solved.includes(group.id)?' is-found':''}"><div><strong>${esc(group.label)}</strong><small>${r.solved.includes(group.id)?'Found':'Revealed'}</small></div><div class="sr-connection-links">${group.films.map(film=>`<span>${esc(film.title)}</span>`).join('')}</div></article>`).join('')}</div>
+        <header class="sr-game-heading sr-conn-heading"><div><p class="screening-kicker">Connections · ${esc(puzzle.category)}</p><h2 tabindex="-1">Find the threads.</h2></div>${mistakesMarkup}</header>
+        <div class="sr-connection-revealed" aria-label="Revealed groups">${revealed.map(group=>`<article class="sr-connection-group${r.solved.includes(group.id)?' is-found':''}"><div class="sr-conn-group-art">${group.films.map(film=>poster(film)).join('')}</div><div class="sr-conn-group-copy"><div><strong>${esc(group.label)}</strong><small>${r.solved.includes(group.id)?'Found':'Revealed'}</small></div><div class="sr-connection-links">${group.films.map(film=>`<span>${esc(film.title)}</span>`).join('')}</div></div></article>`).join('')}</div>
         ${remaining.length?`<div class="sr-connection-grid" role="group" aria-label="Choose three films">${remaining.map(key=>{
           const film=archive.films.get(key);
-          return `<button type="button" class="sr-connection-tile" data-connection-tile="${esc(key)}" aria-pressed="${groupSelection.has(key)}">${poster(film)}<span><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span></button>`;
+          const picked=groupSelection.has(key);
+          return `<button type="button" class="sr-connection-tile" data-connection-tile="${esc(key)}" aria-pressed="${picked}">${poster(film)}<span class="sr-conn-tile-copy"><strong>${esc(film.title)}</strong><small>${esc(film.year)}</small></span><span class="sr-conn-check" aria-hidden="true">✓</span></button>`;
         }).join('')}</div>`:''}
-        <div class="sr-game-actions"><p role="status">${esc(note)}</p><div>${r.done?'<button type="button" class="sr-primary" data-connection-next>New board</button>':`<span class="sr-selection-count">${groupSelection.size} of 3</span><button type="button" class="sr-text-action" data-connection-reveal>Reveal groups</button><button type="button" class="sr-primary" data-connection-check${groupSelection.size===3?'':' disabled'}>Submit group</button>`}</div></div>
+        <div class="sr-game-actions"><p role="status">${esc(note)}</p><div class="sr-conn-actions-right">${r.done?'<button type="button" class="sr-primary" data-connection-next>New board</button>':`<span class="sr-conn-sel-dots" data-conn-sel-dots role="img" aria-label="${groupSelection.size} of 3 selected">${selDots()}</span><button type="button" class="sr-text-action" data-connection-clear${groupSelection.size?'':' hidden'}>Clear</button><button type="button" class="sr-text-action" data-connection-reveal>Reveal</button><button type="button" class="sr-primary" data-connection-check${groupSelection.size===3?'':' disabled'}>Submit</button>`}</div></div>
       </section>`;
+      const syncSelUI = () => {
+        const dots = $('[data-conn-sel-dots]', activity);
+        if (dots) {
+          dots.innerHTML = selDots();
+          dots.setAttribute('aria-label', `${groupSelection.size} of 3 selected`);
+        }
+        const clearBtn = $('[data-connection-clear]', activity);
+        if (clearBtn) clearBtn.hidden = groupSelection.size === 0;
+        const submitBtn = $('[data-connection-check]', activity);
+        if (submitBtn) submitBtn.disabled = groupSelection.size !== 3;
+      };
       for(const tile of $$('[data-connection-tile]',activity))tile.addEventListener('click',()=>{
         const key=tile.dataset.connectionTile;
         if(groupSelection.has(key))groupSelection.delete(key);
         else if(groupSelection.size<3)groupSelection.add(key);
         else return;
         tile.setAttribute('aria-pressed',String(groupSelection.has(key)));
-        $('.sr-selection-count',activity).textContent=`${groupSelection.size} of 3`;
-        $('[data-connection-check]',activity).disabled=groupSelection.size!==3;
+        syncSelUI();
+      });
+      $('[data-connection-clear]',activity)?.addEventListener('click',()=>{
+        groupSelection.clear();
+        for(const tile of $$('[data-connection-tile]',activity)) tile.setAttribute('aria-pressed','false');
+        syncSelUI();
       });
       $('[data-connection-check]',activity)?.addEventListener('click',()=>{
         if(groupSelection.size!==3)return;
         const found=puzzle.groups.find(group=>!r.solved.includes(group.id)&&group.films.every(film=>groupSelection.has(film.key)));
-        if(found){r.solved.push(found.id);connectionMessage='Connection found.';}
+        if(found){r.solved.push(found.id);connectionMessage='Thread found.';}
         else {
           r.mistakes++;
           const close=puzzle.groups.some(group=>!r.solved.includes(group.id)&&group.films.filter(film=>groupSelection.has(film.key)).length===2);
-          connectionMessage=close?'One film away from an intended group.':'Not one of the intended groups. Look for a set that fits all the films.';
+          connectionMessage=close?'One film away.':'Not an intended thread.';
         }
         r.done=r.solved.length===3||r.mistakes>=4;groupSelection.clear();persist();renderConnections();
         ($('[data-connection-tile]',activity)||$('[data-connection-next]',activity))?.focus({preventScroll:true});
