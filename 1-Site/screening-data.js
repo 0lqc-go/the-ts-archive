@@ -1327,42 +1327,47 @@
       label:'Reynolds and Alma on New Year’s Eve',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-03': {edition:'2020-2026', film:'succession', frame:{
+    '2026-12-03': {edition:'2020-2026', film:'past-lives', frame:{
+      path:'assets/films/past-lives-daily-20261203.webp', width:1024, height:576,
+      label:'Hae Sung and Nora by the carousel',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-04': {edition:'2020-2026', film:'succession', frame:{
       path:'assets/films/succession-daily-20261203.jpg', width:1024, height:576,
       label:'Kendall Roy on the Waystar rooftop',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-04': {edition:'2010-2019', film:'le-samourai', frame:{
+    '2026-12-05': {edition:'2010-2019', film:'le-samourai', frame:{
       path:'assets/films/le-samourai-daily-20261204.png', width:1024, height:642,
       label:'Jef Costello in shadow',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-05': {edition:'2020-2026', film:'succession', frame:{
+    '2026-12-06': {edition:'2020-2026', film:'succession', frame:{
       path:'assets/films/succession-daily-20261205.jpg', width:1024, height:576,
       label:'Kendall Roy at the ferry rail',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-06': {edition:'2010-2019', film:'the-blacklist', frame:{
+    '2026-12-07': {edition:'2010-2019', film:'the-blacklist', frame:{
       path:'assets/films/the-blacklist-daily-20261206.jpg', width:736, height:586,
       label:'Raymond Reddington and Elizabeth Keen on the park bench',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-07': {edition:'2010-2019', film:'three-colours-red', frame:{
+    '2026-12-08': {edition:'2010-2019', film:'three-colours-red', frame:{
       path:'assets/films/three-colours-red-daily-20261207.jpg', width:1024, height:554,
       label:'The red billboard and the traffic light',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-08': {edition:'2020-2026', film:'f1-2025', frame:{
+    '2026-12-09': {edition:'2020-2026', film:'f1-2025', frame:{
       path:'assets/films/f1-2025-george-russell-daily-20261208.jpg', width:1024, height:575,
       label:'George Russell under the paddock light',
       credit:'Photo provided by the curator'
     }},
-    '2026-12-09': {edition:'2020-2026', film:'succession', frame:{
+    '2026-12-10': {edition:'2020-2026', film:'succession', frame:{
       path:'assets/films/succession-daily-20261209.jpg', width:736, height:414,
       label:'Kendall Roy along the dusk shore',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-10': {
+    '2026-12-11': {
       externalFilm:{key:'daily/nicholas-britell', slug:'nicholas-britell', title:'Nicholas Britell', year:'Composer', href:'screening-room.html?mode=threads&person=nicholasbritell', external:false},
       frame:{
         path:'assets/films/nicholas-britell-daily-20261210.jpg', width:259, height:194,
@@ -1370,7 +1375,7 @@
         credit:'Photo provided by the curator'
       }
     },
-    '2026-12-11': {
+    '2026-12-12': {
       externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
       frame:{
         path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,

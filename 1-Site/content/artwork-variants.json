@@ -3215,6 +3215,22 @@
     "assets/films/a-short-film-about-love-poster-curator-20261202.webp": [
       1000,
       1429
+    ],
+    "assets/films/past-lives-daily-20261203.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp": [
+      320,
+      180
+    ],
+    "assets/films/responsive/past-lives-daily-20261203-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/past-lives-daily-20261203-960w.webp": [
+      960,
+      540
     ]
   },
   "variants": {
@@ -9618,6 +9634,24 @@
       {
         "src": "assets/films/a-short-film-about-love-poster-curator-20261202.webp",
         "width": 1000
+      }
+    ],
+    "assets/films/past-lives-daily-20261203.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-daily-20261203-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-daily-20261203-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/past-lives-daily-20261203.webp",
+        "width": 1024
       }
     ]
   }
