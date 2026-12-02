@@ -14,13 +14,13 @@
       ['assets/films/responsive/babylon-2022-wide-960w.webp', 960],
       ['assets/films/responsive/babylon-2022-wide-1280w.webp', 1280]
     ]],
-    'daily-cover': ['assets/films/responsive/la-la-land-lives-we-might-have-lived-curator-960w.webp', [1920, 1080], [
-      ['assets/films/responsive/la-la-land-lives-we-might-have-lived-curator-640w.webp', 640],
-      ['assets/films/responsive/la-la-land-lives-we-might-have-lived-curator-960w.webp', 960]
+    'daily-cover': ['assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp', [1920, 1080], [
+      ['assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp', 640],
+      ['assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp', 960]
     ]],
-    'night-cover': ['assets/films/responsive/the-grand-budapest-hotel-wide-960w.webp', [1680, 945], [
-      ['assets/films/responsive/the-grand-budapest-hotel-wide-640w.webp', 640],
-      ['assets/films/responsive/the-grand-budapest-hotel-wide-960w.webp', 960]
+    'night-cover': ['assets/films/responsive/the-handmaiden-wide-960w.webp', [1920, 1080], [
+      ['assets/films/responsive/the-handmaiden-wide-640w.webp', 640],
+      ['assets/films/responsive/the-handmaiden-wide-960w.webp', 960]
     ]],
     'frame-cover': ['assets/gallery/2010-2019/1917/eaf64409575d-768w.webp', [1280, 533], [
       ['assets/gallery/2010-2019/thumbs/1917-eaf64409575d-320w.webp', 320],
@@ -38,9 +38,9 @@
       ['assets/films/responsive/oppenheimer-2023-film-file-640w.webp', 640],
       ['assets/films/responsive/oppenheimer-2023-film-file-960w.webp', 960]
     ]],
-    'badly-cover': ['assets/films/responsive/poor-things-2023-film-file-960w.webp', [1920, 1080], [
-      ['assets/films/responsive/poor-things-2023-film-file-640w.webp', 640],
-      ['assets/films/responsive/poor-things-2023-film-file-960w.webp', 960]
+    'badly-cover': ['assets/films/responsive/la-chimera-film-file-960w.webp', [1920, 1080], [
+      ['assets/films/responsive/la-chimera-film-file-640w.webp', 640],
+      ['assets/films/responsive/la-chimera-film-file-960w.webp', 960]
     ]],
     'review-cover': ['assets/films/responsive/the-social-network-wide-960w.webp', [1920, 1080], [
       ['assets/films/responsive/the-social-network-wide-640w.webp', 640],
@@ -74,17 +74,17 @@
       ['assets/films/responsive/screening-matchup-llewyn-davis-640w.webp', 640],
       ['assets/films/responsive/screening-matchup-llewyn-davis-960w.webp', 960]
     ]],
-    'ranking-cover': ['assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp', [1920, 1080], [
-      ['assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp', 640],
-      ['assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp', 960]
+    'ranking-cover': ['assets/films/responsive/anatomy-of-a-fall-wide-960w.webp', [1920, 1080], [
+      ['assets/films/responsive/anatomy-of-a-fall-wide-640w.webp', 640],
+      ['assets/films/responsive/anatomy-of-a-fall-wide-960w.webp', 960]
     ]],
     'sacrifice-cover': ['assets/films/responsive/whiplash-2014-wide-960w.webp', [1920, 1080], [
       ['assets/films/responsive/whiplash-2014-wide-640w.webp', 640],
       ['assets/films/responsive/whiplash-2014-wide-960w.webp', 960]
     ]],
-    'ballot-cover': ['assets/gallery/2020-2026/tenet/2490d20d7dee.webp', [1280, 688], [
-      ['assets/gallery/2020-2026/tenet/2490d20d7dee-768w.webp', 768],
-      ['assets/gallery/2020-2026/tenet/2490d20d7dee.webp', 1280]
+    'ballot-cover': ['assets/films/responsive/tar-2022-wide-960w.webp', [1920, 1080], [
+      ['assets/films/responsive/tar-2022-wide-640w.webp', 640],
+      ['assets/films/responsive/tar-2022-wide-960w.webp', 960]
     ]],
     'journeys-cover': ['assets/films/responsive/anna-karenina-production-design-curator-960w.webp', [1280, 536], [
       ['assets/films/responsive/anna-karenina-production-design-curator-640w.webp', 640],
