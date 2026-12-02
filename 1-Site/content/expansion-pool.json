@@ -2367,8 +2367,8 @@
       "slug": "lost-in-translation-2003",
       "title": "Lost in Translation",
       "year": 2003,
-      "inArchive": false,
-      "archiveKey": "",
+      "inArchive": true,
+      "archiveKey": "2010-2019/lost-in-translation-2003",
       "inWatched": true,
       "poster": "assets/palettes/lost-in-translation-2003.webp",
       "directors": [
@@ -2383,7 +2383,7 @@
       "ratingCount": 1659524,
       "collectedAt": "2026-12-01",
       "letterboxdUrl": "https://letterboxd.com/film/lost-in-translation/",
-      "href": "https://letterboxd.com/film/lost-in-translation/"
+      "href": "awards.html?edition=2010-2019&film=lost-in-translation-2003"
     },
     {
       "id": "watched/magnolia-1999",
@@ -2567,10 +2567,10 @@
       "slug": "pulp-fiction-1994",
       "title": "Pulp Fiction",
       "year": 1994,
-      "inArchive": false,
-      "archiveKey": "",
+      "inArchive": true,
+      "archiveKey": "2010-2019/pulp-fiction-1994",
       "inWatched": true,
-      "poster": "assets/palettes/pulp-fiction-1994.webp",
+      "poster": "assets/films/pulp-fiction-1994-poster.webp",
       "directors": [
         "Quentin Tarantino"
       ],
@@ -2583,7 +2583,7 @@
       "ratingCount": 4751666,
       "collectedAt": "2026-12-01",
       "letterboxdUrl": "https://letterboxd.com/film/pulp-fiction/",
-      "href": "https://letterboxd.com/film/pulp-fiction/"
+      "href": "awards.html?edition=2010-2019&film=pulp-fiction-1994"
     },
     {
       "id": "watched/punch-drunk-love-2002",
@@ -2705,8 +2705,8 @@
       "slug": "se7en-1995",
       "title": "Se7en",
       "year": 1995,
-      "inArchive": false,
-      "archiveKey": "",
+      "inArchive": true,
+      "archiveKey": "2010-2019/se7en-1995",
       "inWatched": true,
       "poster": "assets/palettes/se7en-1995.webp",
       "directors": [
@@ -2721,7 +2721,7 @@
       "ratingCount": 4215040,
       "collectedAt": "2026-12-01",
       "letterboxdUrl": "https://letterboxd.com/film/se7en/",
-      "href": "https://letterboxd.com/film/se7en/"
+      "href": "awards.html?edition=2010-2019&film=se7en-1995"
     },
     {
       "id": "watched/solaris-1972",

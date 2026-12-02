@@ -1,0 +1,576 @@
+{
+  "description": "Film stills selected for Cinema Lab preview. Images remain their respective films’ artwork; source URLs and original dimensions are recorded. Web variants retain the original aspect ratio.",
+  "stills": [
+    {
+      "mode": "palette",
+      "label": "Color Palette",
+      "film": "Three Colours: Red",
+      "year": 1994,
+      "gallery": "awards.html?edition=2010-2019&film=three-colours-red",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        957
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/three-colours-red-daily-20261201-320w.webp",
+          "width": 320,
+          "height": 160
+        },
+        {
+          "src": "assets/films/responsive/three-colours-red-daily-20261201-640w.webp",
+          "width": 640,
+          "height": 319
+        },
+        {
+          "src": "assets/films/responsive/three-colours-red-daily-20261201-960w.webp",
+          "width": 960,
+          "height": 479
+        },
+        {
+          "src": "assets/films/responsive/three-colours-red-daily-20261201-1280w.webp",
+          "width": 1280,
+          "height": 638
+        },
+        {
+          "src": "assets/films/three-colours-red-daily-20261201.png",
+          "width": 1920,
+          "height": 957
+        }
+      ]
+    },
+    {
+      "mode": "cast",
+      "label": "Guess the Cast",
+      "film": "Pulp Fiction",
+      "year": 1994,
+      "gallery": "awards.html?edition=2010-2019&film=pulp-fiction-1994",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/pulp-fiction-1994-lab-dance-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/pulp-fiction-1994-lab-dance-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/pulp-fiction-1994-lab-dance.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "mode": "badly",
+      "label": "Badly Explained",
+      "film": "Phantom Thread",
+      "year": 2017,
+      "gallery": "awards.html?edition=2010-2019&film=phantom-thread",
+      "source": "Curator supplied",
+      "sourceSize": [
+        2735,
+        1538
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/phantom-thread-lab-mushroom-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/phantom-thread-lab-mushroom-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/phantom-thread-lab-mushroom-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/phantom-thread-lab-mushroom-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/responsive/phantom-thread-lab-mushroom-1920w.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "assets/films/phantom-thread-lab-mushroom.webp",
+          "width": 2735,
+          "height": 1538
+        }
+      ]
+    },
+    {
+      "mode": "review",
+      "label": "Guess the Review",
+      "film": "A Short Film About Love",
+      "year": 1988,
+      "gallery": "awards.html?edition=2010-2019&film=a-short-film-about-love",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1024,
+        768
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/a-short-film-about-love-still-11-320w.webp",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-11-640w.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "src": "assets/films/responsive/a-short-film-about-love-still-11-960w.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "src": "assets/films/a-short-film-about-love-still-11.png",
+          "width": 1024,
+          "height": 768
+        }
+      ]
+    },
+    {
+      "mode": "winner",
+      "label": "Guess the Winner",
+      "film": "Black Swan",
+      "year": 2010,
+      "gallery": "awards.html?edition=2010-2019&film=black-swan",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/black-swan-lab-black-swan-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/black-swan-lab-black-swan-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/black-swan-lab-black-swan-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/black-swan-lab-black-swan-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/black-swan-lab-black-swan.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "mode": "editor",
+      "label": "The Editor",
+      "film": "The Fabelmans",
+      "year": 2022,
+      "gallery": "https://film-grab.com/2023/04/14/the-fabelmans/",
+      "source": "https://film-grab.com/wp-content/uploads/photo-gallery/The_Fabelmans_22.jpg",
+      "shot": 22,
+      "sourceSize": [
+        1920,
+        1035
+      ],
+      "selectionNote": "Cinema at the editing bench, viewed through the film magnifier.",
+      "variants": [
+        {
+          "src": "assets/films/lab-artwork/editor-the-fabelmans-640w.webp",
+          "width": 640,
+          "height": 345
+        },
+        {
+          "src": "assets/films/lab-artwork/editor-the-fabelmans-960w.webp",
+          "width": 960,
+          "height": 518
+        },
+        {
+          "src": "assets/films/lab-artwork/editor-the-fabelmans-1440w.webp",
+          "width": 1440,
+          "height": 776
+        }
+      ]
+    },
+    {
+      "mode": "matchup",
+      "label": "This or That",
+      "film": "Past Lives",
+      "year": 2023,
+      "gallery": "awards.html?edition=2020-2026&film=past-lives",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/past-lives-lab-carousel.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "mode": "ranking",
+      "label": "Blind Ranking",
+      "film": "Se7en",
+      "year": 1995,
+      "gallery": "awards.html?edition=2010-2019&film=se7en-1995",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1440,
+        810
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/se7en-1995-lab-detectives-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/se7en-1995-lab-detectives-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/se7en-1995-lab-detectives-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/se7en-1995-lab-detectives-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/se7en-1995-lab-detectives.webp",
+          "width": 1440,
+          "height": 810
+        }
+      ]
+    },
+    {
+      "mode": "sacrifice",
+      "label": "One Has to Go",
+      "film": "Hamnet",
+      "year": 2025,
+      "gallery": "awards.html?edition=2020-2026&film=hamnet",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/hamnet-lab-audience.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "mode": "profile",
+      "label": "Cinema Profile",
+      "film": "Lost in Translation",
+      "year": 2003,
+      "gallery": "awards.html?edition=2010-2019&film=lost-in-translation-2003",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/lost-in-translation-2003-lab-karaoke-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/lost-in-translation-2003-lab-karaoke-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/lost-in-translation-2003-lab-karaoke.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "mode": "atlas",
+      "label": "Frame Atlas",
+      "film": "Anna Karenina",
+      "year": 2012,
+      "gallery": "awards.html?edition=2010-2019&film=anna-karenina-2012",
+      "source": "Curator supplied",
+      "sourceSize": [
+        3840,
+        2160
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/anna-karenina-2012-daily-frame-20261130-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/anna-karenina-2012-daily-frame-20261130.webp",
+          "width": 1024,
+          "height": 2160
+        },
+        {
+          "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-1920w.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "assets/films/responsive/anna-karenina-2012-daily-frame-20261130-2560w.webp",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "src": "assets/films/anna-karenina-2012-daily-frame-20261130.webp",
+          "width": 3840,
+          "height": 2160
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "label": "Daily Mix",
+      "film": "The Worst Person in the World",
+      "year": 2021,
+      "gallery": "awards.html?edition=2020-2026&film=the-worst-person-in-the-world",
+      "source": "Curator supplied",
+      "sourceSize": [
+        2560,
+        1440
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-worst-person-in-the-world-36108dc4d816-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+          "width": 2560,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "mode": "higher",
+      "label": "Higher or Lower",
+      "film": "Interstellar",
+      "year": 2014,
+      "gallery": "awards.html?edition=2010-2019&film=interstellar",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/interstellar-lab-bookshelf-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/interstellar-lab-bookshelf-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/interstellar-lab-bookshelf-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/interstellar-lab-bookshelf-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/interstellar-lab-bookshelf.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "mode": "threads",
+      "label": "Archive Threads",
+      "film": "Titanic",
+      "year": 1997,
+      "gallery": "awards.html?edition=2010-2019&film=titanic-1997",
+      "source": "Curator supplied",
+      "sourceSize": [
+        1920,
+        1080
+      ],
+      "selectionNote": "Curator-selected still, retained in the corresponding film gallery.",
+      "variants": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/titanic-1997-lab-jack-rose-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/titanic-1997-lab-jack-rose-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/titanic-1997-lab-jack-rose-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/titanic-1997-lab-jack-rose-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/titanic-1997-lab-jack-rose.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    }
+  ]
+}

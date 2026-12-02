@@ -3325,8 +3325,8 @@
         450
       ],
       "assets/films/the-worst-person-in-the-world-wide.webp": [
-        1920,
-        1080
+        2560,
+        1440
       ],
       "assets/films/tick-tick-boom-2021-poster.webp": [
         300,
@@ -6919,6 +6919,122 @@
       "assets/films/responsive/f1-2025-still-05-1280w.webp": [
         1280,
         653
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp": [
+        1920,
+        1080
+      ],
+      "assets/films/dune-2021-lab-gesserit.webp": [
+        1920,
+        804
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp": [
+        320,
+        134
+      ],
+      "assets/films/responsive/dune-2021-lab-gesserit-640w.webp": [
+        640,
+        268
+      ],
+      "assets/films/responsive/dune-2021-lab-gesserit-960w.webp": [
+        960,
+        402
+      ],
+      "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp": [
+        1280,
+        536
+      ],
+      "assets/films/the-beast-2023-lab-beast.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/the-beast-2023-lab-beast-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/the-beast-2023-lab-beast-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/aftersun-lab-aftersun.webp": [
+        1440,
+        810
+      ],
+      "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/aftersun-lab-aftersun-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/aftersun-lab-aftersun-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/aftersun-lab-aftersun-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/past-lives-lab-carousel-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/past-lives-lab-carousel-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/past-lives-lab-carousel-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/past-lives-lab-carousel.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/hamnet-lab-audience-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/hamnet-lab-audience-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/hamnet-lab-audience-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/hamnet-lab-audience.webp": [
+        1920,
+        1080
       ]
     },
     "variants": {
@@ -11268,8 +11384,24 @@
           "width": 320
         },
         {
-          "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-worst-person-in-the-world-wide-1920w.webp",
           "width": 1920
+        },
+        {
+          "src": "assets/films/the-worst-person-in-the-world-wide.webp",
+          "width": 2560
         }
       ],
       "assets/films/the-worst-person-in-the-world-aksel-julie.webp": [
@@ -11871,6 +12003,116 @@
           "src": "assets/gallery/2020-2026/f1-2025/f1-2025-still-05.webp",
           "width": 2048
         }
+      ],
+      "assets/films/dune-2021-lab-gesserit.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/dune-2021-lab-gesserit-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/dune-2021-lab-gesserit-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/dune-2021-lab-gesserit-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/dune-2021-lab-gesserit.webp",
+          "width": 1920
+        }
+      ],
+      "assets/films/the-beast-2023-lab-beast.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-beast-2023-lab-beast-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-beast-2023-lab-beast-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-beast-2023-lab-beast-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/the-beast-2023-lab-beast.webp",
+          "width": 1920
+        }
+      ],
+      "assets/films/aftersun-lab-aftersun.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/aftersun-lab-aftersun-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/aftersun-lab-aftersun-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/aftersun-lab-aftersun-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/aftersun-lab-aftersun.webp",
+          "width": 1440
+        }
+      ],
+      "assets/films/past-lives-lab-carousel.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/past-lives-lab-carousel-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/past-lives-lab-carousel.webp",
+          "width": 1920
+        }
+      ],
+      "assets/films/hamnet-lab-audience.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/hamnet-lab-audience-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/hamnet-lab-audience.webp",
+          "width": 1920
+        }
       ]
     }
   },
@@ -12087,8 +12329,8 @@
     "the-worst-person-in-the-world": [
       {
         "path": "assets/films/the-worst-person-in-the-world-wide.webp",
-        "source": "https://letterboxd.com/film/the-worst-person-in-the-world/",
-        "award": "lives-we-might-have-lived"
+        "award": "lives-we-might-have-lived",
+        "credit": "Higher-resolution film still provided by the curator"
       },
       {
         "path": "assets/films/the-worst-person-in-the-world-aksel-julie.webp",
@@ -12250,6 +12492,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/aftersun-7b6df2bd5a53-320w.webp",
         "source": "https://film-grab.com/2024/02/15/aftersun/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Aftersun_58.jpg?bwg=1699878551"
+      },
+      {
+        "path": "assets/films/aftersun-lab-aftersun.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/aftersun-lab-aftersun-320w.webp",
+        "label": "A quiet afternoon together",
+        "credit": "Film artwork provided by the curator"
       }
     ],
     "anatomy-of-a-fall": [
@@ -12524,6 +12772,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/dune-2021-fb69e2a4b489-320w.webp",
         "source": "https://film-grab.com/2022/06/24/dune-2021/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Dune_2021_058.jpg?bwg=1642501566"
+      },
+      {
+        "path": "assets/films/dune-2021-lab-gesserit.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-2021-lab-gesserit-320w.webp",
+        "label": "Paul and the Reverend Mother",
+        "credit": "Film artwork provided by the curator"
       }
     ],
     "dune-part-two": [
@@ -12670,6 +12924,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/hamnet-78eb385be5c6-320w.webp",
         "source": "https://coyotepr.uk/film/hamnet/attachment/hamnet-3/",
         "imageUrl": "https://coyotepr.uk/wp-content/uploads/2025/08/HAMNET_FP_00002_R_resize.jpg"
+      },
+      {
+        "path": "assets/films/hamnet-lab-audience.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/hamnet-lab-audience-320w.webp",
+        "label": "The crowd at the playhouse",
+        "credit": "Film still provided by the curator"
       }
     ],
     "killers-of-the-flower-moon": [
@@ -13125,6 +13385,12 @@
         "label": "Nora in the dim evening light",
         "source": "https://film-grab.com/2023/12/14/past-lives/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Past_Lives_61.jpg?bwg=1701089746"
+      },
+      {
+        "path": "assets/films/past-lives-lab-carousel.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-lab-carousel-320w.webp",
+        "label": "Nora and Hae Sung beside the carousel",
+        "credit": "Film still provided by the curator"
       }
     ],
     "peaky-blinders-the-immortal-man": [
@@ -13655,6 +13921,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/the-beast-2023-curator-frame-20261126-10-320w.webp",
         "label": "Film still",
         "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/the-beast-2023-lab-beast.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-beast-2023-lab-beast-320w.webp",
+        "label": "Gabrielle and Louis at a gathering",
+        "credit": "Film artwork provided by the curator"
       }
     ],
     "the-brutalist": [
@@ -13976,8 +14248,9 @@
       {
         "path": "assets/films/the-worst-person-in-the-world-wide.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/the-worst-person-in-the-world-36108dc4d816-320w.webp",
-        "source": "https://www.imdb.com/title/tt10370710/",
-        "context": "Film still"
+        "context": "Film still",
+        "credit": "Higher-resolution film still provided by the curator",
+        "label": "A moment between strangers"
       },
       {
         "path": "assets/films/the-worst-person-in-the-world-aksel-julie.webp",

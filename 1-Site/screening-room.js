@@ -332,7 +332,7 @@
     if(show){
       const art=$('.sr-journey-hero-art',cover);
       if(art&&!art.firstElementChild){
-        art.innerHTML='<img src="assets/films/the-handmaiden-wide.webp" srcset="assets/films/responsive/the-handmaiden-wide-640w.webp 640w, assets/films/responsive/the-handmaiden-wide-960w.webp 960w, assets/films/responsive/the-handmaiden-wide-1280w.webp 1280w, assets/films/the-handmaiden-wide.webp 1920w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1920" height="1080" alt="" decoding="async" fetchpriority="high" loading="eager">';
+        art.innerHTML='<img src="assets/films/the-handmaiden-wide.webp" srcset="assets/films/responsive/the-handmaiden-wide-640w.webp 640w, assets/films/responsive/the-handmaiden-wide-960w.webp 960w, assets/films/responsive/the-handmaiden-wide-1280w.webp 1280w, assets/films/the-handmaiden-wide.webp 1680w" sizes="(max-width:760px) 150vw, (min-width:2240px) 2240px, 100vw" width="1680" height="945" alt="" decoding="async" fetchpriority="high" loading="eager">';
       }
     }
     updateJourneyMasthead();
@@ -523,6 +523,7 @@
       Object.assign(modeFilters[forMode], patch);
     }
     const coreQuizModes = new Set(['frame', 'memory', 'signature', 'winner']);
+    const difficultyQuizModes = new Set([...coreQuizModes, 'badly', 'review']);
     function scopeLabelFor(forMode, scopeVal) {
       if (!scopeVal || scopeVal === 'all') return '';
       if (forMode === 'palette' || forMode === 'fragments') {
@@ -534,7 +535,7 @@
     function hasCustomFilter(forMode = mode) {
       const f = getModeFilter(forMode);
       const scopeVal = settings[forMode]?.scope || 'all';
-      const customDifficulty = refinedQuestions && coreQuizModes.has(forMode) && difficulty !== 'challenge';
+      const customDifficulty = refinedQuestions && difficultyQuizModes.has(forMode) && difficulty !== 'challenge';
       return scopeVal !== 'all' || customDifficulty || f.source !== 'all' || f.collection !== 'all' || f.genre !== 'all' || f.director !== 'all' || f.format !== 'all' || f.castTier !== 'all' || f.ratingGap !== 'all' || (forMode === 'frame' && f.visualLens !== 'frame');
     }
     function filterSummaryText(forMode = mode) {
@@ -542,7 +543,7 @@
       const parts = [];
       const scopeVal = settings[forMode]?.scope || 'all';
       if (scopeVal !== 'all') parts.push(scopeLabelFor(forMode, scopeVal));
-      if (refinedQuestions && coreQuizModes.has(forMode) && difficulty !== 'challenge') parts.push('Classic');
+      if (refinedQuestions && difficultyQuizModes.has(forMode) && difficulty !== 'challenge') parts.push('Classic');
       if (forMode === 'frame' && f.visualLens === 'signature') parts.push('Visual Signature');
       if (f.source !== 'all') parts.push((data.sourceFilters || []).find(([k]) => k === f.source)?.[1] || f.source);
       if (f.collection !== 'all') parts.push((data.thematicCollections || []).find(([k]) => k === f.collection)?.[1] || f.collection);
@@ -1257,7 +1258,7 @@
       const hasFilter = hasCustomFilter(mode);
       const active = customizeOpen || hasFilter;
       const summary = filterSummaryText(mode);
-      return `<button type="button" class="sr-customize-toggle sr-filter-icon-btn${active ? ' is-active' : ''}" data-quiz-customize aria-expanded="${customizeOpen}" aria-label="Filter questions" title="Filter questions">${filterIconSvg}${summary ? `<span class="sr-filter-summary">${esc(summary)}</span>` : ''}${hasFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>`;
+      return `<button type="button" class="sr-customize-toggle sr-filter-icon-btn${active ? ' is-active' : ''}" data-quiz-customize aria-expanded="${customizeOpen}" aria-label="Filter questions" title="Filter questions">${filterIconSvg}${summary ? `<span class="sr-filter-summary">${esc(summary)}</span>` : '<span class="sr-filter-label">Filters</span>'}${hasFilter ? '<i class="sr-filter-active-dot" aria-hidden="true"></i>' : ''}</button>`;
     }
 
     function customizeDrawerMarkup() {
@@ -1276,12 +1277,12 @@
         rows.push(`<div class="sr-customize-row"><span class="sr-customize-label">Decade</span><div class="sr-customize-pills">
           ${decades.map(([k, lbl]) => `<button type="button" class="sr-filter-chip" data-mf-scope="${esc(k)}" aria-pressed="${options.scope === k}">${esc(lbl)}</button>`).join('')}
         </div></div>`);
-        if (refinedQuestions) {
-          rows.push(`<div class="sr-customize-row"><span class="sr-customize-label">Difficulty</span><div class="sr-customize-pills">
-            <button type="button" class="sr-filter-chip" data-mf-difficulty="challenge" aria-pressed="${difficulty === 'challenge'}">Challenge</button>
-            <button type="button" class="sr-filter-chip" data-mf-difficulty="classic" aria-pressed="${difficulty === 'classic'}">Classic</button>
-          </div></div>`);
-        }
+      }
+      if (refinedQuestions && difficultyQuizModes.has(mode)) {
+        rows.push(`<div class="sr-customize-row"><span class="sr-customize-label">Difficulty</span><div class="sr-customize-pills">
+          <button type="button" class="sr-filter-chip" data-mf-difficulty="challenge" aria-pressed="${difficulty === 'challenge'}">Challenge</button>
+          <button type="button" class="sr-filter-chip" data-mf-difficulty="classic" aria-pressed="${difficulty === 'classic'}">Classic</button>
+        </div></div>`);
       }
       if (mode === 'frame') {
         rows.push(`<div class="sr-customize-row"><span class="sr-customize-label">Focus</span><div class="sr-customize-pills">
@@ -1517,6 +1518,7 @@
             </div>
           </div>
         </div>` : ''}
+        <p class="sr-palette-credit-note">Colour timelines adapted from <a href="https://www.colorofcinema.com/" target="_blank" rel="noopener noreferrer">Color of Cinema</a> and <a href="https://thecolorsofmotion.com/" target="_blank" rel="noopener noreferrer">The Colors of Motion</a>.</p>
       </section>`;
 
       if (specimen) bindPaletteStage(activity, {paletteEntry: specimen});
@@ -1630,7 +1632,7 @@
       $('#sr-mf-director', activity)?.addEventListener('change', e => applyFilterPatch({director: e.target.value}));
       for (const r of $$('[data-mf-reset]', activity)) r.addEventListener('click', () => {
         if (settings[mode]) settings[mode].scope = 'all';
-        if (refinedQuestions && coreQuizModes.has(mode)) difficulty = 'challenge';
+        if (refinedQuestions && difficultyQuizModes.has(mode)) difficulty = 'challenge';
         applyFilterPatch(defaultFilter());
       });
       for (const btn of $$('[data-players-set]', activity)) {
@@ -1838,19 +1840,6 @@
       $('[data-fragments-play]', activity)?.addEventListener('click', startFragmentsQuiz);
     }
 
-    const nightModeArt = {
-      fragments: 'assets/films/responsive/phantom-thread-daily-frame-20261128-640w.webp',
-      frame: 'assets/gallery/2010-2019/1917/eaf64409575d-768w.webp',
-      palette: 'assets/films/responsive/screening-palette-cover-640w.webp',
-      cast: 'assets/films/responsive/oppenheimer-2023-film-file-640w.webp',
-      badly: 'assets/films/responsive/la-chimera-film-file-640w.webp',
-      review: 'assets/films/responsive/the-social-network-wide-640w.webp',
-      higher: 'assets/films/responsive/interstellar-wide-640w.webp',
-      memory: 'assets/films/responsive/screening-memory-her-640w.webp',
-      signature: 'assets/gallery/2010-2019/blade-runner-2049/680fd3349108-768w.webp',
-      winner: 'assets/gallery/2020-2026/dune-part-two/9503aa1ca9e8-768w.webp'
-    };
-
     function renderNightIntro() {
       const nightModes = data.cinemaNightModes || [];
       const pCount = effectivePlayerCount('night');
@@ -1914,7 +1903,7 @@
             <div class="sr-cn-bill-grid" role="group" aria-label="Select Cinema Lab challenges to include">
               ${nightModes.map(([id, label]) => {
                 const enabled = nightConfig.modes.includes(id);
-                const artSrc = nightModeArt[id] || '';
+                const artSrc = window.ArchiveScreeningArtwork?.src(`${id}-cover`, 640) || '';
                 return `<button type="button" class="sr-cn-bill-card${enabled ? ' is-enabled' : ''}" data-night-toggle="${esc(id)}" aria-pressed="${enabled}">
                   <span class="sr-cn-bill-art">
                     ${artSrc ? `<img src="${esc(artSrc)}" alt="" width="320" height="200" loading="eager" decoding="async">` : ''}
@@ -1945,8 +1934,8 @@
 
           <div class="sr-cn-ticket-metrics">
             <div><b>${effectiveRounds}</b><span>${pCount > 1 ? 'Each' : 'Rounds'}</span></div>
-            <div><b>${nightConfig.modes.length}</b><span>Games</span></div>
-            <div><b>${pCount > 1 ? totalRounds : maxPerPlayer}</b><span>${pCount > 1 ? 'Total' : 'Max pts'}</span></div>
+            <div><b>${nightConfig.modes.length}</b><span>Game types</span></div>
+            <div><b>${pCount > 1 ? totalRounds : maxPerPlayer}</b><span>${pCount > 1 ? 'Total rounds' : 'Max pts'}</span></div>
           </div>
 
           <div class="sr-cn-finalcut${nightConfig.finalCut ? ' is-enabled' : ''}">
@@ -2119,7 +2108,7 @@
         const outcomeLabel = state.solved
           ? (isDaily ? 'Solved' : (state.points === 4 ? 'Solved on Fragment I' : state.points === 3 ? 'Solved on Fragment II' : state.points === 2 ? 'Solved on Fragment III' : 'Solved with choices'))
           : (state.skipped ? 'Skipped' : 'Unsolved');
-        const titleHtml = entry?.inArchive ? `<a href="${esc(film.href)}">${esc(film.title)}</a>` : esc(film.title);
+        const titleHtml = esc(film.title);
         const dirText = entry?.director ? `Directed by ${entry.director}` : '';
         interactionMarkup = `<div class="sr-fragments-reveal" aria-live="polite">
           <div class="sr-fragments-reveal-main">
@@ -3293,24 +3282,19 @@
         feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)} · ${esc(question.correct.label)}</p><div class="sr-feedback-film">${poster(right)}<div><strong>${esc(right.title)} (${esc(right.year)}) · ★ ${right.rating.toFixed(2)}</strong><p>${esc(dirText)}Compared with ${esc(left.title)} (${esc(left.year)}) at ★ ${left.rating.toFixed(2)} · Letterboxd community averages (${esc(snap)}).</p></div></div>`;
       } else if (question.answerKind === 'cast') {
         const castLine = (question.actors || []).map(a => a.role ? `${a.name} (${a.role})` : a.name).join(' · ');
-        const archiveAction = film.inArchive ? `<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film in the archive</a></div>` : '';
-        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong><p>${esc(castLine)}${question.connection ? ` — ${esc(question.connection)}` : ''}</p>${archiveAction}</div></div>`;
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong><p>${esc(castLine)}${question.connection ? ` — ${esc(question.connection)}` : ''}</p></div></div>`;
       } else if (question.answerKind === 'badly') {
         const dirLine = [film.directors?.[0] && `Directed by ${film.directors[0]}`, question.tag].filter(Boolean).join(' · ');
-        const archiveAction = film.inArchive ? `<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film in the archive</a></div>` : '';
-        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${dirLine ? `<p>${esc(dirLine)}</p>` : ''}${archiveAction}</div></div>`;
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${dirLine ? `<p>${esc(dirLine)}</p>` : ''}</div></div>`;
       } else if (question.answerKind === 'review') {
-        const archiveAction = film.inArchive ? `<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film in the archive</a></div>` : '';
-        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${question.context ? `<p>${esc(question.context)}</p>` : ''}${archiveAction}</div></div>`;
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${question.context ? `<p>${esc(question.context)}</p>` : ''}</div></div>`;
       } else if (question.answerKind === 'palette') {
         const entry = question.paletteEntry;
         const credits = [question.thread?.label, entry.director && question.thread?.role !== 'director' && `Dir. ${entry.director}`, entry.cinematographer && question.thread?.role !== 'dp' && `DP ${entry.cinematographer}`].filter(Boolean).slice(0, 2).join(' · ');
         const artMarkup = film.poster ? poster(film) : paletteEmblem(entry);
-        const archiveAction = entry.inArchive ? `<div class="sr-feedback-links"><a href="${esc(film.href)}">Open film in the archive</a></div>` : '';
-        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${artMarkup}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${credits ? `<p>${esc(credits)}</p>` : references.length ? `<p>${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}${archiveAction}</div></div>`;
+        feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${artMarkup}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${credits ? `<p>${esc(credits)}</p>` : references.length ? `<p>${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}</div></div>`;
       } else feedback.innerHTML = `<p class="sr-feedback-kicker">${esc(label)}${answer !== question.correct.key ? ` · ${esc(question.correct.label)}` : ''}</p><div class="sr-feedback-film">${poster(film)}<div><strong>${esc(film.title)} · ${esc(film.year)}</strong>${references.length ? `<p>${film.wins?.length && !question.award ? 'Awards: ' : ''}${references.map(item => esc(item.name)).join(' · ')}</p>` : ''}</div></div>`;
       if(research&&(mode==='frame'||question.nightMode==='frame'||question.dailyModeId==='frame')){
-        feedback.insertAdjacentHTML('beforeend',research.answerBridge(question,mode));
         research.afterAnswer(question,session);
       }
       if (moveFocus) next.focus({preventScroll:true});

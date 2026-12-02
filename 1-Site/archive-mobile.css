@@ -151,7 +151,7 @@
 
   /* Cinema Lab: the programme and the activities use different densities.
      Keep controls reachable, but let the film/question lead the viewport. */
-  #screening-landing[data-layout="programme"] .sr-land-hero { height: clamp(260px, 72vw, 320px); }
+  #screening-landing[data-layout="programme"] .sr-land-hero { height: clamp(300px, 82vw, 380px); }
   #screening-landing[data-layout="programme"] .sr-land-hero-copy { bottom: 29px; }
   .sr-land-hero h1 { font-size: var(--m-hero); line-height: 1.06; }
   .sr-land-content { gap: 10px; padding-block: 10px var(--m-s6); }
