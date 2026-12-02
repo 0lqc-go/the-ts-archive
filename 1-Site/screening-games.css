@@ -72,7 +72,7 @@
 .sr-lab-header .screening-navigation { border-bottom:0; gap:0 clamp(14px,2.1vw,26px); margin-left:auto; }
 .sr-lab-header .screening-navigation a { min-height:32px; padding:4px 0 8px; margin-bottom:-11px; font-size:.84rem; color:color-mix(in srgb,var(--muted) 86%,transparent); }
 .sr-lab-header .screening-navigation a:hover,.sr-lab-header .screening-navigation a[aria-current="page"] { color:var(--text); }
-:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page) .sr-lab-header .screening-navigation { margin-left:0; }
+:is(.sr-journey-directory-page,.sr-threads-directory-page,.sr-palette-intro-page,.sr-night-intro-page) .sr-lab-header .screening-navigation { margin-left:0; }
 body.ts-journey-active .sr-lab-header .screening-navigation { margin-left:0; }
 .screening-activity { padding-top: clamp(14px, 1.8vw, 20px); }
 /* Separated editorial session control strip & prominent progress bar */
