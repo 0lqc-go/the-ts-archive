@@ -1104,7 +1104,6 @@
             modes: nightConfig.modes,
             playerCount,
             perPlayer,
-            difficulty,
             source: nightTheme.filter.source || 'all',
             collection: nightTheme.filter.collection || 'all',
             random: strongRandom,
@@ -1371,12 +1370,12 @@
           ? 'The Final Cut · Sudden-Death Tiebreaker'
           : fc.phase === 'intro'
             ? 'The Final Cut · Finale'
-            : `The Final Cut · Challenge ${fc.challengeIndex + 1} of 2`;
+            : `The Final Cut · Challenge ${fc.challengeIndex + 1} of ${fc.challenges.length}`;
         const badgeText = fc.tiebreaker?.active
           ? 'TIEBREAKER'
           : fc.phase === 'intro'
             ? 'FINALE'
-            : `FINAL ${fc.challengeIndex + 1}/2`;
+            : `FINAL ${fc.challengeIndex + 1}/${fc.challenges.length}`;
         return `<span class="sr-progress sr-progress-final-cut" role="img" aria-label="${esc(label)}"><span class="sr-progress-fc-dot" aria-hidden="true"></span><span class="sr-progress-count" aria-hidden="true"><b>${badgeText}</b></span></span>`;
       }
       const turn = turnInfo(session);
@@ -1844,10 +1843,11 @@
       const nightModes = data.cinemaNightModes || [];
       const pCount = effectivePlayerCount('night');
       const theme = activeNightTheme();
+      syncQuizHistory();
       const capInfo = data.cinemaNightMaxRounds
-        ? data.cinemaNightMaxRounds(archive, {modes: nightConfig.modes, playerCount: pCount, difficulty, source: theme.filter.source || 'all', collection: theme.filter.collection || 'all'})
+        ? data.cinemaNightMaxRounds(archive, {modes: nightConfig.modes, playerCount: pCount, source: theme.filter.source || 'all', collection: theme.filter.collection || 'all', history: quizHistory})
         : {maxRounds: 12, totalEligible: 99};
-      const effectiveRounds = Math.min(nightConfig.rounds, Math.max(1, capInfo.maxRounds || nightConfig.rounds));
+      const effectiveRounds = Math.min(nightConfig.rounds, capInfo.maxRounds);
       const totalRounds = effectiveRounds * pCount;
       const maxPerPlayer = effectiveRounds * 4;
       const roundPresets = [
@@ -1957,7 +1957,7 @@
 
           <div class="sr-cn-ticket-cta">
             <button type="button" class="sr-primary sr-cn-start-btn" data-night-start${capInfo.maxRounds === 0 ? ' disabled' : ''}>${esc(ctaLabel)}</button>
-            ${capInfo.maxRounds < nightConfig.rounds && capInfo.maxRounds > 0 ? `<p class="sr-cn-cap-note">Capped at ${capInfo.maxRounds} rounds for this focus</p>` : ''}
+            ${capInfo.maxRounds === 0 ? `<p class="sr-cn-cap-note">${capInfo.remaining} unseen questions remain in this cycle. Choose more game types, a wider focus or fewer players to continue.</p>` : capInfo.maxRounds < nightConfig.rounds ? `<p class="sr-cn-cap-note">${capInfo.maxRounds} fresh rounds available for this selection.</p>` : ''}
           </div>
         </aside>
       </section>`;
@@ -2405,6 +2405,7 @@
       const baseScores = players.map((_, i) => baseStandings[i]?.regularScore ?? baseStandings[i]?.score ?? 0);
       const excludeFilms = new Set(session.questions.flatMap(q => data.questionFilmKeys ? data.questionFilmKeys(q) : [q.film.key]));
       const themeFilter = session.nightTheme?.filter || activeNightTheme().filter || {};
+      syncQuizHistory();
       const drawn = data.drawFinalCutQuestions(archive, {
         modes: session.nightModes || nightConfig.modes,
         excludeKeys: session.excludedKeys,
@@ -2415,7 +2416,7 @@
         random: strongRandom,
         history: quizHistory
       });
-      if (drawn.length < 2) return false;
+      if (!drawn.length) return false;
       for (const q of drawn) session.excludedKeys?.add(q.key);
       fc.active = true;
       fc.completed = false;
@@ -2425,9 +2426,9 @@
       fc.challenges = drawn;
       fc.scoresBefore = [...baseScores];
       fc.scores = [...baseScores];
-      fc.wagers = [Array(players.length).fill(null), Array(players.length).fill(null)];
-      fc.answers = [Array(players.length).fill(null), Array(players.length).fill(null)];
-      fc.deltas = [Array(players.length).fill(0), Array(players.length).fill(0)];
+      fc.wagers = drawn.map(() => Array(players.length).fill(null));
+      fc.answers = drawn.map(() => Array(players.length).fill(null));
+      fc.deltas = drawn.map(() => Array(players.length).fill(0));
       fc.selectedWager = 0;
       fc.selectedAnswer = null;
       fc.tiebreaker = {active: false, round: 0, contenders: [], cursor: 0, question: null, answers: {}, winnerIndex: null, history: []};
@@ -2563,6 +2564,7 @@
       const isMulti = players.length > 1;
       const cIdx = fc.challengeIndex;
       const question = fc.challenges[cIdx];
+      const finaleCount = fc.challenges.length;
       const tb = fc.tiebreaker;
       const startChallenge = idx => {
         fc.challengeIndex = idx;
@@ -2582,6 +2584,7 @@
           ...tb.history.flatMap(h => toFilmKeys(h.question))
         ]);
         const themeFilter = session.nightTheme?.filter || activeNightTheme().filter || {};
+        syncQuizHistory();
         const tbQ = data.drawTiebreakerQuestion(archive, {
           modes: session.nightModes || nightConfig.modes,
           excludeKeys: session.excludedKeys,
@@ -2645,7 +2648,7 @@
             </div>`).join('')}
           </div>
           <div class="sr-fc-footer-cta">
-            <button type="button" class="sr-primary sr-fc-cta-btn" data-fc-primary data-fc-action="start-c1">Begin Final Challenge 1 of 2</button>
+            <button type="button" class="sr-primary sr-fc-cta-btn" data-fc-primary data-fc-action="start-c1">Begin Final Challenge 1 of ${finaleCount}</button>
             <span class="sr-quiz-hint" aria-hidden="true">Press Enter to begin</span>
           </div>
         </section>`;
@@ -2654,7 +2657,7 @@
         const [catName, catDesc] = finalCutCategoryInfo[question.nightMode] || [question.nightModeLabel || 'Cinema Lab', 'Shared cinema challenge.'];
         bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
           <div class="sr-fc-category-banner">
-            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2</span>
+            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount}</span>
             <strong class="sr-fc-category-name">${esc(catName)}</strong>
             <p>${esc(catDesc)}</p>
           </div>
@@ -2690,7 +2693,7 @@
           : [...new Set([0, 1, Math.max(1, Math.floor(maxWager / 2)), maxWager])];
         bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
           <div class="sr-fc-category-banner is-compact">
-            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · Category Only</span>
+            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount} · Category Only</span>
             <strong class="sr-fc-category-name">${esc(catName)}</strong>
             <p>${esc(catDesc)}</p>
           </div>
@@ -2741,7 +2744,7 @@
           </div>
           <div class="sr-handoff-inline sr-fc-handoff-inline">
             <div class="sr-handoff-inline-copy">
-              <span class="sr-handoff-pill">Challenge ${cIdx + 1} of 2 · ${esc(catName)} · Private answer</span>
+              <span class="sr-handoff-pill">Challenge ${cIdx + 1} of ${finaleCount} · ${esc(catName)} · Private answer</span>
               <h2 tabindex="-1" id="sr-fc-title">Pass to <bdi>${esc(players[pIdx])}</bdi>.</h2>
               <p class="sr-handoff-inline-sub">Everyone answers the same question before anything is revealed.</p>
             </div>
@@ -2759,7 +2762,7 @@
         bodyHtml = `<section class="sr-fc-stage" aria-labelledby="sr-fc-title">
           <div class="sr-fc-active-header">
             <div>
-              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · ${esc(catName)}</span>
+              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount} · ${esc(catName)}</span>
               <h2 tabindex="-1" id="sr-fc-title"><bdi>${esc(players[pIdx])}</bdi>’s answer.</h2>
             </div>
             <span class="sr-fc-locked-wager-chip">Wager locked: <strong>${wager} ${wager === 1 ? 'pt' : 'pts'}</strong></span>
@@ -2777,9 +2780,10 @@
         const prevScores = players.map((_, i) => Math.max(0, fc.scores[i] - fc.deltas[cIdx][i]));
         const topScore = Math.max(...fc.scores);
         const tiedLeaders = players.map((_, i) => i).filter(i => fc.scores[i] === topScore);
-        const needsTiebreaker = cIdx === 1 && isMulti && tiedLeaders.length > 1;
-        const nextAction = cIdx === 0
-          ? {action: 'start-c2', label: 'Proceed to Challenge 2 of 2', hint: 'Wagers recalculate from updated scores'}
+        const lastChallenge = cIdx === finaleCount - 1;
+        const needsTiebreaker = lastChallenge && isMulti && tiedLeaders.length > 1;
+        const nextAction = !lastChallenge
+          ? {action: 'start-c2', label: `Proceed to Challenge 2 of ${finaleCount}`, hint: 'Wagers recalculate from updated scores'}
           : needsTiebreaker
             ? {action: 'start-tiebreaker', label: 'Start Sudden-Death Tiebreaker', hint: `Tied at ${topScore} pts: ${tiedLeaders.map(i => players[i]).join(' & ')}`}
             : {action: 'finish-finale', label: 'Reveal Final Leaderboard', hint: 'Press Enter for final standings'};
@@ -2787,7 +2791,7 @@
         bodyHtml = `<section class="sr-fc-stage sr-fc-reveal-stage" aria-labelledby="sr-fc-title">
           <div class="sr-fc-active-header">
             <div>
-              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · Simultaneous Reveal</span>
+              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount} · Simultaneous Reveal</span>
               <h2 tabindex="-1" id="sr-fc-title">The verdict.</h2>
             </div>
           </div>
@@ -3113,6 +3117,12 @@
     function renderQuiz() {
       const session = currentSession();
       if (!session.questions.length) {
+        if (mode === 'night') {
+          activity.innerHTML = quizTopbar(session) + `<div class="sr-empty-filter"><p>No complete fresh round is available for this selection. Change the programme, focus or player count to continue the cycle.</p><button type="button" class="sr-secondary" data-night-back-setup>Back to setup</button></div>`;
+          $('[data-night-back-setup]', activity)?.addEventListener('click', openCinemaNightSetup);
+          bindQuizToolbar();
+          return;
+        }
         const resetBtn = hasCustomFilter(mode) ? '<button type="button" class="sr-secondary" data-mf-reset>Reset filters</button>' : '';
         activity.innerHTML = quizTopbar(session) + `<div class="sr-empty-filter"><p>No questions match this selection yet. Try another collection or reset your filters.</p>${resetBtn}</div>`;
         bindQuizToolbar();
