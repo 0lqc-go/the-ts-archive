@@ -364,7 +364,7 @@
         if (!active) return;
         const {film, frame, dateLabel, dateISO, offset} = active;
         const credit = frame.credit ? ` data-photo-credit="${esc(frame.credit)}"` : '';
-        const sizes = '(max-width: 680px) 96vw, (min-width: 1440px) 780px, 54vw';
+        const sizes = '(max-width: 760px) 96vw, (max-width: 960px) 88vw, 52vw';
         const attrs = frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,1280) : imageAttrs(frame.path,sizes,1280);
         const headingLabel = section.querySelector('.screening-daily-label');
         const resetBtn = section.querySelector('.screening-daily-reset');

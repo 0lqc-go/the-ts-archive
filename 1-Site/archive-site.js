@@ -116,7 +116,7 @@
     const shelfEl = $('#curator-shelf'), shelfGrid = $('#curator-shelf-grid');
     if (shelfEl && shelfGrid && index.curatorShelf?.length) {
       shelfGrid.innerHTML = index.curatorShelf.map(item => {
-        const attrs = window.ArchiveMedia ? window.ArchiveMedia.attributes(index.media, item.poster, '(max-width: 680px) 31vw, 170px', 320) : `src="${escape(item.poster)}"`;
+        const attrs = window.ArchiveMedia ? window.ArchiveMedia.attributes(index.media, item.poster, '(max-width: 680px) 84px, (max-width: 1279px) 11vw, 6vw', 320) : `src="${escape(item.poster)}"`;
         return `<a class="curator-shelf-card" href="${escape(item.href)}" aria-label="${escape(item.title)} (${escape(item.yearLabel)})"><span class="curator-shelf-poster"><img ${attrs} alt="" width="320" height="480" loading="lazy" decoding="async"></span><span class="curator-shelf-meta"><strong>${escape(item.title)}</strong><small>${escape(item.yearLabel)}</small></span></a>`;
       }).join('');
       shelfEl.hidden = false;

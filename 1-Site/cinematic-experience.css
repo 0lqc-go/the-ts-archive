@@ -574,52 +574,74 @@ html body[data-page] .collection-entry:hover .list-poster::before {
   opacity: .88;
 }
 
-/* Editorial v2 — 05: Balanced 2-column spread — Archive Threads card + untouched Frame of the Day with collapsible 1-line small Recent frames */
-body[data-page="home"] .screening-entry.daily-frame-entry {
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-  grid-template-rows: auto auto auto;
-  column-gap: clamp(24px, 3.2vw, 44px);
-  row-gap: 0;
-  align-items: stretch;
-  border-top: none;
+/* Homepage editorial rhythm: a complete two-column archive spread above
+   the standalone daily frame. Use the same column measure as the directory. */
+body[data-page="home"] {
+  --home-section-space: clamp(58px, 8.5vh, 116px);
+  --home-column-gap: clamp(26px, 3.2vw, 60px);
 }
-body[data-page="home"] .daily-threads-col,
-body[data-page="home"] .daily-frame-entry .screening-daily {
-  display: flex;
-  flex-direction: column;
+body[data-page="home"] .archive-directory {
+  padding-block: var(--home-section-space);
+}
+body[data-page="home"] .archive-directory + .archive-directory {
+  padding-top: var(--home-section-space);
+}
+body[data-page="home"] .archive-directory .archive-card-grid {
+  column-gap: var(--home-column-gap);
+  row-gap: clamp(36px, 5vw, 72px);
+}
+body[data-page="home"] #cinema-profile .archive-card-grid {
+  row-gap: var(--home-section-space);
+}
+body[data-page="home"] .mood-collection-grid {
+  gap: clamp(18px, 2.5vw, 40px);
+}
+body[data-page="home"] .home-archive-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--home-column-gap);
+  align-items: center;
+}
+.home-archive-spread > :is(.curator-shelf, .home-threads-col) {
   min-width: 0;
 }
+.home-threads-col { container-type: inline-size; }
+#curator-shelf { scroll-margin-top: calc(var(--header) + 24px); }
+.home-archive-spread .home-threads-card { width: 100%; }
+body[data-page="home"] .screening-entry.daily-frame-entry {
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  gap: clamp(32px, 5vw, 84px);
+  align-items: center;
+  padding-block: clamp(74px, 10vh, 138px);
+  border-top: none;
+  margin-top: 0;
+}
+body[data-page="home"] .daily-frame-entry .screening-entry-copy h2 {
+  margin: 0;
+  max-width: 24ch;
+  font: 400 clamp(1.75rem, 2.5vw, 2.7rem)/1.05 var(--serif);
+  text-wrap: balance;
+}
+body[data-page="home"] .daily-frame-entry .screening-entry-copy > p {
+  max-width: 34ch;
+  margin-top: 8px;
+  font-size: .89rem;
+}
+body[data-page="home"] .daily-frame-entry .screening-daily { min-width: 0; }
 @media (min-width: 961px) {
-  body[data-page="home"] .daily-frame-entry .screening-daily {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    display: grid;
-    grid-template-rows: subgrid;
+  body[data-page="home"] #decades {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: calc(100svh - var(--header));
   }
-  body[data-page="home"] .daily-frame-entry .screening-daily-heading {
-    grid-row: 1;
+  body[data-page="home"] .screening-entry.daily-frame-entry {
+    min-block-size: calc(100svh - var(--header));
   }
-  body[data-page="home"] .daily-frame-entry .screening-daily-card,
-  body[data-page="home"] .daily-frame-entry .screening-daily-loading {
-    grid-row: 2;
-    align-self: stretch;
-  }
-  body[data-page="home"] .daily-frame-entry .daily-recent {
-    grid-row: 3;
-  }
-  body[data-page="home"] .daily-threads-col {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: stretch;
-  }
-  body[data-page="home"] .home-threads-card {
-    flex: 1 1 auto;
-    height: 100%;
-  }
-  body[data-page="home"] .home-threads-cover {
-    flex: 1 1 auto;
-    aspect-ratio: auto;
-    min-height: 140px;
+}
+@media (min-width: 761px) {
+  body[data-page="home"] .daily-frame-entry .screening-daily-card {
+    aspect-ratio: 2.35;
   }
 }
 .home-threads-card {
@@ -657,7 +679,7 @@ body[data-page="home"] .daily-frame-entry .screening-daily {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 24%;
+  object-position: 50% 45%;
 }
 .home-threads-cover::after {
   content: '';
@@ -781,6 +803,21 @@ body[data-page="home"] .home-threads-card h2 {
 }
 .home-threads-card:is(:hover, :focus-visible) .home-threads-cta span {
   transform: translateX(3px);
+}
+/* Maintain the reference card's 2:1 silhouette and scale its internal
+   film strip, credits and affordance to the width of the card itself. */
+@media (min-width: 681px) {
+  .home-archive-spread .home-threads-card { aspect-ratio: 2 / 1; }
+  .home-archive-spread .home-threads-cover { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  .home-archive-spread .home-threads-head { padding: 0 1.8cqw .65cqw; gap: .4cqw; }
+  body[data-page="home"] .home-archive-spread .home-threads-card h2 { font-size: clamp(1.15rem, 2.75cqw, 2.4rem); }
+  .home-archive-spread .home-threads-head p { font-size: clamp(.65rem, 1.13cqw, .95rem); }
+  .home-archive-spread .home-threads-shelf { padding: .65cqw 1.8cqw 1.3cqw; gap: 1.1cqw; }
+  .home-archive-spread .home-threads-posters { grid-template-columns: repeat(5, clamp(26px, 5.8cqw, 88px)); gap: .8cqw; }
+  .home-archive-spread .home-threads-aside { gap: .7cqw; padding-bottom: .15cqw; }
+  .home-archive-spread .home-threads-avatars img { width: clamp(20px, 3.05cqw, 46px); height: clamp(20px, 3.05cqw, 46px); }
+  .home-archive-spread .home-threads-avatars img + img { margin-inline-start: -.65cqw; }
+  .home-archive-spread .home-threads-cta { font-size: clamp(.67rem, 1.1cqw, .98rem); gap: .6cqw; }
 }
 .screening-daily-head-left {
   display: inline-flex;
@@ -921,9 +958,8 @@ body[data-page="home"] .home-threads-card h2 {
 /* Editorial v2 — 06: The Curator's Shelf & Film Wall — compact Letterboxd poster proportions */
 .curator-shelf-grid {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 148px);
-  gap: 13px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(8px, .8vw, 13px);
 }
 .curator-shelf-card {
   display: grid;
@@ -952,18 +988,81 @@ body[data-page="home"] .home-threads-card h2 {
   font: 400 .69rem/1.2 var(--body);
   color: var(--muted);
 }
+/* On the two-column spread align the end of the shelf captions, including
+   the years, with the bottom of the Archive Threads card. */
+@media (min-width: 1280px) {
+  body[data-page="home"] .home-archive-spread {
+    grid-template-rows: minmax(auto, 1fr) max-content max-content;
+    row-gap: 7px;
+    align-items: stretch;
+  }
+  .home-archive-spread .curator-shelf:not([hidden]) {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / 4;
+    grid-template-rows: subgrid;
+    row-gap: inherit;
+  }
+  .home-archive-spread .curator-shelf .section-heading {
+    grid-row: 1;
+    align-self: end;
+  }
+  .home-archive-spread .curator-shelf-grid {
+    grid-row: 2 / 4;
+    grid-template-rows: subgrid;
+    row-gap: inherit;
+  }
+  .home-archive-spread .curator-shelf-card {
+    grid-row: 1 / 3;
+    grid-template-rows: subgrid;
+    align-content: stretch;
+    row-gap: inherit;
+  }
+  .home-archive-spread .curator-shelf-poster {
+    grid-row: 1;
+    align-self: end;
+  }
+  .home-archive-spread .curator-shelf-meta {
+    grid-row: 2;
+    align-self: stretch;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .home-archive-spread .curator-shelf-meta small {
+    align-self: end;
+  }
+  .home-archive-spread .home-threads-col {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    align-self: end;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1680px) {
+  .home-archive-spread .curator-shelf-meta strong {
+    font-size: .73rem;
+    -webkit-line-clamp: 3;
+  }
+}
 body[data-page="awards"] .film-wall {
   grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
   gap: 18px 12px;
 }
+@media (max-width: 1279px) {
+  body[data-page="home"] .home-archive-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(36px, 6vw, 64px);
+  }
+}
 @media (max-width: 960px) {
   body[data-page="home"] .screening-entry.daily-frame-entry {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    gap: 28px;
+    gap: 26px;
+    padding-block: clamp(50px, 8vw, 84px);
+  }
+  body[data-page="home"] .daily-frame-entry .screening-entry-copy h2 {
+    max-width: none;
   }
   .curator-shelf-grid {
-    grid-auto-columns: minmax(0, 1fr);
     gap: 10px;
   }
 }
@@ -1053,6 +1152,14 @@ body[data-page="awards"] .film-wall {
     flex: 0 0 74px;
     scroll-snap-align: start;
   }
+}
+
+@media (max-width: 420px) {
+  .home-threads-shelf { padding-inline: 10px; gap: 8px; }
+  .home-threads-posters { grid-template-columns: repeat(5, minmax(0, 1fr)); flex: 1 1 0; min-width: 0; }
+  .home-threads-aside { flex: none; }
+  .home-threads-avatars img { width: 23px; height: 23px; }
+  .home-threads-avatars img + img { margin-inline-start: -7px; }
 }
 
 /* Editorial v2 — 07a: Clean two-icon bar (Letterboxd + Copy Link) in Film Dossiers */
