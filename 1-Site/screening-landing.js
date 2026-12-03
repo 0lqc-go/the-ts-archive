@@ -67,12 +67,10 @@
       ['assets/films/responsive/a-short-film-about-love-still-11-960w.webp', 960],
       ['assets/films/a-short-film-about-love-still-11.png', 1024]
     ]],
-    'higher-cover': ['assets/films/interstellar-lab-bookshelf.webp', [1920, 1080], [
-      ['assets/gallery/2010-2019/thumbs/interstellar-lab-bookshelf-320w.webp', 320],
-      ['assets/films/responsive/interstellar-lab-bookshelf-640w.webp', 640],
-      ['assets/films/responsive/interstellar-lab-bookshelf-960w.webp', 960],
-      ['assets/films/responsive/interstellar-lab-bookshelf-1280w.webp', 1280],
-      ['assets/films/interstellar-lab-bookshelf.webp', 1920]
+    'higher-cover': ['assets/gallery/2010-2019/interstellar/85f348408acb.webp', [1280, 720], [
+      ['assets/gallery/2010-2019/thumbs/interstellar-85f348408acb-320w.webp', 320],
+      ['assets/gallery/2010-2019/interstellar/85f348408acb-768w.webp', 768],
+      ['assets/gallery/2010-2019/interstellar/85f348408acb.webp', 1280]
     ]],
     'signature-cover': ['assets/gallery/2010-2019/blade-runner-2049/680fd3349108.webp', [1280, 546], [
       ['assets/gallery/2010-2019/blade-runner-2049/680fd3349108-768w.webp', 768],

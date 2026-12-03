@@ -25,6 +25,14 @@
   .archive-directory + .archive-directory { padding-top: 4px; }
   .archive-directory .section-heading { margin-bottom: var(--m-s3); }
   .archive-card-grid { gap: var(--m-s5) var(--m-s3); }
+  body[data-page="home"] { --home-section-space: 30px; --home-column-gap: 10px; }
+  body[data-page="home"] .archive-directory .archive-card-grid { row-gap: 22px; }
+  body[data-page="home"] #cinema-profile .archive-card-grid { row-gap: 30px; }
+  body[data-page="home"] .mood-collection-grid { gap: 8px; }
+  body[data-page="home"] .home-archive-spread { gap: 34px; }
+  body[data-page="home"] .screening-entry.daily-frame-entry { padding-block: 40px; gap: 18px; }
+  body[data-page="home"] .daily-frame-entry .screening-entry-copy h2 { font-size: clamp(1.6rem, 7vw, 2rem); }
+  body[data-page="home"] .daily-frame-entry .screening-entry-copy > p { margin-top: 8px; font-size: var(--m-body); }
   .section-aside { line-height: 1.35; text-wrap: pretty; }
   /* Let the still and title introduce each home destination on a phone. */
   body[data-page="home"] .archive-hero .hero-foot > a,
