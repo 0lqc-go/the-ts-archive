@@ -508,6 +508,24 @@ assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:8,perPlayer:12,h
 assert.equal(data.drawFinalCutQuestions(archive,{history:tailHistory}).length,1, 'Final Cut should consume the last fresh question without recycling');
 assert.equal(data.drawTiebreakerQuestion(archive,{history:tailHistory}).key,tailKey);
 assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:5,history:tailHistory})[0].key,tailKey);
+// A shared standalone exposure is respected by Cinema Night. A skip in
+// Cinema Night is deferred until all untouched questions in the cycle finish.
+const playedPalette = data.quizPool(archive,'palette',{difficulty:'challenge'})[0].key;
+assert.ok(data.drawCinemaNightQuestions(archive,{modes:['palette'],playerCount:1,perPlayer:12,history:{[playedPalette]:1}}).every(q => q.key !== playedPalette));
+const [skippedA, skippedB] = [...allNightKeys].filter(key => key !== playedPalette).slice(0,2);
+const deferred = {[skippedA]:1,[skippedB]:1};
+const deferredHistory = Object.fromEntries([...allNightKeys].filter(key => key !== playedPalette).map(key => [key,1]));
+assert.equal(data.cinemaNightCycle(archive,deferredHistory,deferred).remaining,3);
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:12,history:deferredHistory,deferred})[0].key,playedPalette);
+assert.equal(data.drawFinalCutQuestions(archive,{history:deferredHistory,deferred})[0].key,playedPalette);
+assert.equal(data.drawTiebreakerQuestion(archive,{history:deferredHistory,deferred}).key,playedPalette);
+deferredHistory[playedPalette]=1;
+assert.equal(data.cinemaNightCycle(archive,deferredHistory,deferred).cycle,1);
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:1,history:deferredHistory,deferred})[0].key,skippedA);
+delete deferred[skippedA]; deferred[skippedA]=1;
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:1,history:deferredHistory,deferred})[0].key,skippedB, 'Skipping a deferred question moves it to the back of the queue');
+delete deferred[skippedB]; delete deferred[skippedA];
+assert.equal(data.cinemaNightCycle(archive,deferredHistory,deferred).cycle,2,'Every deferred question must be completed before the next cycle');
 console.log(`Cinema Night cycle: ${allNightKeys.size} distinct questions (${challengeNightKeys.size} Challenge, ${allNightKeys.size-challengeNightKeys.size} Classic-only); consumed without repeats across ${multiplayerNights} multiplayer and ${soloNights} solo nights plus finales.`);
 
 console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, Daily Mix (Today\'s Five), shared history, daily frame, '+archive.palettes.length+' palettes, '+archive.fragments.length+' Fragments, 6 expansion games ('+castPool.length+' Cast, '+badlyPool.length+' Badly Explained, '+reviewPool.length+' Reviews, '+higherPool.length+' Higher/Lower, '+archive.blindRankings.length+' Blind Rankings, '+archive.sacrifices.length+' One Has to Go), 10-mode Cinema Night, and The Final Cut.');

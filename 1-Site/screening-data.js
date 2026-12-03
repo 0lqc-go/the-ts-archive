@@ -1832,11 +1832,19 @@
     return bank;
   }
 
-  function cinemaNightCycle(archive, history = {}) {
+  function cinemaNightCycle(archive, history = {}, deferred = {}) {
     const bank = cinemaNightBank(archive);
-    const floor = bank.keys.length ? Math.min(...bank.keys.map(key => nightExposure(history, key))) : 0;
-    const fresh = new Set(bank.keys.filter(key => nightExposure(history, key) === floor));
-    return {cycle: floor + 1, total: bank.keys.length, remaining: fresh.size, fresh};
+    const pending = new Set(Object.keys(deferred).filter(key => deferred[key] > 0 && deferred[key] === nightExposure(history, key)));
+    const exposure = key => nightExposure(history, key) - Number(pending.has(key));
+    const floor = bank.keys.length ? Math.min(...bank.keys.map(exposure)) : 0;
+    const remaining = bank.keys.filter(key => exposure(key) === floor);
+    const unseen = remaining.filter(key => !pending.has(key));
+    const remainingKeys = new Set(remaining);
+    const queue = [...pending].filter(key => remainingKeys.has(key));
+    // Skipped questions stay at the end of this cycle and do not advance it.
+    const deferredPhase = !unseen.length && queue.length > 0;
+    const fresh = new Set(deferredPhase ? queue : unseen);
+    return {cycle: floor + 1, total: bank.keys.length, remaining: remaining.length, fresh, deferredPhase, queueOrder: new Map(queue.map((key, index) => [key, index]))};
   }
 
   function freshNightPools(archive, modes, filter, random, cycle) {
@@ -1848,9 +1856,10 @@
     }]));
   }
 
-  function freshNightBatch(pool, count, usedKeys, usedFilms, random) {
+  function freshNightBatch(pool, count, usedKeys, usedFilms, random, cycle) {
     const batch = [], batchFilms = new Set();
-    for (const question of shuffle(pool, random)) {
+    const ordered = cycle.deferredPhase ? [...pool].sort((a,b) => cycle.queueOrder.get(a.key) - cycle.queueOrder.get(b.key)) : shuffle(pool, random);
+    for (const question of ordered) {
       const keys = questionFilmKeys(question);
       if (usedKeys.has(question.key) || keys.some(key => usedFilms.has(key) || batchFilms.has(key))) continue;
       batch.push(question);
@@ -1860,21 +1869,21 @@
     return [];
   }
 
-  function cinemaNightMaxRounds(archive, {modes = null, playerCount = 2, source = 'all', collection = 'all', genre = 'all', director = 'all', history = {}} = {}) {
+  function cinemaNightMaxRounds(archive, {modes = null, playerCount = 2, source = 'all', collection = 'all', genre = 'all', director = 'all', history = {}, deferred = {}} = {}) {
     const activeModes = activeNightModes(modes);
-    const cycle = cinemaNightCycle(archive, history);
+    const cycle = cinemaNightCycle(archive, history, deferred);
     const filter = {source, collection, genre, director};
     const pools = freshNightPools(archive, activeModes, filter, () => 0.42, cycle);
     const activeModeCounts = Object.fromEntries([...pools].map(([mode, pool]) => [mode, pool.challenge.length + pool.classic.length]));
     const totalEligible = Object.values(activeModeCounts).reduce((sum, count) => sum + count, 0);
-    const sample = drawCinemaNightQuestions(archive, {modes: activeModes, playerCount, perPlayer: 12, ...filter, history, random: () => 0.42});
+    const sample = drawCinemaNightQuestions(archive, {modes: activeModes, playerCount, perPlayer: 12, ...filter, history, deferred, random: () => 0.42});
     return {maxRounds: playerCount > 0 ? Math.floor(sample.length / playerCount) : 0, totalEligible, activeModeCounts, cycle: cycle.cycle, remaining: cycle.remaining, total: cycle.total};
   }
 
-  function drawCinemaNightQuestions(archive, {modes = null, playerCount = 2, perPlayer = 5, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}} = {}) {
+  function drawCinemaNightQuestions(archive, {modes = null, playerCount = 2, perPlayer = 5, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}, deferred = {}} = {}) {
     const activeModes = activeNightModes(modes);
     if (!activeModes.length || perPlayer <= 0 || playerCount <= 0) return [];
-    const cycle = cinemaNightCycle(archive, history);
+    const cycle = cinemaNightCycle(archive, history, deferred);
     const pools = freshNightPools(archive, activeModes, {source, collection, genre, director}, random, cycle);
     const rotation = shuffle(activeModes, random);
     const usage = new Map(activeModes.map(mode => [mode, 0]));
@@ -1894,10 +1903,12 @@
           return Number(pools.get(a).classic.length >= playerCount) - Number(pools.get(b).classic.length >= playerCount);
         });
         for (const mode of orderedModes) {
-          const batch = freshNightBatch(pools.get(mode)[level], playerCount, usedKeys, usedFilms, random);
-          if (batch.length) { selected = {mode, level, batch}; break; }
+          const batch = freshNightBatch(pools.get(mode)[level], playerCount, usedKeys, usedFilms, random, cycle);
+          if (!batch.length) continue;
+          if (!selected || (cycle.deferredPhase && cycle.queueOrder.get(batch[0].key) < cycle.queueOrder.get(selected.batch[0].key))) selected = {mode, level, batch};
+          if (!cycle.deferredPhase) break;
         }
-        if (selected) break;
+        if (selected && !cycle.deferredPhase) break;
       }
       if (!selected) break; // Finish at a fair round boundary, never recycle early.
       usage.set(selected.mode, usage.get(selected.mode) + 1);
@@ -1915,20 +1926,25 @@
     return balance > 0 ? Math.max(1, Math.floor(balance / 2)) : 0;
   }
 
-  function drawSingleNightQuestion(pools, modeOrder, usedKeys, usedFilms, random) {
+  function drawSingleNightQuestion(pools, modeOrder, usedKeys, usedFilms, random, cycle) {
+    let selected = null;
     for (const level of ['challenge', 'classic']) {
       for (const mode of modeOrder) {
-        const [chosen] = freshNightBatch(pools.get(mode)[level], 1, usedKeys, usedFilms, random);
+        const [chosen] = freshNightBatch(pools.get(mode)[level], 1, usedKeys, usedFilms, random, cycle);
         if (!chosen) continue;
-        usedKeys.add(chosen.key);
-        questionFilmKeys(chosen).forEach(key => usedFilms.add(key));
-        return {...chosen, nightMode: mode, nightModeLabel: nightModeLabels[mode], nightDifficulty: level};
+        if (!selected || (cycle.deferredPhase && cycle.queueOrder.get(chosen.key) < cycle.queueOrder.get(selected.key))) selected = {...chosen, nightMode: mode, nightModeLabel: nightModeLabels[mode], nightDifficulty: level};
+        if (!cycle.deferredPhase) break;
       }
+      if (selected && !cycle.deferredPhase) break;
     }
-    return null;
+    if (selected) {
+      usedKeys.add(selected.key);
+      questionFilmKeys(selected).forEach(key => usedFilms.add(key));
+    }
+    return selected;
   }
 
-  function drawFinalCutQuestions(archive, {modes = null, excludeKeys = null, excludeFilms = null, count = 2, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}} = {}) {
+  function drawFinalCutQuestions(archive, {modes = null, excludeKeys = null, excludeFilms = null, count = 2, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}, deferred = {}} = {}) {
     const validModes = cinemaNightModes.map(([id]) => id);
     const preferred = Array.isArray(modes) && modes.length
       ? modes.filter(m => validModes.includes(m))
@@ -1939,14 +1955,14 @@
     ];
     const usedKeys = excludeKeys instanceof Set ? new Set(excludeKeys) : new Set(excludeKeys || []);
     const usedFilms = excludeFilms instanceof Set ? new Set(excludeFilms) : new Set(excludeFilms || []);
-    const cycle = cinemaNightCycle(archive, history);
+    const cycle = cinemaNightCycle(archive, history, deferred);
     const pools = freshNightPools(archive, modeOrder, {source, collection, genre, director}, random, cycle);
     const picked = [];
     const usedModes = new Set();
 
     while (picked.length < count) {
-      const q = drawSingleNightQuestion(pools, modeOrder.filter(mode => !usedModes.has(mode)), usedKeys, usedFilms, random)
-        || drawSingleNightQuestion(pools, modeOrder, usedKeys, usedFilms, random);
+      const q = drawSingleNightQuestion(pools, modeOrder.filter(mode => !usedModes.has(mode)), usedKeys, usedFilms, random, cycle)
+        || drawSingleNightQuestion(pools, modeOrder, usedKeys, usedFilms, random, cycle);
       if (!q) break;
       picked.push({...q, finalCut: true});
       usedModes.add(q.nightMode);
@@ -1954,7 +1970,7 @@
     return picked;
   }
 
-  function drawTiebreakerQuestion(archive, {modes = null, excludeKeys = null, excludeFilms = null, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}} = {}) {
+  function drawTiebreakerQuestion(archive, {modes = null, excludeKeys = null, excludeFilms = null, source = 'all', collection = 'all', genre = 'all', director = 'all', random = Math.random, history = {}, deferred = {}} = {}) {
     const validModes = cinemaNightModes.map(([id]) => id);
     const preferred = Array.isArray(modes) && modes.length
       ? modes.filter(m => validModes.includes(m))
@@ -1965,9 +1981,9 @@
     ];
     const usedKeys = excludeKeys instanceof Set ? new Set(excludeKeys) : new Set(excludeKeys || []);
     const usedFilms = excludeFilms instanceof Set ? new Set(excludeFilms) : new Set(excludeFilms || []);
-    const cycle = cinemaNightCycle(archive, history);
+    const cycle = cinemaNightCycle(archive, history, deferred);
     const pools = freshNightPools(archive, modeOrder, {source, collection, genre, director}, random, cycle);
-    const q = drawSingleNightQuestion(pools, modeOrder, usedKeys, usedFilms, random);
+    const q = drawSingleNightQuestion(pools, modeOrder, usedKeys, usedFilms, random, cycle);
     return q ? {...q, tiebreaker: true} : null;
   }
 
