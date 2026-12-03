@@ -661,6 +661,7 @@
       persistPlayers();
     }
     const sessions = new Map(), quizHistory = Object.create(null);
+    const nightDeferred = Object.create(null);
     let activeQuizKey = '';
     let dailySession=null;
     const research=window.ArchiveLabResearch?.create({archive,models,activity,data,esc,poster,imageAttrs,focusHeading,read:site.read});
@@ -812,6 +813,7 @@
         index:0,
         answers:[],
         points:[],
+        shown:new Set(),
         fragmentStates:questions.map(q=>q.answerKind==='fragments'?createFragmentState():null),
         complete:false
       };
@@ -831,8 +833,12 @@
             }
           }
           dailySession.answers=answers;
+          dailySession.shown=new Set((Array.isArray(saved.historyShown) ? saved.historyShown : []).filter(key=>keys.includes(key)));
           dailySession.complete=Boolean(saved.complete)&&answers.length===questions.length;
           dailySession.index=Math.max(0,Math.min(Number.isInteger(saved.index)?saved.index:0,answers.length,questions.length-1));
+          // Previously saved Daily Mix answers also belong to the shared bank.
+          for (const q of questions.slice(0,answers.length)) recordQuestion(dailySession,q);
+          if (answers.length) persistDaily(dailySession);
         }
       }catch{}
       return dailySession;
@@ -840,7 +846,7 @@
     function persistDaily(session){
       try{
         const score = session.questions.filter((q, idx) => q.correct.key === session.answers[idx]).length;
-        localStorage.setItem(dailyStorageKey,JSON.stringify({date:session.date,keys:session.questions.map(question=>question.key),index:session.index,answers:session.answers,complete:session.complete,score}));
+        localStorage.setItem(dailyStorageKey,JSON.stringify({date:session.date,keys:session.questions.map(question=>question.key),index:session.index,answers:session.answers,complete:session.complete,score,historyShown:[...session.shown]}));
         if (session.complete) updateDailyStreak(session.date);
       }catch{}
     }
@@ -897,17 +903,37 @@
           for (const [key,count] of Object.entries(record.counts)) {
             if (Number.isSafeInteger(count) && count>0) quizHistory[key]=Math.max(quizHistory[key]||0,count);
           }
+          for (const key of Object.keys(nightDeferred)) delete nightDeferred[key];
+          for (const [key, count] of Object.entries(record.nightDeferred || {})) {
+            if (count > 0 && count === quizHistory[key]) nightDeferred[key] = count;
+          }
         }
       } catch { /* Keep the in-memory history if storage is unavailable. */ }
     }
     syncQuizHistory();
+    function persistQuizHistory() {
+      try { localStorage.setItem(quizHistoryStorageKey,JSON.stringify({version:2,counts:quizHistory,nightDeferred})); }
+      catch { /* The current browser session still avoids repeats. */ }
+    }
     function recordQuestion(session, question) {
       if (session.shown.has(question.key)) return;
       session.shown.add(question.key);
       syncQuizHistory();
-      quizHistory[question.key]=(quizHistory[question.key]||0)+1;
-      try { localStorage.setItem(quizHistoryStorageKey,JSON.stringify({version:2,counts:quizHistory})); }
-      catch { /* The current browser session still avoids repeats. */ }
+      const deferredCount = nightDeferred[question.key];
+      if (!deferredCount || deferredCount !== quizHistory[question.key]) {
+        quizHistory[question.key]=(quizHistory[question.key]||0)+1;
+      }
+      // Returning to a skipped question completes the previous exposure,
+      // including if it is answered in a standalone Cinema Lab game.
+      delete nightDeferred[question.key];
+      persistQuizHistory();
+    }
+    function deferNightQuestion(session, question) {
+      recordQuestion(session, question);
+      syncQuizHistory();
+      delete nightDeferred[question.key];
+      nightDeferred[question.key] = quizHistory[question.key];
+      persistQuizHistory();
     }
     const matchupPairs = new Map(archive.matchups.map(pair=>[pair.id,pair]));
     let savedMatchup;
@@ -1104,11 +1130,11 @@
             modes: nightConfig.modes,
             playerCount,
             perPlayer,
-            difficulty,
             source: nightTheme.filter.source || 'all',
             collection: nightTheme.filter.collection || 'all',
             random: strongRandom,
-            history: quizHistory
+            history: quizHistory,
+            deferred: nightDeferred
           });
           const actualPerPlayer = playerCount ? Math.floor(questions.length / playerCount) : 0;
           const players = activePlayers('night');
@@ -1371,12 +1397,12 @@
           ? 'The Final Cut · Sudden-Death Tiebreaker'
           : fc.phase === 'intro'
             ? 'The Final Cut · Finale'
-            : `The Final Cut · Challenge ${fc.challengeIndex + 1} of 2`;
+            : `The Final Cut · Challenge ${fc.challengeIndex + 1} of ${fc.challenges.length}`;
         const badgeText = fc.tiebreaker?.active
           ? 'TIEBREAKER'
           : fc.phase === 'intro'
             ? 'FINALE'
-            : `FINAL ${fc.challengeIndex + 1}/2`;
+            : `FINAL ${fc.challengeIndex + 1}/${fc.challenges.length}`;
         return `<span class="sr-progress sr-progress-final-cut" role="img" aria-label="${esc(label)}"><span class="sr-progress-fc-dot" aria-hidden="true"></span><span class="sr-progress-count" aria-hidden="true"><b>${badgeText}</b></span></span>`;
       }
       const turn = turnInfo(session);
@@ -1844,10 +1870,11 @@
       const nightModes = data.cinemaNightModes || [];
       const pCount = effectivePlayerCount('night');
       const theme = activeNightTheme();
+      syncQuizHistory();
       const capInfo = data.cinemaNightMaxRounds
-        ? data.cinemaNightMaxRounds(archive, {modes: nightConfig.modes, playerCount: pCount, difficulty, source: theme.filter.source || 'all', collection: theme.filter.collection || 'all'})
+        ? data.cinemaNightMaxRounds(archive, {modes: nightConfig.modes, playerCount: pCount, source: theme.filter.source || 'all', collection: theme.filter.collection || 'all', history: quizHistory, deferred: nightDeferred})
         : {maxRounds: 12, totalEligible: 99};
-      const effectiveRounds = Math.min(nightConfig.rounds, Math.max(1, capInfo.maxRounds || nightConfig.rounds));
+      const effectiveRounds = Math.min(nightConfig.rounds, capInfo.maxRounds);
       const totalRounds = effectiveRounds * pCount;
       const maxPerPlayer = effectiveRounds * 4;
       const roundPresets = [
@@ -1957,7 +1984,7 @@
 
           <div class="sr-cn-ticket-cta">
             <button type="button" class="sr-primary sr-cn-start-btn" data-night-start${capInfo.maxRounds === 0 ? ' disabled' : ''}>${esc(ctaLabel)}</button>
-            ${capInfo.maxRounds < nightConfig.rounds && capInfo.maxRounds > 0 ? `<p class="sr-cn-cap-note">Capped at ${capInfo.maxRounds} rounds for this focus</p>` : ''}
+            ${capInfo.maxRounds === 0 ? `<p class="sr-cn-cap-note">${capInfo.remaining} ${capInfo.remaining === 1 ? 'question remains' : 'questions remain'} in this cycle. Choose more game types, a wider focus or fewer players to continue.</p>` : capInfo.maxRounds < nightConfig.rounds ? `<p class="sr-cn-cap-note">${capInfo.maxRounds} fresh rounds available for this selection.</p>` : ''}
           </div>
         </aside>
       </section>`;
@@ -2276,6 +2303,7 @@
       }
 
       $('[data-fragments-skip]', activity)?.addEventListener('click', () => {
+        if (mode === 'night') { skipNightQuestion(); return; }
         concludeFragmentQuestion(session, state, {solved: false, skipped: true, points: 0, answerKey: null});
         renderFragmentsQuestion(session, question);
       });
@@ -2405,6 +2433,7 @@
       const baseScores = players.map((_, i) => baseStandings[i]?.regularScore ?? baseStandings[i]?.score ?? 0);
       const excludeFilms = new Set(session.questions.flatMap(q => data.questionFilmKeys ? data.questionFilmKeys(q) : [q.film.key]));
       const themeFilter = session.nightTheme?.filter || activeNightTheme().filter || {};
+      syncQuizHistory();
       const drawn = data.drawFinalCutQuestions(archive, {
         modes: session.nightModes || nightConfig.modes,
         excludeKeys: session.excludedKeys,
@@ -2413,9 +2442,10 @@
         collection: themeFilter.collection || 'all',
         count: 2,
         random: strongRandom,
-        history: quizHistory
+        history: quizHistory,
+        deferred: nightDeferred
       });
-      if (drawn.length < 2) return false;
+      if (!drawn.length) return false;
       for (const q of drawn) session.excludedKeys?.add(q.key);
       fc.active = true;
       fc.completed = false;
@@ -2425,9 +2455,9 @@
       fc.challenges = drawn;
       fc.scoresBefore = [...baseScores];
       fc.scores = [...baseScores];
-      fc.wagers = [Array(players.length).fill(null), Array(players.length).fill(null)];
-      fc.answers = [Array(players.length).fill(null), Array(players.length).fill(null)];
-      fc.deltas = [Array(players.length).fill(0), Array(players.length).fill(0)];
+      fc.wagers = drawn.map(() => Array(players.length).fill(null));
+      fc.answers = drawn.map(() => Array(players.length).fill(null));
+      fc.deltas = drawn.map(() => Array(players.length).fill(0));
       fc.selectedWager = 0;
       fc.selectedAnswer = null;
       fc.tiebreaker = {active: false, round: 0, contenders: [], cursor: 0, question: null, answers: {}, winnerIndex: null, history: []};
@@ -2563,6 +2593,7 @@
       const isMulti = players.length > 1;
       const cIdx = fc.challengeIndex;
       const question = fc.challenges[cIdx];
+      const finaleCount = fc.challenges.length;
       const tb = fc.tiebreaker;
       const startChallenge = idx => {
         fc.challengeIndex = idx;
@@ -2582,6 +2613,7 @@
           ...tb.history.flatMap(h => toFilmKeys(h.question))
         ]);
         const themeFilter = session.nightTheme?.filter || activeNightTheme().filter || {};
+        syncQuizHistory();
         const tbQ = data.drawTiebreakerQuestion(archive, {
           modes: session.nightModes || nightConfig.modes,
           excludeKeys: session.excludedKeys,
@@ -2589,7 +2621,8 @@
           source: themeFilter.source || 'all',
           collection: themeFilter.collection || 'all',
           random: strongRandom,
-          history: quizHistory
+          history: quizHistory,
+          deferred: nightDeferred
         });
         if (!tbQ) {
           fc.active = false;
@@ -2645,7 +2678,7 @@
             </div>`).join('')}
           </div>
           <div class="sr-fc-footer-cta">
-            <button type="button" class="sr-primary sr-fc-cta-btn" data-fc-primary data-fc-action="start-c1">Begin Final Challenge 1 of 2</button>
+            <button type="button" class="sr-primary sr-fc-cta-btn" data-fc-primary data-fc-action="start-c1">Begin Final Challenge 1 of ${finaleCount}</button>
             <span class="sr-quiz-hint" aria-hidden="true">Press Enter to begin</span>
           </div>
         </section>`;
@@ -2654,7 +2687,7 @@
         const [catName, catDesc] = finalCutCategoryInfo[question.nightMode] || [question.nightModeLabel || 'Cinema Lab', 'Shared cinema challenge.'];
         bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
           <div class="sr-fc-category-banner">
-            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2</span>
+            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount}</span>
             <strong class="sr-fc-category-name">${esc(catName)}</strong>
             <p>${esc(catDesc)}</p>
           </div>
@@ -2690,7 +2723,7 @@
           : [...new Set([0, 1, Math.max(1, Math.floor(maxWager / 2)), maxWager])];
         bodyHtml = `<section class="sr-fc-stage sr-fc-panel" aria-labelledby="sr-fc-title">
           <div class="sr-fc-category-banner is-compact">
-            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · Category Only</span>
+            <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount} · Category Only</span>
             <strong class="sr-fc-category-name">${esc(catName)}</strong>
             <p>${esc(catDesc)}</p>
           </div>
@@ -2741,7 +2774,7 @@
           </div>
           <div class="sr-handoff-inline sr-fc-handoff-inline">
             <div class="sr-handoff-inline-copy">
-              <span class="sr-handoff-pill">Challenge ${cIdx + 1} of 2 · ${esc(catName)} · Private answer</span>
+              <span class="sr-handoff-pill">Challenge ${cIdx + 1} of ${finaleCount} · ${esc(catName)} · Private answer</span>
               <h2 tabindex="-1" id="sr-fc-title">Pass to <bdi>${esc(players[pIdx])}</bdi>.</h2>
               <p class="sr-handoff-inline-sub">Everyone answers the same question before anything is revealed.</p>
             </div>
@@ -2759,7 +2792,7 @@
         bodyHtml = `<section class="sr-fc-stage" aria-labelledby="sr-fc-title">
           <div class="sr-fc-active-header">
             <div>
-              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · ${esc(catName)}</span>
+              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount} · ${esc(catName)}</span>
               <h2 tabindex="-1" id="sr-fc-title"><bdi>${esc(players[pIdx])}</bdi>’s answer.</h2>
             </div>
             <span class="sr-fc-locked-wager-chip">Wager locked: <strong>${wager} ${wager === 1 ? 'pt' : 'pts'}</strong></span>
@@ -2777,9 +2810,10 @@
         const prevScores = players.map((_, i) => Math.max(0, fc.scores[i] - fc.deltas[cIdx][i]));
         const topScore = Math.max(...fc.scores);
         const tiedLeaders = players.map((_, i) => i).filter(i => fc.scores[i] === topScore);
-        const needsTiebreaker = cIdx === 1 && isMulti && tiedLeaders.length > 1;
-        const nextAction = cIdx === 0
-          ? {action: 'start-c2', label: 'Proceed to Challenge 2 of 2', hint: 'Wagers recalculate from updated scores'}
+        const lastChallenge = cIdx === finaleCount - 1;
+        const needsTiebreaker = lastChallenge && isMulti && tiedLeaders.length > 1;
+        const nextAction = !lastChallenge
+          ? {action: 'start-c2', label: `Proceed to Challenge 2 of ${finaleCount}`, hint: 'Wagers recalculate from updated scores'}
           : needsTiebreaker
             ? {action: 'start-tiebreaker', label: 'Start Sudden-Death Tiebreaker', hint: `Tied at ${topScore} pts: ${tiedLeaders.map(i => players[i]).join(' & ')}`}
             : {action: 'finish-finale', label: 'Reveal Final Leaderboard', hint: 'Press Enter for final standings'};
@@ -2787,11 +2821,11 @@
         bodyHtml = `<section class="sr-fc-stage sr-fc-reveal-stage" aria-labelledby="sr-fc-title">
           <div class="sr-fc-active-header">
             <div>
-              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of 2 · Simultaneous Reveal</span>
+              <span class="sr-fc-eyebrow">The Final Cut · Challenge ${cIdx + 1} of ${finaleCount} · Simultaneous Reveal</span>
               <h2 tabindex="-1" id="sr-fc-title">The verdict.</h2>
             </div>
           </div>
-          ${finalCutAnswerSpotlightMarkup(question)}
+          ${fc.answers[cIdx].every(answer => answer === null) ? '<p class="sr-fc-tagline">Skipped · Returned to the end of the question bank.</p>' : finalCutAnswerSpotlightMarkup(question)}
           <div class="sr-fc-reveal-grid" data-count="${players.length}" aria-label="Player wagers and outcomes">
             ${players.map((name, i) => {
               const w = fc.wagers[cIdx][i] || 0;
@@ -2815,7 +2849,7 @@
                   <span class="sr-fc-arrow" aria-hidden="true">→</span>
                   <strong class="sr-fc-new-score">${fc.scores[i]} pts</strong>
                 </div>
-                ${cIdx === 0 ? `<small class="sr-fc-next-max">Challenge 2 max wager: ${nextMax} ${nextMax === 1 ? 'pt' : 'pts'}</small>` : ''}
+                ${!lastChallenge ? `<small class="sr-fc-next-max">Challenge 2 max wager: ${nextMax} ${nextMax === 1 ? 'pt' : 'pts'}</small>` : ''}
               </div>`;
             }).join('')}
           </div>
@@ -2888,7 +2922,7 @@
               <h2 tabindex="-1" id="sr-fc-title">${decided ? `<bdi>${esc(players[hits[0]])}</bdi> takes the tiebreaker.` : 'Still deadlocked.'}</h2>
             </div>
           </div>
-          ${finalCutAnswerSpotlightMarkup(tbQ)}
+          ${tb.contenders.every(pIdx => tb.answers[pIdx] === null) ? '<p class="sr-fc-tagline">Skipped · Returned to the end of the question bank.</p>' : finalCutAnswerSpotlightMarkup(tbQ)}
           <div class="sr-fc-reveal-grid" data-count="${tb.contenders.length}">
             ${tb.contenders.map((pIdx, idx) => {
               const pickedKey = tb.answers[pIdx];
@@ -2988,6 +3022,7 @@
               fc.deltas[cIdx][i] = delta;
               fc.scores[i] = Math.max(0, fc.scores[i] + delta);
             }
+            if (fc.answers[cIdx].every(answer => answer === null)) deferNightQuestion(session, question);
             fc.phase = 'reveal';
           }
           renderFinalCut(session);
@@ -3001,7 +3036,9 @@
             fc.phase = 'tiebreaker-handoff';
           } else {
             const hits = tb.contenders.filter(pIdx => tb.answers[pIdx] === tb.question.correct.key);
-            tb.history.push({round: tb.round, question: tb.question, contenders: [...tb.contenders], answers: {...tb.answers}, hits});
+            const deferred = tb.contenders.every(pIdx => tb.answers[pIdx] === null);
+            if (deferred) deferNightQuestion(session, tb.question);
+            tb.history.push({round: tb.round, question: tb.question, contenders: [...tb.contenders], answers: {...tb.answers}, hits, deferred});
             if (hits.length === 1) tb.winnerIndex = hits[0];
             fc.phase = 'tiebreaker-reveal';
           }
@@ -3070,7 +3107,7 @@
       const isNight = mode === 'night';
       const skipDisabled = !canSwapQuestion(session);
       const skipIsConclude = isDaily || isNight;
-      const skipTitle = skipIsConclude ? 'Skip to reveal answer (0 pts)' : 'Swap for a fresh question — no penalty';
+      const skipTitle = isNight ? 'Skip without revealing the answer (0 pts)' : skipIsConclude ? 'Skip to reveal answer (0 pts)' : 'Swap for a fresh question — no penalty';
       const isHigher = question.answerKind === 'higher';
       const hintText = isHigher
         ? `↑ Higher · ↓ Lower${skipIsConclude ? ' · S to skip' : ' · S to swap'}`
@@ -3113,6 +3150,12 @@
     function renderQuiz() {
       const session = currentSession();
       if (!session.questions.length) {
+        if (mode === 'night') {
+          activity.innerHTML = quizTopbar(session) + `<div class="sr-empty-filter"><p>No complete fresh round is available for this selection. Change the programme, focus or player count to continue the cycle.</p><button type="button" class="sr-secondary" data-night-back-setup>Back to setup</button></div>`;
+          $('[data-night-back-setup]', activity)?.addEventListener('click', openCinemaNightSetup);
+          bindQuizToolbar();
+          return;
+        }
         const resetBtn = hasCustomFilter(mode) ? '<button type="button" class="sr-secondary" data-mf-reset>Reset filters</button>' : '';
         activity.innerHTML = quizTopbar(session) + `<div class="sr-empty-filter"><p>No questions match this selection yet. Try another collection or reset your filters.</p>${resetBtn}</div>`;
         bindQuizToolbar();
@@ -3124,7 +3167,10 @@
         return;
       }
       const question = session.questions[session.index];
-      if(mode!=='daily')recordQuestion(session,question);
+      if (!session.shown.has(question.key)) {
+        recordQuestion(session,question);
+        if (mode === 'daily') persistDaily(session);
+      }
       if (question.answerKind === 'fragments') { renderFragmentsQuestion(session, question); return; }
       if (['cast', 'badly', 'review', 'higher'].includes(question.answerKind)) { renderExpansionQuestion(session, question); return; }
       if (question.answerKind === 'winner') { renderWinnerQuestion(session,question); return; }
@@ -3134,7 +3180,7 @@
       const paletteThreadLabel = question.thread?.label || 'Connected trio';
       const skipDisabled = !canSwapQuestion(session);
       const skipIsConclude = isDaily || isNight;
-      const skipTitle = skipIsConclude ? 'Skip to reveal answer (0 pts)' : 'Swap for a fresh question — no penalty';
+      const skipTitle = isNight ? 'Skip without revealing the answer (0 pts)' : skipIsConclude ? 'Skip to reveal answer (0 pts)' : 'Swap for a fresh question — no penalty';
       const hintText = `1–${question.choices.length}${skipIsConclude ? ' · S to skip' : ' · S to swap'}`;
       const nightKicker = isNight && question.nightModeLabel
         ? `<p class="screening-kicker">Cinema Night · ${esc(question.nightModeLabel)} · 4 pts</p>`
@@ -3157,8 +3203,19 @@
       bindQuestionControls(session);
     }
 
+    function skipNightQuestion() {
+      const session = currentSession();
+      if (session.complete || session.index < session.answers.length) return;
+      const question = session.questions[session.index];
+      deferNightQuestion(session, question);
+      session.answers.push(null);
+      session.points[session.index] = 0;
+      nextQuestion();
+    }
+
     function skipQuestion() {
-      if (mode === 'daily' || mode === 'night') { answerQuestion(null); return; }
+      if (mode === 'night') { skipNightQuestion(); return; }
+      if (mode === 'daily') { answerQuestion(null); return; }
       const session = currentSession();
       if (session.complete || session.index < session.answers.length) return;
       const current = session.questions[session.index];
@@ -3198,7 +3255,7 @@
     function renderWinnerQuestion(session,question) {
       const skipDisabled = !canSwapQuestion(session);
       const skipIsConclude = mode === 'daily' || mode === 'night';
-      const skipTitle = skipIsConclude ? 'Skip to reveal answer (0 pts)' : 'Swap for a fresh question — no penalty';
+      const skipTitle = mode === 'night' ? 'Skip without revealing the answer (0 pts)' : skipIsConclude ? 'Skip to reveal answer (0 pts)' : 'Swap for a fresh question — no penalty';
       const hintText = `1–${question.choices.length}${skipIsConclude ? ' · S to skip' : ' · S to swap'}`;
       const prefixTag = mode === 'night' ? 'Cinema Night · ' : '';
       activity.innerHTML = `${quizTopbar(session)}${versusBanner(session)}<div class="sr-winner-quiz"><div class="sr-winner-heading"><div><p class="screening-kicker">${esc(prefixTag)}${esc(question.marker)} · ${esc(question.award.chapter)}</p><h2 tabindex="-1" id="sr-question-title">${esc(question.award.name)}.</h2></div></div>
@@ -3404,10 +3461,10 @@
           </div>
           <ol class="sr-fc-recap-list">
             ${fc.challenges.map((q, cIdx) => `<li class="sr-fc-recap-row">
-              ${poster(q.film)}
+              ${fc.answers[cIdx].every(answer => answer === null) ? '<span aria-hidden="true"></span>' : poster(q.film)}
               <div class="sr-fc-recap-copy">
                 <span class="sr-result-player">Final Challenge ${cIdx + 1} · ${esc(q.nightModeLabel || q.marker)}</span>
-                <strong>${esc(q.answerKind === 'winner' ? q.correct.label : q.film.title)} <small>(${esc(q.film.year)})</small></strong>
+                <strong>${fc.answers[cIdx].every(answer => answer === null) ? 'Skipped' : `${esc(q.answerKind === 'winner' ? q.correct.label : q.film.title)} <small>(${esc(q.film.year)})</small>`}</strong>
                 <div class="sr-fc-recap-chips">
                   ${players.map((name, pIdx) => {
                     const delta = fc.deltas[cIdx][pIdx] || 0;
@@ -3419,10 +3476,10 @@
               </div>
             </li>`).join('')}
             ${tbHistory.map(item => `<li class="sr-fc-recap-row is-tiebreaker">
-              ${poster(item.question.film)}
+              ${item.deferred ? '<span aria-hidden="true"></span>' : poster(item.question.film)}
               <div class="sr-fc-recap-copy">
                 <span class="sr-result-player">Sudden-Death Tiebreaker · Round ${item.round} · ${esc(item.question.nightModeLabel || item.question.marker)}</span>
-                <strong>${esc(item.question.answerKind === 'winner' ? item.question.correct.label : item.question.film.title)} <small>(${esc(item.question.film.year)})</small></strong>
+                <strong>${item.deferred ? 'Skipped' : `${esc(item.question.answerKind === 'winner' ? item.question.correct.label : item.question.film.title)} <small>(${esc(item.question.film.year)})</small>`}</strong>
                 <div class="sr-fc-recap-chips">
                   ${item.contenders.map(pIdx => {
                     const hit = item.answers[pIdx] === item.question.correct.key;
@@ -3450,6 +3507,7 @@
         const statusText = pointsMode
           ? (pts > 0 ? `+${pts} ${pts === 1 ? 'pt' : 'pts'}` : (session.answers[index] === null ? 'Skipped · 0' : '0 pts'))
           : (match ? 'Correct' : picked ? 'Missed' : 'Skipped');
+        if (mode === 'night' && session.answers[index] === null) return `<li><span aria-hidden="true"></span><div>${playerTag}<strong>Skipped</strong><p>Returned to the question bank</p></div><span class="sr-result-status">0 pts</span></li>`;
         const filmTitleLink = f => f.inArchive ? `<a href="${esc(f.href)}">${esc(f.title)}</a>` : esc(f.title);
         if (question.answerKind === 'fragments') {
           const entry = question.fragmentEntry;

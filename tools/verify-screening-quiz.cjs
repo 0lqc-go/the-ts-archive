@@ -452,6 +452,82 @@ fcDrawn.forEach(q => { fcUsedKeys.add(q.key); data.questionFilmKeys(q).forEach(k
 const tbQ = data.drawTiebreakerQuestion(archive, {excludeKeys: fcUsedKeys, excludeFilms: fcUsedFilms, history: {}});
 assert.ok(tbQ && !fcUsedKeys.has(tbQ.key) && !data.questionFilmKeys(tbQ).some(k => fcUsedFilms.has(k)), 'Tiebreaker must draw a fresh unseen question');
 
+// Cinema Night uses a single bank across sessions and filters. Shared
+// Classic/Challenge IDs always use their Challenge representation.
+const challengeNightKeys = new Set(nightModeIds.flatMap(mode => data.quizPool(archive, mode, {difficulty:'challenge'}).map(q => q.key)));
+const allNightKeys = new Set([...challengeNightKeys, ...nightModeIds.flatMap(mode => data.quizPool(archive, mode, {difficulty:'classic'}).map(q => q.key))]);
+const cycleHistory = {};
+let randomState = 987654321;
+const cycleRandom = () => ((randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0) / 4294967296);
+function recordNightQuestions(questions) {
+  for (const q of questions) {
+    assert.ok(allNightKeys.has(q.key), 'Question must belong to the unified bank');
+    assert.equal(cycleHistory[q.key], undefined, 'Cinema Night repeated a question before the entire bank was seen');
+    assert.equal(q.nightDifficulty, challengeNightKeys.has(q.key) ? 'challenge' : 'classic', 'Shared question IDs must use Challenge');
+    cycleHistory[q.key] = 1;
+  }
+}
+const ratioBatch = data.drawCinemaNightQuestions(archive, {playerCount:2, perPlayer:10, history:cycleHistory, random:cycleRandom});
+assert.equal(ratioBatch.length, 20);
+assert.equal(ratioBatch.filter(q => q.nightDifficulty === 'classic').length, 6, 'A fresh ten-round night should use 30% unique Classic questions when available');
+recordNightQuestions(ratioBatch);
+
+let multiplayerNights = 0, soloNights = 0;
+while (Object.keys(cycleHistory).length < allNightKeys.size) {
+  let batch = data.drawCinemaNightQuestions(archive, {playerCount:8, perPlayer:12, history:cycleHistory, random:cycleRandom});
+  if (batch.length) multiplayerNights++;
+  else {
+    batch = data.drawCinemaNightQuestions(archive, {playerCount:1, perPlayer:5, history:cycleHistory, random:cycleRandom});
+    assert.ok(batch.length, 'Every remaining bank question must be reachable in solo');
+    soloNights++;
+  }
+  recordNightQuestions(batch);
+  if (Object.keys(cycleHistory).length === allNightKeys.size) break;
+  const excludedKeys = new Set(batch.map(q => q.key));
+  const excludedFilms = new Set(batch.flatMap(q => data.questionFilmKeys(q)));
+  const finale = data.drawFinalCutQuestions(archive, {excludeKeys:excludedKeys, excludeFilms:excludedFilms, history:cycleHistory, random:cycleRandom});
+  recordNightQuestions(finale);
+  if (Object.keys(cycleHistory).length === allNightKeys.size) break;
+  for (const q of finale) {excludedKeys.add(q.key); data.questionFilmKeys(q).forEach(key => excludedFilms.add(key));}
+  const tie = data.drawTiebreakerQuestion(archive, {excludeKeys:excludedKeys, excludeFilms:excludedFilms, history:cycleHistory, random:cycleRandom});
+  if (tie) recordNightQuestions([tie]);
+}
+assert.equal(Object.keys(cycleHistory).length, allNightKeys.size);
+assert.equal(data.cinemaNightCycle(archive, cycleHistory).cycle, 2);
+assert.equal(data.cinemaNightCycle(archive, cycleHistory).remaining, allNightKeys.size);
+assert.ok(data.drawCinemaNightQuestions(archive, {playerCount:1, perPlayer:5, history:cycleHistory}).every(q => cycleHistory[q.key] === 1));
+
+// One exhausted game or theme must not prematurely recycle the full bank.
+const usedSignature = Object.fromEntries(data.quizPool(archive,'signature',{difficulty:'classic'}).map(q => [q.key,1]));
+assert.equal(data.drawCinemaNightQuestions(archive,{modes:['signature'],playerCount:1,perPlayer:5,history:usedSignature}).length,0);
+assert.equal(data.cinemaNightMaxRounds(archive,{modes:['signature'],playerCount:1,history:usedSignature}).maxRounds,0);
+assert.ok(data.drawCinemaNightQuestions(archive,{modes:['signature','cast'],playerCount:1,perPlayer:5,history:usedSignature}).every(q => q.nightMode==='cast'));
+const tailKey = [...allNightKeys][0];
+const tailHistory = Object.fromEntries([...allNightKeys].filter(key => key !== tailKey).map(key => [key,1]));
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:8,perPlayer:12,history:tailHistory}).length,0);
+assert.equal(data.drawFinalCutQuestions(archive,{history:tailHistory}).length,1, 'Final Cut should consume the last fresh question without recycling');
+assert.equal(data.drawTiebreakerQuestion(archive,{history:tailHistory}).key,tailKey);
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:5,history:tailHistory})[0].key,tailKey);
+// A shared standalone exposure is respected by Cinema Night. A skip in
+// Cinema Night is deferred until all untouched questions in the cycle finish.
+const playedPalette = data.quizPool(archive,'palette',{difficulty:'challenge'})[0].key;
+assert.ok(data.drawCinemaNightQuestions(archive,{modes:['palette'],playerCount:1,perPlayer:12,history:{[playedPalette]:1}}).every(q => q.key !== playedPalette));
+const [skippedA, skippedB] = [...allNightKeys].filter(key => key !== playedPalette).slice(0,2);
+const deferred = {[skippedA]:1,[skippedB]:1};
+const deferredHistory = Object.fromEntries([...allNightKeys].filter(key => key !== playedPalette).map(key => [key,1]));
+assert.equal(data.cinemaNightCycle(archive,deferredHistory,deferred).remaining,3);
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:12,history:deferredHistory,deferred})[0].key,playedPalette);
+assert.equal(data.drawFinalCutQuestions(archive,{history:deferredHistory,deferred})[0].key,playedPalette);
+assert.equal(data.drawTiebreakerQuestion(archive,{history:deferredHistory,deferred}).key,playedPalette);
+deferredHistory[playedPalette]=1;
+assert.equal(data.cinemaNightCycle(archive,deferredHistory,deferred).cycle,1);
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:1,history:deferredHistory,deferred})[0].key,skippedA);
+delete deferred[skippedA]; deferred[skippedA]=1;
+assert.equal(data.drawCinemaNightQuestions(archive,{playerCount:1,perPlayer:1,history:deferredHistory,deferred})[0].key,skippedB, 'Skipping a deferred question moves it to the back of the queue');
+delete deferred[skippedB]; delete deferred[skippedA];
+assert.equal(data.cinemaNightCycle(archive,deferredHistory,deferred).cycle,2,'Every deferred question must be completed before the next cycle');
+console.log(`Cinema Night cycle: ${allNightKeys.size} distinct questions (${challengeNightKeys.size} Challenge, ${allNightKeys.size-challengeNightKeys.size} Classic-only); consumed without repeats across ${multiplayerNights} multiplayer and ${soloNights} solo nights plus finales.`);
+
 console.log('Verified complete quiz cycles, strict frames, all scopes, game banks, Daily Mix (Today\'s Five), shared history, daily frame, '+archive.palettes.length+' palettes, '+archive.fragments.length+' Fragments, 6 expansion games ('+castPool.length+' Cast, '+badlyPool.length+' Badly Explained, '+reviewPool.length+' Reviews, '+higherPool.length+' Higher/Lower, '+archive.blindRankings.length+' Blind Rankings, '+archive.sacrifices.length+' One Has to Go), 10-mode Cinema Night, and The Final Cut.');
 console.log('Editor: '+archive.editor.length+' · Connections: '+archive.connections.length+' · Double Feature: '+archive.doubleFeatures.length+' · Palettes: '+archive.palettes.length+' · Fragments: '+archive.fragments.length+' · Expansion Pool: '+archive.expansionFilms.size+' films');
 console.log(JSON.stringify(counts,null,2));
