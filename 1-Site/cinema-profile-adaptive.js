@@ -82,11 +82,28 @@
   }
   if(questions.length!==56||new Set(questions.map(q=>q.id)).size!==56)throw Error("Invalid adaptive question schedule");
 
+  // Keep the original ten written slots unchanged for existing saved
+  // assessments, and add two film-first slots per axis.
   const refinement=bank.refinement.map(([axis,index,spec])=>({
     id:"a-refine-"+axis+"-"+index,stage:"refine",purpose:"coin",coin:axis,
-    evidenceKind:"refine-"+axis+"-"+index,...signalForm(spec,axis)
+    refinementKind:"coin",evidenceKind:"refine-"+axis+"-"+index,...signalForm(spec,axis)
+  })).concat(bank.focusedCoins.map(([axis,index,specs])=>{
+    const forms=specs.map(spec=>signalForm(spec,axis));
+    return {id:"a-refine-"+axis+"-"+index,stage:"refine",purpose:"coin",coin:axis,refinementKind:"coin",
+      evidenceKind:"refine-"+axis+"-"+index,...forms[0],forms};
   }));
-  const refinementById=new Map(refinement.map(q=>[q.id,q]));
+  const motiveRefinements=[];
+  for(let a=1;a<=9;a++)for(let b=a+1;b<=9;b++)for(let round=1;round<=2;round++){
+    // Rotate the two concrete film contexts so every head-to-head pair
+    // has a different scene on its second presentation.
+    const first=bank.motiveRefinement[a][(b+round)%2],second=bank.motiveRefinement[b][(a+round)%2];
+    motiveRefinements.push({id:`a-motive-refine-${a}-${b}-${round}`,stage:"refine",purpose:"motive",coin:null,
+      refinementKind:"motive",round,evidenceKind:`motive-refine-${a}-${b}-${round}`,kind:"visual",cinematic:true,
+      prompt:round===1?L("Which character's journey makes you want to follow the next chapter?","أيّ رحلة تمنحك رغبة في متابعة الفصل التالي؟"):
+        L("In these different stories, whose struggle would keep you watching?","في هاتين الحكايتين المختلفتين، أيّ صراع يجعلك تواصل المشاهدة؟"),
+      options:[{...choiceOption(first,0),motiveId:a},{...choiceOption(second,1),motiveId:b}]});
+  }
+  const refinementById=new Map([...refinement,...motiveRefinements].map(q=>[q.id,q]));
   function questionsFor(state){
     if(state.version!==6)return D.questions;
     return [...questions,...(Array.isArray(state.refinement)?state.refinement:[]).map(id=>refinementById.get(id)).filter(Boolean)];
@@ -109,14 +126,42 @@
   function refinePlan(state,profile){
     if(state.version!==6||state.limit<56)return [];
     const used=new Set(state.refinement||[]);
-    const unresolved=axes.filter(axis=>!profile.balance[axis].clear)
-      .sort((a,b)=>profile.balance[a].count-profile.balance[b].count||Math.abs(profile.balance[a].value)-Math.abs(profile.balance[b].value));
+    const bankFor=axis=>refinement.filter(q=>q.coin===axis&&!used.has(q.id))
+      .sort((a,b)=>Number(Boolean(b.forms))-Number(Boolean(a.forms)));
+    // The orientation coin is the family gate. Once it is resolved, the
+    // corresponding observer/decider facet is the next family gate. The
+    // other facets and the lens follow, without touching supported coins.
+    const prioritized=[];
+    const add=axis=>{if(axis&&!prioritized.includes(axis)&&!profile.balance[axis].clear&&bankFor(axis).length)prioritized.push(axis);};
+    add("od");
+    const orientation=profile.orientation||(profile.balance.od.level==="leaning"?(profile.balance.od.value>0?"Observer":"Decider"):"");
+    if(orientation)add(orientation==="Observer"?"observer":"decider");
+    for(const axis of ["observer","decider"].sort((a,b)=>Math.abs(profile.balance[b].value)-Math.abs(profile.balance[a].value)))add(axis);
+    for(const axis of ["sn","tf"].sort((a,b)=>Math.abs(profile.balance[b].value)-Math.abs(profile.balance[a].value)))add(axis);
     const plan=[];
-    for(let round=1;round<=2;round++)for(const axis of unresolved){
-      const id="a-refine-"+axis+"-"+round;
-      if(!used.has(id)&&plan.length<6)plan.push(id);
+    for(const [index,axis] of prioritized.entries()){
+      const info=profile.balance[axis];
+      // At 3:3, two more agreeing answers cannot satisfy the 70% gate.
+      // Offer up to four focused comparisons on the highest-impact coin,
+      // and keep each optional pass short (at most six questions).
+      const needed=Math.max(2,3-info.count,Math.ceil((.7*info.count-Math.max(info.positive,info.negative))/.3-1e-9));
+      const count=Math.min(6-plan.length,index===0?Math.min(4,needed):2);
+      plan.push(...bankFor(axis).slice(0,count).map(q=>q.id));
+      if(plan.length>=6)break;
     }
     return plan;
   }
-  D.adaptive={revision:"scene-v2",questions,coreLimit:32,fullLimit:56,refinement,questionsFor,form,selectForm,refinePlan};
+  function motiveRefinePlan(state,profile){
+    const spectrum=profile.motiveSpectrum;
+    if(state.version!==6||state.limit<56||spectrum.lead||!spectrum.coverage)return [];
+    const ids=spectrum.tieBreak?.candidates||[];
+    if(ids.length<2)return [];
+    const used=new Set(state.refinement||[]),candidates=new Set(ids);
+    const available=motiveRefinements.filter(q=>q.options.every(o=>candidates.has(o.motiveId))&&!used.has(q.id));
+    if(ids.length===2)return available.map(q=>q.id); // two distinct stories, same two motives
+    const round=available.some(q=>q.round===1)?1:2;
+    return available.filter(q=>q.round===round).slice(0,6).map(q=>q.id);
+  }
+  D.adaptive={revision:"scene-v2",questions,coreLimit:32,fullLimit:56,refinement,motiveRefinements,
+    refinementIds:[...refinementById.keys()],questionsFor,form,selectForm,refinePlan,motiveRefinePlan};
 })();

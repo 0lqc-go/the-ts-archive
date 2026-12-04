@@ -604,6 +604,73 @@
       "Why the cleaner recording allows the whole arrangement to be heard clearly.","لماذا يجعل التسجيل الأنظف توزيع المقطوعة مسموعًا بوضوح.",
       "What the musician's last performance means to the people who played with them.","ما الذي يعنيه أداء العازف الأخير لمن شاركوه العزف.")],
   ];
+  // Additional focused probes. Keep the first ten written refinement IDs
+  // and forms intact for saved results; these are new slots with a film
+  // comparison and an independent written fallback.
+  const focusedCoins=[
+    ["od",3,[F("If the films had one more chapter, which would you follow?","لو كان للفيلمين فصل آخر، أيّ حكاية ستتابع؟",
+      G("challengers","ac5a6fa550aa","What the final match changes about the players' careers.","ما الذي ستغيّره المباراة الأخيرة في مسيرة اللاعبين."),
+      G("sentimental-value","138cdc242f1f","How the sisters' relationship with their father changes through the film they make.","كيف تتغيّر علاقة الأختين بأبيهما من خلال الفيلم الذي يصنعونه.")),
+      T("Which scene would you want to see next?","أيّ مشهد تتمنّى مشاهدته بعد ذلك؟","A team finishes a festival project just as its funding runs out. Two collaborators have stopped speaking to each other.","ينهي فريق مشروعًا لمهرجان في الوقت الذي ينفد فيه تمويله. وقد توقّف زميلان عن الحديث مع بعضهما.","How the project can find a new venue and continue.","كيف يجد المشروع مكانًا جديدًا ويستمرّ.","How the collaborators come to understand what went wrong between them.","كيف يفهم الزميلان ما حدث بينهما.")]],
+    ["od",4,[F("Which question would keep you watching after the turning point?","أيّ سؤال يجعلك تواصل المشاهدة بعد نقطة التحوّل؟",
+      G("first-man","5e32f7d2040e","What the changing flight conditions will mean for the rest of the mission.","ما الذي ستعنيه ظروف الرحلة المتغيّرة لبقية المهمة."),
+      G("past-lives","e4f0cc49cb54","How Nora and Arthur find words for what the reunion means to their relationship.","كيف تجد نورا وآرثر الكلمات للتعبير عمّا يعنيه اللقاء لعلاقتهما.")),
+      T("What would you stay for in the final act?","ما الذي سيجعلك تتابع الفصل الأخير؟","A theatre has to cancel its opening night. Its two founders have very different accounts of the decision.","يضطرّ مسرح إلى إلغاء ليلة الافتتاح، وللمؤسسين روايتان مختلفتان تمامًا عن القرار.","Finding out whether the opening can be rescheduled and what changes are needed.","معرفة هل يمكن إعادة موعد الافتتاح وما التغييرات المطلوبة.","Understanding why the founders no longer trust each other's decisions.","فهم أسباب فقدان المؤسسين الثقة بقرارات بعضهما.")]],
+    ["observer",3,[F("Which process would you want to watch unfold?","أيّ عملية تتمنّى متابعة تطوّرها؟",
+      G("drive-my-car","083ae3e36484","Kafuku returns to the script and develops a shared rhythm through repeated rehearsals.","كافوكو يعود إلى النص ويطوّر إيقاعًا مشتركًا عبر البروفات المتكرّرة."),
+      G("babylon","8e9a7c058328","The crew discovers new solutions as the circumstances on set keep changing.","الطاقم يكتشف حلولًا جديدة كلما تغيّرت الظروف في موقع التصوير.")),
+      T("Which course of action would hold your interest?","أيّ مسار يحافظ على اهتمامك؟","Two young musicians prepare a piece for an unfamiliar hall with an unusual echo.","يستعد موسيقيان شابان لعزف مقطوعة في قاعة غير مألوفة ذات صدى غريب.","One adapts the established arrangement until it works in the room.","يكيّف أحدهما التوزيع المعروف حتى ينسجم مع القاعة.","The other tries new arrangements to discover what the room makes possible.","يجرّب الآخر توزيعات جديدة لاكتشاف ما تتيحه القاعة.")]],
+    ["observer",4,[F("Which next chapter of a creative journey appeals to you more?","أيّ فصل تالٍ من رحلة إبداعية يشدّك أكثر؟",
+      G("moneyball","bfedc35b3850","Billy develops the same scouting approach as new players and evidence arrive.","بيلي يطوّر منهج الانتقاء نفسه مع وصول لاعبين وأدلة جديدة."),
+      G("your-name","9fd4286bb891","Taki and Mitsuha discover unexpected possibilities in one another's everyday lives.","تاكي وميتسوها يكتشفان إمكانات غير متوقعة في الحياة اليومية لكل منهما.")),
+      T("Which direction would you explore?","أيّ اتجاه ستستكشف؟","A photographer returns to a town where an exhibition she planned can no longer take place.","تعود مصوّرة إلى بلدة لم يعد ممكنًا إقامة المعرض الذي خطّطت له فيها.","She finds a new place that preserves the idea and sequence of her original exhibition.","تجد مكانًا جديدًا يحافظ على فكرة معرضها الأصلي وتسلسله.","She lets the changed circumstances suggest new subjects and ways of exhibiting.","تدع الظروف المتغيّرة تقترح موضوعات وطرق عرض جديدة.")]],
+    ["decider",3,[F("Which moment would you want the film to give more room?","أيّ لحظة تمنّيت أن يمنحها الفيلم مساحة أكبر؟",
+      G("may-december","3eb6c75cc199","Joe begins to ask what he wants apart from the role he has lived with for years.","جو يبدأ في سؤال نفسه عمّا يريده بعيدًا عن الدور الذي عاش فيه لسنوات."),
+      G("drive-my-car","fa1f2432ebf0","The performers listen to one another and find a way for different voices to share the stage.","الممثلون يصغون لبعضهم ويجدون طريقة لتتشارك أصوات مختلفة المسرح.")),
+      T("Which part of the decision deserves another scene?","أيّ جانب من القرار يستحقّ مشهدًا آخر؟","Two friends are invited to exhibit a collection of photographs together, but they disagree on what to include.","يُدعى صديقان لعرض مجموعة صور معًا، لكنهما يختلفان بشأن ما يجب إدراجه.","One explains which pictures express something personally important to them.","يشرح أحدهما أيّ الصور تعبّر عن أمر له معنى شخصي بالنسبة إليه.","Both work out a selection that takes each collaborator's perspective into account.","يتوصّلان إلى اختيار يأخذ وجهة نظر كلّ مصوّر بالحسبان.")]],
+    ["decider",4,[F("Whose conversation would you want to follow in more detail?","حوار مَن تمنّيت متابعته بتفصيل أكبر؟",
+      G("materialists","152585c3f057","Lucy asks herself what kind of life she genuinely wants beyond other people's expectations.","لوسي تسأل نفسها عن الحياة التي تريدها حقًا بعيدًا عن توقّعات الآخرين."),
+      G("dune-two","2d93d8411283","Chani considers how the choices being made affect the community to which she belongs.","تشاني تفكّر في أثر الاختيارات على الجماعة التي تنتمي إليها.")),
+      T("What would help the character reach a decision?","ما الذي يساعد الشخصية على اتخاذ قرار؟","An actress has been offered the lead in a play whose interpretation the cast has already discussed.","تُعرض على ممثّلة بطولة مسرحية ناقش فريقها مسبقًا كيفية تأويلها.","Time to articulate what the part means to her and what she will not give up.","وقت تصوغ فيه معنى الدور بالنسبة إليها وما لا ترغب في التخلّي عنه.","Time to hear the other performers and work out a shared approach.","وقت تستمع فيه إلى بقية الممثلين ويجدون مقاربة مشتركة.")]],
+    ["sn",3,[F("Which detail would make you pause the film?","أيّ تفصيل سيجعلك توقف الفيلم لحظة؟",
+      G("interstellar","f26b16f38f8a","The curve of the luminous ring, the spacecraft and the darkness surrounding it.","انحناء الحلقة المضيئة والمركبة والظلام المحيط بها."),
+      G("sentimental-value","bd0d8f5872aa","The way a familiar house becomes a thread connecting different generations of the story.","الطريقة التي يصبح بها المنزل المألوف خيطًا يربط أجيال الحكاية المختلفة.")),
+      T("Which image would you revisit at the end?","أيّ صورة ستعود إليها عند النهاية؟","A film shows a clockmaker at work, then returns to the same workshop many years later.","يعرض فيلم صانع ساعات في ورشته، ثم يعود للمكان نفسه بعد سنوات طويلة.","The tools, the clock faces and what is physically different in the workshop.","الأدوات ووجوه الساعات وما تغيّر ماديًا في الورشة.","What the returning image suggests about the character's experience of time.","ما توحي به عودة الصورة عن تجربة الشخصية مع الزمن.")]],
+    ["sn",4,[F("Which aspect of these images would you return to?","لأيّ جانب من هاتين الصورتين ستعود؟",
+      N("la-la-land","la-la-land-silent-ending-curator.webp","The lighting, stage, and piano that give the final encounter its physical presence.","الضوء والمسرح والبيانو التي تمنح اللقاء الأخير حضوره المادي."),
+      G("arrival","54850167fb2b","The way images of Louise's daughter change the meaning of moments we have already seen.","كيف تغيّر صور ابنة لويز معنى اللحظات التي شاهدناها سابقًا.")),
+      T("What catches your attention when a shot returns?","ما الذي يجذب انتباهك حين تعود لقطة؟","A story follows two people through the same railway platform on different days of their lives.","تتابع حكاية شخصين عبر رصيف قطار واحد في أيام مختلفة من حياتهما.","The differences in where they stand, what they carry and how the platform looks.","اختلاف مواقع وقوفهما وما يحملانه وكيف يبدو الرصيف.","The relationship between those two moments and what their return suggests about the characters.","العلاقة بين اللحظتين وما توحي به عودتهما عن الشخصيتين.")]],
+    ["tf",3,[F("Which explanation would you ask the film to develop?","أيّ تفسير تتمنّى أن يتوسّع الفيلم فيه؟",
+      G("anatomy-fall","185dc5dcb825","How the different accounts of the fall can be checked against the known circumstances.","كيف يمكن اختبار روايات السقوط المختلفة في ضوء الظروف المعروفة."),
+      G("banshees","c39e788b6e05","Why the friendship and the hurt surrounding its end matter to the people involved.","لماذا تعني الصداقة والألم المحيط بنهايتها الكثير للأشخاص المعنيين.")),
+      T("Which argument would you want to hear first?","أيّ حجة تودّ سماعها أولًا؟","A small library has room for only one of two new community projects. Both proposals have enthusiastic supporters.","لا تتسع مكتبة صغيرة إلا لأحد مشروعين جديدين للمجتمع، ولكليهما مؤيدون متحمسون.","How each plan fits the library's resources, objectives and selection criteria.","كيف يناسب كلّ مشروع موارد المكتبة وأهدافها ومعايير الاختيار.","What each project means to the people who would use it and what they could lose.","ماذا يعني كلّ مشروع لمن سيستخدمونه وما الذي قد يخسرونه.")]],
+    ["tf",4,[F("Which reasoning could you listen to for another scene?","أيّ طريقة في الاستدلال يمكن أن تواصل الإصغاء إليها لمشهد آخر؟",
+      G("brutalist","776fd30deb70","László's discussion of which design decisions can meet the project's practical constraints.","حديث لاسلو عن قرارات التصميم التي تستطيع تلبية قيود المشروع العملية."),
+      G("little-women","beae798b6eb0","Jo explaining why saying yes to something she doesn't believe in would be unfair to them both.","جو تشرح لماذا سيكون قبول ما لا تؤمن به مجحفًا بحقّهما معًا.")),
+      T("Which conversation gives the decision its weight?","أيّ حوار يمنح القرار أهميته؟","A curator has to choose how to restore an old painting loaned by a family.","على قيّم معرض اختيار طريقة ترميم لوحة قديمة أعارتها عائلة.","The discussion of the methods, risks and evidence about the original painting.","مناقشة الطرق والمخاطر والأدلة على الشكل الأصلي للوحة.","The discussion of what the painting means to the family and what should be preserved of that meaning.","مناقشة ما تعنيه اللوحة للعائلة وما ينبغي الحفاظ عليه من ذلك المعنى.")]],
+  ];
+  // A separate comparison bank for tied story motives: two different
+  // film contexts per motive, without assigning a personality to a film.
+  const motiveRefinement={
+    1:[G("1917","7878be975e9c","Schofield carries on because keeping his promise matters to the people depending on him.","شوفيلد يواصل الرحلة لأن الوفاء بوعده يعني الكثير لمن يعتمدون عليه."),
+      G("oppenheimer","36136be2799c","Oppenheimer faces what his achievement has meant for others and what responsibility demands of him.","أوبنهايمر يواجه أثر إنجازه على الآخرين وما تقتضيه مسؤوليته.")],
+    2:[G("aftersun","84066d7615e3","Calum tries to give Sophie a holiday in which she feels cared for and connected to him.","كالوم يحاول منح صوفي عطلة تشعر فيها بالرعاية وبقربه منها."),
+      G("dune-two","2d93d8411283","Chani cares about the people she belongs to and the relationships their future depends on.","تشاني تهتم بالأشخاص الذين تنتمي إليهم وبالروابط التي يتوقّف عليها مستقبلهم.")],
+    3:[G("black-swan","fbf37b01b7d2","Nina works towards a performance that would finally show what she is capable of.","نينا تعمل للوصول إلى أداء يُظهر أخيرًا ما هي قادرة عليه."),
+      G("elvis","61b0749fc48c","Elvis pursues the chance to give an unforgettable performance before an audience.","إلفيس يسعى إلى فرصة تقديم أداء لا يُنسى أمام الجمهور.")],
+    4:[G("a-complete-unknown","c9909295710b","Dylan searches for a musical voice that can change with him instead of repeating what people expect.","ديلان يبحث عن صوت موسيقي يتغيّر معه بدل تكرار ما يتوقّعه الناس."),
+      G("inside-llewyn-davis","519dc0d780d5","Llewyn keeps looking for an artistic voice that feels like his own even when recognition is scarce.","لوين يواصل البحث عن صوت فنّي يشعر أنه صوته رغم قلّة الاعتراف به.")],
+    5:[G("prisoners","8d01f6b15efd","The investigation follows clues and competing explanations to understand what actually happened.","يتتبّع التحقيق القرائن والتفسيرات المتنافسة لفهم ما حدث بالفعل."),
+      G("anatomy-fall","8afccac0786c","The courtroom pulls apart different accounts in search of what can genuinely be understood.","تفكّك المحكمة الروايات المختلفة بحثًا عمّا يمكن فهمه حقًا.")],
+    6:[G("dunkirk","c142fa338933","The soldiers and civilian crew have to discover who they can rely on when everything is uncertain.","يبحث الجنود وطاقم القارب المدني عمّن يمكن الاعتماد عليه حين يصبح كل شيء غير مؤكد."),
+      G("tenet","cf4940d52b81","The Protagonist has to trust the timing and cooperation of his allies through events he cannot fully predict.","على البطل أن يثق بتوقيت حلفائه وتعاونهم وسط أحداث لا يستطيع توقّعها بالكامل.")],
+    7:[G("poor-things","786b4d98eaed","Bella is drawn towards unfamiliar places and new ways of living.","بيلا تنجذب إلى الأماكن غير المألوفة وإلى طرق جديدة للعيش."),
+      G("grand-budapest","41d61b7422fe","Zero finds himself following unexpected paths into a world of travel and discovery.","زيرو يجد نفسه يتبع مسارات لم يتوقّعها في عالم من السفر والاكتشاف.")],
+    8:[G("sentimental-value","e98e1809600f","Nora insists on deciding the direction of her own work rather than letting her father decide for her.","نورا تتمسّك بأن تقرّر اتجاه عملها بنفسها بدل ترك القرار لأبيها."),
+      G("may-december","3eb6c75cc199","Joe begins to reclaim the possibility of deciding what he wants to do with his life.","جو يبدأ في استعادة إمكانية اختيار ما يريده من حياته.")],
+    9:[G("banshees","c39e788b6e05","Pádraic wishes to restore a friendship and to find peace rather than let the conflict consume their days.","بارديك يتمنّى استعادة الصداقة والعثور على السكينة بدل أن يستهلك الخلاف أيامهما."),
+      G("before-midnight","d938e569cad5","Jesse and Céline try to find a way back to a conversation in which both can be heard.","جيسي وسيلين يحاولان العودة إلى حوار يمكن أن يُسمَع فيه كلاهما.")]
+  };
   // Counterframe remains a separate reading. Its alternatives now also
   // refer to specific scenes rather than transplanting generic labels.
   const pressure={
@@ -716,5 +783,5 @@
       T("Which pressure feels stronger in the rehearsal?","أيّ ضغط يبدو أقوى في البروفة؟","A director and performers are preparing a final scene for a small festival.","يستعد مخرج وممثلون لمشهد أخير في مهرجان صغير.","The director is asked whether the ending really says what he believes his film should say.","يُطلب من المخرج أن يحدّد ما إذا كانت النهاية تعبّر عما يريد قوله في فيلمه حقًا.","The cast has to find a version that the entire group feels able to perform together.","على فريق التمثيل إيجاد نسخة يشعر الجميع بأنهم قادرون على تقديمها معًا.")
     ],
   };
-  D.cinemaSceneBank={coins,refinement,motives,taste,ratings,pressure,G,N,F,T};
+  D.cinemaSceneBank={coins,refinement,focusedCoins,motives,motiveRefinement,taste,ratings,pressure,G,N,F,T};
 })();

@@ -229,7 +229,8 @@ async function chooseNext(page,slot,index){
     assert(await action(p,"image").evaluate(el=>!el.classList.contains("cp-button-primary")));
     assert(await action(p,"image").locator("svg").isVisible());
     assert.match(await p.locator(".cp-portrait-evidence-hint").innerText(),/of 5 contrasts.*story motives need the deeper reading/);
-    assert.match(await p.locator(".cp-portrait-depth-note").innerText(),/five Coins.*Lens.*Savior Animal.*Enneagram/);
+    assert.match(await p.locator(".cp-portrait-depth-note").innerText(),/five Coins.*Function pair.*Savior Animal.*Enneagram/);
+    assert.doesNotMatch(await p.locator(".cp-portrait-hero").innerText(),/Conductor|Voyager|Architect|Auteur|Vérité|Prism|Grain|Structure|Chamber|Anchor/);
     const pickedFilms=p.locator(".cp-portrait-filmstrip a[data-film-file-link]");
     assert(await pickedFilms.count()>0);
     assert.match(await pickedFilms.first().getAttribute("href"),/^awards\.html\?edition=/);
@@ -248,6 +249,10 @@ async function chooseNext(page,slot,index){
     await action(p,"close-export").click();
     const coins=p.locator(".cp-portrait-analysis-row").first();
     await coins.locator("summary").first().click();
+    assert.match(await coins.locator(".cp-poles").innerText(),/\bOi\b/);
+    assert.match(await coins.locator(".cp-pole-meaning").first().innerText(),/Introverted Observer/);
+    assert.match(await coins.locator(".cp-pole-meaning").last().innerText(),/Thinking/);
+    assert.deepEqual((await coins.locator(".cp-rank-term strong").allTextContents()).sort(),["ExxJ","ExxP","IxxJ","IxxP","NF","NT","SF","ST"].sort());
     await p.locator(".cp-coin-evidence summary").click();
     assert.match(await p.locator(".cp-coin-evidence").innerText(),/written/);
     assert(await p.locator(".cp-text-evidence").count()>0);
@@ -273,7 +278,13 @@ async function chooseNext(page,slot,index){
     assert(targeted>=1&&targeted<=6);
     assert.equal(s.index,56);assert.equal(s.limit,56+targeted);
     for(let i=0;i<targeted;i++){
-      await p.locator(".cp-scenario-choice").first().waitFor();
+      await p.locator(".cp-scenario-choice, .cp-visual-select").first().waitFor();
+      // New focused probes may be cinematic; their written fallback
+      // still works, and neutral selections never contribute a pole.
+      if(i===0&&await action(p,"swap-unfamiliar").count()){
+        await action(p,"swap-unfamiliar").click();await action(p,"unfamiliar-recall").click();
+        await p.locator(".cp-scenario-choice").first().waitFor();
+      }
       await action(p,"neutral").click();
     }
     await p.locator(".cp-portrait-name").waitFor();
@@ -304,6 +315,7 @@ async function chooseNext(page,slot,index){
     await p.locator(".cp-portrait-name").waitFor();
     assert((await stored(p)).counterframe.complete);
     assert.match(await p.locator("#cp-prompt").inputValue(),/Counterframe — optional pressure reading/);
+    assert.match(await p.locator(".cp-cf-evidence-row").first().textContent(),/Introverted Intuition|Extraverted Intuition/);
     await action(p,"review").click();
     assert.equal(await p.locator(".cp-scenario-choice").count(),2);
     assert.equal(await p.locator('[data-action="select"][data-value="1"]').getAttribute("aria-pressed"),"true");
