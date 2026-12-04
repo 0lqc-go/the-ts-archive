@@ -89,7 +89,7 @@
     limited:L("Limited evidence","أدلة محدودة"),
     tentative:L("Tentative pattern","اتجاه أولي"),
     consistent:L("Consistent answer pattern","إجابات متسقة نسبيًا"),
-    balance:L("The Coins","المحاور المعرفية (Coins)"),
+    balance:L("The Coins · OPS","المحاور المعرفية · OPS"),
     balanceNote:L("Relative evidence balance, not typing accuracy. A leading pole needs at least three different film comparisons, two contexts and repeated agreement.","تمثّل النسب توازن الأدلة، لا دقّة التصنيف. يحتاج أيّ اتجاه راجح إلى ثلاث مفاضلات على الأقل في سياقين مختلفين، مع تكرار الاستجابة."),
     pair:L("Possible pair","التركيبة المحتملة"),
     noPair:L("More responses needed for a pair","تحتاج تركيبة الوظائف إلى مزيد من الإجابات"),
@@ -212,7 +212,7 @@
         const bounds=C.limitsForState(saved);
         if(version===6){
           if(saved.bankRevision!==D.adaptive.revision)return null;
-          const allowed=new Set(D.adaptive.refinement.map(q=>q.id));
+          const allowed=new Set(D.adaptive.refinementIds);
           saved.refinement=[...new Set((Array.isArray(saved.refinement)?saved.refinement:[]).filter(id=>allowed.has(id)))];
         }
         const length=C.questionsForState(saved).length;
@@ -270,7 +270,9 @@
     return synced;
   }
   function stageLabel(question) {
-    if(question.stage==="refine")return state.locale==="ar"?"تعمّق موجّه":"Focused refinement";
+    if(question.stage==="refine")return question.refinementKind==="motive"?
+      (state.locale==="ar"?"تعمّق · الدوافع السردية":"Story motives · refinement"):
+      (state.locale==="ar"?"تعمّق موجّه":"Focused refinement");
     if(adaptiveState())return question.stage==="core"?(state.locale==="ar"?"الاختبار الأساسي":"Core profile"):(state.locale==="ar"?"قراءة أعمق":"Deep profile");
     if(question.frameFilm)return state.locale==='ar'?"الأساسي · قراءة القصص":"Core · reading stories";
     return t({core:"coreStage",depth:"depthStage",endings:"endingStage",style:"styleStage"}[question.stage]);
@@ -329,7 +331,7 @@
   }
   function methodBlock() {
     const ar=state.locale==="ar";
-    if(adaptiveState())return '<details class="cp-method"><summary>'+e(t("method"))+'</summary><p>'+e(ar?"بعد كل سبعة اختيارات في المواقف والذائقة والدوافع، يأتي تقييم رضا من خمس درجات. إذا لم تشاهد أحد الأفلام أو لم تتذكّر المشهد، يُعرض بديل سينمائي ثم موقف مكتوب قصير عند الحاجة. يُحتسب كل سؤال مرة واحدة فقط.":"Seven choices alternate with a five-point satisfaction rating. Unfamiliar comparisons can switch to parallel films, then a short written scenario. Each question counts once.")+'</p><p>'+e(ar?"الاختيارات المعرفية والذائقة والدوافع السردية مصادر مستقلة للأدلة. رؤية لقطة لا تعني مشاهدة الفيلم، والإجابة المحايدة أو التخطّي لا يرجّحان أيّ اتجاه. نعرض الأدلة السينمائية والنصية بصورة منفصلة لأن الصيغ لم تُعاير إحصائيًا معًا بعد.":"Cognitive choices, taste and story motives are independent evidence streams. Seeing a frame is not watching a film; neutral or skipped answers support neither pole. Film and text evidence are shown separately because the forms are not statistically equated yet.")+'</p><p>'+e(t("method2"))+'</p><p>'+e(t("method3"))+'</p><p><a href="https://www.testingstandards.net/open-access-files.html" target="_blank" rel="noopener noreferrer">Testing standards</a> · <a href="https://www.cdc.gov/nchs/ccqder/question-evaluation/cognitive-interviewing.html" target="_blank" rel="noopener noreferrer">Question evaluation</a> · <a href="https://www.objectivepersonality.com/faq" target="_blank" rel="noopener noreferrer">Objective Personality</a></p>'+feedbackPanel()+'</details>';
+    if(adaptiveState())return '<details class="cp-method"><summary>'+e(t("method"))+'</summary><p>'+e(ar?"بعد كل سبعة اختيارات في المواقف والذائقة والدوافع، يأتي تقييم رضا من خمس درجات. إذا لم تشاهد أحد الأفلام أو لم تتذكّر المشهد، يُعرض بديل سينمائي ثم موقف مكتوب قصير عند الحاجة. يُحتسب كل سؤال مرة واحدة فقط.":"Seven choices alternate with a five-point satisfaction rating. Unfamiliar comparisons can switch to parallel films, then a short written scenario. Each question counts once.")+'</p><p>'+e(ar?"الاختيارات المعرفية والذائقة والدوافع السردية مصادر مستقلة للأدلة. رؤية لقطة لا تعني مشاهدة الفيلم، والإجابة المحايدة أو التخطّي لا يرجّحان أيّ اتجاه. نعرض الأدلة السينمائية والنصية بصورة منفصلة لأن الصيغ لم تُعاير إحصائيًا معًا بعد.":"Cognitive choices, taste and story motives are independent evidence streams. Seeing a frame is not watching a film; neutral or skipped answers support neither pole. Film and text evidence are shown separately because the forms are not statistically equated yet.")+'</p><p>'+e(t("method2"))+'</p><p>'+e(ar?'تُعرض الاتجاهات المدعومة والأولية والمتوازنة ونقص الأدلة بصورة مختلفة. تبقى شروط الحسم كما هي؛ الاستكمال الاختياري يركّز على المحور الأكثر تأثيرًا. وتُقارن الدوافع المتعادلة في حكايات إضافية مستقلة، دون إعادة وزن نتائجها الأصلية.':'Supported, tentative, balanced and limited readings are distinguished. The original support threshold stays unchanged; optional follow-ups target the contrast that matters next. Tied story motives get separate comparisons in different stories without reweighting their initial scores.')+'</p><p>'+e(t("method3"))+'</p><p><a href="https://www.testingstandards.net/open-access-files.html" target="_blank" rel="noopener noreferrer">Testing standards</a> · <a href="https://www.cdc.gov/nchs/ccqder/question-evaluation/cognitive-interviewing.html" target="_blank" rel="noopener noreferrer">Question evaluation</a> · <a href="https://www.objectivepersonality.com/faq" target="_blank" rel="noopener noreferrer">Objective Personality</a></p>'+feedbackPanel()+'</details>';
     return '<details class="cp-method"><summary>'+e(t("method"))+'</summary><p>'+e(t("method1"))+'</p><p>'+
       e(t("method2"))+'</p><p>'+e(t("method3"))+'</p><p>'+
       '<a href="https://www.objectivepersonality.com/faq" target="_blank" rel="noopener noreferrer">Objective Personality</a> · '+
@@ -735,13 +737,24 @@
     persist();render();goTop();
   }
 
-  function pole(title, left, right, info) {
+  const evidenceLevels={
+    supported:L("Supported direction","اتجاه مدعوم"),leaning:L("Tentative direction","اتجاه أولي"),
+    balanced:L("Balanced","متوازن"),mixed:L("Mixed evidence","أدلة متعارضة"),limited:L("Limited evidence","أدلة محدودة"),
+    tied:L("Close motives","دوافع متقاربة")
+  };
+  function levelLabel(level,locale=state.locale){return C.local(evidenceLevels[level],locale);}
+
+  function pole(axis, left, right, info) {
     const score=info.count?info.percent:50;
-    return '<div><div class="cp-pole-label" dir="ltr"><strong class="'+(info.clear&&score>50?'cp-pole-lead':'')+'">'+left+' <span>'+(info.count?score+"%":"—")+
-      '</span></strong><strong class="'+(info.clear&&score<50?'cp-pole-lead':'')+'"><span>'+(info.count?(100-score)+"%":"—")+'</span> '+right+'</strong></div>'+
-      '<div class="cp-pole-bar" dir="ltr" aria-label="'+e(title)+'"><span style="width:'+score+'%"></span></div></div>';
+    const emphasis=side=>info.clear&&side?'cp-pole-lead':info.level==="leaning"&&side?'cp-pole-lean':'',ar=state.locale==="ar";
+    const [,leftCode,rightCode]=C.decodedCoins(state.locale,{compact:true}).find(row=>row[0]===axis);
+    const terms=axis==='od'?'':'<div class="cp-pole-meaning" dir="ltr"><small><bdi>'+e(C.cognitiveMeaning(leftCode,state.locale))+'</bdi></small><small><bdi>'+e(C.cognitiveMeaning(rightCode,state.locale))+'</bdi></small></div>';
+    const note=adaptiveState()?'<div class="cp-coin-state" data-level="'+e(info.level)+'"><small>'+e(levelLabel(info.level)+(info.level==="leaning"||info.clear?' · '+(score>50?leftCode:rightCode):''))+'</small><small>'+e(ar?`${info.count} إجابة اتجاهية`:`${info.count} directional answers`)+'</small></div>':'';
+    return '<div><div class="cp-pole-label" dir="ltr"><strong class="'+emphasis(score>50)+'"><bdi>'+e(leftCode)+'</bdi> <span>'+(info.count?score+"%":"—")+
+      '</span></strong><strong class="'+emphasis(score<50)+'"><span>'+(info.count?(100-score)+"%":"—")+'</span> <bdi>'+e(rightCode)+'</bdi></strong></div>'+terms+
+      '<div class="cp-pole-bar" dir="ltr" aria-label="'+e(left+' / '+right)+'"><span style="width:'+score+'%"></span></div>'+note+'</div>';
   }
-  const coins=()=>C.coinLabels(state.locale);
+  const coins=()=>C.decodedCoins(state.locale);
   function disclosure(label,body,meta="",className=""){
     return '<details class="cp-result-disclosure '+className+'"><summary><span>'+e(label)+'</span>'+(meta?'<small>'+e(meta)+'</small>':'')+'</summary><div class="cp-disclosure-body">'+body+'</div></details>';
   }
@@ -753,7 +766,7 @@
       coins().map(([axis,left,right])=>{
         const info=result.balance[axis];
         const details=adaptiveState()?[info.sources.film.count+' '+(ar?"سينمائي":"film"),info.sources.text.count+' '+(ar?"نصي":"written"),info.neutral+' '+(ar?"محايد":"neutral"),info.skipped+' '+(ar?"تخطّي":"skipped")].join(' · '):"";
-        return '<section><h3>'+left+' / '+right+'</h3><p class="cp-small">'+e(adaptiveState()?status[info.status]:info.clear?(ar?"اتجاه متكرر":"Repeated lead"):info.count?(ar?"غير حاسم":"Inconclusive"):t("noEvidence"))+' · '+info.pairs+' '+e(ar?"مفاضلات":"comparisons")+' · '+info.positive+' / '+info.negative+
+      return '<section><h3>'+e(left+' / '+right)+'</h3><p class="cp-small">'+e(adaptiveState()?levelLabel(info.level)+(info.clear?' · '+status[info.status]:''):info.clear?(ar?"اتجاه متكرر":"Repeated lead"):info.count?(ar?"غير حاسم":"Inconclusive"):t("noEvidence"))+' · '+info.pairs+' '+e(ar?"مفاضلات":"comparisons")+' · '+info.positive+' / '+info.negative+
           '</p>'+(details?'<p class="cp-small cp-evidence-sources">'+e(details)+(info.sourceConflict?' · '+e(ar?"اختلف الاتجاه بين الصيغتين":"Directions differ by form"):'')+'</p>':'')+
           (info.evidence.length?'<div class="cp-evidence-list">'+info.evidence.map(item=>{
             const film=D.filmById[item.filmId];
@@ -768,22 +781,25 @@
     const ar=state.locale==="ar";
     return '<section class="cp-panel cp-animal-panel"><div class="cp-panel-head"><h2 class="cp-subheading">'+e(ar?"الإيقاع · Animals":"The Rhythm · Animals")+'</h2><span class="cp-subtle-label">OPS</span></div>'+
       '<div class="cp-animal-rank">'+result.animalRank.map(item=>{
-        const info=C.animalInfo[item.name],active=result.animal===item.name;
-        return '<div class="cp-animal-item '+(active?"cp-animal-active":"")+'"><div><strong>'+e(item.name)+'</strong><small dir="ltr">'+e(info.pair)+'</small>'+
-          (active?'<span class="cp-animal-badge">Savior</span>':'')+'</div><span class="cp-animal-score">'+(result.animalEvidence?item.score+"%":"—")+'</span>'+
+        const info=C.animalInfo[item.name],active=result.animal===item.name,candidate=!active&&result.reading?.animal.level==="leaning"&&result.reading.animal.keys.includes(item.name);
+        return '<div class="cp-animal-item '+(active?"cp-animal-active":candidate?"cp-animal-candidate":"")+'"><div><strong>'+e(item.name)+'</strong><small dir="ltr">'+e(info.pair)+'</small>'+
+          (active?'<span class="cp-animal-badge">Savior</span>':candidate?'<span class="cp-animal-badge cp-tentative-badge">'+e(ar?"أولي":"Tentative")+'</span>':'')+'</div><span class="cp-animal-score">'+(result.animalEvidence?item.score+"%":"—")+'</span>'+
           '<div class="cp-rank-track"><span style="width:'+(result.animalEvidence?item.score:0)+'%"></span></div></div>';
       }).join("")+'</div>'+disclosure(ar?"عن الإيقاع":"About the rhythm",'<p class="cp-small">'+e(ar?"ترجيح مشتق من تقاطع المحاور المعرفية (Coins)؛ لا يشخّص ترتيب Animals الكامل.":"The relative combinations are derived from the Coins, not a measured animal stack.")+'</p>')+'</section>';
   }
   function motifPanel(){
     const ar=state.locale==="ar",spectrum=result.motiveSpectrum;
     const featured=new Set(spectrum.featured.map(m=>m.id)), lead=spectrum.lead, wing=spectrum.wing;
+    const tie=spectrum.tieBreak,plan=adaptiveState()?D.adaptive.motiveRefinePlan(state,result):[];
+    const tiePanel=tie?'<div class="cp-motive-tie"><div><strong>'+e(tie.resolved?(ar?'ترجيح بعد الاستكمال':'Refined story motive'):(ar?'دوافع متقاربة':'Story motives are close'))+'</strong><small>'+e(ar?`${tie.valid}/${tie.expected} مفاضلة اتجاهية`:`${tie.valid}/${tie.expected} directional comparisons`)+'</small></div><p class="cp-small">'+e(tie.resolved?(ar?'حُسم الترجيح عبر مفاضلات إضافية متوازنة. بقيت درجات القراءة الأصلية كما هي.':'Balanced follow-up choices established a leading story affinity. Initial scores stay unchanged.'):
+      (ar?'تتقارب الدرجات في القراءة الأصلية. نقارن الدوافع المتصدّرة في حكايات أخرى دون تغيير درجاتها الأصلية.':'Initial scores tie. Focused comparisons use different stories without changing the original scores.'))+'</p><div class="cp-motive-tie-ranks">'+tie.rows.map(item=>'<div><span>'+e(C.enneagramLabel(item.id,state.locale))+'</span><strong>'+e((item.wins+item.losses)?`${item.wins}/${item.wins+item.losses}`:'—')+'</strong></div>').join('')+'</div>'+(plan.length?'<div class="cp-actions">'+action('refine-motive',(ar?'استكمل الدوافع المتقاربة':'Refine story motives')+' (+'+plan.length+')','cp-button-outline')+'</div>':'')+'</div>':'';
     const cards=(items)=>items.map(m=>{
         const value=spectrum.available?m.score:null;
-        return '<article class="cp-motif-card '+(featured.has(m.id)?"cp-motif-featured":"")+'"><div class="cp-motif-top"><span class="cp-motif-index">'+m.id+'</span><strong>'+e(loc(m.name))+'</strong><span class="cp-motif-score">'+(value===null?"—":value+"/100")+'</span></div><p>'+e(loc(m.hint))+'</p><div class="cp-rank-track"><span style="width:'+(value??0)+'%"></span></div></article>';
+        return '<article class="cp-motif-card '+(featured.has(m.id)?"cp-motif-featured":"")+'"><div class="cp-motif-top"><span class="cp-motif-index">'+m.id+'</span><strong>'+e(C.enneagramName(m.id,state.locale))+'</strong><span class="cp-motif-score">'+(value===null?"—":value+"/100")+'</span></div><p>'+e(loc(m.hint))+'</p><div class="cp-rank-track"><span style="width:'+(value??0)+'%"></span></div></article>';
       }).join("");
     return '<section class="cp-result-section cp-motive-section"><div class="cp-motive-heading"><div><p class="cp-eyebrow">ENNEAGRAM</p><h2 class="cp-section-heading">'+e(ar?"طيف الدوافع":"Motive Spectrum")+'</h2></div>'+
-      (lead&&wing?'<div class="cp-wing"><small>'+e(ar?"صدى الجناح":"Wing echo")+'</small><strong>'+lead.id+'w'+wing.id+'</strong><span>'+e(loc(lead.name)+' · '+loc(wing.name))+'</span></div>':lead?'<div class="cp-wing"><small>'+e(ar?"الجناح غير محسوم":"Wing open")+'</small><strong>'+e(loc(lead.name))+'</strong></div>':'')+'</div>'+
-      '<div class="cp-motif-grid">'+cards(spectrum.rows.slice(0,3))+'</div><p class="cp-small cp-motive-caption">'+e(spectrum.available?(ar?"ميول قصصية نسبية؛ ليست نتيجة نمط إنياجرام مؤكدة.":"Story affinities, not a confirmed Enneagram type."):spectrum.independent?(ar?"تحتاج الدوافع إلى مفاضلات قصصية إضافية.":"More independent story choices are needed."):(ar?"تحتاج القراءة إلى مفاضلات إضافية.":"More familiar-film comparisons are needed."))+'</p>'+
+      (lead&&wing?'<div class="cp-wing"><small>'+e(ar?"ميل محتمل للجناح":"Possible wing affinity")+'</small><strong>'+lead.id+'w'+wing.id+'</strong><span>'+e(C.enneagramName(lead.id,state.locale)+' · '+C.enneagramName(wing.id,state.locale))+'</span></div>':lead?'<div class="cp-wing"><small>'+e(ar?"الجناح غير محسوم":"Wing open")+'</small><strong>'+e(C.enneagramLabel(lead.id,state.locale))+'</strong></div>':'')+'</div>'+
+      '<div class="cp-motif-grid">'+cards(spectrum.rows.slice(0,3))+'</div>'+tiePanel+'<p class="cp-small cp-motive-caption">'+e(spectrum.available?(ar?"ميول قصصية نسبية؛ ليست نتيجة نمط إنياجرام مؤكدة.":"Story affinities, not a confirmed Enneagram type."):spectrum.independent?(ar?"تحتاج الدوافع إلى مفاضلات قصصية إضافية.":"More independent story choices are needed."):(ar?"تحتاج القراءة إلى مفاضلات إضافية.":"More familiar-film comparisons are needed."))+'</p>'+
       disclosure(ar?"الطيف الكامل":"Full spectrum",'<div class="cp-motif-grid">'+cards(spectrum.rows.slice(3))+'</div><p class="cp-small cp-panel-note">'+e(ar?"صدى الجناح يُستنتج فقط حين تدعم الاختيارات دافعاً مجاوراً لدافع متقدم.":"A wing echo is shown only when the comparisons support a neighboring motive of a leading motive.")+'</p>',"06")+'</section>';
   }
   function rankRows(items) {
@@ -880,17 +896,18 @@
     const ready=reading.complete,top=reading.top;
     const art=reading.representative||{filmId:"shutter-island",still:"assets/gallery/2010-2019/shutter-island/17c04a148584.webp"};
     const movie=D.filmById[art.filmId];
-    const title=ready?(top?loc(CF.pressures[top.code].name):reading.ranked.length>1?(ar?"أنماط مقاومة متعددة":"Several pressure cues"):(ar?"لم تُحسم القراءة بعد":"Reading still open")):(ar?"ما الذي يثير مقاومتك؟":"What creates resistance?");
-    const subtitle=ready?(top?loc(CF.pressures[top.code].hint):reading.ranked.length>1?(ar?"تكرّر أكثر من مؤشر في اختياراتك من دون أن يتقدّم أحدها بوضوح.":"More than one pressure recurred without a single strongest cue."):(ar?"لم يتكرّر أيّ اتجاه بما يكفي عبر المواقف المختلفة.":"No strong direction repeated across enough scenes.")):(ar?"اختر نوع الضغط الذي يصعب عليك تقبّله، بعيدًا عن تفضيلك للفيلم نفسه.":"Explore the pressures you resist, rather than the stories you prefer.")+
+    const decoded=code=>C.cognitiveLabel(code,state.locale);
+    const title=ready?(top?decoded(top.code):reading.ranked.length>1?(ar?"أنماط مقاومة متعددة":"Several pressure cues"):(ar?"لم تُحسم القراءة بعد":"Reading still open")):(ar?"ما الذي يثير مقاومتك؟":"What creates resistance?");
+    const subtitle=ready?(top?loc(CF.pressures[top.code].name)+' · '+loc(CF.pressures[top.code].hint):reading.ranked.length>1?(ar?"تكرّر أكثر من مؤشر في اختياراتك من دون أن يتقدّم أحدها بوضوح.":"More than one pressure recurred without a single strongest cue."):(ar?"لم يتكرّر أيّ اتجاه بما يكفي عبر المواقف المختلفة.":"No strong direction repeated across enough scenes.")):(ar?"اختر نوع الضغط الذي يصعب عليك تقبّله، بعيدًا عن تفضيلك للفيلم نفسه.":"Explore the pressures you resist, rather than the stories you prefer.")+
       (adaptiveState()?(ar?" تابع إذا كنت تتذكّر الموقفين، وإلّا اختر أفلامًا بديلة.":" Continue if you have seen both and remember the scenes; otherwise change films."):"");
     const relationText={aligned:ar?"اتجاه متوافق، لا تأكيد نهائي":"Same direction · not confirmation",different:ar?"إشارة مختلفة":"Different direction",open:ar?"غير محسوم":"Still open",unavailable:ar?"الوظيفة الأساسية غير محسومة":"Primary function still open"}[reading.relation];
-    const mirror=reading.opposite?C.impressionName(reading.opposite,state.locale):"—";
-    const mirrorCue=reading.comparison?loc(CF.pressures[reading.comparison.code].name):"—";
+    const mirror=reading.opposite?decoded(reading.opposite):"—";
+    const mirrorCue=reading.comparison?decoded(reading.comparison.code):"—";
     const progress=ready?reading.answered+" / "+CF.questions.length:(reading.visited?reading.visited+" / "+CF.questions.length:CF.questions.length+" "+(ar?"مفاضلة":"comparisons"));
     const evidence=reading.axes.map(axis=>{
       const lead=axis.lead;
-      const labels=axis.poles.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(p=>loc(CF.pressures[p.code].name)).join(" / ");
-      return '<div class="cp-cf-evidence-row"><div><strong>'+e(lead?loc(CF.pressures[lead.code].name):labels)+'</strong><small>'+e(lead?(adaptiveState()&&lead.provisional?(ar?"إشارة أولية":"Provisional cue"):(ar?"إشارة متكررة":"Repeated cue")):(ar?"غير محسوم":"Open"))+
+      const labels=axis.poles.slice().sort((a,b)=>a.code.localeCompare(b.code)).map(p=>decoded(p.code)).join(" / ");
+      return '<div class="cp-cf-evidence-row"><div><strong>'+e(lead?decoded(lead.code):labels)+'</strong><small>'+e(lead?(adaptiveState()&&lead.provisional?(ar?"إشارة أولية":"Provisional cue"):(ar?"إشارة متكررة":"Repeated cue")):(ar?"غير محسوم":"Open"))+
         (adaptiveState()?' · '+axis.film+' '+e(ar?"سينمائي":"film")+' · '+axis.text+' '+e(ar?"نصي":"written"):'')+'</small></div><span>'+e(lead?lead.count+' / 3 · '+lead.mean.toFixed(1)+'/5':axis.answered+' / 3')+'</span></div>';
     }).join("");
     const selected=CF.questions.filter(q=>cf.answers[q.id]?.done&&cf.answers[q.id].kind==="choice").map(q=>{
@@ -976,39 +993,83 @@
     return `<details class="cp-portrait-analysis-row ${classes}"><summary><span>${e(label)}</span>${meta?`<small>${e(meta)}</small>`:''}<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.7 6 4.3 4.3L12.3 6"/></svg></summary><div class="cp-portrait-analysis-body">${body}</div></details>`;
   }
 
-  function renderPortrait({isCore,heading,lens,signature,subtitle,desc,pairDesc,cover,functionStack,matchCards,pairCards,genreRows,reading,examples,watched,unknown,recs,prompt}) {
+  // A single presentation contract for the hero and downloadable portrait.
+  // Tentative labels never replace the core's settled type or function pair.
+  function portraitPresentation(profile,locale){
+    const ar=locale==='ar',open=ar?'غير محسوم':'Undetermined';
+    const heading=profile.type,lens=profile.functionPair,spectrum=profile.motiveSpectrum,equivalent=C.opsType(profile);
+    const classicDesc=profile.type?C.local(C.familyInfo[profile.type],locale):profile.functionPair?C.local(C.functionPairs[profile.functionPair].description,locale):C.local(strings.notEnough,locale);
+    const r=profile.reading,balanced=ar?'متوازن':'Balanced',mixed=ar?'متعارض':'Mixed';
+    const familyKeys=r?.signature.keys||(heading?[heading]:[]),pairKeys=r?.lens.keys||(lens?[lens]:[]),animalKeys=r?.animal.keys||(profile.animal?[profile.animal]:[]);
+    const value=(level,items)=>items.length?items.join(' / '):level==='balanced'?balanced:level==='mixed'?mixed:open;
+    const motiveIds=spectrum.lead?[spectrum.lead.id]:spectrum.tieBreak?.candidates||[];
+    const motiveValue=motiveIds.length?(ar?(motiveIds.length===1?'النمط ':'الأنماط '):(motiveIds.length===1?'Type ':'Types '))+motiveIds.join(' / '):spectrum.level==='balanced'?balanced:open;
+    const traits=[
+      {label:ar?'تركيبة الوظائف':'Function pair',value:value(r?.lens.level,pairKeys),detail:pairKeys.map(key=>C.pairMeaning(key,locale)).join(' / '),level:r?.lens.level},
+      {label:ar?'Savior Animal المحتمل':'Possible Savior Animal',value:value(r?.animal.level,animalKeys),detail:animalKeys.map(key=>C.animalInfo[key].pair).join(' / '),level:r?.animal.level},
+      {label:ar?'دوافع Enneagram':'Enneagram motives',value:motiveValue,detail:motiveIds.map(id=>C.enneagramName(id,locale)).join(' / '),level:spectrum.level}
+    ];
+    const tentativeSignature=!heading&&familyKeys.length>0;
+    const tentativeLens=!heading&&!tentativeSignature&&!lens&&pairKeys.length>0;
+    const signature=equivalent||heading||(tentativeSignature?familyKeys.join(' / '):lens)||(tentativeLens?pairKeys.join(' / '):open);
+    const signatureLabel=equivalent?(ar?'مقابل MBTI المحتمل · OPS':'Possible MBTI equivalent · OPS'):
+      familyKeys.length?(ar?'العائلة المعرفية · OPS':'OPS cognitive '+(familyKeys.length===1?'family':'families')):
+      pairKeys.length?(ar?'تركيبة الوظائف المعرفية':'Cognitive function pair'):(ar?'النمط المعرفي':'Cognitive type');
+    const primary=heading?'supported':tentativeSignature?'leaning':lens?'supported':tentativeLens?'leaning':r?.level||'limited';
+    let desc=classicDesc;
+    if(tentativeSignature)desc=profile.balance.od.level==='balanced'?
+      (ar?'توازنت إجاباتك في محور المراقب والمقرّر؛ هذه أقرب العائلات المعرفية، وليست نمطًا محسومًا.':'Your Observer / Decider responses are balanced. These are your closest OPS families, not a settled type.'):
+      (ar?'تدعم اختياراتك عائلة معرفية أولية، وما زالت بعض المحاور بحاجة إلى الاستكمال.':'Recurring choices suggest a possible cognitive family, while some contrasts remain open.');
+    else if(tentativeLens)desc=ar?'تظهر في إجاباتك تركيبة وظائف محتملة، بينما لا يزال النمط المعرفي غير محسوم.':'Your choices suggest a possible function pair while the cognitive type remains open.';
+    else if(!heading&&!lens&&r){
+      if(r.level==='leaning')desc=ar?'لديك اتجاهات متكررة مفيدة، لكنها لا تكفي بعد لتحديد بصمة واحدة.':'Useful directions recur, but the evidence does not yet settle a single signature.';
+      else if(r.level==='balanced')desc=ar?'تتوازن اختياراتك عبر المحاور المقاسة؛ لا تتقدّم بصمة واحدة بشكل واضح.':'Your measured responses remain balanced, so no single signature takes the lead.';
+      else if(r.level==='mixed')desc=ar?'تختلف الاتجاهات بين بعض السياقات؛ تبقى القراءة مفتوحة بدل فرض نتيجة واحدة.':'Different contexts point in different directions, so the reading stays open.';
+    }
+    const strongest=r?.functions[0];
+    const subtitle=equivalent?[heading,profile.saviors.join(' / ')].filter(Boolean).join(' · '):heading?profile.saviors.map(fn=>C.cognitiveLabel(fn,locale)).join(' / '):
+      strongest?C.cognitiveLabel(strongest.key,locale)+(strongest.level==='leaning'?(ar?' · أولي':' · tentative'):''):profile.formula;
+    const confidence=r?(primary==='supported'?(ar?'قراءة مدعومة بالأدلة':'Supported reading'):primary==='leaning'?(ar?'قراءة أولية':'Tentative portrait'):levelLabel(primary,locale)):C.local(strings[profile.consistency],locale);
+    return {heading,lens,signature,signatureLabel,subtitle,desc,confidence,traits,codeTitle:!!(familyKeys.length||pairKeys.length),
+      equivalentNote:equivalent?(ar?'مقابل نظري من الوظائف المدعومة؛ ليس نمط MBTI مؤكّدًا.':'Theoretical equivalent from supported functions; not a confirmed MBTI type.'):'',
+      titleClass:primary==='leaning'?' is-tentative':!heading&&!lens?' is-open':''};
+  }
+
+  function renderPortrait({isCore,heading,lens,signature,subtitle,desc,presentation,pairDesc,cover,functionStack,matchCards,pairCards,genreRows,reading,examples,watched,unknown,recs,prompt}) {
     const ar=state.locale==='ar',open=ar?'غير محسوم':'Open';
     const spectrum=result.motiveSpectrum;
-    const refineCount=adaptiveState()?D.adaptive.refinePlan(state,result).length:0;
-    const leadingMotif=spectrum.lead?loc(spectrum.lead.name):'';
+    const plan=adaptiveState()?D.adaptive.refinePlan(state,result):[],refineCount=plan.length;
+    const motiveCount=adaptiveState()?D.adaptive.motiveRefinePlan(state,result).length:0;
     const coverArt=cover?`<figure class="cp-portrait-art"><img ${profileImage(cover.still,'(max-width: 680px) 92vw, 700px',960)} alt="" decoding="async"><figcaption lang="en">${filmFileLink(cover,e(cover.title)+' · '+e(cover.year))}</figcaption></figure>`:'';
-    const traits=[
-      [ar?'العدسة':'Lens',lens||open],
-      [ar?'Savior Animal المحتمل':'Possible Savior Animal',result.animal||open],
-      [ar?'الدافع السردي':'Story motive',leadingMotif||open]
-    ];
-    const directional=Object.values(result.balance).filter(item=>item.clear).length;
-    const evidenceHint=adaptiveState()?`<p class="cp-portrait-evidence-hint">${e(ar?`${directional} من 5 محاور لها اتجاه واضح نسبياً${isCore&&!spectrum.coverage?' · قراءة الدوافع تستكمل في العمق.':''}`:`${directional} of 5 contrasts show a direction${isCore&&!spectrum.coverage?' · story motives need the deeper reading.':''}`)}</p>`:'';
+    const traits=presentation.traits;
+    const levelWords={supported:ar?'مدعوم':'supported',leaning:ar?'أولي':'tentative',balanced:ar?'متوازن':'balanced',mixed:ar?'متعارض':'mixed',limited:ar?'محدود':'limited'};
+    const evidenceSummary=adaptiveState()?Object.entries(result.reading.counts).filter(([,n])=>n).map(([level,n])=>`${n} ${levelWords[level]}`).join(' · '):'';
+    const evidenceScope=ar?' (من 5 محاور)':' (of 5 contrasts)';
+    const motiveDepthNote=isCore&&!spectrum.coverage?(ar?' · قراءة الدوافع تستكمل في العمق.':' · story motives need the deeper reading.'):'';
+    const evidenceHint=adaptiveState()?`<p class="cp-portrait-evidence-hint">${e(evidenceSummary+evidenceScope+motiveDepthNote)}</p>`:'';
     const nextLabel=ar?'توسيع القراءة':'Deepen profile';
     const depthCount=limits().full-limits().core;
-    const depthNote=isCore?`<p class="cp-portrait-depth-note">${e(ar?'أدلة إضافية للمحاور الخمسة · Lens · Savior Animal · دوافع Enneagram.':'More evidence for the five Coins · Lens · Savior Animal · Enneagram motives.')}</p>`:'';
+    const depthNote=isCore?`<p class="cp-portrait-depth-note">${e(ar?'أدلة إضافية للمحاور الخمسة · تركيبة الوظائف · Savior Animal · دوافع Enneagram.':'More evidence for the five Coins · Function pair · Savior Animal · Enneagram motives.')}</p>`:'';
     const nextAction=isCore?`<button type="button" class="cp-button cp-button-primary cp-portrait-next" data-action="deepen">${e(nextLabel)}<small dir="ltr">+${depthCount}</small></button>`:
       refineCount?action('refine',(ar?'استكمل المحاور غير المحسومة':'Refine open contrasts')+' (+'+refineCount+')','cp-button-primary'):'';
+    const motiveAction=!isCore&&motiveCount?action('refine-motive',(ar?'استكمل الدوافع المتقاربة':'Refine story motives')+' (+'+motiveCount+')',refineCount?'cp-button-outline':'cp-button-primary'):'';
+    const focus=plan.length?[...new Set(plan.map(id=>D.adaptive.refinement.find(q=>q.id===id)?.coin))].map(axis=>C.decodedCoins(state.locale,{compact:true}).find(row=>row[0]===axis)).filter(Boolean).map(row=>row[1]+' / '+row[2]).join(' · '):'';
+    const focusNote=!isCore&&focus?`<p class="cp-portrait-depth-note cp-refine-focus">${e((ar?'التركيز التالي: ':'Next focus: ')+focus)}</p>`:'';
     const downloadAction=`<button type="button" class="cp-button cp-button-outline cp-portrait-download" data-action="image"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>${e(ar?'نزّل البورتريه':'Download portrait')}</button>`;
-    const portraitTop=`<header class="cp-portrait-hero${cover?' has-art':''}">${coverArt}<div class="cp-portrait-copy"><p class="cp-eyebrow">${e(isCore?(ar?'البصمة السينمائية · أولية':'CINEMA PROFILE · INITIAL READING'):(ar?'البصمة السينمائية':'CINEMA PROFILE'))}</p><p class="cp-portrait-label">${e(ar?'بصمة الأرشيف':'The Archive Signature')}</p><h1 class="cp-portrait-name${!heading&&!lens?' is-open':''}">${e(signature)}</h1>${subtitle?`<p class="cp-portrait-formula">${e(subtitle)}</p>`:''}<p class="cp-portrait-description">${e(heading?desc:lens?pairDesc:desc)}</p><p class="cp-portrait-confidence">${e(t(result.consistency))}</p><div class="cp-portrait-traits">${traits.map(([label,value])=>`<div><small>${e(label)}</small><strong>${e(value)}</strong></div>`).join('')}</div>${evidenceHint}<div class="cp-actions cp-portrait-actions">${nextAction}${downloadAction}${action('review',t('reviewAnswers'),'cp-button-quiet')}</div>${depthNote}</div></header>`;
+    const portraitTop=`<header class="cp-portrait-hero${cover?' has-art':''}">${coverArt}<div class="cp-portrait-copy"><p class="cp-eyebrow">${e(isCore?(ar?'البصمة السينمائية · أولية':'CINEMA PROFILE · INITIAL READING'):(ar?'البصمة السينمائية':'CINEMA PROFILE'))}</p><p class="cp-portrait-label">${e(presentation.signatureLabel)}</p><h1 class="cp-portrait-name${presentation.titleClass}${presentation.codeTitle?' is-code':''}${signature.includes('Jumper')?' is-jumper':''}">${presentation.codeTitle?`<bdi dir="ltr">${e(signature)}</bdi>`:e(signature)}</h1>${subtitle?`<p class="cp-portrait-formula">${e(subtitle)}</p>`:''}<p class="cp-portrait-description">${e(desc)}</p><p class="cp-portrait-confidence">${e(presentation.confidence)}${presentation.equivalentNote?` <span class="cp-equivalent-note">· ${e(presentation.equivalentNote)}</span>`:''}</p><div class="cp-portrait-traits">${traits.map(({label,value,detail,level})=>`<div${level?` data-level="${e(level)}"`:''}><small>${e(label)}</small><strong><bdi>${e(value)}</bdi></strong>${detail?`<small class="cp-trait-meaning">${e(detail)}</small>`:''}${level?`<small class="cp-trait-level">${e(levelLabel(level))}</small>`:''}</div>`).join('')}</div>${evidenceHint}<div class="cp-actions cp-portrait-actions">${nextAction}${motiveAction}${downloadAction}${action('review',t('reviewAnswers'),'cp-button-quiet')}</div>${focusNote}${depthNote}</div></header>`;
     const exportPanel=`<div class="cp-feedback" id="cp-image-status" role="status"></div><section id="cp-export" class="cp-export" hidden><img alt="${e(ar?'بطاقة البصمة السينمائية':'Cinema Profile portrait card')}"><div><h3 class="cp-subheading">${e(t('save'))}</h3><p class="cp-small">${e(ar?'بطاقة مرئية مختصرة من بصمتك وأفلام اختياراتك.':'A visual card with your signature and films from your choices.')}</p><a class="cp-button cp-button-primary" download="The-TS-Archive-Cinema-Profile.png">Download PNG</a><button type="button" class="cp-text-button" data-action="close-export">${e(ar?'إغلاق المعاينة':'Close preview')}</button></div></section>`;
     const palette=`<section class="cp-result-section cp-portrait-palette"><h2 class="cp-section-heading">${e(t('taste'))}</h2>${result.affinities.length?paletteCards():`<p class="cp-small">${e(t('noEvidence'))}</p>`}${disclosure(t('reading'),`<div class="cp-reading-text">${reading.length?reading.map(text=>`<p>${e(text)}</p>`).join(''):`<p>${e(t('noEvidence'))}</p>`}</div><h3 class="cp-rank-heading">${e(t('evidence'))}</h3><div class="cp-reading-evidence">${examples.length?examples.map(text=>`<p>${e(text)}</p>`).join(''):`<p>${e(t('noEvidence'))}</p>`}</div>`)}</section>`;
     const close=recs.filter(item=>item.kind==='close'),discoveries=recs.filter(item=>item.kind==='discovery');
     const primary=[...close,...discoveries].slice(0,5);
     const remaining=recs.filter(item=>!primary.includes(item));
     const recommendations=`<section class="cp-result-section cp-portrait-recommendations"><h2 class="cp-section-heading">${e(t('recommendations'))}</h2>${primary.length?`<div class="cp-recommendations cp-portrait-recs" aria-label="${e(t('recommendations'))}">${primary.map(recommendationCard).join('')}</div>${remaining.length?disclosure(t('discovery'),`<p class="cp-small">${e(t('recNote'))}</p><div class="cp-recommendations cp-portrait-recs">${remaining.map(recommendationCard).join('')}</div>`,String(remaining.length)):''}`:`<p class="cp-small">${e(t('noEvidence'))}</p>`}</section>`;
-    const coinsBody=`<div class="cp-portrait-coins"><section class="cp-panel"><h3 class="cp-subheading">${e(ar?'توازن الأدلة':'Evidence balance')}</h3><div class="cp-poles">${coins().map(([axis,left,right])=>pole(left+' / '+right,left,right,result.balance[axis])).join('')}</div>${coinEvidence()}</section><section class="cp-panel">${matchCards}${pairCards}</section></div>`;
+    const coinsBody=`<div class="cp-portrait-coins"><section class="cp-panel"><h3 class="cp-subheading">${e(ar?'توازن الأدلة':'Evidence balance')}</h3><div class="cp-poles">${coins().map(([axis,left,right])=>pole(axis,left,right,result.balance[axis])).join('')}</div>${coinEvidence()}</section><section class="cp-panel">${matchCards}${pairCards}</section></div>`;
     const rhythmBody=`<div class="cp-portrait-coins"><section class="cp-panel"><h3 class="cp-subheading">${e(ar?'الوظائف المحتملة':'Possible functions')}</h3>${functionStack}</section>${animalPanel()}</div>`;
-    const motifs=spectrum.featured.map(item=>loc(item.name)).join(' · ');
+    const motifs=adaptiveState()||spectrum.lead?presentation.traits[2].value:spectrum.featured.map(item=>C.enneagramLabel(item.id,state.locale)).join(' · ');
     const tasteBody=`<div class="cp-portrait-coins"><section class="cp-panel"><h3 class="cp-subheading">${e(t('genres'))}</h3>${rankRows(genreRows.slice(0,7))}</section><div><p class="cp-small">${e(t('tasteNote'))}</p><div class="cp-affinities">${result.affinities.map(item=>`<article><h4>${e(loc(item.name))}</h4><p>${e(loc(item.description))}</p></article>`).join('')}</div></div></div><div class="cp-taste-grid">${['themes','style','tone','endings'].map(tagGroup).join('')}</div><div class="cp-exposure"><div><strong>${watched}</strong> ${e(t('viewed'))}</div><div><strong>${unknown}</strong> ${e(t('unviewed'))}</div><div><strong>${result.familiarity.interested.length}</strong> ${e(t('interestedCount'))}</div><div><strong>${result.answered}/${state.limit}</strong> ${e(t('answered'))}</div></div>`;
     const cf=CF.evaluate(counterframeState(),result);
     const cfMeta=cf.complete?(ar?'قراءة مكتملة':'Reading complete'):(ar?'اختياري':'Optional');
-    const analysis=`<section class="cp-result-section cp-portrait-analysis"><div class="cp-portrait-section-title"><h2 class="cp-section-heading">${e(ar?'خلف البصمة':'Behind the portrait')}</h2><small>${e(ar?'تفاصيل وأدلة القراءة':'Evidence & full reading')}</small></div>${analysisRow(t('balance'),ar?'٥ محاور':'5 contrasts',coinsBody)}${analysisRow(ar?'الإيقاع · Animals':'The Rhythm · Animals',result.animal||open,rhythmBody)}${analysisRow(ar?'طيف الدوافع · Enneagram':'Motive Spectrum · Enneagram',motifs||open,motifPanel())}${analysisRow(ar?'الذائقة والدوافع السينمائية':'Genres & story motifs','',tasteBody)}${analysisRow('The Counterframe',cfMeta,counterframePanel(),'cp-portrait-counterframe-row')}</section>`;
+    const analysis=`<section class="cp-result-section cp-portrait-analysis"><div class="cp-portrait-section-title"><h2 class="cp-section-heading">${e(ar?'خلف البصمة':'Behind the portrait')}</h2><small>${e(ar?'تفاصيل وأدلة القراءة':'Evidence & full reading')}</small></div>${analysisRow(t('balance'),ar?'٥ محاور':'5 contrasts',coinsBody)}${analysisRow(ar?'الإيقاع · Animals':'The Rhythm · Animals',adaptiveState()?presentation.traits[1].value:result.animal||open,rhythmBody)}${analysisRow(ar?'طيف الدوافع · Enneagram':'Motive Spectrum · Enneagram',motifs||open,motifPanel())}${analysisRow(ar?'الذائقة والدوافع السينمائية':'Genres & story motifs','',tasteBody)}${analysisRow('The Counterframe',cfMeta,counterframePanel(),'cp-portrait-counterframe-row')}</section>`;
     const share=`<section class="cp-result-section cp-portrait-share"><h2 class="cp-section-heading">${e(t('share'))}</h2><details class="cp-prompt-details"><summary>${e(t('prompt'))}</summary><p class="cp-small">${e(t('promptHint'))}</p><textarea id="cp-prompt" aria-label="${e(t('prompt'))}" readonly>${e(prompt)}</textarea><div class="cp-actions">${action('copy',t('copy'),'cp-button-primary')}${action('chat',t('chat'),'cp-button-outline')}</div><div class="cp-feedback" id="cp-copy-status" role="status"></div></details><div class="cp-summary-actions">${action('image-full',ar?'نزّل القراءة التفصيلية':'Download full reading','cp-button-quiet')}${action('restart',t('restart'),'cp-button-quiet')}</div>${methodBlock()}</section>`;
     root.innerHTML=`<section class="cp-wrap-wide cp-results cp-portrait-results">${portraitTop}${exportPanel}${portraitSelection()}${palette}${recommendations}${analysis}${share}</section>`;
   }
@@ -1016,35 +1077,35 @@
   function renderResult() {
     result=C.calculate(state);
     const isCore=state.limit===limits().core;
-    const heading=C.familyName(result.type,state.locale);
-    const desc=result.type?loc(C.familyInfo[result.type]):t("notEnough");
+    const presentation=portraitPresentation(result,state.locale);
+    const {heading,lens,signature,subtitle,desc}=presentation;
     const pair=result.functionPair;
-    const lens=C.lensName(pair,state.locale);
-    const pairDesc=pair?loc(C.functionPairs[pair].description):state.locale==='ar'?"لا يُحسم نوع العدسة حين تتوازن الاختيارات.":"The lens stays open when the choices are balanced.";
-    const pairCards='<h3 class="cp-rank-heading">'+e(state.locale==="ar"?"العدسات":"Lenses")+'</h3><div class="cp-type-rank cp-function-rank">'+result.functionRank.map(item=>'<div class="'+(pair===item.type?'cp-leading':'')+'"><strong>'+e(C.lensName(item.type,state.locale))+'</strong><span>'+(result.functionEvidence.complete?item.score+'%':'—')+'</span></div>').join('')+'</div>';
+    const pairDesc=pair?loc(C.functionPairs[pair].description):result.reading?.lens.level==='leaning'?(state.locale==='ar'?"تركيبات الوظائف المذكورة اتجاهات أولية، وليست تركيبة محسومة.":"The indicated function pairs are tentative, not a settled pair."):(state.locale==='ar'?"لا تُحسم تركيبة الوظائف حين تتوازن الاختيارات أو تنقص الأدلة.":"The function pair stays open when choices are balanced or evidence is incomplete.");
+    const rankTerm=(key,detail)=>'<div class="cp-rank-term"><strong><bdi dir="ltr">'+e(key)+'</bdi></strong><small>'+e(detail)+'</small></div>';
+    const pairCards='<h3 class="cp-rank-heading">'+e(state.locale==="ar"?"تركيبات الوظائف":"Function pairs")+'</h3><div class="cp-type-rank cp-function-rank">'+result.functionRank.map(item=>'<div class="'+(pair===item.type?'cp-leading':result.reading?.lens.keys.includes(item.type)?'cp-candidate':'')+'">'+rankTerm(item.type,C.pairMeaning(item.type,state.locale))+'<span>'+(result.functionEvidence.complete?item.score+'%':'—')+'</span></div>').join('')+'</div>';
     const cover=result.chosenFilms.find(film=>film.still);
     const reading=C.readings(result,state.locale);
     const examples=C.evidenceLines(result,state.locale);
-    const matchCards='<h3 class="cp-rank-heading">'+e(state.locale==="ar"?"البصمات":"Signatures")+'</h3><div class="cp-type-rank cp-function-rank">'+result.rank.map(item=>'<div class="'+(result.type===item.type?'cp-leading':'')+'"><strong>'+e(C.familyName(item.type,state.locale))+
-      '</strong><span>'+(result.balance.od.pairs>=3&&result.balance.observer.pairs>=3&&result.balance.decider.pairs>=3?item.score+"%":"—")+'</span></div>').join("")+'</div>';
+    const matchCards='<h3 class="cp-rank-heading">'+e(state.locale==="ar"?"عائلات OPS المعرفية":"OPS cognitive families")+'</h3><div class="cp-type-rank cp-function-rank">'+result.rank.map(item=>'<div class="'+(result.type===item.type?'cp-leading':result.reading?.signature.keys.includes(item.type)?'cp-candidate':'')+'">'+rankTerm(item.type,C.cognitiveLabel(C.familyInfo[item.type].lead,state.locale))+
+      '<span>'+(result.balance.od.pairs>=3&&result.balance.observer.pairs>=3&&result.balance.decider.pairs>=3?item.score+"%":"—")+'</span></div>').join("")+'</div>';
     const ar=state.locale==="ar";
-    const descriptor=items=>items.map(fn=>'<span>'+e(C.impressionName(fn,state.locale))+'</span>').join("")||"—";
+    const descriptor=items=>items.map(fn=>'<span>'+e(C.cognitiveLabel(fn,state.locale))+'</span>').join("")||"—";
+    const provisionalFunctions=result.reading?.functions.filter(item=>item.level==='leaning'&&!result.saviors.includes(item.key))||[];
+    const candidateFunctions=provisionalFunctions.length?'<p class="cp-function-candidate cp-small">'+e((ar?'اتجاه أولي: ':'Tentative: ')+provisionalFunctions.map(item=>C.cognitiveLabel(item.key,state.locale)).join(' / '))+'</p>':'';
+    const animalValue=adaptiveState()?presentation.traits[1].value:result.animal||(ar?"غير محسوم":"Open");
     const functionStack='<div class="cp-function-stack"><div><small>'+e(ar?"Saviors المحتملة":"Possible Saviors")+'</small><strong>'+descriptor(result.saviors)+'</strong></div><div><small>'+e(ar?"Demons المقابلة":"Opposing Demons")+'</small><strong>'+descriptor(result.demons)+'</strong></div></div>'+
-      '<div class="cp-animal-hero"><div><small>'+e(ar?"Savior Animal المحتمل":"Possible Savior Animal")+'</small><strong>'+e(result.animal||(ar?"غير محسوم":"Open"))+'</strong></div>'+
+      candidateFunctions+'<div class="cp-animal-hero"><div><small>'+e(ar?"Savior Animal المحتمل":"Possible Savior Animal")+'</small><strong>'+e(animalValue)+'</strong>'+(!result.animal&&result.reading?.animal.level==='leaning'?'<small>'+e(levelLabel('leaning'))+'</small>':'')+'</div>'+
       (result.animal?'<span dir="ltr">'+e(C.animalInfo[result.animal].pair)+'</span>':'')+'</div>'+
       disclosure(ar?"عن البصمة":"About this reading",'<p class="cp-small">'+e(pairDesc)+'</p>'+
       (result.animal?'<p class="cp-small">'+e(loc(C.animalInfo[result.animal].description))+'</p>':'')+
       '<p class="cp-small">'+e(ar?"الوظائف المقابلة والـAnimal مشتقة من التركيبة النظريّة. لا يُفترض ترتيب كامل.":"Opposing functions and the Animal are theoretical derivatives. No full stack is assumed.")+'</p>');
-    const openLabel=ar?"كادر مفتوح":"Open Frame";
-    const signature=heading||lens||openLabel;
-    const subtitle=[heading&&lens?lens:"",result.formula].filter(Boolean).join(" · ");
     const watched=result.familiarity.seen.length;
     const unknown=result.familiarity.unseen.length+result.familiarity.interested.length+
       result.familiarity["not-interested"].length+result.familiarity["no-opportunity"].length;
     const prompt=C.buildPrompt(result,state,state.locale);
     const recs=result.recommendations;
     const genreRows=[...result.groupRank.genres].sort((a,b)=>b.index-a.index);
-    renderPortrait({isCore,heading,lens,signature,subtitle,desc,pairDesc,cover,functionStack,matchCards,pairCards,genreRows,reading,examples,watched,unknown,recs,prompt});
+    renderPortrait({isCore,heading,lens,signature,subtitle,desc,presentation,pairDesc,cover,functionStack,matchCards,pairCards,genreRows,reading,examples,watched,unknown,recs,prompt});
   }
 
   async function copyPrompt() {
@@ -1092,26 +1153,36 @@
       function rule(y){ctx.strokeStyle=line;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(right,y);ctx.stroke();}
       draw('THE T.S. ARCHIVE',pad,63,37,ink,700,'Barlow Condensed','left','ltr');
       draw('CINEMA PROFILE',right,70,24,accent,500,'DM Sans','right','ltr');rule(126);
-      draw(rtl?'بصمة الأرشيف':'THE ARCHIVE SIGNATURE',start,165,27,accent,600,native);
-      const heading=C.familyName(currentResult.type,locale),lens=C.lensName(currentResult.functionPair,locale),name=heading||lens||(rtl?'كادر مفتوح':'Open Frame');
-      const nameSize=rtl?72:110;
-      const title=wrapped(name,width,nameSize,rtl?700:400,display,2);
-      title.forEach((row,i)=>draw(row,start,210+i*(nameSize+8),nameSize,ink,rtl?700:400,display));
+      const presentation=portraitPresentation(currentResult,locale),name=presentation.signature;
+      draw(rtl?presentation.signatureLabel:presentation.signatureLabel.toUpperCase(),start,165,27,accent,600,native);
+      const titleFace=presentation.codeTitle?'Instrument Serif':display,titleWeight=presentation.codeTitle||!rtl?400:700;
+      const nameSize=name.includes('Jumper')?82:presentation.titleClass===' is-tentative'?(rtl?66:78):(rtl?84:110);
+      const title=wrapped(name,width,nameSize,titleWeight,titleFace,2);
+      title.forEach((row,i)=>draw(row,start,210+i*(nameSize+8),nameSize,ink,titleWeight,titleFace,rtl?'right':'left',presentation.codeTitle?'ltr':direction));
       let y=210+title.length*(nameSize+8)+19;
-      const formula=[heading&&lens?lens:'',currentResult.formula].filter(Boolean).join(' · ');
-      if(formula){draw(formula,start,y,33,accent,500,native);y+=47;}
-      const description=heading?C.local(C.familyInfo[currentResult.type],locale):lens?C.local(C.functionPairs[currentResult.functionPair].description,locale):(rtl?'لا يوجد ترجيح واضح بعد.':'There is not enough evidence for a distinct reading yet.');
+      const formula=presentation.subtitle;
+      if(formula){const rows=wrapped(formula,width,32,500,native,2);rows.forEach((row,i)=>draw(row,start,y+i*41,32,accent,500,native));y+=rows.length*41+6;}
+      const description=presentation.desc;
       const desc=wrapped(description,width,30,400,native,2);desc.forEach((row,i)=>draw(row,start,y+i*41,30,muted,400,native));
-      y+=desc.length*41+34;rule(y);y+=27;
-      const motive=currentResult.motiveSpectrum.lead;
-      const traits=[[rtl?'العدسة':'Lens',lens||(rtl?'غير محسوم':'Open')],[rtl?'Savior Animal المحتمل':'Possible Savior Animal',currentResult.animal||(rtl?'غير محسوم':'Open')],[rtl?'الدافع السردي':'Story motive',motive?C.local(motive.name,locale):(rtl?'غير محسوم':'Open')]];
+      y+=desc.length*41+12;
+      if(currentResult.adaptive||presentation.equivalentNote){
+        const note=[presentation.confidence,presentation.equivalentNote].filter(Boolean).join(' · ');
+        const rows=wrapped(note,width,23,500,native,2);rows.forEach((row,i)=>draw(row,start,y+i*29,23,muted,500,native));y+=rows.length*29+6;
+      }
+      y+=22;rule(y);y+=27;
+      const traits=presentation.traits;
       const col=width/3;
-      traits.forEach(([label,value],i)=>{
+      let traitHeight=0;
+      traits.forEach(({label,value,detail,level},i)=>{
         const x=rtl?right-i*col:pad+i*col;
-        wrapped(label,col-15,22,400,native,1).forEach(row=>draw(row,x,y,22,muted,400,native));
-        wrapped(value,col-15,36,600,native,1).forEach(row=>draw(row,x,y+36,36,accent,600,native));
+        let rowY=y;
+        wrapped(label,col-15,22,400,native,2).forEach(row=>{draw(row,x,rowY,22,muted,400,native);rowY+=27;});rowY+=8;
+        wrapped(value,col-15,31,600,native,2).forEach(row=>{draw(row,x,rowY,31,accent,600,native);rowY+=35;});
+        if(detail){rowY+=4;wrapped(detail,col-15,21,400,native,3).forEach(row=>{draw(row,x,rowY,21,ink,400,native);rowY+=27;});}
+        if(level){rowY+=7;wrapped(levelLabel(level,locale),col-15,20,400,native,1).forEach(row=>{draw(row,x,rowY,20,muted,400,native);rowY+=25;});}
+        traitHeight=Math.max(traitHeight,rowY-y);
       });
-      y+=105;rule(y);y+=30;
+      y+=traitHeight+17;rule(y);y+=30;
       draw(rtl?'أفلام من اختياراتك':'FILMS FROM YOUR CHOICES',start,y,25,accent,600,native);y+=48;
       if(!films.length)draw(rtl?'لا توجد اختيارات كافية بعد.':'No films selected yet.',start,y,30,muted,400,native);
       const count=films.length,posterW=Math.min(210,(width-18*Math.max(0,count-1))/Math.max(1,count)),posterH=Math.min(310,Math.max(150,H-y-225)),gap=18;
@@ -1166,31 +1237,36 @@
     function separator(){ctx.fillStyle=line;ctx.fillRect(left,y,width,2);y+=30;}
     text("THE T.S. ARCHIVE",24,700,accent);y+=14;
     text(t("fullResult"),44,700);y+=12;
-    const exportType=[C.familyName(result.type,state.locale),C.lensName(result.functionPair,state.locale)].filter(Boolean).join(" · ");
-    text(exportType||(rtl?"كادر مفتوح":"Open Frame"),exportType?60:50,700);y+=2;
-    if(result.formula)text(result.formula,27,500,accent);
-    text((rtl?"Saviors المحتملة":"Possible Saviors")+": "+(result.saviors.map(fn=>C.impressionName(fn,state.locale)).join(" / ")||"—"),27,500,accent);
-    text((rtl?"Demons المقابلة":"Opposing Demons")+": "+(result.demons.map(fn=>C.impressionName(fn,state.locale)).join(" / ")||"—"),27,400,muted);
-    text("Savior Animal · "+(result.animal||(rtl?"غير محسوم":"Open")),30,600,accent);y+=8;
-    text(t(result.consistency),25,400,muted);y+=17;separator();
+    const presentation=portraitPresentation(result,state.locale);
+    const exportType=presentation.signature;
+    text(presentation.signatureLabel,24,500,muted);
+    text(exportType,presentation.titleClass===' is-tentative'?48:60,700);y+=2;
+    if(presentation.subtitle)text(presentation.subtitle,27,500,accent);
+    const pairTrait=presentation.traits[0];
+    text(pairTrait.label+' · '+pairTrait.value+(pairTrait.detail?' · '+pairTrait.detail:'')+(pairTrait.level==='leaning'?(rtl?' · أولية':' · tentative'):''),26,500,accent);
+    text((rtl?"Saviors المحتملة":"Possible Saviors")+": "+(result.saviors.map(fn=>C.cognitiveLabel(fn,state.locale)).join(" / ")||"—"),27,500,accent);
+    text((rtl?"Demons المقابلة":"Opposing Demons")+": "+(result.demons.map(fn=>C.cognitiveLabel(fn,state.locale)).join(" / ")||"—"),27,400,muted);
+    text("Savior Animal · "+(result.adaptive?presentation.traits[1].value+(presentation.traits[1].level==='leaning'?(rtl?' · أولي':' · tentative'):''):result.animal||(rtl?"غير محسوم":"Open")),30,600,accent);y+=8;
+    text([presentation.confidence,presentation.equivalentNote].filter(Boolean).join(' · '),25,400,muted);y+=17;separator();
     for(const [axis,a,b] of coins()){
       const percent=result.balance[axis].percent;
       const hasEvidence=result.balance[axis].count>0;
-      ctx.direction="ltr";ctx.font=rtl?'600 25px "Cairo", "DM Sans", Arial':'600 25px Arial';ctx.fillStyle=ink;ctx.textAlign="left";ctx.fillText(a+" "+(hasEvidence?percent+"%":"—"),left,y);
-      ctx.textAlign="right";ctx.fillText((hasEvidence?(100-percent)+"%":"—")+" "+b,right,y);
+      ctx.direction="ltr";ctx.font=rtl?'600 25px "Cairo", "DM Sans", Arial':'600 25px Arial';ctx.fillStyle=ink;ctx.textAlign="left";ctx.fillText(a+" "+(hasEvidence?percent+"%":"—"),left,y,width/2-14);
+      ctx.textAlign="right";ctx.fillText((hasEvidence?(100-percent)+"%":"—")+" "+b,right,y,width/2-14);
       y+=40;ctx.fillStyle="#58626a";ctx.fillRect(left,y,width,10);ctx.fillStyle=accent;ctx.fillRect(left,y,width*percent/100,10);y+=33;
     }
     y+=12;separator();
     text(rtl?"طيف الدوافع · Enneagram":"Motive Spectrum · Enneagram",27,700,accent);
-    const featured=result.motiveSpectrum.featured.map(m=>loc(m.name)+" "+m.score+"/100").join(" · ");
+    const motiveTrait=presentation.traits[2];
+    const featured=result.adaptive?motiveTrait.value+(motiveTrait.detail?' · '+motiveTrait.detail:'')+(result.motiveSpectrum.tieBreak?.resolved?(rtl?' · بعد الاستكمال':' · refined'):result.motiveSpectrum.tieBreak?(rtl?' · متقاربة':' · tied'):''):result.motiveSpectrum.featured.map(m=>C.enneagramLabel(m.id,state.locale)+" "+m.score+"/100").join(" · ");
     text(featured||(rtl?"لم يبرز دافع واضح":"No distinct story motif yet"),28,400);y+=10;
     if(result.motiveSpectrum.lead&&result.motiveSpectrum.wing){
       const {lead,wing}=result.motiveSpectrum;
-      text((rtl?"صدى الجناح":"Wing echo")+" · "+lead.id+"w"+wing.id+" · "+loc(lead.name)+" / "+loc(wing.name),25,500,accent);y+=3;
+      text((rtl?"ميل محتمل للجناح":"Possible wing affinity")+" · "+lead.id+"w"+wing.id+" · "+C.enneagramName(lead.id,state.locale)+" / "+C.enneagramName(wing.id,state.locale),25,500,accent);y+=3;
     }
     const counter=CF.evaluate(state.counterframe,result);
     if(counter.complete&&counter.ranked.length){
-      text("Counterframe · "+(counter.top?loc(CF.pressures[counter.top.code].name):(rtl?"إشارات متعدّدة":"Several cues")),25,500,accent);
+      text("Counterframe · "+(counter.top?C.cognitiveLabel(counter.top.code,state.locale):(rtl?"إشارات متعدّدة":"Several cues")),25,500,accent);
       y+=4;
     }
     const g=result.groupRank.genres.slice(0,4).map(item=>tagLabel(item.tag)).join(" · ");
@@ -1259,8 +1335,8 @@
       const bounds=limits();
       state.limit=bounds.full;state.index=bounds.core;state.route="quiz";current=null;draft=null;persist();render();goTop();return;
     }
-    if(name==="refine"&&adaptiveState()&&state.route==="result"){
-      const plan=D.adaptive.refinePlan(state,result);
+    if((name==="refine"||name==="refine-motive")&&adaptiveState()&&state.route==="result"){
+      const plan=name==="refine-motive"?D.adaptive.motiveRefinePlan(state,result):D.adaptive.refinePlan(state,result);
       if(!plan.length)return;
       state.index=state.limit;
       state.refinement=[...(state.refinement||[]),...plan];

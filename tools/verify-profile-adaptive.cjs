@@ -32,7 +32,7 @@ for(const [id,href] of Object.entries(D.archiveFilmById)){
   assert.equal(destination.year,D.filmById[id].year);
   assert.equal(normalizedTitle(destination.title),normalizedTitle(D.filmById[id].title));
 }
-const activeFilmIds=new Set([D.introCover.filmId,...D.introFilms,...[...D.questions,...A.questions,...CF.questions].flatMap(slot=>[slot,...(slot.forms||[])].flatMap(form=>[form.filmId,...(form.options||[]).map(option=>option.filmId)].filter(Boolean)))]);
+const activeFilmIds=new Set([D.introCover.filmId,...D.introFilms,...[...D.questions,...A.questions,...A.refinement,...A.motiveRefinements,...CF.questions].flatMap(slot=>[slot,...(slot.forms||[])].flatMap(form=>[form.filmId,...(form.options||[]).map(option=>option.filmId)].filter(Boolean)))]);
 for(const id of activeFilmIds)assert(D.archiveFilmById[id],"Missing film-file route: "+id);
 assert.equal(D.introCover.filmId,"blade-runner");
 assert.equal(D.introCover.still,"blade-runner-2049-best-cinematography.webp");
@@ -118,6 +118,21 @@ for(const q of CF.questions){
     if(form.source==="film")checkArt(o.still);
   }
 }
+assert.equal(A.refinement.length,20);assert.equal(A.motiveRefinements.length,72);
+assert.equal(new Set(A.refinementIds).size,92);
+for(const axis of axes){
+  const bank=A.refinement.filter(q=>q.coin===axis);
+  assert.equal(bank.length,4);assert.equal(bank.filter(q=>q.kind==='scenario').length,2);
+  for(const q of bank.filter(q=>q.forms)){
+    assert.equal(q.forms.length,2);assert.equal(q.forms[0].kind,'visual');assert.equal(q.forms[1].kind,'scenario');
+    for(const form of q.forms){localized(form.prompt);for(const [i,o] of form.options.entries()){localized(o.label);assert.equal(o.signal[axis],i===0?1:-1);if(form.kind==='visual')checkArt(o.still);}}
+  }
+}
+for(const q of A.motiveRefinements){
+  localized(q.prompt);assert.equal(q.purpose,'motive');assert.equal(q.coin,null);
+  for(const o of q.options){localized(o.label);checkArt(o.still);assert.deepEqual(plain(o.signal),{});}
+  if(q.round===1){const second=A.motiveRefinements.find(r=>r.id===q.id.replace(/-1$/,'-2'));assert(second);assert(q.options.every((o,i)=>o.filmId!==second.options[i].filmId&&o.motiveId===second.options[i].motiveId));}
+}
 
 const base=(limit=A.fullLimit)=>{
   const state=C.createState("en");state.limit=limit;state.route="result";return state;
@@ -146,6 +161,20 @@ assert.equal(filmProfile.cognitiveCount,35);
 assert.equal(filmProfile.answered,56);assert.equal(filmProfile.completed,56);
 assert.equal(filmProfile.consistency,"consistent");
 assert.equal(filmProfile.type,"IxxJ");assert.equal(filmProfile.functionPair,"ST");
+assert.equal(C.opsType(filmProfile),"ISFJ Jumper");
+assert.equal(C.opsType({...filmProfile,type:""}),"");
+assert.equal(C.opsType({...filmProfile,observerFunction:""}),"");
+assert.equal(C.opsType({...filmProfile,deciderFunction:""}),"");
+assert.equal(C.cognitiveLabel("Te","en"),"Te · Extraverted Thinking");
+assert.equal(C.cognitiveLabel("Te","ar"),"Te · التفكير الخارجي");
+assert.equal(C.pairMeaning("ST","en"),"Sensing + Thinking");
+assert.equal(C.enneagramLabel(5,"en"),"Type 5 · Investigator");
+assert.equal(C.enneagramLabel(6,"ar"),"النمط 6 · المخلص");
+const plainSummary=C.profileSummary(filmProfile,allFilm,"en");
+assert.match(plainSummary,/Theoretical OPS equivalent \(not a confirmed MBTI type\): ISFJ Jumper/);
+assert.match(plainSummary,/Si · Introverted Sensing/);
+assert.match(plainSummary,/ST \(Sensing \+ Thinking\)/);
+assert.doesNotMatch(plainSummary,/Vérité|Prism|Architect|Grain|Structure|Chamber|Anchor/);
 assert.equal(filmProfile.motiveSpectrum.answered,9);assert(filmProfile.motiveSpectrum.coverage);
 assert.equal(filmProfile.endRatings.length,4);
 assert.equal(filmProfile.examples.filter(e=>e.kind==="satisfaction").length,3);
@@ -166,15 +195,70 @@ const openProfile=C.calculate(open);
 assert.equal(openProfile.cognitiveCount,0);assert.equal(openProfile.type,"");
 for(const axis of axes)assert.equal(openProfile.balance[axis].neutral,7);
 let plan=A.refinePlan(open,openProfile);assert.equal(plan.length,6);
-open.refinement=Array.from(plan);open.limit=62;
-for(const q of A.refinement.filter(q=>plan.includes(q.id)))answer(open,q,{neutral:true});
-plan=A.refinePlan(open,C.calculate(open));assert.equal(plan.length,4);
-assert(plan.every(id=>!open.refinement.includes(id)));
-open.refinement.push(...plan);open.limit=66;
-assert.equal(new Set(C.questionsForState(open).map(q=>q.id)).size,66);
-for(const q of A.refinement.filter(q=>plan.includes(q.id)))answer(open,q,{neutral:true});
+assert(plan[0].startsWith('a-refine-od-'));
+while(plan.length){assert(plan.length<=6);assert(plan.every(id=>!open.refinement.includes(id)));open.refinement.push(...plan);open.limit=56+open.refinement.length;
+  for(const q of A.refinement.filter(q=>plan.includes(q.id)))answer(open,q,{neutral:true});
+  plan=A.refinePlan(open,C.calculate(open));
+}
+assert.equal(open.refinement.length,20);assert.equal(new Set(C.questionsForState(open).map(q=>q.id)).size,76);
 assert.equal(A.refinePlan(open,C.calculate(open)).length,0);
 assert.equal(A.refinePlan(allFilm,filmProfile).length,0);
+assert.equal(openProfile.reading.counts.limited,5);assert.equal(openProfile.reading.signature.keys.length,0);
+
+// Reproduce the precise displayed balances from the curator's reported
+// incomplete portrait, with synthetic answers instead of personal data.
+const choices={od:['1','1','1','2','2','2','neutral'],observer:['1','1','1','2','2','2','2'],decider:['1','1','2','2','2','2','2'],sn:['1','1','1','1','2','2','2'],tf:['1','1','1','1','1','2','2']};
+const indices=Object.fromEntries(axes.map(a=>[a,0]));
+const pictured=filled(q=>{if(!q.coin)return {};const val=choices[q.coin][indices[q.coin]++];return val==='neutral'?{neutral:true}:{choice:val};});
+pictured.refinement=['a-refine-observer-1'];pictured.limit=57;
+answer(pictured,A.refinement.find(q=>q.id===pictured.refinement[0]),{choice:'2'});
+const partial=C.calculate(pictured);
+assert.deepEqual(axes.map(a=>partial.balance[a].percent),[50,40,34,55,66]);
+assert.equal(partial.type,'');assert.equal(partial.functionPair,'');assert.equal(partial.animal,'');
+assert.deepEqual(Array.from(partial.reading.signature.keys),['ExxJ','ExxP']);
+assert.deepEqual(Array.from(partial.reading.lens.keys),['ST','NT']);
+assert.deepEqual(Array.from(partial.reading.animal.keys),['Play']);
+assert.deepEqual(plain(partial.reading.counts),{supported:2,leaning:1,balanced:2,mixed:0,limited:0});
+assert.equal(partial.reading.functions[0].key,'Te');
+assert.equal(C.opsType(partial),"");
+assert.match(C.profileSummary(partial,pictured,"en"),/OPS cognitive family: ExxJ \/ ExxP · tentative/);
+assert.match(C.profileSummary(partial,pictured,"en"),/Function pair: ST \(Sensing \+ Thinking\) \/ NT \(Intuition \+ Thinking\) · tentative/);
+assert.doesNotMatch(C.profileSummary(partial,pictured,"en"),/Theoretical OPS equivalent|Conductor|Voyager|Vérité|Prism/);
+const targeted=A.refinePlan(pictured,partial);assert.equal(targeted.slice(0,4).filter(id=>id.startsWith('a-refine-od-')).length,4);
+assert(targeted.every(id=>!pictured.refinement.includes(id)));
+
+// Find a deterministic complete set with exactly two original leading
+// motives. Follow-ups are independent: unchanged base scores and Coins.
+const motiveSlots=A.questions.filter(q=>q.purpose==='motive');
+function motiveTie(count){
+  for(let mask=0;mask<512;mask++){
+    const wins=Array(9).fill(0);motiveSlots.forEach((q,i)=>wins[q.options[(mask>>i)&1].motiveId-1]++);
+    if(wins.filter(n=>n===2).length===count)return filled(q=>({choice:q.purpose==='motive'?String(((mask>>motiveSlots.findIndex(s=>s.id===q.id))&1)+1):'1'}));
+  }
+  throw Error('missing tie fixture');
+}
+const twoMotiveTie=()=>motiveTie(2);
+const tieState=twoMotiveTie(),tieProfile=C.calculate(tieState),tiePlan=A.motiveRefinePlan(tieState,tieProfile);
+assert.equal(tiePlan.length,2);assert.equal(tieProfile.motiveSpectrum.lead,null);
+const winningId=tieProfile.motiveSpectrum.tieBreak.candidates[0];
+const baseScores=p=>p.motiveSpectrum.rows.map(m=>[m.id,m.score]).sort((a,b)=>a[0]-b[0]);
+function applyTie(state,split=false,neutral=false){const p=C.calculate(state),ids=A.motiveRefinePlan(state,p);state.refinement.push(...ids);state.limit=56+state.refinement.length;
+  ids.forEach((id,i)=>{const q=A.motiveRefinements.find(r=>r.id===id);answer(state,q,neutral&&i===0?{neutral:true}:{choice:q.options.find(o=>split&&i===1?o.motiveId!==winningId:o.motiveId===winningId).id});});return C.calculate(state);}
+const refined=applyTie(tieState);assert.equal(refined.motiveSpectrum.lead.id,winningId);assert(refined.motiveSpectrum.tieBreak.resolved);
+assert.deepEqual(plain(baseScores(refined)),plain(baseScores(tieProfile)));assert.deepEqual(plain(refined.balance),plain(tieProfile.balance));assert.deepEqual(plain(refined.taste),plain(tieProfile.taste));
+const splitState=twoMotiveTie(),split=applyTie(splitState,true);assert.equal(split.motiveSpectrum.lead,null);assert.equal(A.motiveRefinePlan(splitState,split).length,0);
+const neutralState=twoMotiveTie(),neutral=applyTie(neutralState,false,true);assert.equal(neutral.motiveSpectrum.lead,null);assert.equal(neutral.motiveSpectrum.tieBreak.valid,1);
+// Four-way ties use two balanced rounds instead of giving one motive extra
+// appearances. Every pair is unique in its round, and a skip stays missing.
+const four=motiveTie(4),fourStart=C.calculate(four),fourWinner=fourStart.motiveSpectrum.tieBreak.candidates[0];
+let fourPlan=A.motiveRefinePlan(four,fourStart);assert.equal(fourPlan.length,6);
+while(fourPlan.length){
+  assert(fourPlan.every(id=>!four.refinement.includes(id)));four.refinement.push(...fourPlan);four.limit=56+four.refinement.length;
+  for(const id of fourPlan){const q=A.motiveRefinements.find(r=>r.id===id);answer(four,q,{choice:q.options.find(o=>o.motiveId===fourWinner)?.id||'1'});}
+  fourPlan=A.motiveRefinePlan(four,C.calculate(four));
+}
+const fourResult=C.calculate(four);assert.equal(four.refinement.length,12);assert.equal(fourResult.motiveSpectrum.lead.id,fourWinner);assert.equal(fourResult.motiveSpectrum.tieBreak.valid,12);
+assert.deepEqual(plain(baseScores(fourResult)),plain(baseScores(fourStart)));assert.deepEqual(plain(fourResult.balance),plain(fourStart.balance));
 
 const unverified=base(32),probe=slots[0];
 unverified.answers[probe.id]={form:0,mode:"visual",choice:"1",considered:["1","2"],done:true};
@@ -251,5 +335,5 @@ for(let trial=0;trial<120;trial++){
   }
 }
 console.log(JSON.stringify({core:32,depth:24,main:56,blocks:7,cognitiveSlots:35,
-  filmAndTextForms:105,motiveChoices:9,tasteChoices:5,ratings:7,refinementBank:10,counterframe:12,
+  filmAndTextForms:105,motiveChoices:9,tasteChoices:5,ratings:7,refinementBank:20,motiveRefinementBank:72,portraitTiers:true,counterframe:12,
   responsiveAssets:true,isolatedEvidence:true,legacyUnchanged:true,syntheticCases:120}));

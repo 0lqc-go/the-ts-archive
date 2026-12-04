@@ -60,18 +60,40 @@ Classic Edition results and question mappings remain unchanged.
   share are needed for a resolved direction. Strong film/text disagreement
   leaves the contrast open. Written-only or mixed evidence without repeated
   familiar-film support is provisional.
+- The working portrait distinguishes supported directions, tentative
+  directions (adequate coverage, at least 60% directional agreement and a
+  shrunken absolute balance of at least .16), balanced responses, mixed
+  sources and limited evidence. Candidate signatures, lenses and animals
+  do not set the original settled type, function pair or animal. A narrow
+  lead can be shown alongside its nearest alternative, with explicit
+  tentative language. None of these indices are calibrated probabilities.
 - Nine story motives are each presented twice, in different comparisons. The
   preliminary stage does not force a leading motive or a wing; a full profile
   can still be tied or unresolved.
-- When the main depth stage ends, optional written probes target only
-  unresolved Coins. There are two per Coin in a separate bank (up to six
-  per pass, no repeat); they retain the same evidence-source distinction.
+- When the main depth stage ends, optional probes target only unresolved
+  Coins. The priority is the Observer/Decider family gate, its relevant
+  facet, then the other facet and lens. The first ten written probes remain
+  unchanged for saved assessments; two additional film-first probes per
+  Coin offer a written fallback. There are four slots per Coin, up to six
+  per optional pass, with no repeated slot. Genuine balance can remain open
+  after the bank is exhausted; no threshold is lowered to force a type.
+- Tied leading story motives are refined separately. Each contender is
+  compared with every other tied contender in two different film contexts,
+  at most six comparisons per pass. Their original nine comparison scores
+  are retained unchanged. A refined leader requires equal directional
+  comparison coverage, a unique leader with at least two thirds of its
+  choices, and no outright pairwise 0:2 defeat. A neutral or skipped
+  comparison is missing directional evidence, and a tie may remain.
 - The optional twelve-question Counterframe remains separate. It has its own
   parallel forms, neutral answers, and five-point intensity; its responses
   cannot update the five Coin scores, taste or motive scores.
-- The exported prompt decodes terminology and reports evidence counts,
-  conflicting directions, examples, declared watched films and direct
-  cinematic preferences. The public portrait retains Archive nomenclature.
+- The portrait, evidence cards, reading images and exported prompt use
+  conventional OPS function and family names, cognitive pair codes, and
+  numbered Enneagram motive affinities. A theoretical MBTI equivalent is
+  displayed only when the family and both specific functions meet the
+  existing support gates. Tentative candidates do not manufacture a type.
+  The prompt also reports evidence counts, conflicting directions, examples,
+  declared watched films and direct cinematic preferences.
 
 ## Validation still needed
 

@@ -68,8 +68,8 @@
       ["tf",local(impressionWords.Structure,locale),local(impressionWords.Conviction,locale)]];
   }
 
-  // Export translations only. The portrait, evidence panel, scoring, and
-  // ordinary summary retain the Archive's cinematic vocabulary.
+  // Conventional result terminology. These are presentation mappings only:
+  // the cinematic prompts and the evidence/settlement gates stay unchanged.
   const opsEquivalents = {
     "Ni/Te":"INTJ", "Ni/Fi":"INTJ Jumper", "Ni/Fe":"INFJ", "Ni/Ti":"INFJ Jumper",
     "Si/Te":"ISTJ", "Si/Fi":"ISTJ Jumper", "Si/Fe":"ISFJ", "Si/Ti":"ISFJ Jumper",
@@ -85,11 +85,40 @@
     4:{en:"Individualist",ar:"الفرداني"},5:{en:"Investigator",ar:"الباحث"},6:{en:"Loyalist",ar:"المخلص"},
     7:{en:"Enthusiast",ar:"المتحمس"},8:{en:"Challenger",ar:"المتحدّي"},9:{en:"Peacemaker",ar:"صانع السلام"}
   };
-  function decodedCoins(locale) {
+  const cognitiveTerms={
+    Ni:{en:"Introverted Intuition",ar:"الحدس الداخلي"},Ne:{en:"Extraverted Intuition",ar:"الحدس الخارجي"},
+    Si:{en:"Introverted Sensing",ar:"الحسّ الداخلي"},Se:{en:"Extraverted Sensing",ar:"الحسّ الخارجي"},
+    Ti:{en:"Introverted Thinking",ar:"التفكير الداخلي"},Te:{en:"Extraverted Thinking",ar:"التفكير الخارجي"},
+    Fi:{en:"Introverted Feeling",ar:"الشعور الداخلي"},Fe:{en:"Extraverted Feeling",ar:"الشعور الخارجي"},
+    Oi:{en:"Introverted Observer",ar:"المراقب الداخلي"},Oe:{en:"Extraverted Observer",ar:"المراقب الخارجي"},
+    Di:{en:"Introverted Decider",ar:"المقرّر الداخلي"},De:{en:"Extraverted Decider",ar:"المقرّر الخارجي"},
+    S:{en:"Sensing",ar:"الحسّ"},N:{en:"Intuition",ar:"الحدس"},
+    T:{en:"Thinking",ar:"التفكير"},F:{en:"Feeling",ar:"الشعور"}
+  };
+  function cognitiveMeaning(key,locale){return local(cognitiveTerms[key],locale);}
+  function cognitiveLabel(key,locale){
+    const term=cognitiveMeaning(key,locale);
+    return key?(term?key+" · "+term:key):"";
+  }
+  function pairMeaning(key,locale){
+    return functionPairs[key]?Array.from(key,letter=>local(cognitiveTerms[letter],locale)).join(" + "):"";
+  }
+  function enneagramName(id,locale){return local(enneagramTypes[id],locale);}
+  function enneagramLabel(id,locale){
+    return enneagramTypes[id]?(locale==="ar"?"النمط ":"Type ")+id+" · "+enneagramName(id,locale):"";
+  }
+  function opsType(profile){
+    // Do not manufacture a four-letter type from a family score, a lens,
+    // tentative functions, or an animal. The two specific functions and
+    // the orientation must all meet the original support gates.
+    if(!profile.type||!profile.observerFunction||!profile.deciderFunction||profile.saviors.length!==2)return "";
+    return opsEquivalents[profile.saviors.join("/")]||"";
+  }
+  function decodedCoins(locale,{compact=false}={}) {
     const ar=locale==="ar";
-    return [["od","Observer","Decider"],["observer","Oi","Oe"],["decider","Di","De"],
-      ["sn",ar?"S (الحسّ)":"S (Sensing)",ar?"N (الحدس)":"N (Intuition)"],
-      ["tf",ar?"T (التفكير)":"T (Thinking)",ar?"F (الشعور)":"F (Feeling)"]];
+    const term=key=>compact?key:key+" ("+local(cognitiveTerms[key],locale)+")";
+    return [["od",ar?"المراقب (O)":"Observer",ar?"المقرّر (D)":"Decider"],["observer",term("Oi"),term("Oe")],["decider",term("Di"),term("De")],
+      ["sn",term("S"),term("N")],["tf",term("T"),term("F")]];
   }
 
   // Independent story-motive palette inspired by the nine Enneagram themes.
@@ -108,9 +137,10 @@
   ];
   function adaptiveMotiveSpectrum(state){
     const totals=motifs.map(m=>({motif:m,sum:0,count:0,positive:0,negative:0,films:new Set(),contexts:new Set()}));
+    const slots=questionsForState(state).slice(0,state.limit);
     let answered=0;
-    for(const q of questionsForState(state).slice(0,state.limit)){
-      if(q.purpose!=="motive")continue;
+    for(const q of slots){
+      if(q.purpose!=="motive"||q.refinementKind==="motive")continue;
       const answer=state.answers[q.id];
       if(!answer?.done||answer.mode!=="visual")continue;
       const picked=q.options.find(o=>o.id===answer.choice);
@@ -131,13 +161,52 @@
     const available=answered>=3;
     const coverage=rows.every(m=>m.count>=2);
     const supported=m=>m&&m.positive>=2&&m.contexts>=2;
-    const featured=available?rows.filter(supported).slice(0,3):[];
     const first=rows[0],second=rows[1];
-    const lead=coverage&&supported(first)&&first.score-(second.score??0)>=3?first:null;
+    let lead=coverage&&supported(first)&&first.score-(second.score??0)>=3?first:null;
+    // The initial nine comparisons give each motive the same two chances.
+    // When multiple motives share the first place, add a separate balanced
+    // head-to-head reading. Never alter the original nine relative scores.
+    const tied=coverage&&!lead&&supported(first)?rows.filter(m=>supported(m)&&m.score===first.score):[];
+    let tieBreak=null;
+    if(tied.length>1){
+      const candidates=tied.map(m=>m.id).sort((a,b)=>a-b),ids=new Set(candidates);
+      const matches=new Map();
+      const stats=new Map(candidates.map(id=>[id,{id,wins:0,losses:0,against:{}}]));
+      let completed=0,valid=0;
+      for(const q of slots){
+        if(q.refinementKind!=="motive"||q.options.length!==2||!q.options.every(o=>ids.has(o.motiveId))||matches.has(q.id))continue;
+        matches.set(q.id,q);
+        const answer=state.answers[q.id];
+        if(!answer?.done)continue;
+        completed++;
+        if(answer.mode!=="visual"||!q.options.every(o=>answer.considered?.includes(o.id)))continue;
+        const winner=q.options.find(o=>o.id===answer.choice),loser=q.options.find(o=>o.id!==answer.choice);
+        if(!winner||!loser)continue;
+        valid++;
+        const w=stats.get(winner.motiveId),l=stats.get(loser.motiveId);
+        w.wins++;l.losses++;
+        w.against[loser.motiveId]=(w.against[loser.motiveId]||0)+1;
+      }
+      const expected=candidates.length*(candidates.length-1),perMotive=2*(candidates.length-1);
+      const ranking=[...stats.values()].sort((a,b)=>b.wins-a.wins||a.id-b.id);
+      const winner=ranking[0];
+      const complete=valid===expected&&ranking.every(m=>m.wins+m.losses===perMotive);
+      // Require a unique leading candidate across equally many comparisons,
+      // at least two thirds of its votes, and no outright 0:2 loss between
+      // any pair. Neutral/skip does not count as a win for either side.
+      if(complete&&winner.wins>ranking[1].wins&&winner.wins/perMotive>=2/3&&
+         candidates.every(id=>id===winner.id||(winner.against[id]||0)>0)){
+        lead=rows.find(m=>m.id===winner.id);
+      }
+      tieBreak={candidates,expected,completed,valid,rows:ranking,complete,resolved:Boolean(lead)};
+    }
+    const orderedRows=tieBreak?.resolved?[lead,...rows.filter(m=>m.id!==lead.id)]:rows;
+    const featured=available?orderedRows.filter(supported).slice(0,3):[];
     const neighbors=lead?rows.filter(m=>m.id===((lead.id+7)%9)+1||m.id===(lead.id%9)+1):[];
     const wing=neighbors.length===2&&neighbors[0].positive>=1&&neighbors[0].score>=50&&
       neighbors[0].score-(neighbors[1].score??0)>=3?neighbors[0]:null;
-    return {rows,featured,answered,available,coverage,lead,wing,independent:true};
+    return {rows:orderedRows,featured,answered,available,coverage,lead,wing,independent:true,
+      tieBreak,level:lead?"supported":tieBreak?"tied":coverage?"balanced":"limited"};
   }
 
   function motiveSpectrum(state){
@@ -522,9 +591,15 @@
       let extra={};
       if(adaptive){
         const f=item.sources.film;
+        const ready=coverage&&item.count>=3;
+        const agreement=item.count?Math.max(item.positive,item.negative)/item.count:0;
+        // A tentative direction is a presentation tier, never a change to
+        // the original 70% support gate or to the balance calculation.
+        const level=clear?"supported":sourceConflict?"mixed":!ready?"limited":
+          Math.abs(value)>=.16&&agreement>=.60?"leaning":"balanced";
         const filmRepeated=f.count>=3&&f.contexts.size>=2&&item.films.size>=3&&
           Math.abs(f.sum/(f.mass+1.75))>=.22&&Math.max(f.positive,f.negative)/f.count>=.70&&Math.sign(f.sum)===Math.sign(value);
-        extra={status:clear?(filmRepeated?"repeated":"provisional"):item.count?"open":"insufficient",sourceConflict,
+        extra={status:clear?(filmRepeated?"repeated":"provisional"):item.count?"open":"insufficient",sourceConflict,ready,level,agreement,
           sources:Object.fromEntries(Object.entries(item.sources).map(([mode,s])=>[mode,{...s,contexts:s.contexts.size}]))};
       }
       return [axis,{...item,films:item.films.size,pairs:item.pairs.size,contexts:item.contexts.size,clear,value,percent:Math.round((value+1)*50),...extra}];
@@ -594,7 +669,61 @@
     profile.affinities = deriveAffinities(profile);
     profile.recommendations = recommend(profile, state);
     profile.motiveSpectrum = motiveSpectrum(state);
+    if(adaptive)profile.reading=adaptiveReading(profile);
     return profile;
+  }
+
+  // The portrait can describe a supported or tentative affinity without
+  // setting profile.type, functionPair or animal. Those retain their strict
+  // original gates and remain the only settled classifications.
+  function adaptiveReading(profile){
+    const b=profile.balance;
+    const directional=axis=>["supported","leaning"].includes(b[axis].level);
+    const ready=axis=>b[axis].ready&&!b[axis].sourceConflict;
+    const noReading=axes=>({keys:[],level:axes.some(a=>b[a].sourceConflict)?"mixed":axes.every(ready)?"balanced":"limited"});
+    const ranked=(confirmed,ranking,axes,key)=>{
+      if(confirmed)return {keys:[confirmed],level:"supported"};
+      if(!axes.every(ready)||!axes.some(directional))return noReading(axes);
+      const gap=ranking[0].value-ranking[1].value;
+      const keys=axes.every(directional)&&gap>=.08?[ranking[0][key]]:ranking.slice(0,2).map(item=>item[key]);
+      return {keys,level:"leaning"};
+    };
+    let signature;
+    if(profile.type)signature={keys:[profile.type],level:"supported"};
+    else{
+      const axes=["od","observer","decider"];
+      const orientation=directional("od")?(b.od.value>0?"Observer":"Decider"):"";
+      const facet=orientation==="Observer"?"observer":orientation==="Decider"?"decider":"";
+      const possibilities=facet?(orientation==="Observer"?["IxxJ","ExxP"]:["IxxP","ExxJ"]):[];
+      if(facet&&directional(facet)){
+        const inferred=possibilities[b[facet].value>0?0:1];
+        const close=axes.every(ready)&&profile.rank[0].type===inferred&&profile.rank[0].value-profile.rank[1].value<.08;
+        signature={keys:close?profile.rank.slice(0,2).map(item=>item.type):[inferred],level:"leaning"};
+      }else if(b.od.clear){
+        // A supported orientation constrains the family even while its
+        // facet is open. Do not favour either member on missing evidence.
+        signature={keys:possibilities.slice().sort((a,c)=>profile.rank.findIndex(r=>r.type===a)-profile.rank.findIndex(r=>r.type===c)),level:"leaning"};
+      }else if(axes.every(ready)&&axes.some(directional)){
+        signature={keys:profile.rank.slice(0,2).map(item=>item.type),level:"leaning"};
+      }else signature=noReading(axes);
+    }
+    const lens=ranked(profile.functionPair,profile.functionRank,["sn","tf"],"type");
+    const animal=ranked(profile.animal,profile.animalRank,["observer","decider"],"name");
+    const functions=[];
+    const addFunction=(facet,coin,positive,negative)=>{
+      if(!directional(facet))return;
+      const isInternal=b[facet].value>0;
+      const key=directional(coin)?(b[coin].value>0?positive:negative)+(isInternal?"i":"e"):
+        facet==="observer"?(isInternal?"Oi":"Oe"):(isInternal?"Di":"De");
+      const level=b[facet].clear&&(!directional(coin)||b[coin].clear)?"supported":"leaning";
+      const strength=(Math.abs(b[facet].value)+(directional(coin)?Math.abs(b[coin].value):0))/(directional(coin)?2:1);
+      functions.push({key,level,strength});
+    };
+    addFunction("observer","sn","S","N");addFunction("decider","tf","T","F");
+    functions.sort((a,c)=>Number(c.level==="supported")-Number(a.level==="supported")||c.strength-a.strength);
+    const counts=Object.fromEntries(["supported","leaning","balanced","mixed","limited"].map(level=>[level,axisNames.filter(axis=>b[axis].level===level).length]));
+    const level=profile.type||profile.functionPair?"supported":signature.keys.length||lens.keys.length||animal.keys.length||counts.supported||counts.leaning?"leaning":counts.mixed?"mixed":counts.balanced?"balanced":"limited";
+    return {signature,lens,animal,functions,counts,level};
   }
 
   const affinityRules = [
@@ -771,44 +900,55 @@
     return result;
   }
 
-  function profileSummary(profile, state, locale, {decoded=false}={}) {
+  function profileSummary(profile, state, locale, {decoded=true}={}) {
     const ar=locale==="ar";
     const family = key => decoded ? (key || "") : familyName(key,locale);
-    const lens = key => decoded ? (key || "") : lensName(key,locale);
-    const functionName = key => decoded ? (key || "") : impressionName(key,locale);
+    const lens = key => decoded ? (key?key+" ("+pairMeaning(key,locale)+")":"") : lensName(key,locale);
+    const functionName = key => decoded ? cognitiveLabel(key,locale) : impressionName(key,locale);
     const motive = item => decoded
-      ? (ar?"النمط ":"Type ")+item.id+" ("+local(enneagramTypes[item.id],locale)+")"
+      ? enneagramLabel(item.id,locale)
       : local(item.name,locale);
     const top = family(profile.rank[0]?.type);
-    const heading = family(profile.type) || (decoded?(ar?"غير محسومة":"Unresolved"):(ar?"كادر مفتوح":"Open Frame"));
-    const resolvedPair=decoded&&profile.type&&profile.observerFunction&&profile.deciderFunction
-      ? profile.saviors.join("/") : "";
-    const opsEquivalent=resolvedPair&&opsEquivalents[resolvedPair];
+    const tentative=(part,format)=>part?.level==="leaning"&&part.keys.length?part.keys.map(format).join(" / ")+(ar?" · أولي":" · tentative"):"";
+    const heading = family(profile.type) || (decoded?tentative(profile.reading?.signature,family):"") || (decoded?(ar?"غير محسومة":"Unresolved"):(ar?"كادر مفتوح":"Open Frame"));
+    const opsEquivalent=decoded&&opsType(profile);
     const lines = [
       ar?"ملف الذائقة السينمائية — The T.S. Archive":"Cinema Profile — The T.S. Archive",
       (decoded?(ar?"عائلة OPS المعرفية: ":"OPS cognitive family: "):(ar?"البصمة: ":"Archive signature: "))+heading+
-        (!profile.type&&profile.cognitiveCount>=6&&top ? " ("+top+" "+(ar?"أقرب مبدئيًا":"tentative lead")+")":""),
-      (decoded?(ar?"زوج الوظائف: ":"Function pair: "):(ar?"العدسة السينمائية: ":"Cinematic lens: "))+(lens(profile.functionPair) || (ar?"لم تتضح بعد":"Still open")),
+        (!profile.adaptive&&!profile.type&&profile.cognitiveCount>=6&&top ? " ("+top+" "+(ar?"أقرب مبدئيًا":"tentative lead")+")":""),
+      (decoded?(ar?"زوج الوظائف: ":"Function pair: "):(ar?"العدسة السينمائية: ":"Cinematic lens: "))+(lens(profile.functionPair) || (decoded?tentative(profile.reading?.lens,lens):"") || (ar?"لم تتضح بعد":"Still open")),
       (ar?"تركيبة الـCoins: ":"Coin combination: ")+(profile.formula || (ar?"أدلة غير كافية":"insufficient evidence")),
       (ar?"Savior Animal المحتمل: ":"Possible Savior Animal: ")+(profile.animal || (ar?"غير محسوم":"Still open")),
       (ar?"Saviors المحتملة: ":"Possible Saviors: ")+(profile.saviors.map(functionName).join(" / ") || (ar?"غير محسومة":"Inconclusive")),
       (ar?"Demons المقابلة نظرياً: ":"The corresponding Demons: ")+(profile.demons.map(functionName).join(" / ") || (ar?"غير محسومة":"Inconclusive")),
-      ...(opsEquivalent?[(ar?"المقابل النظري حسب OPS (وليس تصنيف MBTI مؤكداً): ":"Theoretical OPS equivalent (not a confirmed MBTI type): ")+opsEquivalent+" ("+resolvedPair+")"]:[]),
+      ...(opsEquivalent?[(ar?"المقابل النظري حسب OPS (وليس تصنيف MBTI مؤكداً): ":"Theoretical OPS equivalent (not a confirmed MBTI type): ")+opsEquivalent+" ("+profile.saviors.join("/")+")"]:[]),
       (ar?"اتساق الإجابات: ":"Answer consistency: ")+({limited:{en:"Limited",ar:"محدود"},tentative:{en:"Tentative",ar:"أولي"},consistent:{en:"Consistent",ar:"متسق نسبيًا"}}[profile.consistency][locale]),
       ...(decoded?decodedCoins(locale):coinLabels(locale)).map(([axis,left,right])=>left+" "+(profile.balance[axis].count?profile.balance[axis].percent+"%":"—")+" / "+right+" "+(profile.balance[axis].count?(100-profile.balance[axis].percent)+"%":"—")+" · "+profile.balance[axis].pairs+" "+(ar?"مفاضلات":"comparisons")),
       (ar?"الإجابات: ":"Answers: ")+profile.answered+"/"+state.limit,
       ar?"هذه الدرجات موازين نسبية استكشافية مبنية على الإجابات، وتحتاج إلى معايرة مستقلة.":"These scores are exploratory relative balances based on the answers and require independent calibration."
     ];
     if(state.age) lines.push((ar?"الفئة العمرية: ":"Age range: ")+local(ageLabels[state.age],locale));
+    if(profile.reading){
+      const levels={supported:{en:"Supported direction",ar:"اتجاه مدعوم"},leaning:{en:"Tentative direction",ar:"اتجاه أولي"},
+        balanced:{en:"Balanced",ar:"متوازن"},mixed:{en:"Mixed evidence",ar:"أدلة متعارضة"},limited:{en:"Limited evidence",ar:"أدلة محدودة"}};
+      const reading=profile.reading;
+      lines.push("",ar?"القراءة الأولية — لا تحل محل شروط الحسم":"Working reading — does not replace the support gates");
+      for(const [label,part,decode] of [[ar?"العائلة المعرفية":"Cognitive family",reading.signature,family],[ar?"تركيبة الوظائف":"Function pair",reading.lens,lens],["Animal",reading.animal,key=>key]]){
+        lines.push(label+": "+(part.keys.length?part.keys.map(decode).join(" / ")+" · ":"")+local(levels[part.level],locale));
+      }
+      if(reading.functions.length)lines.push((ar?"اتجاهات الوظائف: ":"Function directions: ")+reading.functions.map(item=>functionName(item.key)+" ("+local(levels[item.level],locale)+")").join(" · "));
+      lines.push(ar?"لا تُحوّل الاتجاهات أو البصمات الأولية إلى تصنيفات مؤكدة؛ التوازن والتعارض ونقص الأدلة نتائج مختلفة.":"Do not turn tentative candidates into settled types; balanced responses, mixed evidence and missing evidence are different outcomes.");
+    }
     if(profile.adaptive&&decoded){
       const status={repeated:{en:"Repeated familiar-film evidence",ar:"أدلة سينمائية متكررة"},
         provisional:{en:"Provisional (text or mixed evidence)",ar:"ترجيح أولي (أدلة نصية أو مختلطة)"},
         open:{en:"Unresolved",ar:"غير محسوم"},insufficient:{en:"Insufficient evidence",ar:"أدلة غير كافية"}};
+      const levels={supported:{en:"Supported",ar:"مدعوم"},leaning:{en:"Tentative",ar:"أولي"},balanced:{en:"Balanced",ar:"متوازن"},mixed:{en:"Mixed sources",ar:"مصادر متعارضة"},limited:{en:"Limited",ar:"محدود"}};
       lines.push("",ar?"الأدلة لكل محور — لا تمثّل احتمالات تصنيف":"Evidence by contrast — not typing probabilities");
       for(const [axis,left,right] of decodedCoins(locale)){
         const info=profile.balance[axis];
         if(!info?.sources)continue;
-        lines.push(left+" / "+right+": "+local(status[info.status],locale)+" · "+
+        lines.push(left+" / "+right+": "+local(levels[info.level],locale)+(info.clear?" · "+local(status[info.status],locale):"")+" · "+
           (ar?"أدلة اتجاهية ":"directional ")+info.positive+" / "+info.negative+" · "+
           (ar?"سياقات ":"contexts ")+info.contexts+" · "+
           (ar?"سينمائية ":"film ")+info.sources.film.count+" ("+info.sources.film.positive+"/"+info.sources.film.negative+") · "+
@@ -841,6 +981,13 @@
         ar?"هذه أصداء الدوافع في الأفلام المختارة وليست تشخيصاً لنمط Enneagram.":"These are affinities with story motives, not an Enneagram typing result.");
       if(profile.motiveSpectrum.independent)lines.push((ar?"مفاضلات الدوافع المستقلة: ":"Independent story-motive choices: ")+profile.motiveSpectrum.answered+"/9"+
         (!profile.motiveSpectrum.coverage?(ar?" · تغطية جزئية":" · partial coverage"):""));
+      const tie=profile.motiveSpectrum.tieBreak;
+      if(tie){
+        const candidates=tie.candidates.map(id=>profile.motiveSpectrum.rows.find(m=>m.id===id)).filter(Boolean).map(motive);
+        lines.push((ar?"الدوافع المتقاربة في القراءة الأصلية: ":"Tied original story motives: ")+candidates.join(" / "),
+          (ar?"مفاضلات الاستكمال الاتجاهية: ":"Directional motive follow-ups: ")+tie.valid+"/"+tie.expected+
+          (tie.resolved?(ar?" · ترجيح بعد الاستكمال":" · leading affinity after refinement"):(ar?" · لم يُحسم التعادل":" · tie not resolved")));
+      }
     }
     if(profile.affinities.length) lines.push((ar?"الأنواع السينمائية المركبة: ":"Specific cinematic affinities: ")+profile.affinities.map(item=>local(item.name,locale)).join(ar?"، ":", "));
     for (const [group,title] of Object.entries(ar?
@@ -904,5 +1051,6 @@
 
   globalThis.CinemaProfileCore = { createState, isUnseen, local, label, ratingNames, ageLabels, feelings,
     familyInfo, functionPairs, familyName, lensName, impressionName, coinLabels, animalInfo,
+    cognitiveMeaning, cognitiveLabel, pairMeaning, enneagramName, enneagramLabel, opsType, decodedCoins,
     orderedOptions, getModeOptions, questionsForState, limitsForState, formForAnswer, calculate, readings, evidenceLines, profileSummary, buildPrompt };
 })();
