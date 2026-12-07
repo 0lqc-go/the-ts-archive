@@ -2185,7 +2185,8 @@
       "the-count-of-monte-cristo-2024": {
         "source": "https://www.imdb.com/title/tt26446278/",
         "poster": "assets/films/the-count-of-monte-cristo-2024-poster.webp",
-        "backdrop": "assets/films/the-count-of-monte-cristo-2024-wide.webp"
+        "backdrop": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+        "dossierCover": "assets/films/the-count-of-monte-cristo-2024-cover.webp"
       },
       "the-flash": {
         "source": "https://www.imdb.com/title/tt0439572/",
@@ -7303,6 +7304,22 @@
       "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14-768w.webp": [
         768,
         323
+      ],
+      "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+        1024,
+        431
+      ],
+      "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp": [
+        320,
+        135
+      ],
+      "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp": [
+        640,
+        269
+      ],
+      "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp": [
+        960,
+        404
       ]
     },
     "variants": {
@@ -12693,6 +12710,24 @@
           "src": "assets/gallery/2020-2026/the-count-of-monte-cristo-2024/monte-cristo-still-14.webp",
           "width": 1024
         }
+      ],
+      "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+          "width": 1024
+        }
       ]
     }
   },
@@ -14599,10 +14634,10 @@
     ],
     "the-count-of-monte-cristo-2024": [
       {
-        "path": "assets/films/the-count-of-monte-cristo-2024-wide.webp",
-        "thumbnail": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-2af7c9375163-320w.webp",
-        "source": "https://www.imdb.com/title/tt26446278/",
-        "context": "Film still"
+        "path": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp",
+        "label": "Mercédès at the estate",
+        "credit": "Film still provided by the curator"
       },
       {
         "path": "assets/films/the-count-of-monte-cristo-2024-screenplay.webp",

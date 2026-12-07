@@ -37,7 +37,7 @@
       ["the-batman",["26f728d757c9.webp","62c0770d1e9f.webp"],["nightmare-alley-2021","the-menu-2022","tenet"]],
       ["the-beast-2023",["b24a8044d94b.webp"],["poor-things-2023","the-assessment-2024","no-other-choice-2025"]],
       ["the-brutalist",["8e1f7477ceb5.webp","the-brutalist-the-tattoo-line-award-cinematic-r2.webp"],["oppenheimer-2023","nightmare-alley-2021","poor-things-2023"]],
-      ["the-count-of-monte-cristo-2024",["the-count-of-monte-cristo-2024-wide.webp","c1916cbb2000.webp","31e9926750c1.webp"],["the-banshees-of-inisherin","the-odyssey-2026","dune-2021"]],
+      ["the-count-of-monte-cristo-2024",["the-count-of-monte-cristo-2024-costume.webp","c1916cbb2000.webp","31e9926750c1.webp"],["the-banshees-of-inisherin","the-odyssey-2026","dune-2021"]],
       ["the-french-dispatch-of-the-liberty-kansas",["the-french-dispatch-of-the-liberty-kansas-film-file.webp","75ae1dabf457.webp","040d8d0c11b4.webp","b9551ab1c84f.webp"],["asteroid-city","poor-things-2023","nightmare-alley-2021"]],
       ["the-menu-2022",["6ca18f170c66.webp"],["materialists","the-assessment-2024","nightmare-alley-2021"]],
       ["the-novice",["the-novice-film-file.webp"],["aftersun","challengers","past-lives"]],

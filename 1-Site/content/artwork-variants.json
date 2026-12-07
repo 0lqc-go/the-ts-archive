@@ -3247,6 +3247,22 @@
     "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-960w.webp": [
       960,
       403
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+      1024,
+      431
+    ],
+    "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp": [
+      320,
+      135
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp": [
+      640,
+      269
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp": [
+      960,
+      404
     ]
   },
   "variants": {
@@ -9685,6 +9701,24 @@
       },
       {
         "src": "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-cover.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-cover-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
         "width": 1024
       }
     ]
