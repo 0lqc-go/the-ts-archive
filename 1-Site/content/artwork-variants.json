@@ -3231,6 +3231,22 @@
     "assets/films/responsive/past-lives-daily-20261203-960w.webp": [
       960,
       540
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp": [
+      1024,
+      430
+    ],
+    "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-daily-20261207-320w.webp": [
+      320,
+      134
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-640w.webp": [
+      640,
+      269
+    ],
+    "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-960w.webp": [
+      960,
+      403
     ]
   },
   "variants": {
@@ -9651,6 +9667,24 @@
       },
       {
         "src": "assets/films/past-lives-daily-20261203.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/the-count-of-monte-cristo-2024-daily-20261207-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/the-count-of-monte-cristo-2024-daily-20261207-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp",
         "width": 1024
       }
     ]

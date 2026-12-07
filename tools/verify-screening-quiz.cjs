@@ -198,7 +198,7 @@ assert.equal(data.dailyFrame(archive,new Date('2026-11-28T21:00:00Z')).film.slug
 const decSchedule=[
   ['2026-12-01','anna-karenina-2012'],['2026-12-02','phantom-thread'],['2026-12-03','past-lives'],
   ['2026-12-04','succession'],['2026-12-05','le-samourai'],['2026-12-06','succession'],
-  ['2026-12-07','the-blacklist'],['2026-12-08','three-colours-red'],['2026-12-09','f1-2025'],
+  ['2026-12-07','the-count-of-monte-cristo-2024'],['2026-12-08','three-colours-red'],['2026-12-09','f1-2025'],
   ['2026-12-10','succession'],['2026-12-11','nicholas-britell'],['2026-12-12','a-short-film-about-love']
 ];
 for(const [d,slug] of decSchedule){
