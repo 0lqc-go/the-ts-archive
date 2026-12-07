@@ -1347,9 +1347,9 @@
       label:'Kendall Roy at the ferry rail',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-07': {edition:'2010-2019', film:'the-blacklist', frame:{
-      path:'assets/films/the-blacklist-daily-20261206.jpg', width:736, height:586,
-      label:'Raymond Reddington and Elizabeth Keen on the park bench',
+    '2026-12-07': {edition:'2020-2026', film:'the-count-of-monte-cristo-2024', frame:{
+      path:'assets/films/the-count-of-monte-cristo-2024-daily-20261207.webp', width:1024, height:430,
+      label:'Mercédès and Edmond',
       credit:'Film still provided by the curator'
     }},
     '2026-12-08': {edition:'2010-2019', film:'three-colours-red', frame:{
