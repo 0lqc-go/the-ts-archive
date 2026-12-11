@@ -3263,6 +3263,22 @@
     "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp": [
       960,
       404
+    ],
+    "assets/films/blade-runner-2049-daily-20261211.webp": [
+      1024,
+      426
+    ],
+    "assets/gallery/2010-2019/thumbs/blade-runner-2049-daily-20261211-320w.webp": [
+      320,
+      133
+    ],
+    "assets/films/responsive/blade-runner-2049-daily-20261211-640w.webp": [
+      640,
+      266
+    ],
+    "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp": [
+      960,
+      399
     ]
   },
   "variants": {
@@ -9719,6 +9735,24 @@
       },
       {
         "src": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/blade-runner-2049-daily-20261211.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/blade-runner-2049-daily-20261211-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-daily-20261211-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/blade-runner-2049-daily-20261211.webp",
         "width": 1024
       }
     ]
