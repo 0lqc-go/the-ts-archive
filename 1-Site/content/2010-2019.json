@@ -8975,6 +8975,22 @@
       "assets/films/a-short-film-about-love-poster-curator-20261202.webp": [
         1000,
         1429
+      ],
+      "assets/films/blade-runner-2049-daily-20261211.webp": [
+        1024,
+        426
+      ],
+      "assets/gallery/2010-2019/thumbs/blade-runner-2049-daily-20261211-320w.webp": [
+        320,
+        133
+      ],
+      "assets/films/responsive/blade-runner-2049-daily-20261211-640w.webp": [
+        640,
+        266
+      ],
+      "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp": [
+        960,
+        399
       ]
     },
     "variants": {
@@ -16149,6 +16165,24 @@
           "src": "assets/films/a-short-film-about-love-poster-curator-20261202.webp",
           "width": 1000
         }
+      ],
+      "assets/films/blade-runner-2049-daily-20261211.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/blade-runner-2049-daily-20261211-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/blade-runner-2049-daily-20261211-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/blade-runner-2049-daily-20261211.webp",
+          "width": 1024
+        }
       ]
     }
   },
@@ -17210,6 +17244,12 @@
         "path": "assets/films/blade-runner-2049-curator-frame-20261126-36.webp",
         "thumbnail": "assets/gallery/2010-2019/thumbs/blade-runner-2049-curator-frame-20261126-36-320w.webp",
         "label": "Film still",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/blade-runner-2049-daily-20261211.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/blade-runner-2049-daily-20261211-320w.webp",
+        "label": "K inside the Spinner",
         "credit": "Film still provided by the curator"
       }
     ],
