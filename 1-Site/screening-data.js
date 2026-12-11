@@ -24,6 +24,7 @@
   const paletteScopes = [
     ['all', 'All cinema'],
     ['archive', 'In the archive'],
+    ['osa', 'OSA'],
     ['2020s', '2020s'],
     ['2010s', '2010s'],
     ['classics', 'Classics'],
@@ -37,6 +38,7 @@
   ];
   const thematicCollections = [
     ['all', 'All Cinema'],
+    ['osa', 'OSA'],
     ['world', 'World Cinema'],
     ['auteurs', 'The Auteurs'],
     ['love', 'Love & Longing'],
@@ -84,6 +86,7 @@
   ];
   const themedNights = [
     ['all', 'All Cinema', 'Every film across archive & watched library', {source: 'all', collection: 'all'}],
+    ['osa', 'OSA', 'Curated selection from the OSA watched list', {source: 'all', collection: 'osa'}],
     ['auteurs', 'The Auteurs', 'Nolan, Villeneuve, PTA, Fincher, Scorsese & Kubrick', {source: 'all', collection: 'auteurs'}],
     ['psychological', 'Psychological Cinema', 'Obsession, identity, paranoia & dark thrillers', {source: 'all', collection: 'psychological'}],
     ['world', 'World Cinema', 'International masters across Europe & Asia', {source: 'all', collection: 'world'}],
@@ -148,6 +151,33 @@
     'tenet','oppenheimer','a beautiful mind','psycho','rear window','chinatown','blue velvet',
     'full metal jacket','apocalypse now','the machinist'
   ]);
+  const OSA_FILMS = new Map([
+    ['(500) Days of Summer', 2009], ['Fast & Furious', 2009], ['The Dark Knight Rises', 2012],
+    ['Deadpool & Wolverine', 2024], ['Fair Play', 2023], ['Dune', 2021], ['Dune: Part One', 2021],
+    ['Before Sunrise', 1995], ['My Sassy Girl', 2001], ['Joker', 2019], ['Home Alone', 1990],
+    ['Squid Game', 2021], ['Dune: Part Two', 2024], ['12.12: The Day', 2023], ['Absolution', 2024],
+    ['Gone Baby Gone', 2007], ['The Hunt', 2012], ['The Substance', 2024], ['Bicycle Thieves', 1948],
+    ['Fury', 2014], ['A Quiet Place Part II', 2020], ['A Quiet Place', 2018], ['A Quiet Place: Day One', 2024],
+    ['Dunkirk', 2017], ['Memories of Murder', 2003], ['Léon: The Professional', 1994], ['Léon', 1994],
+    ['Tenet', 2020], ['Titanic', 1997], ['The Killer', 2023], ['Civil War', 2024], ['11.22.63', 2016],
+    ['Cruella', 2021], ['Who Am I', 2014], ['Atonement', 2007], ['Ford v Ferrari', 2019],
+    ['Gone Girl', 2014], ['Batman Begins', 2005], ['1917', 2019], ['Oppenheimer', 2023],
+    ['The Prestige', 2006], ['The Departed', 2006], ['Back to the Future Part II', 1989],
+    ['Back to the Future Part III', 1990], ['Back to the Future', 1985], ['Interstellar', 2014],
+    ['Inception', 2010], ['The Godfather Part II', 1974], ['The Dark Knight', 2008],
+    ['The Godfather', 1972], ['Messi', 2014], ['Eternal Sunshine of the Spotless Mind', 2004],
+    ['Never Let Me Go', 2010], ['One Day', 2011], ['The English Patient', 1996],
+    ['Saving Private Ryan', 1998], ['Se7en', 1995], ['Seven', 1995], ['The Sparrow', 2022],
+    ['The Batman', 2022], ['Unbreakable', 2000], ['Shutter Island', 2010], ['The Notebook', 2004],
+    ['Hamnet', 2025], ['The Sixth Sense', 1999], ['The King', 2019], ['Gattaca', 1997],
+    ['Marty Supreme', 2025], ['Train Dreams', 2025], ['Zodiac', 2007], ['Sentimental Value', 2025],
+    ['F1', 2025], ['F1: The Movie', 2025], ['The Color of Money', 1986], ['Arrival', 2016],
+    ['Backrooms', 2026], ['No Other Choice', 2025], ['The Odyssey', 2026], ['Memento', 2000],
+    ['Obsession', 2025], ['Nightshift', 2020], ["I Don't Care if the World Collapses", 2024],
+    ['Catsaros', 2025], ['Uncut Gems', 2019], ['Parasite', 2019], ['About Time', 2013],
+    ['Primetime', 2026], ['Decision to Leave', 2022], ['Possible Love', 2026],
+    ['Nostalgia', 1983], ['Nostalghia', 1983], ['Rush', 2013], ['Whiplash', 2014], ['La La Land', 2016]
+  ].map(([title, year]) => [normalizeFilmTitle(title), year]));
   const cinemaNightModes = [
     ['fragments', 'Fragments', 'Three clues, one film'],
     ['frame', 'Guess the Frame', 'Single film still'],
@@ -805,7 +835,7 @@
     if (scope === 'archive') return entry.inArchive;
     if (scope === 'animation') return entry.animated;
     if (['2020s', '2010s', 'classics'].includes(scope)) return entry.era === scope;
-    if (['world', 'auteurs', 'love', 'psychological', 'modern', '2000s'].includes(scope)) {
+    if (['osa', 'world', 'auteurs', 'love', 'psychological', 'modern', '2000s'].includes(scope)) {
       return filmInCollection(entry.film, scope, entry.director || '', entry.animated);
     }
     return entry.inArchive && entry.film.editionId === scope;
@@ -813,6 +843,15 @@
 
   function normKey(s) {
     return normalizeFilmTitle(s || '');
+  }
+
+  function filmInOsa(film) {
+    if (!film) return false;
+    const titleKey = normKey(film.title);
+    if (!OSA_FILMS.has(titleKey)) return false;
+    const expectedYear = OSA_FILMS.get(titleKey);
+    const yr = Number(film.year) || 0;
+    return !yr || Math.abs(yr - expectedYear) <= 1;
   }
 
   function filmInCollection(film, collection, extraDirector = '', isAnimated = false) {
@@ -824,6 +863,7 @@
     const genres = (film.genres || []).map(g => g.toLowerCase());
     if (collection === 'archive') return Boolean(film.inArchive);
     if (collection === 'watched') return Boolean(film.inWatched);
+    if (collection === 'osa') return filmInOsa(film);
     if (collection === '2020s') return yr >= 2020;
     if (collection === '2010s') return yr >= 2010 && yr < 2020;
     if (collection === '2000s') return yr >= 2000 && yr < 2010;
