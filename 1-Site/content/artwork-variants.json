@@ -3279,6 +3279,14 @@
     "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp": [
       960,
       399
+    ],
+    "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+      1014,
+      675
+    ],
+    "assets/films/all-of-a-sudden-2026-poster.webp": [
+      1000,
+      1444
     ]
   },
   "variants": {
@@ -9754,6 +9762,46 @@
       {
         "src": "assets/films/blade-runner-2049-daily-20261211.webp",
         "width": 1024
+      }
+    ],
+    "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-daily-20261212-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+        "width": 1014
+      }
+    ],
+    "assets/films/all-of-a-sudden-2026-poster.webp": [
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/all-of-a-sudden-2026-poster.webp",
+        "width": 1000
       }
     ]
   }
