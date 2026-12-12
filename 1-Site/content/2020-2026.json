@@ -1957,6 +1957,50 @@
           ]
         }
       ]
+    },
+    "all-of-a-sudden-2026": {
+      "title": "All of a Sudden",
+      "year": 2026,
+      "url": "https://letterboxd.com/film/all-of-a-sudden-2026/",
+      "kind": "Curator archive file",
+      "shelfHidden": true,
+      "director": "Ryusuke Hamaguchi",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Ryusuke Hamaguchi"
+          ]
+        },
+        {
+          "role": "Screenplay",
+          "names": [
+            "Ryusuke Hamaguchi",
+            "Léa Le Dimna"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "Virginie Efira",
+            "Tao Okamoto",
+            "Kyōzō Nagatsuka",
+            "Kodai Kurosaki"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Alan Guichaoua"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Samuel Andreyev"
+          ]
+        }
+      ]
     }
   },
   "media": {
@@ -2254,6 +2298,11 @@
         "poster": "assets/films/f1-2025-poster.webp",
         "backdrop": "assets/films/f1-2025-george-russell-daily-20261208.jpg",
         "dossierCover": "assets/films/f1-2025-george-russell-daily-20261208.jpg"
+      },
+      "all-of-a-sudden-2026": {
+        "poster": "assets/films/all-of-a-sudden-2026-poster.webp",
+        "backdrop": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+        "dossierCover": "assets/films/all-of-a-sudden-2026-daily-20261212.webp"
       }
     },
     "sizes": {
@@ -7320,6 +7369,14 @@
       "assets/films/responsive/the-count-of-monte-cristo-2024-cover-960w.webp": [
         960,
         404
+      ],
+      "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+        1014,
+        675
+      ],
+      "assets/films/all-of-a-sudden-2026-poster.webp": [
+        1000,
+        1444
       ]
     },
     "variants": {
@@ -12728,6 +12785,46 @@
           "src": "assets/films/the-count-of-monte-cristo-2024-cover.webp",
           "width": 1024
         }
+      ],
+      "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-daily-20261212-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+          "width": 1014
+        }
+      ],
+      "assets/films/all-of-a-sudden-2026-poster.webp": [
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/all-of-a-sudden-2026-poster.webp",
+          "width": 1000
+        }
       ]
     }
   },
@@ -15171,6 +15268,14 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/f1-2025-still-05-320w.webp",
         "source": "https://www.formula1.com/en/page/apple-original-films-f1-movie",
         "imageUrl": "https://media.formula1.com/image/upload/f_auto/q_auto/v1740000001/fom-website/2025/F1%20movie/wide_16x9.webp"
+      }
+    ],
+    "all-of-a-sudden-2026": [
+      {
+        "path": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-daily-20261212-320w.webp",
+        "label": "Marie-Lou and Mari at dusk",
+        "credit": "Film still provided by the curator"
       }
     ]
   }
