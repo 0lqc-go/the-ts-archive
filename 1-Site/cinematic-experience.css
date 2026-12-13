@@ -958,7 +958,7 @@ body[data-page="home"] .home-threads-card h2 {
 /* Editorial v2 — 06: The Curator's Shelf & Film Wall — compact Letterboxd poster proportions */
 .curator-shelf-grid {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--shelf-count, 7), minmax(0, 1fr));
   gap: clamp(8px, .8vw, 13px);
 }
 .curator-shelf-card {
