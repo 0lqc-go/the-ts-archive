@@ -3367,6 +3367,10 @@
     "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp": [
       1024,
       576
+    ],
+    "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
+      682,
+      1024
     ]
   },
   "variants": {
@@ -10242,6 +10246,28 @@
       {
         "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-20.webp",
         "width": 1024
+      }
+    ],
+    "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/all-of-a-sudden-2026-shelf-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/all-of-a-sudden-2026-shelf-poster.webp",
+        "width": 682
       }
     ]
   }

@@ -39,7 +39,7 @@ async function main() {
     if (data.watch) for (const s of data.watch.films || []) featuredInEdition.add(s);
     for (const [slug, info] of Object.entries(data.films || {})) {
       if ((featuredInEdition.has(slug) && !shelfPinned.has(slug)) || info.shelfHidden) continue;
-      const poster = data.media?.films?.[slug]?.poster;
+      const poster = data.media?.films?.[slug]?.shelfPoster || data.media?.films?.[slug]?.poster;
       const stills = (data.galleries?.[slug] || []).length;
       if (!poster) continue;
       shelfItems.push({
