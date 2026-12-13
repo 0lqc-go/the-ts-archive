@@ -2155,7 +2155,9 @@
         "poster": "assets/films/past-lives-poster.webp",
         "backdrop": "assets/films/past-lives-film-file.webp",
         "backdropSource": "https://letterboxd.com/film/past-lives/",
-        "backdropImageSource": "https://a.ltrbxd.com/resized/sm/upload/w5/vf/ru/qm/past-lives-1920-1920-1080-1080-crop-000000.jpg?v=2ff888a5e1"
+        "backdropImageSource": "https://a.ltrbxd.com/resized/sm/upload/w5/vf/ru/qm/past-lives-1920-1920-1080-1080-crop-000000.jpg?v=2ff888a5e1",
+        "shelfPoster": "assets/films/past-lives-shelf-poster.webp",
+        "dossierCover": "assets/films/past-lives-dossier-cover.webp"
       },
       "peaky-blinders-the-immortal-man": {
         "source": "https://www.imdb.com/title/tt15574124/",
@@ -3207,8 +3209,8 @@
         450
       ],
       "assets/films/past-lives-poster.webp": [
-        300,
-        450
+        691,
+        1024
       ],
       "assets/films/peaky-blinders-the-immortal-man-poster.webp": [
         300,
@@ -7461,6 +7463,30 @@
       "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
         682,
         1024
+      ],
+      "assets/films/past-lives-shelf-poster.webp": [
+        682,
+        1024
+      ],
+      "assets/films/past-lives-dossier-cover.webp": [
+        1024,
+        575
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+        1024,
+        576
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+        1024,
+        576
       ]
     },
     "variants": {
@@ -13291,6 +13317,144 @@
           "src": "assets/films/all-of-a-sudden-2026-shelf-poster.webp",
           "width": 682
         }
+      ],
+      "assets/films/past-lives-shelf-poster.webp": [
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/past-lives-shelf-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/past-lives-shelf-poster.webp",
+          "width": 682
+        }
+      ],
+      "assets/films/past-lives-poster.webp": [
+        {
+          "src": "assets/films/responsive/past-lives-poster-128w.webp",
+          "width": 128
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/past-lives-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/past-lives-poster.webp",
+          "width": 691
+        }
+      ],
+      "assets/films/past-lives-dossier-cover.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-dossier-cover-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-dossier-cover-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-dossier-cover-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/past-lives-dossier-cover.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-09-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-09-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/past-lives-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp",
+          "width": 1024
+        }
       ]
     }
   },
@@ -14604,6 +14768,30 @@
         "path": "assets/films/past-lives-daily-20261203.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-daily-20261203-320w.webp",
         "label": "Hae Sung and Nora by the carousel",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-07-320w.webp",
+        "label": "Hae Sung, Nora, and Arthur across the bar",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-08-320w.webp",
+        "label": "Reunion embrace in the park",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-09-320w.webp",
+        "label": "Montauk silhouettes at twilight",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-10-320w.webp",
+        "label": "Arthur waiting in the doorway",
         "credit": "Film still provided by the curator"
       }
     ],
