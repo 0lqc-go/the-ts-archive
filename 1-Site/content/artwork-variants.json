@@ -633,8 +633,8 @@
       720
     ],
     "assets/films/past-lives-poster.webp": [
-      300,
-      450
+      691,
+      1024
     ],
     "assets/films/peaky-blinders-the-immortal-man-poster.webp": [
       300,
@@ -3371,6 +3371,30 @@
     "assets/films/all-of-a-sudden-2026-shelf-poster.webp": [
       682,
       1024
+    ],
+    "assets/films/past-lives-shelf-poster.webp": [
+      682,
+      1024
+    ],
+    "assets/films/past-lives-dossier-cover.webp": [
+      1024,
+      575
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+      1024,
+      576
     ]
   },
   "variants": {
@@ -5536,8 +5560,20 @@
         "width": 176
       },
       {
+        "src": "assets/films/responsive/past-lives-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/past-lives-poster-640w.webp",
+        "width": 640
+      },
+      {
         "src": "assets/films/past-lives-poster.webp",
-        "width": 300
+        "width": 691
       }
     ],
     "assets/films/peaky-blinders-the-immortal-man-poster.webp": [
@@ -10268,6 +10304,118 @@
       {
         "src": "assets/films/all-of-a-sudden-2026-shelf-poster.webp",
         "width": 682
+      }
+    ],
+    "assets/films/past-lives-shelf-poster.webp": [
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/past-lives-shelf-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/past-lives-shelf-poster.webp",
+        "width": 682
+      }
+    ],
+    "assets/films/past-lives-dossier-cover.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-dossier-cover-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-dossier-cover-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-dossier-cover-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/past-lives-dossier-cover.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-07-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-07-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-07-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-07.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-08-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-08-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-08-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-08.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-09-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-09-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-09-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-09.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/past-lives-still-10-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-10-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/past-lives-still-10-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp",
+        "width": 1024
       }
     ]
   }
