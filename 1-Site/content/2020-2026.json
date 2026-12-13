@@ -1963,7 +1963,6 @@
       "year": 2026,
       "url": "https://letterboxd.com/film/all-of-a-sudden-2026/",
       "kind": "Curator archive file",
-      "shelfHidden": true,
       "director": "Ryusuke Hamaguchi",
       "credits": [
         {
@@ -7375,8 +7374,60 @@
         675
       ],
       "assets/films/all-of-a-sudden-2026-poster.webp": [
-        1000,
-        1444
+        682,
+        1024
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp": [
+        1019,
+        676
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
+        1021,
+        677
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
+        1016,
+        673
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp": [
+        1021,
+        677
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
+        991,
+        636
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
+        1024,
+        680
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
+        1007,
+        670
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
+        1017,
+        683
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
+        1008,
+        668
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
+        1015,
+        676
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
+        1015,
+        676
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
+        1018,
+        678
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
+        1024,
+        681
       ]
     },
     "variants": {
@@ -12823,7 +12874,241 @@
         },
         {
           "src": "assets/films/all-of-a-sudden-2026-poster.webp",
-          "width": 1000
+          "width": 682
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp",
+          "width": 1019
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp",
+          "width": 1021
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp",
+          "width": 1016
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp",
+          "width": 1021
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp",
+          "width": 991
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp",
+          "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp",
+          "width": 1007
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp",
+          "width": 1017
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp",
+          "width": 1008
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp",
+          "width": 1015
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-11-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp",
+          "width": 1015
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-12-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp",
+          "width": 1018
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-13-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp",
+          "width": 1024
         }
       ]
     }
@@ -15275,6 +15560,84 @@
         "path": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-daily-20261212-320w.webp",
         "label": "Marie-Lou and Mari at dusk",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-01-320w.webp",
+        "label": "Beneath the park canopy",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-02-320w.webp",
+        "label": "Sunlight through the branches",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-03-320w.webp",
+        "label": "Crossing the glass terrace",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-04-320w.webp",
+        "label": "Marie-Lou along the night canal",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-05-320w.webp",
+        "label": "Silhouettes by the lit windows",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-06-320w.webp",
+        "label": "Mari through the café window",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-07-320w.webp",
+        "label": "Walking beside the Kyoto canal",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-08-320w.webp",
+        "label": "Passing Murmur Coffee in Kyoto",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-09-320w.webp",
+        "label": "Blue hour above the valley",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-10-320w.webp",
+        "label": "Marie-Lou and Mari on the ridge — I",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-11-320w.webp",
+        "label": "Marie-Lou and Mari on the ridge — II",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-12-320w.webp",
+        "label": "Mari listening at dusk",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-13-320w.webp",
+        "label": "Morning light over the misty valley",
         "credit": "Film still provided by the curator"
       }
     ]
