@@ -1415,7 +1415,7 @@
     '2026-12-12': {
       externalFilm:{key:'2020-2026/all-of-a-sudden-2026', slug:'all-of-a-sudden-2026', title:'All of a Sudden', year:2026, href:'awards.html?edition=2020-2026&film=all-of-a-sudden-2026', external:false},
       frame:{
-        path:'assets/films/all-of-a-sudden-2026-daily-20261212.webp', width:1014, height:675,
+        path:'assets/films/all-of-a-sudden-2026-daily-20261212.webp', width:1900, height:1265,
         label:'Marie-Lou and Mari at dusk',
         credit:'Film still provided by the curator'
       }
@@ -1423,7 +1423,7 @@
     '2026-12-13': {
       externalFilm:{key:'2020-2026/all-of-a-sudden-2026', slug:'all-of-a-sudden-2026', title:'All of a Sudden', year:2026, href:'awards.html?edition=2020-2026&film=all-of-a-sudden-2026', external:false},
       frame:{
-        path:'assets/films/all-of-a-sudden-2026-daily-20261212.webp', width:1014, height:675,
+        path:'assets/films/all-of-a-sudden-2026-daily-20261212.webp', width:1900, height:1265,
         label:'Marie-Lou and Mari at dusk',
         credit:'Film still provided by the curator'
       }
@@ -1431,7 +1431,7 @@
     '2026-12-14': {
       externalFilm:{key:'2020-2026/mother-mary-2026', slug:'mother-mary-2026', title:'Mother Mary', year:2026, href:'awards.html?edition=2020-2026&film=mother-mary-2026', external:false},
       frame:{
-        path:'assets/films/mother-mary-2026-daily-20261214.webp', width:1024, height:426,
+        path:'assets/films/mother-mary-2026-daily-20261214.webp', width:2560, height:1064,
         label:'Mary and Sam in the lamplit studio',
         credit:'Film still provided by the curator'
       }

@@ -7419,64 +7419,64 @@
         404
       ],
       "assets/films/all-of-a-sudden-2026-daily-20261212.webp": [
-        1014,
-        675
+        1900,
+        1265
       ],
       "assets/films/all-of-a-sudden-2026-poster.webp": [
         682,
         1024
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp": [
-        1019,
-        676
+        2163,
+        1438
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
-        1021,
-        677
+        2163,
+        1438
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
         1016,
         673
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp": [
-        1021,
-        677
+        2163,
+        1438
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
-        991,
-        636
+        1956,
+        1251
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
-        1024,
-        680
+        1900,
+        1264
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
-        1007,
-        670
+        1900,
+        1267
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
-        1017,
-        683
+        1900,
+        1278
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
-        1008,
-        668
+        1900,
+        1263
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
-        1015,
-        676
+        1900,
+        1270
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
-        1015,
-        676
+        1900,
+        1270
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
-        1018,
-        678
+        1900,
+        1266
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
-        1024,
-        681
+        1897,
+        1263
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp": [
         1024,
@@ -7547,24 +7547,24 @@
         576
       ],
       "assets/films/mother-mary-2026-daily-20261214.webp": [
-        1024,
-        426
+        2560,
+        1064
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
-        1024,
-        428
+        2560,
+        1068
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
-        1024,
-        428
+        2560,
+        1067
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
-        1024,
-        429
+        2560,
+        1067
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
-        1024,
-        428
+        2550,
+        1066
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
         1024,
@@ -7585,6 +7585,22 @@
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp": [
         1024,
         576
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp": [
+        2557,
+        1067
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp": [
+        2554,
+        1062
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp": [
+        2554,
+        1067
       ]
     },
     "variants": {
@@ -12970,8 +12986,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-daily-20261212-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/films/all-of-a-sudden-2026-daily-20261212.webp",
-          "width": 1014
+          "width": 1900
         }
       ],
       "assets/films/all-of-a-sudden-2026-poster.webp": [
@@ -13010,8 +13030,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-01-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-01.webp",
-          "width": 1019
+          "width": 2163
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp": [
@@ -13028,8 +13056,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-02-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-02.webp",
-          "width": 1021
+          "width": 2163
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-03.webp": [
@@ -13064,8 +13100,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-04-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-04.webp",
-          "width": 1021
+          "width": 2163
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp": [
@@ -13082,8 +13126,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-05-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-05.webp",
-          "width": 991
+          "width": 1956
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp": [
@@ -13100,8 +13148,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-06-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-06.webp",
-          "width": 1024
+          "width": 1900
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp": [
@@ -13118,8 +13170,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-07-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-07.webp",
-          "width": 1007
+          "width": 1900
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp": [
@@ -13136,8 +13192,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-08-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-08.webp",
-          "width": 1017
+          "width": 1900
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp": [
@@ -13154,8 +13214,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-09-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-09.webp",
-          "width": 1008
+          "width": 1900
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp": [
@@ -13172,8 +13236,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-10-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-10.webp",
-          "width": 1015
+          "width": 1900
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp": [
@@ -13190,8 +13258,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-11-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-11.webp",
-          "width": 1015
+          "width": 1900
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp": [
@@ -13208,8 +13280,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-12-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-12.webp",
-          "width": 1018
+          "width": 1900
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp": [
@@ -13226,8 +13302,12 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-13-1280w.webp",
+          "width": 1280
+        },
+        {
           "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-13.webp",
-          "width": 1024
+          "width": 1897
         }
       ],
       "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-14.webp": [
@@ -13592,8 +13672,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/mother-mary-2026-daily-20261214-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-daily-20261214-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/films/mother-mary-2026-daily-20261214.webp",
-          "width": 1024
+          "width": 2560
         }
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
@@ -13610,8 +13698,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/mother-mary-2026-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-01-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp",
-          "width": 1024
+          "width": 2560
         }
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
@@ -13628,8 +13724,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/mother-mary-2026-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-02-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp",
-          "width": 1024
+          "width": 2560
         }
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
@@ -13646,8 +13750,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/mother-mary-2026-still-03-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-03-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp",
-          "width": 1024
+          "width": 2560
         }
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
@@ -13664,8 +13776,16 @@
           "width": 960
         },
         {
+          "src": "assets/films/responsive/mother-mary-2026-still-04-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-04-1920w.webp",
+          "width": 1920
+        },
+        {
           "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp",
-          "width": 1024
+          "width": 2550
         }
       ],
       "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
@@ -13756,6 +13876,110 @@
         {
           "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp",
           "width": 1024
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-21-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-21-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-10-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp",
+          "width": 2557
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-11-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-11-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp",
+          "width": 2554
+        }
+      ],
+      "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-12-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/mother-mary-2026-still-12-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp",
+          "width": 2554
         }
       ]
     }
@@ -16327,6 +16551,12 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-20-320w.webp",
         "label": "Blue-hour silhouettes overlooking the valley",
         "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-21.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-21-320w.webp",
+        "label": "Mari smiling in the warm living room",
+        "credit": "Film still provided by the curator"
       }
     ],
     "mother-mary-2026": [
@@ -16388,6 +16618,24 @@
         "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-09-320w.webp",
         "label": "Beneath the arena spotlight",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-10-320w.webp",
+        "label": "Mary overwhelmed at the studio table",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-11.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-11-320w.webp",
+        "label": "Hilda in the candlelit atelier doorway",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-12-320w.webp",
+        "label": "Mother Mary beneath the turquoise stage lights",
         "credit": "Film still provided by the curator"
       }
     ]
