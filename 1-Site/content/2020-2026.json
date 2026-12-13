@@ -7088,10 +7088,6 @@
         1920,
         1080
       ],
-      "assets/gallery/2020-2026/past-lives/past-lives-still-01.webp": [
-        1024,
-        572
-      ],
       "assets/gallery/2020-2026/thumbs/past-lives-still-01-320w.webp": [
         320,
         179
@@ -7099,10 +7095,6 @@
       "assets/gallery/2020-2026/past-lives/past-lives-still-01-768w.webp": [
         768,
         429
-      ],
-      "assets/gallery/2020-2026/past-lives/past-lives-still-02.webp": [
-        1024,
-        576
       ],
       "assets/gallery/2020-2026/thumbs/past-lives-still-02-320w.webp": [
         320,
@@ -7131,10 +7123,6 @@
       "assets/gallery/2020-2026/past-lives/past-lives-still-04-768w.webp": [
         768,
         429
-      ],
-      "assets/gallery/2020-2026/past-lives/past-lives-still-05.webp": [
-        505,
-        273
       ],
       "assets/gallery/2020-2026/thumbs/past-lives-still-05-320w.webp": [
         320,
@@ -12566,34 +12554,6 @@
           "width": 1920
         }
       ],
-      "assets/gallery/2020-2026/past-lives/past-lives-still-01.webp": [
-        {
-          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-01-320w.webp",
-          "width": 320
-        },
-        {
-          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-01-768w.webp",
-          "width": 768
-        },
-        {
-          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-01.webp",
-          "width": 1024
-        }
-      ],
-      "assets/gallery/2020-2026/past-lives/past-lives-still-02.webp": [
-        {
-          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-02-320w.webp",
-          "width": 320
-        },
-        {
-          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-02-768w.webp",
-          "width": 768
-        },
-        {
-          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-02.webp",
-          "width": 1024
-        }
-      ],
       "assets/gallery/2020-2026/past-lives/past-lives-still-03.webp": [
         {
           "src": "assets/gallery/2020-2026/thumbs/past-lives-still-03-320w.webp",
@@ -12616,16 +12576,6 @@
         {
           "src": "assets/gallery/2020-2026/past-lives/past-lives-still-04.webp",
           "width": 839
-        }
-      ],
-      "assets/gallery/2020-2026/past-lives/past-lives-still-05.webp": [
-        {
-          "src": "assets/gallery/2020-2026/thumbs/past-lives-still-05-320w.webp",
-          "width": 320
-        },
-        {
-          "src": "assets/gallery/2020-2026/past-lives/past-lives-still-05.webp",
-          "width": 505
         }
       ],
       "assets/gallery/2020-2026/past-lives/past-lives-still-06.webp": [
@@ -14722,25 +14672,6 @@
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Past_Lives_46.jpg?bwg=1701089746"
       },
       {
-        "path": "assets/gallery/2020-2026/past-lives/3d1ea1b03cbd.webp",
-        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-3d1ea1b03cbd-320w.webp",
-        "label": "Nora in the dim evening light",
-        "source": "https://film-grab.com/2023/12/14/past-lives/",
-        "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/Past_Lives_61.jpg?bwg=1701089746"
-      },
-      {
-        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-01.webp",
-        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-01-320w.webp",
-        "label": "Hae Sung and Nora on the subway",
-        "credit": "Film still provided by the curator"
-      },
-      {
-        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-02.webp",
-        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-02-320w.webp",
-        "label": "Nora, Hae Sung, and Arthur at the East Village bar",
-        "credit": "Film still provided by the curator"
-      },
-      {
         "path": "assets/gallery/2020-2026/past-lives/past-lives-still-03.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-03-320w.webp",
         "label": "Along the Brooklyn waterfront",
@@ -14750,12 +14681,6 @@
         "path": "assets/gallery/2020-2026/past-lives/past-lives-still-04.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-04-320w.webp",
         "label": "A walk through the park",
-        "credit": "Film still provided by the curator"
-      },
-      {
-        "path": "assets/gallery/2020-2026/past-lives/past-lives-still-05.webp",
-        "thumbnail": "assets/gallery/2020-2026/thumbs/past-lives-still-05-320w.webp",
-        "label": "Across the bar in warm light",
         "credit": "Film still provided by the curator"
       },
       {
