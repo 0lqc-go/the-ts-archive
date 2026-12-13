@@ -201,7 +201,7 @@
       ['A distant conversation through a screen','The video call'],
       ['Outdoor gathering in the evening','The gathering at dusk'],
       ['An embrace in New York','A reunion in New York'],
-      ['Nora in the dim evening light','Nora in the final evening light']
+      ['New York waterfront at sunset','The New York waterfront at dusk']
     ]],
     ['poor-things-2023','a-world-expands',[
       ['Distorted monochrome laboratory','The monochrome laboratory'],

@@ -154,7 +154,7 @@
   const montageCases=[
     {
       id:'nora', name:'A look across distance',
-      face:['past-lives','3d1ea1b03cbd.webp'],
+      face:['past-lives','past-lives-film-file.webp'],
       contexts:[
         {film:['past-lives','ce9babcac378.webp'],label:'A city at dusk',reading:'The fading light and broad water can turn the same look into expectation, or the memory of a place.'},
         {film:['inside-llewyn-davis','77f60df0563b.webp'],label:'An empty winter street',reading:'The empty pavement gives the look a possible sense of absence or departure.'},
