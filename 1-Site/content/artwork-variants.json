@@ -3395,6 +3395,58 @@
     "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp": [
       1024,
       576
+    ],
+    "assets/films/mother-mary-2026-shelf-poster.webp": [
+      682,
+      1024
+    ],
+    "assets/films/mother-mary-2026-poster.webp": [
+      681,
+      1024
+    ],
+    "assets/films/mother-mary-2026-dossier-cover.webp": [
+      1024,
+      576
+    ],
+    "assets/films/mother-mary-2026-daily-20261214.webp": [
+      1024,
+      426
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
+      1024,
+      428
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
+      1024,
+      428
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
+      1024,
+      429
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
+      1024,
+      428
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp": [
+      1024,
+      576
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp": [
+      1024,
+      576
     ]
   },
   "variants": {
@@ -10415,6 +10467,248 @@
       },
       {
         "src": "assets/gallery/2020-2026/past-lives/past-lives-still-10.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/mother-mary-2026-shelf-poster.webp": [
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-shelf-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/mother-mary-2026-shelf-poster.webp",
+        "width": 682
+      }
+    ],
+    "assets/films/mother-mary-2026-poster.webp": [
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-176w.webp",
+        "width": 176
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-poster-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/mother-mary-2026-poster.webp",
+        "width": 681
+      }
+    ],
+    "assets/films/mother-mary-2026-dossier-cover.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-dossier-cover-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-dossier-cover-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-dossier-cover-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/mother-mary-2026-dossier-cover.webp",
+        "width": 1024
+      }
+    ],
+    "assets/films/mother-mary-2026-daily-20261214.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-daily-20261214-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-daily-20261214-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-daily-20261214-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/mother-mary-2026-daily-20261214.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-01-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-01-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-01-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-01.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-02-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-02-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-02-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-02.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-03-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-03-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-03-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-03.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-04-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-04-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-04-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-04.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-05-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-05-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-05-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-05.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-06-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-06-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-06-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-06.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-07-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-07-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-07-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-07.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-08-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-08-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-08-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-08.webp",
+        "width": 1024
+      }
+    ],
+    "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp": [
+      {
+        "src": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-09-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-09-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/mother-mary-2026-still-09-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-09.webp",
         "width": 1024
       }
     ]
