@@ -688,52 +688,67 @@
       }
     }
 
-    const homeDiscover = $('[data-home-discover]');
-    if (homeDiscover) {
-      const label = $('span', homeDiscover);
+    const homeDiscovers = Array.from(document.querySelectorAll('[data-home-discover]'));
+    if (homeDiscovers.length) {
       const status = $('#home-discover-status');
       let lastHomeFilm = '';
       try { lastHomeFilm = sessionStorage.getItem('ts-archive-home-discovery') || ''; } catch {}
-      homeDiscover.addEventListener('click', async () => {
-        if (homeDiscover.disabled) return;
-        homeDiscover.disabled = true;
-        homeDiscover.setAttribute('aria-busy','true');
-        label.textContent = 'Discovering…';
-        status.hidden = true;
-        try {
-          const {catalog,engine} = await archiveContext();
-          const models = await engine.load('all');
-          const pools = [];
-          for (const model of models) {
-            const awardFilms = [...new Set(model.awards.flatMap(award => [award.winner,...award.nominees].flatMap(entry => entry.films)))].filter(slug => model.data.films[slug]);
-            if (awardFilms.length) pools.push({model,slugs:awardFilms});
-            for (const list of catalog.lists.filter(list => list.kind === 'snubs' && list.edition === model.edition.id)) {
-              const snubFilms = [...new Set((model.data.snubs ?? []).flatMap(item => item.entry.films))].filter(slug => model.data.films[slug]);
-              if (snubFilms.length) pools.push({model,slugs:snubFilms});
+      let discovering = false;
+      const entries = homeDiscovers.map(btn => {
+        const label = $('span', btn);
+        return { btn, label, defaultText: label ? label.textContent : 'Discover a film' };
+      });
+      const resetAll = () => {
+        discovering = false;
+        entries.forEach(({ btn, label, defaultText }) => {
+          btn.disabled = false;
+          btn.removeAttribute('aria-busy');
+          if (label) label.textContent = defaultText;
+        });
+      };
+      entries.forEach(({ btn, label }) => {
+        btn.addEventListener('click', async () => {
+          if (discovering || btn.disabled) return;
+          discovering = true;
+          entries.forEach(item => { item.btn.disabled = true; });
+          btn.setAttribute('aria-busy', 'true');
+          if (label) label.textContent = 'Discovering…';
+          if (status) status.hidden = true;
+          try {
+            const {catalog,engine} = await archiveContext();
+            const models = await engine.load('all');
+            const pools = [];
+            for (const model of models) {
+              const awardFilms = [...new Set(model.awards.flatMap(award => [award.winner,...award.nominees].flatMap(entry => entry.films)))].filter(slug => model.data.films[slug]);
+              if (awardFilms.length) pools.push({model,slugs:awardFilms});
+              for (const list of catalog.lists.filter(list => list.kind === 'snubs' && list.edition === model.edition.id)) {
+                const snubFilms = [...new Set((model.data.snubs ?? []).flatMap(item => item.entry.films))].filter(slug => model.data.films[slug]);
+                if (snubFilms.length) pools.push({model,slugs:snubFilms});
+              }
+            }
+            const fresh = pools.map(pool => ({...pool,slugs:pool.slugs.filter(slug=>pool.model.edition.id+'/'+slug!==lastHomeFilm)})).filter(pool=>pool.slugs.length);
+            const choices = fresh.length ? fresh : pools;
+            if (!choices.length) throw new Error('No films available');
+            const chosen = choices[Math.floor(Math.random()*choices.length)];
+            const slug = chosen.slugs[Math.floor(Math.random()*chosen.slugs.length)];
+            lastHomeFilm = chosen.model.edition.id+'/'+slug;
+            try { sessionStorage.setItem('ts-archive-home-discovery', lastHomeFilm); } catch {}
+            const destination = new URL(dossierHref(chosen.model.edition,'film',slug), location.href);
+            destination.searchParams.set('from','home-discover');
+            if (window.ArchiveContinuity) window.ArchiveContinuity.navigate(destination,btn);
+            else location.href=window.ArchiveFeatures?.linkSettings(destination)?.href || destination.href;
+            // An in-place dossier no longer triggers a pageshow event on return.
+            resetAll();
+          } catch {
+            resetAll();
+            if (status) {
+              status.textContent = 'Could not discover a film. Try again.';
+              status.hidden = false;
             }
           }
-          const fresh = pools.map(pool => ({...pool,slugs:pool.slugs.filter(slug=>pool.model.edition.id+'/'+slug!==lastHomeFilm)})).filter(pool=>pool.slugs.length);
-          const choices = fresh.length ? fresh : pools;
-          if (!choices.length) throw new Error('No films available');
-          const chosen = choices[Math.floor(Math.random()*choices.length)];
-          const slug = chosen.slugs[Math.floor(Math.random()*chosen.slugs.length)];
-          lastHomeFilm = chosen.model.edition.id+'/'+slug;
-          try { sessionStorage.setItem('ts-archive-home-discovery', lastHomeFilm); } catch {}
-          const destination = new URL(dossierHref(chosen.model.edition,'film',slug), location.href);
-          destination.searchParams.set('from','home-discover');
-          if (window.ArchiveContinuity) window.ArchiveContinuity.navigate(destination,homeDiscover);
-          else location.href=window.ArchiveFeatures?.linkSettings(destination)?.href || destination.href;
-          // An in-place dossier no longer triggers a pageshow event on return.
-          homeDiscover.disabled=false;homeDiscover.removeAttribute('aria-busy');label.textContent='Discover a film';
-        } catch {
-          homeDiscover.disabled = false;
-          homeDiscover.removeAttribute('aria-busy');
-          label.textContent = 'Discover a film';
-          status.textContent = 'Could not discover a film. Try again.';
-          status.hidden = false;
-        }
+        });
       });
-      window.addEventListener('pageshow', () => {homeDiscover.disabled=false;homeDiscover.removeAttribute('aria-busy');label.textContent='Discover a film';});
+      window.addEventListener('pageshow', resetAll);
     }
   }
 })();
