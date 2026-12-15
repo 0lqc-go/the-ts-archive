@@ -1436,7 +1436,12 @@
         credit:'Film still provided by the curator'
       }
     },
-    '2026-12-15': {
+    '2026-12-15': {edition:'2010-2019', film:'blade-runner-2049', frame:{
+      path:'assets/films/blade-runner-2049-curator-frame-20261126-26.webp', width:3840, height:1600,
+      label:'K and Joi with the wooden horse',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-16': {
       externalFilm:{key:'daily/nicholas-britell', slug:'nicholas-britell', title:'Nicholas Britell', year:'Composer', href:'screening-room.html?mode=threads&person=nicholasbritell', external:false},
       frame:{
         path:'assets/films/nicholas-britell-daily-20261210.jpg', width:259, height:194,
@@ -1444,7 +1449,7 @@
         credit:'Photo provided by the curator'
       }
     },
-    '2026-12-16': {
+    '2026-12-17': {
       externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
       frame:{
         path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,

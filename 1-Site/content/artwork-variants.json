@@ -3463,6 +3463,10 @@
     "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp": [
       2554,
       1067
+    ],
+    "assets/films/blade-runner-2049-curator-frame-20261126-26.webp": [
+      3840,
+      1600
     ]
   },
   "variants": {
@@ -10934,6 +10938,36 @@
       {
         "src": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp",
         "width": 2554
+      }
+    ],
+    "assets/films/blade-runner-2049-curator-frame-20261126-26.webp": [
+      {
+        "src": "assets/gallery/2010-2019/thumbs/blade-runner-2049-curator-frame-20261126-26-320w.webp",
+        "width": 320
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-640w.webp",
+        "width": 640
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-960w.webp",
+        "width": 960
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-1280w.webp",
+        "width": 1280
+      },
+      {
+        "src": "assets/films/responsive/blade-runner-2049-curator-frame-20261126-26-1920w.webp",
+        "width": 1920
+      },
+      {
+        "src": "assets/films/responsive/screen-848936cd0fa7-2560w.webp",
+        "width": 2560
+      },
+      {
+        "src": "assets/films/responsive/screen-848936cd0fa7-3840w.webp",
+        "width": 3840
       }
     ]
   }
