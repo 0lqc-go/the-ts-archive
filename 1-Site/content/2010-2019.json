@@ -2755,6 +2755,50 @@
           ]
         }
       ]
+    },
+    "rush-2013": {
+      "title": "Rush",
+      "year": 2013,
+      "url": "https://letterboxd.com/film/rush-2013/",
+      "kind": "Curator archive file",
+      "shelfHidden": true,
+      "director": "Ron Howard",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Ron Howard"
+          ]
+        },
+        {
+          "role": "Screenplay",
+          "names": [
+            "Peter Morgan"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "Chris Hemsworth",
+            "Daniel Brühl",
+            "Olivia Wilde",
+            "Alexandra Maria Lara",
+            "Pierfrancesco Favino"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Anthony Dod Mantle"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Hans Zimmer"
+          ]
+        }
+      ]
     }
   },
   "media": {
@@ -3074,6 +3118,11 @@
         "posterSource": "Existing archive palette library",
         "backdrop": "assets/films/se7en-1995-lab-detectives.webp",
         "dossierCover": "assets/films/se7en-1995-lab-detectives.webp"
+      },
+      "rush-2013": {
+        "poster": "assets/films/rush-2013-poster.webp",
+        "backdrop": "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp",
+        "dossierCover": "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp"
       }
     },
     "sizes": {
@@ -8992,6 +9041,58 @@
       "assets/films/responsive/blade-runner-2049-daily-20261211-960w.webp": [
         960,
         399
+      ],
+      "assets/films/la-la-land-daily-20261215.webp": [
+        2559,
+        1001
+      ],
+      "assets/films/rush-2013-poster.webp": [
+        1000,
+        1500
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-01.webp": [
+        2559,
+        1071
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-02.webp": [
+        2559,
+        1069
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-03.webp": [
+        2559,
+        1072
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-04.webp": [
+        2557,
+        1069
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-05.webp": [
+        2559,
+        1072
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-06.webp": [
+        2551,
+        1072
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp": [
+        2551,
+        1069
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-08.webp": [
+        2559,
+        1072
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-09.webp": [
+        2538,
+        1072
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-10.webp": [
+        2559,
+        1072
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp": [
+        2519,
+        1069
       ]
     },
     "variants": {
@@ -16184,6 +16285,340 @@
           "src": "assets/films/blade-runner-2049-daily-20261211.webp",
           "width": 1024
         }
+      ],
+      "assets/films/la-la-land-daily-20261215.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/la-la-land-daily-20261215-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/la-la-land-daily-20261215-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/la-la-land-daily-20261215-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/la-la-land-daily-20261215-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/la-la-land-daily-20261215-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/films/la-la-land-daily-20261215.webp",
+          "width": 2559
+        }
+      ],
+      "assets/films/rush-2013-poster.webp": [
+        {
+          "src": "assets/films/responsive/rush-2013-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/rush-2013-poster.webp",
+          "width": 1000
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-01.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-01-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-01-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-01-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-01.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-02.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-02-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-02.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-03.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-03-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-03-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-03.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-04.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-04-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-04-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-04-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-04-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-04.webp",
+          "width": 2557
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-05.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-05-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-05-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-05-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-05-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-05.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-06.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-06-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-06-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-06-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-06-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-06.webp",
+          "width": 2551
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-07-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-07-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp",
+          "width": 2551
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-08.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-08-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-08-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-08.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-09.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-09-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-09-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-09-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-09-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-09-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-09.webp",
+          "width": 2538
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-10.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-10-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-10-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-10-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-10-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-10-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-10.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp": [
+        {
+          "src": "assets/gallery/2010-2019/thumbs/rush-2013-still-11-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-11-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-11-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-11-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/rush-2013-still-11-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp",
+          "width": 2519
+        }
       ]
     }
   },
@@ -17340,6 +17775,12 @@
         "award": "best-original-score",
         "source": "https://film-grab.com/2019/04/12/la-la-land/",
         "imageUrl": "https://film-grab.com/wp-content/uploads/photo-gallery/lalal052.jpg?bwg=1551286196"
+      },
+      {
+        "path": "assets/films/la-la-land-daily-20261215.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/la-la-land-daily-20261215-320w.webp",
+        "label": "Mia and Sebastian under the streetlamp",
+        "credit": "Film still provided by the curator"
       }
     ],
     "first-man": [
@@ -18981,6 +19422,74 @@
         "label": "The power lines at dusk",
         "source": "https://stillslab.com/gallery/se7en",
         "imageUrl": "https://cdn.stillslab.com/movies/se7en_frames/se7en_frame_1738663537.6038306.webp"
+      }
+    ],
+    "rush-2013": [
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-01.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-01-320w.webp",
+        "label": "James Hunt on the rain-drenched grid",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-02.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-02-320w.webp",
+        "label": "Niki Lauda beneath the Ferrari umbrella",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-03.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-03-320w.webp",
+        "label": "Overhead view of the wet Fuji grid",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-04.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-04-320w.webp",
+        "label": "Niki Lauda in the Ferrari cockpit",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-05.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-05-320w.webp",
+        "label": "James Hunt through rain-streaked visor",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-06.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-06-320w.webp",
+        "label": "Cars lined up in the Fuji downpour",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-07.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-07-320w.webp",
+        "label": "The starting grid at Fuji Speedway",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-08.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-08-320w.webp",
+        "label": "The Ferrari pit crew in yellow raincoats",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-09.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-09-320w.webp",
+        "label": "Waiting beside Lauda’s Ferrari in the garage",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-10.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-10-320w.webp",
+        "label": "Niki Lauda inside the cabin",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp",
+        "thumbnail": "assets/gallery/2010-2019/thumbs/rush-2013-still-11-320w.webp",
+        "label": "Lauda looking out onto the sunlit tarmac",
+        "credit": "Film still provided by the curator"
       }
     ]
   }

@@ -200,15 +200,15 @@ const decSchedule=[
   ['2026-12-04','succession'],['2026-12-05','le-samourai'],['2026-12-06','succession'],
   ['2026-12-07','the-count-of-monte-cristo-2024'],['2026-12-08','three-colours-red'],['2026-12-09','f1-2025'],
   ['2026-12-10','succession'],['2026-12-11','blade-runner-2049'],['2026-12-12','all-of-a-sudden-2026'],
-  ['2026-12-13','all-of-a-sudden-2026'],['2026-12-14','mother-mary-2026'],['2026-12-15','blade-runner-2049'],
-  ['2026-12-16','nicholas-britell'],['2026-12-17','a-short-film-about-love']
+  ['2026-12-13','all-of-a-sudden-2026'],['2026-12-14','mother-mary-2026'],['2026-12-15','la-la-land'],
+  ['2026-12-16','blade-runner-2049'],['2026-12-17','nicholas-britell'],['2026-12-18','a-short-film-about-love']
 ];
 for(const [d,slug] of decSchedule){
   const item=data.dailyFrame(archive,new Date(d+'T00:00:00+03:00'));
   assert.equal(item.film.slug,slug,d);
   assert.ok(!item.film.external,d);
 }
-assert.ok(!data.dailyFrame(archive,new Date('2026-12-18T00:00:00+03:00')).film.external);
+assert.ok(!data.dailyFrame(archive,new Date('2026-12-19T00:00:00+03:00')).film.external);
 const multiBatch = data.drawQuizQuestions(archive, 'palette', {scope: 'archive', length: 15, history: {}});
 assert.equal(multiBatch.length, 15, '3-player palette match must draw 15 unique questions');
 assert.equal(new Set(multiBatch.map(q => q.key)).size, 15);
