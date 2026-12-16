@@ -1446,7 +1446,22 @@
       label:'K and Joi with the wooden horse',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-17': {
+    '2026-12-17': {edition:'2020-2026', film:'dune-part-two', frame:{
+      path:'assets/films/dune-part-two-daily-20261217.webp', width:1914, height:803,
+      label:'Harkonnen troopers ascending the amber ridge',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-18': {edition:'2020-2026', film:'dune-part-two', frame:{
+      path:'assets/films/dune-part-two-daily-20261218.webp', width:1918, height:803,
+      label:'Silhouette in the Bene Gesserit hall',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-19': {edition:'2020-2026', film:'dune-part-two', frame:{
+      path:'assets/films/dune-part-two-daily-20261219.webp', width:1525, height:858,
+      label:'Paul and Chani on the dune crest',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-20': {
       externalFilm:{key:'daily/nicholas-britell', slug:'nicholas-britell', title:'Nicholas Britell', year:'Composer', href:'screening-room.html?mode=threads&person=nicholasbritell', external:false},
       frame:{
         path:'assets/films/nicholas-britell-daily-20261210.jpg', width:259, height:194,
@@ -1454,7 +1469,7 @@
         credit:'Photo provided by the curator'
       }
     },
-    '2026-12-18': {
+    '2026-12-21': {
       externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
       frame:{
         path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,

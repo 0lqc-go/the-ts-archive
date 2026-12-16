@@ -293,12 +293,12 @@
       570
     ],
     "assets/films/dune-part-two-final-duel.webp": [
-      1300,
-      659
+      1916,
+      804
     ],
     "assets/films/dune-part-two-poster.webp": [
-      300,
-      450
+      1000,
+      1500
     ],
     "assets/films/dune-part-two-sardaukar.webp": [
       1536,
@@ -3519,6 +3519,82 @@
     "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp": [
       2519,
       1069
+    ],
+    "assets/films/responsive/dune-part-two-poster-128w.webp": [
+      128,
+      192
+    ],
+    "assets/films/responsive/dune-part-two-poster-176w.webp": [
+      176,
+      264
+    ],
+    "assets/films/responsive/dune-part-two-poster-320w.webp": [
+      320,
+      480
+    ],
+    "assets/films/responsive/dune-part-two-poster-640w.webp": [
+      640,
+      960
+    ],
+    "assets/films/dune-part-two-daily-20261217.webp": [
+      1914,
+      803
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261217-640w.webp": [
+      640,
+      269
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261217-960w.webp": [
+      960,
+      403
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261217-1280w.webp": [
+      1280,
+      537
+    ],
+    "assets/films/dune-part-two-daily-20261218.webp": [
+      1918,
+      803
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261218-640w.webp": [
+      640,
+      268
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261218-960w.webp": [
+      960,
+      402
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261218-1280w.webp": [
+      1280,
+      536
+    ],
+    "assets/films/dune-part-two-daily-20261219.webp": [
+      1525,
+      858
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261219-640w.webp": [
+      640,
+      360
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261219-960w.webp": [
+      960,
+      540
+    ],
+    "assets/films/responsive/dune-part-two-daily-20261219-1280w.webp": [
+      1280,
+      720
+    ],
+    "assets/films/responsive/dune-part-two-final-duel-640w.webp": [
+      640,
+      269
+    ],
+    "assets/films/responsive/dune-part-two-final-duel-960w.webp": [
+      960,
+      403
+    ],
+    "assets/films/responsive/dune-part-two-final-duel-1280w.webp": [
+      1280,
+      537
     ]
   },
   "variants": {
@@ -4391,29 +4467,50 @@
     "assets/films/dune-part-two-final-duel.webp": [
       {
         "src": "assets/films/responsive/dune-part-two-final-duel-640w.webp",
-        "width": 640
+        "width": 640,
+        "height": 269
       },
       {
         "src": "assets/films/responsive/dune-part-two-final-duel-960w.webp",
-        "width": 960
+        "width": 960,
+        "height": 403
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-final-duel-1280w.webp",
+        "width": 1280,
+        "height": 537
       },
       {
         "src": "assets/films/dune-part-two-final-duel.webp",
-        "width": 1300
+        "width": 1916,
+        "height": 804
       }
     ],
     "assets/films/dune-part-two-poster.webp": [
       {
         "src": "assets/films/responsive/dune-part-two-poster-128w.webp",
-        "width": 128
+        "width": 128,
+        "height": 192
       },
       {
         "src": "assets/films/responsive/dune-part-two-poster-176w.webp",
-        "width": 176
+        "width": 176,
+        "height": 264
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-poster-320w.webp",
+        "width": 320,
+        "height": 480
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-poster-640w.webp",
+        "width": 640,
+        "height": 960
       },
       {
         "src": "assets/films/dune-part-two-poster.webp",
-        "width": 300
+        "width": 1000,
+        "height": 1500
       }
     ],
     "assets/films/dune-part-two-sardaukar.webp": [
@@ -11354,6 +11451,72 @@
       {
         "src": "assets/gallery/2010-2019/rush-2013/rush-2013-still-11.webp",
         "width": 2519
+      }
+    ],
+    "assets/films/dune-part-two-daily-20261217.webp": [
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261217-640w.webp",
+        "width": 640,
+        "height": 269
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261217-960w.webp",
+        "width": 960,
+        "height": 403
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261217-1280w.webp",
+        "width": 1280,
+        "height": 537
+      },
+      {
+        "src": "assets/films/dune-part-two-daily-20261217.webp",
+        "width": 1914,
+        "height": 803
+      }
+    ],
+    "assets/films/dune-part-two-daily-20261218.webp": [
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261218-640w.webp",
+        "width": 640,
+        "height": 268
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261218-960w.webp",
+        "width": 960,
+        "height": 402
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261218-1280w.webp",
+        "width": 1280,
+        "height": 536
+      },
+      {
+        "src": "assets/films/dune-part-two-daily-20261218.webp",
+        "width": 1918,
+        "height": 803
+      }
+    ],
+    "assets/films/dune-part-two-daily-20261219.webp": [
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261219-640w.webp",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261219-960w.webp",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "src": "assets/films/responsive/dune-part-two-daily-20261219-1280w.webp",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "src": "assets/films/dune-part-two-daily-20261219.webp",
+        "width": 1525,
+        "height": 858
       }
     ]
   }
