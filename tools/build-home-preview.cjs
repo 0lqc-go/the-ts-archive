@@ -27,7 +27,7 @@ const screening = require(path.join(root,'screening-data.js'));
 
 async function main() {
   const modelsForShelf = catalog.editions.map(ed => ({edition: ed, data: read(ed.content)}));
-  const shelfOrder = ['three-colours-red','mother-mary-2026','a-short-film-about-love','past-lives','dune-part-three','all-of-a-sudden-2026','titanic-1997','f1-2025'];
+  const shelfOrder = ['three-colours-red','mother-mary-2026','dune-part-three','a-short-film-about-love','past-lives','all-of-a-sudden-2026','titanic-1997','f1-2025'];
   const shelfPinned = new Set(['past-lives']);
   const shelfItems = [];
   for (const {edition, data} of modelsForShelf) {

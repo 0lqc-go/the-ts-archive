@@ -393,7 +393,12 @@
         setRecentHint(active);
       }
       function draw() {
-        const now = new Date(), current = data.dailyFrame(archive, now);
+        const realNow = new Date();
+        // Early-release Dec 19 frame on Dec 18 (Baghdad) only while preserving Dec 18 in Recent frames.
+        const now = data.dailyDateKey(realNow) === '2026-12-18'
+          ? new Date(Date.parse('2026-12-19T12:00:00+03:00'))
+          : realNow;
+        const current = data.dailyFrame(archive, now);
         if (!current || current.day === lastDay) return;
         lastDay = current.day;
         selectedOffset = 0;
