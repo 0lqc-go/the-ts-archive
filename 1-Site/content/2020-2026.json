@@ -2426,10 +2426,10 @@
         "dossierCover": "assets/films/mother-mary-2026-dossier-cover.webp"
       },
       "dune-part-three": {
-        "poster": "assets/films/dune-part-three-poster.webp",
-        "backdrop": "assets/films/dune-part-three-daily-20261221.webp",
-        "dossierCover": "assets/films/dune-part-three-daily-20261221.webp",
-        "shelfPoster": "assets/films/dune-part-three-shelf-poster.webp"
+        "poster": "assets/films/dune-part-three-shelf-poster.webp",
+        "backdrop": "assets/films/dune-part-three-daily-20261219.webp",
+        "dossierCover": "assets/films/dune-part-three-daily-20261219.webp",
+        "shelfPoster": "assets/films/dune-part-three-poster.webp"
       }
     },
     "sizes": {
