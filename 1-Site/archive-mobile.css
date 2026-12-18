@@ -285,3 +285,26 @@
   :is(.archive-hero,.archive-list-hero),body[data-page="awards"][data-award-view] .legacy-awards-hero { min-height: max(360px, 88svh); }
   #screening-landing[data-layout="programme"] .sr-land-hero,.cp-intro-cover { height: max(320px, 88svh); }
 }
+
+/* Film dossier on phones: calmer text, larger poster and action icons. */
+@media (max-width: 680px) {
+  .ts-r2-15 #film-file-dialog .film-file-meta,
+  #film-file-dialog .film-file-meta { grid-template-columns: clamp(62px,17vw,72px) minmax(0,1fr); gap: 12px; }
+  .ts-r2-15 #film-file-dialog #film-file-title,
+  #film-file-dialog #film-file-title { font-size: clamp(.8rem,3.2vw,.9rem); line-height: 1.25; margin-bottom: 2px; }
+  .ts-r2-15 #film-file-dialog .file-year,
+  #film-file-dialog .file-year { font-size: .66rem; line-height: 1.3; }
+  .ts-r2-15 #film-file-dialog .file-tally,
+  .ts-r2-15 #film-file-dialog .file-tally .file-mention-count,
+  #film-file-dialog .file-tally,
+  #film-file-dialog .file-tally .file-mention-count { font-size: .64rem; }
+  #film-file-dialog .file-group-heading { font-size: .78rem; }
+  #film-file-dialog .file-group-heading strong,
+  #film-file-dialog .file-group-summary { font-size: .78rem; }
+  .ts-r2-15 #film-file-dialog .file-group-count,
+  #film-file-dialog .file-group-count { font-size: .64rem; }
+  #film-file-dialog .file-group-summary > svg { width: 14px; height: 14px; }
+  #film-file-dialog .file-meta-actions .file-letterboxd-icon svg { width: 34px; height: auto; }
+  #film-file-dialog .file-meta-actions .file-copy-link svg { width: 20px; height: 20px; }
+  #film-file-dialog .file-meta-actions .file-action { min-width: 40px; }
+}
