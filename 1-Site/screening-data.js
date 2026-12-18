@@ -1456,12 +1456,44 @@
       label:'Silhouette in the Bene Gesserit hall',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-19': {edition:'2020-2026', film:'dune-part-two', frame:{
+    '2026-12-19': {
+      externalFilm:{key:'2020-2026/dune-part-three', slug:'dune-part-three', title:'Dune: Part Three', year:2026, href:'awards.html?edition=2020-2026&film=dune-part-three', external:false},
+      frame:{
+        path:'assets/films/dune-part-three-daily-20261219.webp', width:3840, height:2160,
+        label:'Fremen warriors by the dark sea',
+        credit:'Film still provided by the curator'
+      }
+    },
+    '2026-12-20': {
+      externalFilm:{key:'2020-2026/dune-part-three', slug:'dune-part-three', title:'Dune: Part Three', year:2026, href:'awards.html?edition=2020-2026&film=dune-part-three', external:false},
+      frame:{
+        path:'assets/films/dune-part-three-daily-20261220.webp', width:1916, height:874,
+        label:'Vision on the sunlit dunes',
+        credit:'Film still provided by the curator'
+      }
+    },
+    '2026-12-21': {
+      externalFilm:{key:'2020-2026/dune-part-three', slug:'dune-part-three', title:'Dune: Part Three', year:2026, href:'awards.html?edition=2020-2026&film=dune-part-three', external:false},
+      frame:{
+        path:'assets/films/dune-part-three-daily-20261221.webp', width:3840, height:2160,
+        label:'Alia beneath the temple dome',
+        credit:'Film still provided by the curator'
+      }
+    },
+    '2026-12-22': {
+      externalFilm:{key:'2020-2026/dune-part-three', slug:'dune-part-three', title:'Dune: Part Three', year:2026, href:'awards.html?edition=2020-2026&film=dune-part-three', external:false},
+      frame:{
+        path:'assets/films/dune-part-three-daily-20261222.webp', width:1800, height:1000,
+        label:'The imperial court at the monolith gate',
+        credit:'Film still provided by the curator'
+      }
+    },
+    '2026-12-23': {edition:'2020-2026', film:'dune-part-two', frame:{
       path:'assets/films/dune-part-two-daily-20261219.webp', width:1525, height:858,
       label:'Paul and Chani on the dune crest',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-20': {
+    '2026-12-24': {
       externalFilm:{key:'daily/nicholas-britell', slug:'nicholas-britell', title:'Nicholas Britell', year:'Composer', href:'screening-room.html?mode=threads&person=nicholasbritell', external:false},
       frame:{
         path:'assets/films/nicholas-britell-daily-20261210.jpg', width:259, height:194,
@@ -1469,7 +1501,7 @@
         credit:'Photo provided by the curator'
       }
     },
-    '2026-12-21': {
+    '2026-12-25': {
       externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
       frame:{
         path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,

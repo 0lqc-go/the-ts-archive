@@ -2052,6 +2052,66 @@
           ]
         }
       ]
+    },
+    "dune-part-three": {
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "url": "https://letterboxd.com/film/dune-part-three/",
+      "kind": "Curator archive file",
+      "director": "Denis Villeneuve",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Denis Villeneuve"
+          ]
+        },
+        {
+          "role": "Screenplay",
+          "names": [
+            "Denis Villeneuve",
+            "Brian K. Vaughan"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "Timothée Chalamet",
+            "Zendaya",
+            "Florence Pugh",
+            "Anya Taylor-Joy",
+            "Jason Momoa",
+            "Robert Pattinson",
+            "Rebecca Ferguson",
+            "Javier Bardem",
+            "Charlotte Rampling"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Linus Sandgren"
+          ]
+        },
+        {
+          "role": "Production Design",
+          "names": [
+            "Patrice Vermette"
+          ]
+        },
+        {
+          "role": "Film Editing",
+          "names": [
+            "Joe Walker"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Hans Zimmer"
+          ]
+        }
+      ]
     }
   },
   "media": {
@@ -2364,6 +2424,11 @@
         "shelfPoster": "assets/films/mother-mary-2026-shelf-poster.webp",
         "backdrop": "assets/films/mother-mary-2026-dossier-cover.webp",
         "dossierCover": "assets/films/mother-mary-2026-dossier-cover.webp"
+      },
+      "dune-part-three": {
+        "poster": "assets/films/dune-part-three-poster.webp",
+        "backdrop": "assets/films/dune-part-three-dossier-cover.webp",
+        "dossierCover": "assets/films/dune-part-three-dossier-cover.webp"
       }
     },
     "sizes": {
@@ -8006,6 +8071,418 @@
       "assets/gallery/2020-2026/dune-part-two/dune-part-two-still-20-1280w.webp": [
         1280,
         533
+      ],
+      "assets/films/dune-part-three-poster.webp": [
+        2000,
+        2998
+      ],
+      "assets/films/responsive/dune-part-three-poster-128w.webp": [
+        128,
+        192
+      ],
+      "assets/films/responsive/dune-part-three-poster-176w.webp": [
+        176,
+        264
+      ],
+      "assets/films/responsive/dune-part-three-poster-320w.webp": [
+        320,
+        480
+      ],
+      "assets/films/responsive/dune-part-three-poster-640w.webp": [
+        640,
+        959
+      ],
+      "assets/films/dune-part-three-dossier-cover.webp": [
+        3840,
+        1732
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-dossier-cover-320w.webp": [
+        320,
+        144
+      ],
+      "assets/films/responsive/dune-part-three-dossier-cover-640w.webp": [
+        640,
+        289
+      ],
+      "assets/films/responsive/dune-part-three-dossier-cover-960w.webp": [
+        960,
+        433
+      ],
+      "assets/films/responsive/dune-part-three-dossier-cover-1280w.webp": [
+        1280,
+        577
+      ],
+      "assets/films/responsive/dune-part-three-dossier-cover-1920w.webp": [
+        1920,
+        866
+      ],
+      "assets/films/dune-part-three-daily-20261219.webp": [
+        3840,
+        2160
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261219-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261219-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261219-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261219-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261219-1920w.webp": [
+        1920,
+        1080
+      ],
+      "assets/films/dune-part-three-daily-20261220.webp": [
+        1916,
+        874
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261220-320w.webp": [
+        320,
+        146
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261220-640w.webp": [
+        640,
+        292
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261220-960w.webp": [
+        960,
+        438
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261220-1280w.webp": [
+        1280,
+        584
+      ],
+      "assets/films/dune-part-three-daily-20261221.webp": [
+        3840,
+        2160
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261221-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261221-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261221-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261221-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261221-1920w.webp": [
+        1920,
+        1080
+      ],
+      "assets/films/dune-part-three-daily-20261222.webp": [
+        1800,
+        1000
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261222-320w.webp": [
+        320,
+        178
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261222-640w.webp": [
+        640,
+        356
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261222-960w.webp": [
+        960,
+        533
+      ],
+      "assets/films/responsive/dune-part-three-daily-20261222-1280w.webp": [
+        1280,
+        711
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01.webp": [
+        2560,
+        1159
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-01-320w.webp": [
+        320,
+        145
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01-768w.webp": [
+        768,
+        348
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01-1280w.webp": [
+        1280,
+        580
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02.webp": [
+        1505,
+        847
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-02-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03.webp": [
+        3840,
+        2160
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-03-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04.webp": [
+        3840,
+        2160
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-04-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05.webp": [
+        2846,
+        1600
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-05-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06.webp": [
+        1385,
+        619
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-06-320w.webp": [
+        320,
+        143
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06-768w.webp": [
+        768,
+        343
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06-1280w.webp": [
+        1280,
+        572
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07.webp": [
+        1920,
+        877
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-07-320w.webp": [
+        320,
+        146
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07-768w.webp": [
+        768,
+        351
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07-1280w.webp": [
+        1280,
+        585
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08.webp": [
+        3840,
+        1732
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-08-320w.webp": [
+        320,
+        144
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08-768w.webp": [
+        768,
+        346
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08-1280w.webp": [
+        1280,
+        577
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09.webp": [
+        1919,
+        873
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-09-320w.webp": [
+        320,
+        146
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09-768w.webp": [
+        768,
+        349
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09-1280w.webp": [
+        1280,
+        582
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-10.webp": [
+        1200,
+        533
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-10-320w.webp": [
+        320,
+        142
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-10-768w.webp": [
+        768,
+        341
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11.webp": [
+        2880,
+        1300
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-11-320w.webp": [
+        320,
+        144
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11-768w.webp": [
+        768,
+        347
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11-1280w.webp": [
+        1280,
+        578
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12.webp": [
+        3840,
+        1756
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-12-320w.webp": [
+        320,
+        146
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12-768w.webp": [
+        768,
+        351
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12-1280w.webp": [
+        1280,
+        585
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13.webp": [
+        3411,
+        1919
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-13-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-14.webp": [
+        826,
+        371
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-14-320w.webp": [
+        320,
+        144
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-14-768w.webp": [
+        768,
+        345
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15.webp": [
+        3104,
+        1746
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-15-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16.webp": [
+        3072,
+        1728
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-16-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17.webp": [
+        2880,
+        1298
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-17-320w.webp": [
+        320,
+        144
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17-768w.webp": [
+        768,
+        346
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17-1280w.webp": [
+        1280,
+        577
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18.webp": [
+        3072,
+        1728
+      ],
+      "assets/gallery/2020-2026/thumbs/dune-part-three-still-18-320w.webp": [
+        320,
+        180
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18-768w.webp": [
+        768,
+        432
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18-1280w.webp": [
+        1280,
+        720
       ]
     },
     "variants": {
@@ -14946,6 +15423,569 @@
           "width": 3840,
           "height": 1600
         }
+      ],
+      "assets/films/dune-part-three-poster.webp": [
+        {
+          "src": "assets/films/responsive/dune-part-three-poster-128w.webp",
+          "width": 128,
+          "height": 192
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-poster-176w.webp",
+          "width": 176,
+          "height": 264
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-poster-320w.webp",
+          "width": 320,
+          "height": 480
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-poster-640w.webp",
+          "width": 640,
+          "height": 959
+        },
+        {
+          "src": "assets/films/dune-part-three-poster.webp",
+          "width": 2000,
+          "height": 2998
+        }
+      ],
+      "assets/films/dune-part-three-dossier-cover.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-dossier-cover-320w.webp",
+          "width": 320,
+          "height": 144
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-dossier-cover-640w.webp",
+          "width": 640,
+          "height": 289
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-dossier-cover-960w.webp",
+          "width": 960,
+          "height": 433
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-dossier-cover-1280w.webp",
+          "width": 1280,
+          "height": 577
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-dossier-cover-1920w.webp",
+          "width": 1920,
+          "height": 866
+        },
+        {
+          "src": "assets/films/dune-part-three-dossier-cover.webp",
+          "width": 3840,
+          "height": 1732
+        }
+      ],
+      "assets/films/dune-part-three-daily-20261219.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261219-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261219-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261219-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261219-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261219-1920w.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "assets/films/dune-part-three-daily-20261219.webp",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "assets/films/dune-part-three-daily-20261220.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261220-320w.webp",
+          "width": 320,
+          "height": 146
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261220-640w.webp",
+          "width": 640,
+          "height": 292
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261220-960w.webp",
+          "width": 960,
+          "height": 438
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261220-1280w.webp",
+          "width": 1280,
+          "height": 584
+        },
+        {
+          "src": "assets/films/dune-part-three-daily-20261220.webp",
+          "width": 1916,
+          "height": 874
+        }
+      ],
+      "assets/films/dune-part-three-daily-20261221.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261221-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261221-640w.webp",
+          "width": 640,
+          "height": 360
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261221-960w.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261221-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261221-1920w.webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "assets/films/dune-part-three-daily-20261221.webp",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "assets/films/dune-part-three-daily-20261222.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261222-320w.webp",
+          "width": 320,
+          "height": 178
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261222-640w.webp",
+          "width": 640,
+          "height": 356
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261222-960w.webp",
+          "width": 960,
+          "height": 533
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-daily-20261222-1280w.webp",
+          "width": 1280,
+          "height": 711
+        },
+        {
+          "src": "assets/films/dune-part-three-daily-20261222.webp",
+          "width": 1800,
+          "height": 1000
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-01-320w.webp",
+          "width": 320,
+          "height": 145
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01-768w.webp",
+          "width": 768,
+          "height": 348
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01-1280w.webp",
+          "width": 1280,
+          "height": 580
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01.webp",
+          "width": 2560,
+          "height": 1159
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-02-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02.webp",
+          "width": 1505,
+          "height": 847
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-03-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03.webp",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-04-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04.webp",
+          "width": 3840,
+          "height": 2160
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-05-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05.webp",
+          "width": 2846,
+          "height": 1600
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-06-320w.webp",
+          "width": 320,
+          "height": 143
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06-768w.webp",
+          "width": 768,
+          "height": 343
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06-1280w.webp",
+          "width": 1280,
+          "height": 572
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06.webp",
+          "width": 1385,
+          "height": 619
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-07-320w.webp",
+          "width": 320,
+          "height": 146
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07-768w.webp",
+          "width": 768,
+          "height": 351
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07-1280w.webp",
+          "width": 1280,
+          "height": 585
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07.webp",
+          "width": 1920,
+          "height": 877
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-08-320w.webp",
+          "width": 320,
+          "height": 144
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08-768w.webp",
+          "width": 768,
+          "height": 346
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08-1280w.webp",
+          "width": 1280,
+          "height": 577
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08.webp",
+          "width": 3840,
+          "height": 1732
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-09-320w.webp",
+          "width": 320,
+          "height": 146
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09-768w.webp",
+          "width": 768,
+          "height": 349
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09-1280w.webp",
+          "width": 1280,
+          "height": 582
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09.webp",
+          "width": 1919,
+          "height": 873
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-10.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-10-320w.webp",
+          "width": 320,
+          "height": 142
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-10-768w.webp",
+          "width": 768,
+          "height": 341
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-10.webp",
+          "width": 1200,
+          "height": 533
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-11-320w.webp",
+          "width": 320,
+          "height": 144
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11-768w.webp",
+          "width": 768,
+          "height": 347
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11-1280w.webp",
+          "width": 1280,
+          "height": 578
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11.webp",
+          "width": 2880,
+          "height": 1300
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-12-320w.webp",
+          "width": 320,
+          "height": 146
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12-768w.webp",
+          "width": 768,
+          "height": 351
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12-1280w.webp",
+          "width": 1280,
+          "height": 585
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12.webp",
+          "width": 3840,
+          "height": 1756
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-13-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13.webp",
+          "width": 3411,
+          "height": 1919
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-14.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-14-320w.webp",
+          "width": 320,
+          "height": 144
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-14-768w.webp",
+          "width": 768,
+          "height": 345
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-14.webp",
+          "width": 826,
+          "height": 371
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-15-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15.webp",
+          "width": 3104,
+          "height": 1746
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-16-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16.webp",
+          "width": 3072,
+          "height": 1728
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-17-320w.webp",
+          "width": 320,
+          "height": 144
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17-768w.webp",
+          "width": 768,
+          "height": 346
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17-1280w.webp",
+          "width": 1280,
+          "height": 577
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17.webp",
+          "width": 2880,
+          "height": 1298
+        }
+      ],
+      "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/dune-part-three-still-18-320w.webp",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18-768w.webp",
+          "width": 768,
+          "height": 432
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18-1280w.webp",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18.webp",
+          "width": 3072,
+          "height": 1728
+        }
       ]
     }
   },
@@ -17716,6 +18756,123 @@
         "path": "assets/gallery/2020-2026/mother-mary-2026/mother-mary-2026-still-12.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/mother-mary-2026-still-12-320w.webp",
         "label": "Mother Mary beneath the turquoise stage lights",
+        "credit": "Film still provided by the curator"
+      }
+    ],
+    "dune-part-three": [
+      {
+        "path": "assets/films/dune-part-three-dossier-cover.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-dossier-cover-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/dune-part-three-daily-20261219.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261219-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/dune-part-three-daily-20261220.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261220-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/dune-part-three-daily-20261221.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261221-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/films/dune-part-three-daily-20261222.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-daily-20261222-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-01-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-02-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-03-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-04-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-05.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-05-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-06.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-06-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-07-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-08-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-09.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-09-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-10.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-10-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-11.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-11-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-12.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-12-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-13.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-13-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-14.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-14-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-15.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-15-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-16.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-16-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-17.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-17-320w.webp",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-18-320w.webp",
         "credit": "Film still provided by the curator"
       }
     ]
