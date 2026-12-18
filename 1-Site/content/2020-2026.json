@@ -2428,7 +2428,8 @@
       "dune-part-three": {
         "poster": "assets/films/dune-part-three-poster.webp",
         "backdrop": "assets/films/dune-part-three-dossier-cover.webp",
-        "dossierCover": "assets/films/dune-part-three-dossier-cover.webp"
+        "dossierCover": "assets/films/dune-part-three-dossier-cover.webp",
+        "shelfPoster": "assets/films/dune-part-three-shelf-poster.webp"
       }
     },
     "sizes": {
@@ -8483,6 +8484,22 @@
       "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18-1280w.webp": [
         1280,
         720
+      ],
+      "assets/films/dune-part-three-shelf-poster.webp": [
+        682,
+        1024
+      ],
+      "assets/films/responsive/dune-part-three-shelf-poster-128w.webp": [
+        128,
+        192
+      ],
+      "assets/films/responsive/dune-part-three-shelf-poster-176w.webp": [
+        176,
+        264
+      ],
+      "assets/films/responsive/dune-part-three-shelf-poster-320w.webp": [
+        320,
+        480
       ]
     },
     "variants": {
@@ -15985,6 +16002,28 @@
           "src": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18.webp",
           "width": 3072,
           "height": 1728
+        }
+      ],
+      "assets/films/dune-part-three-shelf-poster.webp": [
+        {
+          "src": "assets/films/responsive/dune-part-three-shelf-poster-128w.webp",
+          "width": 128,
+          "height": 192
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-shelf-poster-176w.webp",
+          "width": 176,
+          "height": 264
+        },
+        {
+          "src": "assets/films/responsive/dune-part-three-shelf-poster-320w.webp",
+          "width": 320,
+          "height": 480
+        },
+        {
+          "src": "assets/films/dune-part-three-shelf-poster.webp",
+          "width": 682,
+          "height": 1024
         }
       ]
     }
