@@ -777,8 +777,13 @@
     const status = $('#full-frame-status', frameDialog);
     image.addEventListener('load', () => {
       if (frameDialog.open) status.hidden = true;
-      if (frameDialog.dataset.mode === 'poster' && !frameDialog.style.getPropertyValue('--poster-ratio') && image.naturalWidth && image.naturalHeight) {
-        frameDialog.style.setProperty('--poster-ratio', image.naturalWidth / image.naturalHeight);
+      if (image.naturalWidth && image.naturalHeight) {
+        const ratio = image.naturalWidth / image.naturalHeight;
+        if (frameDialog.dataset.mode === 'poster') {
+          if (!frameDialog.style.getPropertyValue('--poster-ratio')) frameDialog.style.setProperty('--poster-ratio', String(ratio));
+        } else {
+          frameDialog.style.setProperty('--frame-ratio', String(ratio));
+        }
       }
     });
     image.addEventListener('error', () => {
@@ -787,9 +792,11 @@
         status.hidden = false;
       }
     });
+    let soloTransitionTimer = 0;
     frameDialog.addEventListener('close', () => {
       if (!frameDialog.open) {
         frameLoadVersion++;
+        clearTimeout(soloTransitionTimer);
         window.ArchiveFrameMotion?.cancel(image);
         setContactSheet(false, true);
         image.removeAttribute('src');
@@ -797,7 +804,9 @@
         image.removeAttribute('tabindex');
         delete frameDialog.dataset.mode;
         delete frameDialog.dataset.solo;
+        delete frameDialog.dataset.soloTransition;
         frameDialog.style.removeProperty('--poster-ratio');
+        frameDialog.style.removeProperty('--frame-ratio');
         frameDialog.style.removeProperty('--frame-display-width');
         delete image.dataset.displayTier;
         delete image.dataset.originalSrc;
@@ -818,12 +827,15 @@
       });
     };
     const setSoloMode = active => {
+      clearTimeout(soloTransitionTimer);
+      frameDialog.dataset.soloTransition = 'true';
       if (active) {
         frameDialog.dataset.solo = 'true';
         upgradeFrameToOriginal();
       } else {
         delete frameDialog.dataset.solo;
       }
+      soloTransitionTimer = setTimeout(() => { delete frameDialog.dataset.soloTransition; }, 300);
     };
     let frameSwipedAt = 0;
     // Borderless, translucent gallery across desktop and mobile:
@@ -1001,8 +1013,9 @@
     updateContactSheet();
     image.alt = frame.label;
     const size = media.sizes?.[frame.src] || media.sizes?.[frame.path];
-    if (size) {
+    if (size && size[0] && size[1]) {
       image.width = size[0]; image.height = size[1];
+      if (frameDialog.dataset.mode !== 'poster') frameDialog.style.setProperty('--frame-ratio', String(size[0] / size[1]));
     }
     $('.ts-frame-size', frameDialog)?.remove();
     status.textContent = 'Loading frame…';
