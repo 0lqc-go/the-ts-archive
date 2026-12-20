@@ -286,25 +286,159 @@
   #screening-landing[data-layout="programme"] .sr-land-hero,.cp-intro-cover { height: max(320px, 88svh); }
 }
 
-/* Film dossier on phones: calmer text, larger poster and action icons. */
-@media (max-width: 680px) {
+/* Film dossier on phones: compact text below the cover, small icons, compact dropdowns. */
+@media (max-width: 760px) {
+  #film-file-dialog {
+    --file-cover-overlap: 22px;
+  }
+  #film-file-dialog .file-header-name { font-size: .76rem; }
   .ts-r2-15 #film-file-dialog .film-file-meta,
-  #film-file-dialog .film-file-meta { grid-template-columns: clamp(62px,17vw,72px) minmax(0,1fr); gap: 12px; }
+  #film-file-dialog .film-file-meta {
+    grid-template-columns: clamp(64px,17.5vw,74px) minmax(0,1fr);
+    align-items: end;
+    gap: 11px;
+    padding-bottom: 10px;
+  }
+  .ts-r2-15 #film-file-dialog .file-meta-copy,
+  #film-file-dialog .file-meta-copy {
+    padding: calc(var(--file-cover-overlap) + 2px) 0 2px;
+  }
   .ts-r2-15 #film-file-dialog #film-file-title,
-  #film-file-dialog #film-file-title { font-size: clamp(.8rem,3.2vw,.9rem); line-height: 1.25; margin-bottom: 2px; }
+  #film-file-dialog #film-file-title {
+    font-size: clamp(.78rem,3.1vw,.86rem);
+    line-height: 1.22;
+    margin-bottom: 2px;
+  }
   .ts-r2-15 #film-file-dialog .file-year,
-  #film-file-dialog .file-year { font-size: .66rem; line-height: 1.3; }
+  #film-file-dialog .file-year {
+    font-size: .64rem;
+    line-height: 1.3;
+  }
+  .ts-r2-15 #film-file-dialog .file-meta-bottom,
+  #film-file-dialog .file-meta-bottom {
+    margin-top: 3px;
+    gap: 4px;
+  }
   .ts-r2-15 #film-file-dialog .file-tally,
+  .ts-r2-15 #film-file-dialog .file-tally > span,
   .ts-r2-15 #film-file-dialog .file-tally .file-mention-count,
   #film-file-dialog .file-tally,
-  #film-file-dialog .file-tally .file-mention-count { font-size: .64rem; }
-  #film-file-dialog .file-group-heading { font-size: .78rem; }
+  #film-file-dialog .file-tally > span,
+  #film-file-dialog .file-tally .file-mention-count {
+    font-size: .62rem;
+    line-height: 1.3;
+  }
+  .ts-r2-15 #film-file-dialog .file-meta-actions,
+  #film-file-dialog .file-meta-actions {
+    gap: 2px;
+  }
+  #film-file-dialog .file-meta-actions .file-action {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    padding: 0;
+  }
+  #film-file-dialog .file-meta-actions .file-letterboxd-icon {
+    width: 28px;
+    padding-inline: 2px;
+  }
+  #film-file-dialog .file-meta-actions .file-letterboxd-icon svg {
+    width: 18px;
+    height: auto;
+  }
+  #film-file-dialog .file-meta-actions .file-copy-link svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Dropdown (accordion) headers & expanded content on phones */
+  .ts-r2-15 #film-file-dialog .file-group-summary,
+  #film-file-dialog .file-group-summary {
+    min-height: 36px;
+    padding-block: 7px;
+    font-size: .74rem;
+    line-height: 1.3;
+  }
+  #film-file-dialog .file-group-heading,
   #film-file-dialog .file-group-heading strong,
-  #film-file-dialog .file-group-summary { font-size: .78rem; }
+  #film-file-dialog .file-group-label {
+    font-size: .74rem;
+    line-height: 1.3;
+  }
   .ts-r2-15 #film-file-dialog .file-group-count,
-  #film-file-dialog .file-group-count { font-size: .64rem; }
-  #film-file-dialog .file-group-summary > svg { width: 14px; height: 14px; }
-  #film-file-dialog .file-meta-actions .file-letterboxd-icon svg { width: 34px; height: auto; }
-  #film-file-dialog .file-meta-actions .file-copy-link svg { width: 20px; height: 20px; }
-  #film-file-dialog .file-meta-actions .file-action { min-width: 40px; }
+  #film-file-dialog .file-group-count {
+    font-size: .61rem;
+  }
+  #film-file-dialog .file-group-summary > svg {
+    width: 13px;
+    height: 13px;
+  }
+  #film-file-dialog .file-dossier-content {
+    padding-bottom: 9px;
+  }
+  #film-file-dialog :is(.film-award-row,.file-snub-summary,.file-won-award) {
+    min-height: 34px;
+  }
+  #film-file-dialog :is(.file-won-copy strong,.film-award-row strong,.file-snub-name) {
+    font-size: .73rem;
+    line-height: 1.32;
+  }
+  #film-file-dialog :is(.file-won-copy small,.film-award-row small,.file-snub-status) {
+    font-size: .64rem;
+    line-height: 1.35;
+  }
+  #film-file-dialog .file-people-list,
+  #film-file-dialog .file-music ul,
+  #film-file-dialog .file-credit-list,
+  #film-file-dialog .file-credit-group {
+    font-size: .69rem;
+    line-height: 1.4;
+  }
+  #film-file-dialog .file-credit-group > small,
+  #film-file-dialog .file-credit-group .micro {
+    font-size: .6rem;
+    line-height: 1.35;
+  }
+  #film-file-dialog .file-credit-content {
+    gap: 9px;
+  }
+  #film-file-dialog .file-connection-status {
+    font-size: .69rem;
+    line-height: 1.4;
+    padding: 2px 0 6px;
+  }
+  #film-file-dialog .file-connection-list {
+    gap: 8px;
+  }
+  #film-file-dialog .file-connection-link img {
+    width: 48px;
+  }
+  #film-file-dialog .file-connection-link strong {
+    font-size: .69rem;
+    line-height: 1.25;
+  }
+  #film-file-dialog .file-connection-link small {
+    font-size: .61rem;
+    line-height: 1.3;
+  }
+  #film-file-dialog .ts-file-journeys {
+    padding-top: 9px;
+    margin-top: 8px;
+    gap: 4px 10px;
+  }
+  #film-file-dialog .ts-file-journeys > span {
+    font-size: .64rem;
+  }
+  #film-file-dialog .ts-file-journeys a {
+    font-size: .68rem;
+  }
+  #film-file-dialog .file-ballot-link {
+    font-size: .66rem;
+  }
+  #film-file-dialog .file-snub-comparison .academy-result {
+    font-size: .66rem;
+  }
+  #film-file-dialog .file-snub-comparison .academy-result .academy-category {
+    font-size: .6rem;
+  }
 }
