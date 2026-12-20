@@ -442,3 +442,304 @@
     font-size: .6rem;
   }
 }
+
+/* Homepage on phones: calmer, unified typography and tighter editorial rhythm. */
+@media (max-width: 760px) {
+  body[data-page="home"] {
+    --header: 50px;
+    --home-section-space: 20px;
+    --home-column-gap: 9px;
+  }
+  body[data-page="home"] .masthead {
+    min-height: var(--header);
+    gap: 6px;
+  }
+  body[data-page="home"] .masthead .wordmark b {
+    font-size: clamp(.82rem, 3.3vw, .92rem);
+    letter-spacing: .025em;
+  }
+  body[data-page="home"] .masthead .topnav a {
+    font-size: .65rem;
+    letter-spacing: .04em;
+    min-height: 34px;
+  }
+  body[data-page="home"] .masthead .profile .avatar {
+    width: 30px;
+    height: 30px;
+  }
+  body[data-page="home"] .masthead .archive-search-open {
+    width: 32px;
+    height: 36px;
+  }
+  body[data-page="home"] .masthead .archive-search-open svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Hero */
+  body[data-page="home"] .archive-hero {
+    min-height: clamp(330px, 47svh, 410px);
+  }
+  body[data-page="home"] .archive-hero h1 {
+    font-size: clamp(1.42rem, 6.4vw, 1.75rem);
+    line-height: 1;
+  }
+  body[data-page="home"] .archive-hero .hero-title {
+    padding-top: 48px;
+    padding-bottom: 36px;
+  }
+  body[data-page="home"] .archive-hero .hero-foot {
+    bottom: 12px;
+    font-size: .62rem;
+  }
+  body[data-page="home"] .hero-caption {
+    font-size: .62rem;
+  }
+
+  /* Unified section spacing & headings */
+  body[data-page="home"] .archive-directory {
+    padding-block: 18px;
+  }
+  body[data-page="home"] .archive-directory + .archive-directory {
+    padding-top: 4px;
+  }
+  body[data-page="home"] .archive-directory .section-heading {
+    margin-bottom: 9px;
+  }
+  body[data-page="home"] .section-heading h2,
+  body[data-page="home"] .mood-collections .section-heading h2 {
+    font-size: clamp(1.04rem, 4.3vw, 1.2rem);
+    line-height: 1.15;
+  }
+  body[data-page="home"] .curator-shelf .eyebrow {
+    font-size: .56rem;
+    letter-spacing: .14em;
+    margin-bottom: 2px;
+  }
+
+  /* The decades header: single aligned horizontal row */
+  body[data-page="home"] .home-directory-heading {
+    align-items: center;
+    gap: 6px 8px;
+  }
+  body[data-page="home"] .home-discovery {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+  }
+  body[data-page="home"] .home-discover {
+    min-height: 28px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: .64rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  body[data-page="home"] .home-discover svg {
+    width: 12px;
+    height: 12px;
+  }
+  body[data-page="home"] .screening-mobile-link {
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    font-size: .64rem;
+    white-space: nowrap;
+  }
+
+  /* Two-column editorial cards (Decades, More to discover, Film lists) */
+  body[data-page="home"] .archive-directory .archive-card-grid {
+    gap: 14px 9px;
+    row-gap: 15px;
+  }
+  body[data-page="home"] #cinema-profile .archive-card-grid {
+    row-gap: 17px;
+  }
+  body[data-page="home"] .archive-directory .archive-card-copy {
+    padding-top: 6px;
+  }
+  body[data-page="home"] .archive-directory .archive-card h3 {
+    font-size: clamp(.78rem, 3.2vw, .86rem);
+    line-height: 1.22;
+  }
+  /* Distinguish 2020-2026 vs 2010-2019 Oscar Snubs cards */
+  body[data-page="home"] #lists .archive-card-copy > .eyebrow {
+    display: block;
+    font-size: .56rem;
+    line-height: 1.2;
+    letter-spacing: .12em;
+    margin-bottom: 2px;
+  }
+
+  /* Cinema Lab feature banner */
+  body[data-page="home"] .home-lab-card {
+    min-height: clamp(160px, 45vw, 205px);
+    padding: 11px 12px 13px;
+  }
+  body[data-page="home"] .home-lab-copy h3 {
+    font-size: clamp(.95rem, 3.9vw, 1.1rem);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+  body[data-page="home"] .home-lab-daily {
+    min-height: 28px;
+    padding: 0 11px;
+    margin-top: 2px;
+    font-size: .65rem;
+  }
+  body[data-page="home"] .home-lab-credit {
+    font-size: .58rem;
+    bottom: 9px;
+    right: 11px;
+  }
+
+  /* Explore by mood */
+  body[data-page="home"] .mood-collection-grid {
+    gap: 8px;
+  }
+  body[data-page="home"] .mood-collection {
+    gap: 5px;
+  }
+  body[data-page="home"] .mood-collection-copy {
+    gap: 1px;
+  }
+  body[data-page="home"] .mood-collection-copy strong {
+    font-size: .75rem;
+    line-height: 1.22;
+  }
+  body[data-page="home"] .mood-collection-copy small {
+    font-size: .61rem;
+    line-height: 1.25;
+  }
+  body[data-page="home"] .ts-mood-journey {
+    min-height: 26px;
+    padding: 3px 0 0;
+    gap: 4px;
+    font-size: .59rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  body[data-page="home"] .ts-mood-journey svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  /* From the shelf & Archive Threads */
+  body[data-page="home"] .home-archive-spread {
+    gap: 22px;
+  }
+  body[data-page="home"] .curator-shelf-card {
+    flex: 0 0 82px;
+    gap: 4px;
+  }
+  body[data-page="home"] .curator-shelf-meta strong {
+    font-size: .65rem;
+    line-height: 1.22;
+  }
+  body[data-page="home"] .curator-shelf-meta small {
+    font-size: .57rem;
+    line-height: 1.2;
+  }
+  body[data-page="home"] .home-threads-cover {
+    min-height: 158px;
+  }
+  body[data-page="home"] .home-threads-head {
+    padding: 12px 12px 6px;
+    gap: 3px;
+  }
+  body[data-page="home"] .home-threads-card h2 {
+    font-size: clamp(1.06rem, 4.4vw, 1.24rem);
+  }
+  body[data-page="home"] .home-threads-head p {
+    font-size: .65rem;
+    line-height: 1.35;
+  }
+  body[data-page="home"] .home-threads-shelf {
+    padding: 6px 12px 11px;
+    gap: 8px;
+  }
+  body[data-page="home"] .home-threads-avatars img {
+    width: 22px;
+    height: 22px;
+  }
+  body[data-page="home"] .home-threads-avatars img + img {
+    margin-inline-start: -6px;
+  }
+  body[data-page="home"] .home-threads-cta {
+    font-size: .66rem;
+  }
+
+  /* Frame of the day */
+  body[data-page="home"] .screening-entry.daily-frame-entry {
+    padding-block: 24px 26px;
+    gap: 12px;
+  }
+  body[data-page="home"] .daily-frame-entry .screening-entry-copy h2 {
+    font-size: .58rem;
+    letter-spacing: .15em;
+  }
+  body[data-page="home"] .daily-frame-entry .screening-entry-copy > p {
+    margin-top: 6px;
+    font-size: clamp(1.26rem, 5.4vw, 1.52rem);
+    line-height: 1.12;
+  }
+  body[data-page="home"] .daily-frame-entry .screening-daily-heading {
+    font-size: .68rem;
+    margin-bottom: 6px;
+  }
+  body[data-page="home"] .screening-daily-heading time {
+    font-size: .6rem;
+  }
+  body[data-page="home"] .screening-daily-card {
+    gap: 5px;
+  }
+  body[data-page="home"] .screening-daily-caption strong {
+    font-size: .69rem;
+  }
+  body[data-page="home"] .screening-daily-caption small {
+    font-size: .6rem;
+  }
+  body[data-page="home"] .daily-recent {
+    margin-top: 6px;
+  }
+  body[data-page="home"] .daily-recent-bar {
+    padding: 4px 0;
+  }
+  body[data-page="home"] .daily-recent-title {
+    font-size: .58rem;
+  }
+  body[data-page="home"] .daily-recent-active {
+    font-size: .63rem;
+  }
+
+  /* Slim footer quote harmony on phones */
+  body[data-page="home"] footer.site-footer-slim .site-footer-slim-inner {
+    gap: 10px;
+    padding-block: 16px;
+  }
+  body[data-page="home"] footer.site-footer-slim p.site-footer-quote {
+    font-size: 1.12rem;
+  }
+}
+
+@media (max-width: 370px) {
+  body[data-page="home"] .home-discovery {
+    gap: 6px;
+  }
+  body[data-page="home"] .home-discover {
+    padding: 0 7px;
+    font-size: .6rem;
+  }
+  body[data-page="home"] .screening-mobile-link {
+    font-size: .6rem;
+  }
+  body[data-page="home"] .ts-mood-journey {
+    font-size: .55rem;
+    gap: 3px;
+  }
+  body[data-page="home"] .ts-mood-journey svg {
+    width: 10px;
+    height: 10px;
+  }
+}
