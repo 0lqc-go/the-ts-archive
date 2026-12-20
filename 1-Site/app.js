@@ -745,15 +745,18 @@
 
   $$('dialog').filter(dialog => !dialog.classList.contains('archive-standalone-index')).forEach(dialog => {
     dialog.addEventListener('click', event => {
-      if (event.target === dialog || event.target.closest('.dialog-close')) closeDialog(dialog, true);
+      if (event.target.closest('.dialog-close')) { closeDialog(dialog, true); return; }
+      if (event.target === dialog && dialog !== frameDialog) closeDialog(dialog, true);
     });
     dialog.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
       event.preventDefault();
+      if (dialog === frameDialog && dialog.dataset.solo === 'true') { delete dialog.dataset.solo; return; }
       closeDialog(dialog, true);
     });
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
+      if (dialog === frameDialog && dialog.dataset.solo === 'true') { delete dialog.dataset.solo; return; }
       closeDialog(dialog, true);
     });
     dialog.addEventListener('close', () => {
@@ -793,6 +796,7 @@
         image.removeAttribute('width'); image.removeAttribute('height');
         image.removeAttribute('tabindex');
         delete frameDialog.dataset.mode;
+        delete frameDialog.dataset.solo;
         frameDialog.style.removeProperty('--poster-ratio');
         frameDialog.style.removeProperty('--frame-display-width');
         delete image.dataset.displayTier;
@@ -803,31 +807,43 @@
         $('.frame-gallery-controls', frameDialog).hidden = true;
       }
     });
-    const isPhoneGallery = () => window.matchMedia('(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)').matches;
-    const openSoloImage = src => {
-      if (!src) return;
-      const win = window.open(src, '_blank');
-      if (win) win.opener = null;
-      else window.location.href = src;
+    const upgradeFrameToOriginal = () => {
+      const orig = image.dataset.originalSrc;
+      if (!orig || image.dataset.displayTier === 'original') return;
+      const job = frameLoadVersion;
+      mediaLoader.preload(orig, 'high').then(loaded => {
+        if (!loaded || job !== frameLoadVersion || !frameDialog.open) return;
+        image.dataset.displayTier = 'original';
+        if (image.getAttribute('src') !== orig) image.src = orig;
+      });
+    };
+    const setSoloMode = active => {
+      if (active) {
+        frameDialog.dataset.solo = 'true';
+        upgradeFrameToOriginal();
+      } else {
+        delete frameDialog.dataset.solo;
+      }
     };
     let frameSwipedAt = 0;
-    // A poster is a borderless lightbox. On phones, the film gallery is also
-    // borderless and translucent: tapping outside closes it, and tapping the
-    // still opens the full-resolution image by itself for zooming or saving.
+    // Borderless, translucent gallery across desktop and mobile:
+    // clicking the image smoothly enters/exits in-place solo focus (with full
+    // original resolution loaded for native saving); clicking outside exits
+    // solo mode first, then closes the gallery back to the film card.
     frameDialog.addEventListener('click', event => {
       if (!frameDialog.open) return;
-      if (frameDialog.dataset.mode === 'poster') {
-        if (event.target !== image) closeDialog(frameDialog, true);
-        else if (isPhoneGallery() && Date.now() - frameSwipedAt > 350) {
-          openSoloImage(image.dataset.originalSrc || image.currentSrc || image.src);
+      if (event.target === image) {
+        if (Date.now() - frameSwipedAt > 350) {
+          setSoloMode(frameDialog.dataset.solo !== 'true');
         }
         return;
       }
-      if (!isPhoneGallery()) return;
-      if (event.target === image) {
-        if (Date.now() - frameSwipedAt > 350) {
-          openSoloImage(image.dataset.originalSrc || image.currentSrc || image.src);
-        }
+      if (frameDialog.dataset.solo === 'true') {
+        setSoloMode(false);
+        return;
+      }
+      if (frameDialog.dataset.mode === 'poster') {
+        closeDialog(frameDialog, true);
         return;
       }
       if (!event.target.closest('.frame-contact-sheet, .full-frame-tools, #full-frame-image')) {
@@ -1009,6 +1025,13 @@
         if(!same(image.getAttribute('src'),target.src))image.src=target.src;
         delete image.dataset.loading;
         status.hidden=true;
+        if(frameDialog.dataset.solo==='true'&&frame.src&&!same(image.getAttribute('src'),frame.src)){
+          mediaLoader.preload(frame.src,'high').then(origLoaded=>{
+            if(!origLoaded||job!==frameLoadVersion||!frameDialog.open)return;
+            image.dataset.displayTier='original';
+            if(!same(image.getAttribute('src'),frame.src))image.src=frame.src;
+          });
+        }
         // Only one adjacent frame is warmed, and only after the current one is ready.
         if(frameCollection.length>1&&canWarmArtwork()){
           const next=frameCollection[(frameIndex+1)%frameCollection.length];

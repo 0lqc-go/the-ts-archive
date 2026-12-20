@@ -199,12 +199,182 @@ html.ts-archive-embedded,html.ts-archive-embedded body { background:transparent 
 /* Poster-only viewer: match the quiet, centered Letterboxd-style reference.
    The native dialog keeps the current film file underneath and preserves focus. */
 #frame-dialog[data-mode="poster"] { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; inset:0; border:0; border-radius:0; background:transparent; box-shadow:none; overflow:hidden; cursor:zoom-out; }
-#frame-dialog[data-mode="poster"]::backdrop { background:rgba(9,12,15,.58); backdrop-filter:blur(4px); }
+.ts-r2-05 #frame-dialog[data-mode="poster"]::backdrop,
+#frame-dialog[data-mode="poster"]::backdrop { background:rgba(7,10,14,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:background 240ms ease, backdrop-filter 240ms ease; }
+.ts-r2-05 #frame-dialog[data-mode="poster"][data-solo="true"]::backdrop,
+#frame-dialog[data-mode="poster"][data-solo="true"]::backdrop { background:rgba(5,7,10,.9); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
 #frame-dialog[data-mode="poster"] .full-frame-header,
 #frame-dialog[data-mode="poster"] .frame-contact-sheet { display:none; }
 #frame-dialog[data-mode="poster"] .full-frame-stage { flex:1 1 100%; display:grid; place-items:center; width:100%; height:100%; min-height:0; padding:0; background:transparent; cursor:zoom-out; }
-#frame-dialog[data-mode="poster"] #full-frame-image { display:block; width:min(calc(82dvh * var(--poster-ratio,.666667)),calc(100vw - 40px)); height:auto; max-width:calc(100vw - 40px); max-height:82dvh; object-fit:contain; box-shadow:0 12px 55px #0004; cursor:default; outline:none; }
-#frame-dialog:not([data-mode="poster"]) #full-frame-image { width:min(100%,var(--frame-display-width,100%)); height:auto; }
+#frame-dialog[data-mode="poster"] #full-frame-image { display:block; width:min(calc(82dvh * var(--poster-ratio,.666667)),calc(100vw - 40px)); height:auto; max-width:calc(100vw - 40px); max-height:82dvh; object-fit:contain; border-radius:4px; box-shadow:0 22px 64px rgba(0,0,0,.64); cursor:zoom-in; outline:none; user-select:auto; -webkit-touch-callout:default; transition:transform 240ms cubic-bezier(.22,1,.36,1), box-shadow 240ms ease; }
+#frame-dialog[data-mode="poster"][data-solo="true"] #full-frame-image { transform:scale(1.06); box-shadow:0 28px 86px rgba(0,0,0,.78); cursor:zoom-out; }
 @media (max-width:560px) {
   #frame-dialog[data-mode="poster"] #full-frame-image { width:min(calc(82dvh * var(--poster-ratio,.666667)),calc(100vw - 28px)); max-width:calc(100vw - 28px); }
+}
+
+/* Unified minimalist translucent film gallery (desktop + mobile) with smooth in-place solo focus. */
+#film-file-dialog .ts-contact-sheet .file-frame-thumbnail .ts-frame-zoom { display:none; }
+.ts-r2-05 #frame-dialog:not([data-mode="poster"])::backdrop,
+#frame-dialog:not([data-mode="poster"])::backdrop {
+  background:rgba(7,10,14,.78);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:background 240ms ease, backdrop-filter 240ms ease;
+}
+.ts-r2-05 #frame-dialog:not([data-mode="poster"])[data-solo="true"]::backdrop,
+#frame-dialog:not([data-mode="poster"])[data-solo="true"]::backdrop {
+  background:rgba(5,7,10,.9);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+#frame-dialog:not([data-mode="poster"]) {
+  --frame-rail-size:50px;
+  width:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:0;
+  inset:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  overflow:hidden;
+}
+#frame-dialog:not([data-mode="poster"])[open] {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+#frame-dialog:not([data-mode="poster"]) .full-frame-header {
+  position:fixed;
+  top:max(16px, env(safe-area-inset-top));
+  right:16px;
+  left:auto;
+  z-index:4;
+  padding:0;
+  border:0;
+  background:transparent;
+  pointer-events:none;
+  transition:opacity 200ms ease, transform 220ms cubic-bezier(.22,1,.36,1);
+}
+#frame-dialog:not([data-mode="poster"])[data-solo="true"] .full-frame-header {
+  opacity:0;
+  transform:translateY(-6px);
+}
+#frame-dialog:not([data-mode="poster"]) .full-frame-caption,
+#frame-dialog:not([data-mode="poster"]) .frame-gallery-controls { display:none; }
+#frame-dialog:not([data-mode="poster"]) .full-frame-tools { pointer-events:auto; }
+#frame-dialog:not([data-mode="poster"])[data-solo="true"] .full-frame-tools { pointer-events:none; }
+#frame-dialog:not([data-mode="poster"]) .full-frame-tools .dialog-close {
+  width:36px;
+  height:36px;
+  min-width:36px;
+  border-radius:999px;
+  background:rgba(14,16,20,.52);
+  border:1px solid rgba(235,228,216,.15);
+  color:rgba(240,236,228,.86);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  font-size:.82rem;
+}
+#frame-dialog:not([data-mode="poster"]) .full-frame-tools .dialog-close:is(:hover,:focus-visible) {
+  background:rgba(24,27,34,.72);
+  border-color:rgba(235,228,216,.3);
+  color:#fff;
+}
+#frame-dialog:not([data-mode="poster"]) .full-frame-stage {
+  flex:0 1 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:0;
+  padding:0 clamp(12px, 3vw, 40px);
+  background:transparent;
+  transition:padding 240ms cubic-bezier(.22,1,.36,1);
+}
+#frame-dialog:not([data-mode="poster"])[data-solo="true"] .full-frame-stage {
+  padding:0 clamp(6px, 2vw, 24px);
+}
+#frame-dialog:not([data-mode="poster"]) #full-frame-image {
+  display:block;
+  width:auto;
+  max-width:min(88vw, 1360px);
+  height:auto;
+  max-height:calc(100dvh - 156px);
+  object-fit:contain;
+  border-radius:4px;
+  box-shadow:0 26px 76px rgba(0,0,0,.68);
+  cursor:zoom-in;
+  user-select:auto;
+  -webkit-touch-callout:default;
+  transition:transform 260ms cubic-bezier(.22,1,.36,1), max-width 260ms cubic-bezier(.22,1,.36,1), max-height 260ms cubic-bezier(.22,1,.36,1), border-radius 240ms ease, box-shadow 260ms ease;
+}
+#frame-dialog:not([data-mode="poster"])[data-solo="true"] #full-frame-image {
+  max-width:min(96vw, 1680px);
+  max-height:92dvh;
+  transform:scale(1.015);
+  border-radius:3px;
+  box-shadow:0 32px 96px rgba(0,0,0,.82);
+  cursor:zoom-out;
+}
+#frame-dialog:not([data-mode="poster"]) .frame-contact-sheet {
+  width:100%;
+  max-width:min(88vw, 1140px);
+  background:transparent;
+  border-top:0;
+  padding:18px 16px 0;
+  max-height:110px;
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity 200ms ease, transform 240ms cubic-bezier(.22,1,.36,1), max-height 240ms cubic-bezier(.22,1,.36,1), padding-top 240ms ease;
+}
+#frame-dialog:not([data-mode="poster"])[data-solo="true"] .frame-contact-sheet {
+  opacity:0;
+  transform:translateY(10px);
+  max-height:0;
+  padding-top:0;
+  pointer-events:none;
+}
+#frame-dialog:not([data-mode="poster"]) .frame-contact-grid {
+  gap:8px;
+  padding:3px 2px 4px;
+  scrollbar-width:none;
+  justify-content:safe center;
+}
+#frame-dialog:not([data-mode="poster"]) .frame-contact-grid::-webkit-scrollbar { display:none; }
+#frame-dialog:not([data-mode="poster"]) .frame-contact-thumb {
+  border-radius:3px;
+  background:rgba(10,10,10,.45);
+  outline:1px solid rgba(235,228,216,.14);
+  outline-offset:0;
+  box-shadow:0 6px 18px rgba(0,0,0,.38);
+}
+#frame-dialog:not([data-mode="poster"]) .frame-contact-thumb img { opacity:.44; }
+#frame-dialog:not([data-mode="poster"]) .frame-contact-thumb:is(:hover,:focus-visible) img { opacity:.84; }
+#frame-dialog:not([data-mode="poster"]) .frame-contact-thumb[aria-pressed="true"] {
+  outline:1.5px solid rgba(235,228,216,.92);
+  outline-offset:2px;
+}
+#frame-dialog:not([data-mode="poster"]) .frame-contact-thumb[aria-pressed="true"] img { opacity:1; }
+@media (max-width:760px) {
+  #frame-dialog:not([data-mode="poster"]) { --frame-rail-size:40px; }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-header { top:max(12px, env(safe-area-inset-top)); right:12px; }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-tools .dialog-close { width:34px; height:34px; min-width:34px; }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-stage { padding:0 12px; }
+  #frame-dialog:not([data-mode="poster"])[data-solo="true"] .full-frame-stage { padding:0 4px; }
+  #frame-dialog:not([data-mode="poster"]) #full-frame-image { max-width:100%; max-height:calc(100dvh - 148px); }
+  #frame-dialog:not([data-mode="poster"])[data-solo="true"] #full-frame-image { max-width:100%; max-height:92dvh; }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-sheet { max-width:100%; padding:16px 12px 0; }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-grid { gap:7px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #frame-dialog::backdrop,
+  #frame-dialog .full-frame-header,
+  #frame-dialog .full-frame-stage,
+  #frame-dialog #full-frame-image,
+  #frame-dialog .frame-contact-sheet { transition:none !important; }
 }
