@@ -803,10 +803,34 @@
         $('.frame-gallery-controls', frameDialog).hidden = true;
       }
     });
-    // A poster is a borderless lightbox. Any click outside the actual image
-    // returns to the underlying film file, but the image itself is inert.
+    const isPhoneGallery = () => window.matchMedia('(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)').matches;
+    const openSoloImage = src => {
+      if (!src) return;
+      const win = window.open(src, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = src;
+    };
+    let frameSwipedAt = 0;
+    // A poster is a borderless lightbox. On phones, the film gallery is also
+    // borderless and translucent: tapping outside closes it, and tapping the
+    // still opens the full-resolution image by itself for zooming or saving.
     frameDialog.addEventListener('click', event => {
-      if (frameDialog.open && frameDialog.dataset.mode === 'poster' && event.target !== image) {
+      if (!frameDialog.open) return;
+      if (frameDialog.dataset.mode === 'poster') {
+        if (event.target !== image) closeDialog(frameDialog, true);
+        else if (isPhoneGallery() && Date.now() - frameSwipedAt > 350) {
+          openSoloImage(image.dataset.originalSrc || image.currentSrc || image.src);
+        }
+        return;
+      }
+      if (!isPhoneGallery()) return;
+      if (event.target === image) {
+        if (Date.now() - frameSwipedAt > 350) {
+          openSoloImage(image.dataset.originalSrc || image.currentSrc || image.src);
+        }
+        return;
+      }
+      if (!event.target.closest('.frame-contact-sheet, .full-frame-tools, #full-frame-image')) {
         closeDialog(frameDialog, true);
       }
     });
@@ -830,14 +854,17 @@
     });
     const stage = $('.full-frame-stage', frameDialog);
     stage.addEventListener('touchstart', event => {
-      if (event.touches.length !== 1) { frameTouch = null; return; }
+      if (event.touches.length !== 1 || frameDialog.dataset.mode === 'poster') { frameTouch = null; return; }
       frameTouch = [event.touches[0].clientX, event.touches[0].clientY];
     }, {passive:true});
     stage.addEventListener('touchend', event => {
       if (!frameTouch || !event.changedTouches.length) return;
       const dx = event.changedTouches[0].clientX - frameTouch[0], dy = event.changedTouches[0].clientY - frameTouch[1];
       frameTouch = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) stepFrame(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        frameSwipedAt = Date.now();
+        stepFrame(dx < 0 ? 1 : -1);
+      }
     }, {passive:true});
     stage.addEventListener('touchcancel', () => { frameTouch = null; }, {passive:true});
   }
@@ -995,19 +1022,6 @@
       else mediaLoader.preload(target.src,'high').then(finish);
     } else mediaLoader.preload(target.src,'high').then(finish);
   }
-  let frameTouchStart = null;
-  $('.full-frame-stage', frameDialog)?.addEventListener('touchstart', e => {
-    if (e.touches.length === 1 && frameDialog.dataset.mode !== 'poster') {
-      frameTouchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }
-  }, { passive: true });
-  $('.full-frame-stage', frameDialog)?.addEventListener('touchend', e => {
-    if (!frameTouchStart || e.changedTouches.length !== 1) { frameTouchStart = null; return; }
-    const dx = e.changedTouches[0].clientX - frameTouchStart.x;
-    const dy = e.changedTouches[0].clientY - frameTouchStart.y;
-    frameTouchStart = null;
-    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35) stepFrame(dx < 0 ? 1 : -1);
-  }, { passive: true });
   let frameResizeTimer;
   window.addEventListener('resize',()=>{
     clearTimeout(frameResizeTimer);

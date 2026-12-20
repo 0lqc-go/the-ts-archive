@@ -743,3 +743,123 @@
     height: 10px;
   }
 }
+
+/* Film gallery on phones: minimalist, translucent backdrop, no numbers or details. */
+@media (max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px) {
+  #film-file-dialog .ts-contact-sheet .file-frame-thumbnail .ts-frame-zoom {
+    display: none;
+  }
+  .ts-r2-05 #frame-dialog:not([data-mode="poster"])::backdrop,
+  #frame-dialog:not([data-mode="poster"])::backdrop {
+    background: rgba(9, 12, 16, 0.58);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  #frame-dialog:not([data-mode="poster"]) {
+    --frame-rail-size: 40px;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    inset: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+  }
+  #frame-dialog:not([data-mode="poster"])[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-header {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    left: auto;
+    z-index: 4;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-caption,
+  #frame-dialog:not([data-mode="poster"]) .frame-gallery-controls {
+    display: none;
+  }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-tools {
+    pointer-events: auto;
+  }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-tools .dialog-close {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 999px;
+    background: rgba(14, 16, 20, 0.44);
+    border: 1px solid rgba(235, 228, 216, 0.14);
+    color: rgba(240, 236, 228, 0.84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: .8rem;
+  }
+  #frame-dialog:not([data-mode="poster"]) .full-frame-stage {
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 12px;
+    background: transparent;
+  }
+  #frame-dialog:not([data-mode="poster"]) #full-frame-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 148px);
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 22px 64px rgba(0, 0, 0, 0.62);
+    cursor: zoom-in;
+    user-select: auto;
+    -webkit-touch-callout: default;
+  }
+  #frame-dialog[data-mode="poster"] #full-frame-image {
+    user-select: auto;
+    -webkit-touch-callout: default;
+  }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-sheet {
+    background: transparent;
+    border-top: 0;
+    padding: 16px 12px 0;
+  }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-grid {
+    gap: 7px;
+    padding: 3px 2px 4px;
+    scrollbar-width: none;
+    justify-content: safe center;
+  }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-grid::-webkit-scrollbar {
+    display: none;
+  }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-thumb {
+    border-radius: 3px;
+    background: rgba(10, 10, 10, 0.42);
+    outline: 1px solid rgba(235, 228, 216, 0.14);
+    outline-offset: 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-thumb img {
+    opacity: .44;
+  }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-thumb[aria-pressed="true"] {
+    outline: 1.5px solid rgba(235, 228, 216, 0.9);
+    outline-offset: 2px;
+  }
+  #frame-dialog:not([data-mode="poster"]) .frame-contact-thumb[aria-pressed="true"] img {
+    opacity: 1;
+  }
+}
