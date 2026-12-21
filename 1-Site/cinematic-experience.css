@@ -1438,3 +1438,220 @@ footer.site-footer-slim p.site-footer-quote {
   .site-footer-lb-handle { font-size: .64rem; }
   .site-footer-lb svg:not(.site-footer-lb-avatar) { width: 16px; }
 }
+
+/* Ambient Score UI — Minimalist equalizer, homepage hero pill (Option 3), and slim film dossier strip (Option B) */
+@keyframes tsScoreEq {
+  0%, 100% { transform: scaleY(.28); }
+  50% { transform: scaleY(1); }
+}
+.score-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+  color: var(--paper-accent);
+  flex: none;
+}
+.score-eq i {
+  display: block;
+  width: 1.5px;
+  height: 10px;
+  border-radius: 99px;
+  background: currentColor;
+  transform-origin: bottom;
+  transform: scaleY(.36);
+  transition: transform .22s ease, opacity .22s ease;
+}
+.score-eq i:nth-child(2) { transform: scaleY(.62); }
+.is-playing .score-eq i:nth-child(1) { animation: tsScoreEq 1.15s ease-in-out infinite; }
+.is-playing .score-eq i:nth-child(2) { animation: tsScoreEq .84s ease-in-out .16s infinite; }
+.is-playing .score-eq i:nth-child(3) { animation: tsScoreEq 1.3s ease-in-out .3s infinite; }
+.is-loading .score-eq i { opacity: .45; }
+
+/* Homepage Hero Pill (Option 3) */
+body[data-page="home"] .hero-foot-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+body[data-page="home"] .hero-score-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+body[data-page="home"] .hero-score-credit {
+  position: absolute;
+  right: 2px;
+  bottom: calc(100% + 7px);
+  font: 400 .62rem/1.2 var(--body);
+  letter-spacing: .02em;
+  text-transform: none;
+  color: rgba(235, 228, 216, .66);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .26s ease, transform .26s ease;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .7);
+}
+body[data-page="home"] .hero-foot-meta.is-playing .hero-score-credit {
+  opacity: 1;
+  transform: translateY(0);
+}
+body[data-page="home"] .hero-score-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 228, 216, .18);
+  background: rgba(16, 17, 20, .48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-subtle);
+  font: 500 .71rem/1 var(--body);
+  letter-spacing: .025em;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+body[data-page="home"] .hero-score-pill:is(:hover, :focus-visible) {
+  color: var(--text);
+  border-color: rgba(192, 179, 161, .52);
+  background: rgba(24, 25, 29, .72);
+}
+body[data-page="home"] .hero-score-pill.is-playing {
+  color: var(--text);
+  border-color: rgba(192, 179, 161, .64);
+  background: rgba(28, 26, 23, .78);
+}
+body[data-page="home"] .hero-score-pill:focus-visible {
+  outline: 2px solid var(--paper-accent);
+  outline-offset: 2px;
+}
+
+/* Film Dossier Slim Score Strip (Option B) */
+#film-file-dialog .file-score-strip {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 0 10px;
+  border-top: 1px solid var(--hairline);
+  min-width: 0;
+}
+#film-file-dialog .file-score-toggle {
+  appearance: none;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(235, 228, 216, .16);
+  background: rgba(255, 255, 255, .03);
+  color: var(--text-subtle);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+#film-file-dialog .file-score-toggle:is(:hover, :focus-visible) {
+  color: var(--text);
+  border-color: rgba(192, 179, 161, .52);
+  background: rgba(255, 255, 255, .07);
+}
+#film-file-dialog .file-score-toggle.is-playing {
+  color: var(--paper-accent);
+  border-color: rgba(192, 179, 161, .62);
+  background: rgba(192, 179, 161, .11);
+}
+#film-file-dialog .file-score-toggle:focus-visible {
+  outline: 2px solid var(--paper-accent);
+  outline-offset: 2px;
+}
+#film-file-dialog .file-score-toggle .file-score-play {
+  transform: translateX(.5px);
+}
+#film-file-dialog .file-score-toggle .file-score-pause {
+  display: none;
+}
+#film-file-dialog .file-score-toggle.is-playing .file-score-play {
+  display: none;
+}
+#film-file-dialog .file-score-toggle.is-playing .file-score-pause {
+  display: block;
+}
+#film-file-dialog .file-score-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#film-file-dialog .file-score-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+#film-file-dialog .file-score-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 .78rem/1.3 var(--body);
+  color: var(--muted);
+}
+#film-file-dialog .file-score-name strong {
+  font-weight: 500;
+  color: var(--text);
+}
+#film-file-dialog .file-score-sep {
+  opacity: .55;
+}
+#film-file-dialog .file-score-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+#film-file-dialog .file-score-time {
+  font: 400 .68rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  min-width: 2.3em;
+  text-align: end;
+}
+#film-file-dialog .file-score-strip.is-playing .file-score-time {
+  color: var(--paper-accent);
+}
+#film-file-dialog .file-score-track {
+  height: 1.5px;
+  margin: 5px 0 4px;
+  border-radius: 99px;
+  background: rgba(235, 228, 216, .1);
+  overflow: hidden;
+}
+#film-file-dialog .file-score-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--paper-accent);
+  transition: width .35s linear;
+}
+#film-file-dialog .file-score-rights {
+  margin: 0;
+  font: 400 .64rem/1.3 var(--body);
+  color: var(--muted);
+  opacity: .74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .score-eq i { animation: none !important; transform: scaleY(.72); }
+  body[data-page="home"] .hero-score-credit,
+  #film-file-dialog .file-score-fill { transition: none !important; }
+}

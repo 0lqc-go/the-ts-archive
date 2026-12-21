@@ -2111,7 +2111,14 @@
             "Hans Zimmer"
           ]
         }
-      ]
+      ],
+      "ambience": {
+        "title": "Desert Chant",
+        "composer": "Hans Zimmer",
+        "src": "assets/audio/dune-part-three-desert-chant.m4a",
+        "loopEnd": 58.941995,
+        "rights": "Score excerpt · © Warner Bros. / Legendary / WaterTower Music"
+      }
     }
   },
   "media": {

@@ -24,10 +24,10 @@
   <link rel="stylesheet" href="archive-core.css?v=d12ec8d710">
   <link rel="stylesheet" href="screening-room.css?v=1e4f22ebf7">
   <link rel="stylesheet" href="archive-polish.css?v=2229696b26">
-  <link rel="stylesheet" href="cinematic-experience.css?v=81868d9524">
+  <link rel="stylesheet" href="cinematic-experience.css?v=81ddc808a5">
   <link rel="stylesheet" href="cinematic-round2.css?v=4a0a800194">
   <link rel="stylesheet" href="cinematic-round3.css?v=e06147111d">
-  <link rel="stylesheet" href="archive-mobile.css?v=d9af1d066b" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
+  <link rel="stylesheet" href="archive-mobile.css?v=e3b7e16cd5" media="(max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px)">
 
   <script src="archive-media.js?v=38daf2c417" defer></script>
   <script src="archive-site.js?v=cf4e0d00d1" defer></script>
@@ -37,6 +37,7 @@
   <script src="archive-explore.js?v=4218d0ca7e" defer></script>
   <script src="screening-data.js?v=af709863f0" defer></script>
   <script src="screening-room.js?v=3c2c592855" defer></script>
+  <script src="archive-audio.js?v=51776f665d" defer></script>
 </head>
 <body data-page="home">
 
@@ -57,7 +58,19 @@
           <p>Film awards by decade.<br>Lists for the films that stayed.</p>
         </div>
       </div>
-      <div class="hero-foot"><a href="#decades">BROWSE THE ARCHIVE <span>↓</span></a><span class="hero-caption">On the cover <b id="cover-credit"></b></span></div>
+      <div class="hero-foot">
+        <a href="#decades">BROWSE THE ARCHIVE <span>↓</span></a>
+        <div class="hero-foot-meta">
+          <span class="hero-caption">On the cover <b id="cover-credit"></b></span>
+          <div class="hero-score-wrap">
+            <span class="hero-score-credit" aria-hidden="true">Hans Zimmer · © Warner Bros. / WaterTower Music</span>
+            <button type="button" class="hero-score-pill" data-archive-score data-score-src="assets/audio/dune-part-three-desert-chant.m4a" data-score-loop-end="58.941995" data-score-title="Desert Chant" data-score-composer="Hans Zimmer" data-score-film="Dune: Part Three" data-score-art="assets/films/dune-part-three-shelf-poster.webp" aria-pressed="false" aria-label="Play Desert Chant by Hans Zimmer from Dune: Part Three" title="Desert Chant · Hans Zimmer · © Warner Bros. / Legendary / WaterTower Music">
+              <span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="hero-score-label">Desert Chant</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
     <p id="content-status" class="content-status section-shell" role="status">Loading the archive…</p>
     <section class="archive-directory section-shell" id="decades" aria-labelledby="decades-title">
