@@ -391,6 +391,35 @@
           btn.setAttribute('aria-pressed', String(Number(btn.dataset.dailyOffset) === offset));
         });
         setRecentHint(active);
+        const scoreSlot = section.querySelector('.daily-score-slot');
+        if (scoreSlot) {
+          const ambience = data.ambienceFor?.(film) || null;
+          if (ambience?.src) {
+            const fullTitle = ambience.title || 'Original Score';
+            const shortLabel = ambience.shortTitle || fullTitle;
+            const creditLine = [ambience.composer, ambience.rights].filter(Boolean).join(' · ');
+            const titleMeta = [fullTitle, ambience.composer].filter(Boolean).join(' · ');
+            scoreSlot.innerHTML = `<div class="daily-score-strip" data-daily-score>
+              <button type="button" class="daily-score-pill" data-archive-score data-score-src="${esc(ambience.src)}" data-score-loop-end="${esc(String(ambience.loopEnd || 0))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(ambience.composer || '')}" data-score-film="${esc(film.title)}" data-score-art="${esc(ambience.art || film.poster || '')}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${ambience.composer ? ` by ${esc(ambience.composer)}` : ''} from ${esc(film.title)}" title="${esc([fullTitle, creditLine].filter(Boolean).join(' · '))}">
+                <span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="daily-score-label">${esc(shortLabel)}</span>
+              </button>
+              <div class="daily-score-meta">
+                <div class="daily-score-top">
+                  <span class="daily-score-title">${esc(titleMeta)}</span>
+                  <span class="daily-score-time" data-score-time>∞</span>
+                </div>
+                ${ambience.rights ? `<p class="daily-score-rights">${esc(ambience.rights)}</p>` : ''}
+              </div>
+              <span class="daily-score-progress" aria-hidden="true"><span class="daily-score-fill" data-score-fill></span></span>
+            </div>`;
+            scoreSlot.hidden = false;
+            window.ArchiveAudio?.syncUI();
+          } else {
+            scoreSlot.hidden = true;
+            scoreSlot.replaceChildren();
+          }
+        }
       }
       function draw() {
         const realNow = new Date();
@@ -428,7 +457,7 @@
           ? `<details class="daily-recent"><summary class="daily-recent-bar"><span class="daily-recent-title">Recent frames</span><span class="daily-recent-active"></span><svg class="daily-recent-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 4.25 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></details>`
           : '';
         section.innerHTML = `<div class="screening-daily-heading"><div class="screening-daily-head-left"><span class="screening-daily-label">Frame of the day</span><button type="button" class="screening-daily-reset" hidden>Back to today ↺</button></div><time></time></div>
-          <a class="screening-daily-card"></a>${recentMarkup}`;
+          <a class="screening-daily-card"></a>${recentMarkup}<div class="daily-score-slot" hidden></div>`;
         paintStage(false);
       }
       section.addEventListener('click', event => {

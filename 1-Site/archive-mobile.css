@@ -781,43 +781,80 @@
     display: none;
   }
 
-  /* Film dossier slim score strip on phones */
-  #film-file-dialog .file-score-strip {
-    gap: 9px;
-    padding: 7px 0 8px;
+  /* Film dossier frosted score pill beside Letterboxd & Copy Link on phones */
+  #film-file-dialog .file-score-wrap {
+    margin-inline-end: 2px;
   }
-  #film-file-dialog .file-score-toggle {
-    width: 25px;
-    height: 25px;
-  }
-  #film-file-dialog .file-score-toggle svg {
-    width: 9px;
-    height: 9px;
-  }
-  #film-file-dialog .file-score-name {
-    font-size: .69rem;
-    line-height: 1.25;
-  }
-  #film-file-dialog .file-score-right {
+  #film-file-dialog .file-score-pill {
+    height: 24px;
+    padding: 0 9px;
     gap: 5px;
+    font-size: .61rem;
+    letter-spacing: .015em;
   }
-  #film-file-dialog .file-score-right .score-eq,
-  #film-file-dialog .file-score-right .score-eq i {
+  #film-file-dialog .file-score-pill .score-eq,
+  #film-file-dialog .file-score-pill .score-eq i {
     height: 8px;
   }
-  #film-file-dialog .file-score-time {
-    font-size: .6rem;
+  #film-file-dialog .file-score-tip {
+    right: -54px;
+    bottom: calc(100% + 48px);
+    width: max-content;
+    max-width: min(304px, calc(100dvw - 44px));
+    padding: 6px 10px;
+    white-space: normal;
   }
-  #film-file-dialog .file-score-track {
-    margin: 4px 0 3px;
+  #film-file-dialog .file-score-tip strong {
+    font-size: .67rem;
   }
-  #film-file-dialog .file-score-rights {
+  #film-file-dialog .file-score-tip small {
     font-size: .56rem;
+  }
+
+  /* Frame of the Day ambient score row on phones */
+  .daily-score-slot {
+    margin-top: 6px;
+  }
+  .daily-score-strip {
+    gap: 9px;
+    padding: 7px 0 7px;
+  }
+  .daily-score-pill {
+    height: 24px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: .61rem;
+    letter-spacing: .015em;
+  }
+  .daily-score-pill .score-eq,
+  .daily-score-pill .score-eq i {
+    height: 8px;
+  }
+  .daily-score-title {
+    font-size: .65rem;
+    line-height: 1.25;
+  }
+  .daily-score-time {
+    font-size: .58rem;
+  }
+  .daily-score-rights {
+    font-size: .54rem;
+  }
+}
+
+@media (max-width: 680px) {
+  #film-file-dialog .file-score-pill {
+    gap: 0;
+    padding: 0 8px;
+  }
+  #film-file-dialog .file-score-label {
+    display: none;
   }
 }
 
 @media (max-width: 370px) {
-  body[data-page="home"] .hero-score-pill {
+  body[data-page="home"] .hero-score-pill,
+  .daily-score-pill {
     height: 23px;
     padding: 0 8px;
     font-size: .58rem;

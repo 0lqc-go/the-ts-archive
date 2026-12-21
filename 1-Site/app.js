@@ -736,6 +736,7 @@
       const url = new URL(location.href);
       url.searchParams.delete('from');
       url.searchParams.delete('film');
+      url.searchParams.delete('score');
       url.searchParams.delete('journey');
       url.searchParams.delete('shot');
       site.replaceLocation(url);
@@ -1450,10 +1451,21 @@
     return dossierDisclosure('frames','Selected frames',gallery.length,`<ul class="file-frames-grid ts-contact-sheet">${thumbnails}</ul>`,false,'film-file-section file-frames');
   }
 
-  function dossierActions(slug, info) {
+  function dossierActions(slug, info, ambienceArt = '') {
+    const ambience = info.ambience?.src ? info.ambience : null;
+    let scoreControl = '';
+    if (ambience) {
+      const fullTitle = ambience.title || 'Original Score';
+      const shortLabel = ambience.shortTitle || fullTitle;
+      const rightsShort = String(ambience.rights || '').replace(/^Score excerpt\s*·\s*/i, '');
+      const subLine = [ambience.composer, rightsShort].filter(Boolean).join(' · ');
+      const fullCredit = [fullTitle, subLine].filter(Boolean).join(' · ');
+      scoreControl = `<div class="file-score-wrap" data-file-score><button type="button" class="file-score-pill" data-archive-score data-score-src="${esc(ambience.src)}" data-score-loop-end="${esc(String(ambience.loopEnd || 0))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(ambience.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${ambience.composer ? ` by ${esc(ambience.composer)}` : ''}" title="${esc(fullCredit)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-label">${esc(shortLabel)}</span></button><span class="file-score-tip" role="tooltip"><strong>${esc(fullTitle)}</strong>${subLine ? `<small>${esc(subLine)}</small>` : ''}<small class="file-score-armed-hint">Tap anywhere to play</small></span></div>`;
+    }
     const letterboxd = `<a class="file-action file-letterboxd file-letterboxd-icon" href="${esc(info.url)}" ${external} aria-label="View ${esc(info.title)} on Letterboxd" title="View on Letterboxd"><svg viewBox="0 0 26 12" width="25" height="12" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg></a>`;
-    const copyLink = `<button type="button" class="file-action file-copy-link" data-copy-film="${esc(slug)}" aria-label="Copy link to ${esc(info.title)}" title="Copy film link"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>`;
-    return `<div class="file-meta-actions">${letterboxd}${copyLink}</div>`;
+    const copyTitle = ambience ? 'Copy film link with looping score' : 'Copy film link';
+    const copyLink = `<button type="button" class="file-action file-copy-link" data-copy-film="${esc(slug)}" aria-label="${esc(copyTitle)} for ${esc(info.title)}" title="${esc(copyTitle)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>`;
+    return `<div class="file-meta-actions">${scoreControl}${letterboxd}${copyLink}</div>`;
   }
 
   async function fillFilmConnections(details) {
@@ -1603,7 +1615,7 @@
     openDialog(personDialog, '#person-title', trigger);
   }
 
-  function openFilmFile(slug, trigger, restoring = false) {
+  function openFilmFile(slug, trigger, restoring = false, autoScore = false) {
     if (!filmDialog || !film(slug)) return;
     if (!restoring) suspendDossier(trigger);
     const info = film(slug);
@@ -1651,20 +1663,6 @@
     if (ambience) filmDialog.dataset.scoreSrc = ambience.src;
     else delete filmDialog.dataset.scoreSrc;
     const ambienceArt = movieArt.poster || dossierStill || '';
-    const scoreStripMarkup = ambience ? `<div class="file-score-strip" data-file-score>
-      <button type="button" class="file-score-toggle" data-archive-score data-score-src="${esc(ambience.src)}" data-score-loop-end="${esc(String(ambience.loopEnd || 0))}" data-score-title="${esc(ambience.title || 'Original Score')}" data-score-composer="${esc(ambience.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(ambience.title || 'Original Score')}${ambience.composer ? ` by ${esc(ambience.composer)}` : ''}">
-        <svg class="file-score-play" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 2.1v7.8L9.8 6 3 2.1Z"/></svg>
-        <svg class="file-score-pause" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2.2" width="2.4" height="7.6" rx=".6"/><rect x="7.1" y="2.2" width="2.4" height="7.6" rx=".6"/></svg>
-      </button>
-      <div class="file-score-body">
-        <div class="file-score-top">
-          <span class="file-score-name"><strong>${esc(ambience.title || 'Original Score')}</strong>${ambience.composer ? `<span class="file-score-sep"> · </span><span class="file-score-composer">${esc(ambience.composer)}</span>` : ''}</span>
-          <span class="file-score-right"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-time" data-score-time>∞</span></span>
-        </div>
-        <div class="file-score-track" aria-hidden="true"><span class="file-score-fill" data-score-fill></span></div>
-        ${ambience.rights ? `<p class="file-score-rights">${esc(ambience.rights)}</p>` : ''}
-      </div>
-    </div>` : '';
     filmDialog.dataset.film = slug;
     filmDialog.classList.toggle('file-has-backdrop',Boolean(dossierStill));
     filmDialog.classList.remove('file-scrolled','file-title-scrolled','ts-film-fitted');
@@ -1673,9 +1671,8 @@
       ${dossierStill ? frameDialog
         ? frameButton(dossierStill, info.title, 'film-file-frame', imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true), ` data-film="${esc(slug)}" tabindex="-1"`)
         : `<div class="film-file-frame">${imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true)}</div>` : ''}
-      <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(yearDisplay)}${directorNames.length ? ` · ${directorNames.map(name=>hasPerson(name) ? personLink(name,name,'person-link',editionId+'/'+slug) : esc(name)).join(' &amp; ')}` : ''}</p><div class="file-meta-bottom">${tallyMarkup}${dossierActions(slug,info,dossierStill)}</div></div></div>
+      <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(yearDisplay)}${directorNames.length ? ` · ${directorNames.map(name=>hasPerson(name) ? personLink(name,name,'person-link',editionId+'/'+slug) : esc(name)).join(' &amp; ')}` : ''}</p><div class="file-meta-bottom">${tallyMarkup}${dossierActions(slug,info,ambienceArt)}</div></div></div>
       <div class="film-file-sections file-dossier-accordion">
-      ${scoreStripMarkup}
       ${wonAwardsSection(wins)}
       ${mentionsGroup}${dossierFrames(slug,gallery)}${groups.join('')}
       ${snubSection}${finalCreditSection}${connectionSection}
@@ -1685,6 +1682,16 @@
     openDialog(filmDialog, '#film-file-title', trigger);
     fitFilmFileViewport();
     syncFilmFileBackdrop();
+    if (ambience && autoScore) {
+      window.ArchiveAudio?.autoStart({
+        src: ambience.src,
+        loopEnd: ambience.loopEnd,
+        title: ambience.title || 'Original Score',
+        composer: ambience.composer || '',
+        film: info.title,
+        art: ambienceArt
+      });
+    }
     if (movieArt.poster && canWarmArtwork() && frameDialog) {
       const button=$('.file-poster-enlarge',filmDialog);
       const warm=()=>{
@@ -1968,12 +1975,14 @@
     if (button.matches('[data-copy-award]')) { copyAwardLink(button); return; }
     if (button.matches('[data-copy-film]')) {
       const slug = button.dataset.copyFilm;
-      const url = new URL('awards.html?edition=' + encodeURIComponent(editionId) + '&film=' + encodeURIComponent(slug), location.href).href;
+      const hasScore = Boolean(film(slug)?.ambience?.src);
+      const baseTitle = hasScore ? 'Copy film link with looping score' : 'Copy film link';
+      const url = new URL('awards.html?edition=' + encodeURIComponent(editionId) + '&film=' + encodeURIComponent(slug) + (hasScore ? '&score=1' : ''), location.href).href;
       navigator.clipboard?.writeText(url).catch(() => {});
       button.dataset.copied = 'true';
       button.title = 'Link copied';
       clearTimeout(button._copyTimer);
-      button._copyTimer = setTimeout(() => { delete button.dataset.copied; button.title = 'Copy film link'; }, 1800);
+      button._copyTimer = setTimeout(() => { delete button.dataset.copied; button.title = baseTitle; }, 1800);
       return;
     }
     if (button.matches('[data-mentions-toggle]')) {
@@ -2092,9 +2101,10 @@
       const query=target.searchParams;
       const directAward=awardsById.get(query.get('award'));
       const directFilm=query.get('film'),directPerson=query.get('artist');
+      const directScore=query.get('score')==='1';
       visitActive=true;
       if (directAward) openAward(directAward.number-1,globalSearchButton,false,true);
-      else if(directFilm&&film(directFilm))openFilmFile(directFilm,globalSearchButton,true);
+      else if(directFilm&&film(directFilm))openFilmFile(directFilm,globalSearchButton,true,directScore);
       else if(directPerson&&people.has(directPerson))openPersonFile(directPerson,globalSearchButton,true);
       else return false;
       return true;
@@ -2202,7 +2212,8 @@
   else {
     const directFilm = site.params.get('film');
     const directPerson = site.params.get('artist');
-    if (directFilm && film(directFilm)) requestAnimationFrame(() => openFilmFile(directFilm, globalSearchButton));
+    const directScore = site.params.get('score') === '1';
+    if (directFilm && film(directFilm)) requestAnimationFrame(() => openFilmFile(directFilm, globalSearchButton, false, directScore));
     else if (directPerson && people.has(directPerson)) requestAnimationFrame(() => openPersonFile(directPerson, globalSearchButton));
   }
 })().catch(error => window.ArchiveSite.showError(error));

@@ -2113,11 +2113,28 @@
     return q ? {...q, tiebreaker: true} : null;
   }
 
+  const filmAmbience = {
+    'dune-part-three': {
+      title: 'Desert Chant — Humming',
+      shortTitle: 'Desert Chant',
+      composer: 'Hans Zimmer',
+      src: 'assets/audio/dune-part-three-desert-chant.m4a',
+      loopEnd: 58.941995,
+      art: 'assets/films/dune-part-three-shelf-poster.webp',
+      rights: 'Score excerpt · © Warner Bros. / Legendary / WaterTower Music'
+    }
+  };
+  function ambienceFor(film) {
+    if (!film) return null;
+    const slug = typeof film === 'string' ? film : film.slug;
+    return slug ? (filmAmbience[slug] || null) : null;
+  }
+
   const API = {
     makeArchive, makeQuiz, drawQuizQuestions, drawFragmentsQuestions, drawCinemaNightQuestions,
     cinemaNightMaxRounds, cinemaNightCycle, finalCutMaxWager, drawFinalCutQuestions, drawTiebreakerQuestion,
     quizPool, gameFilterOptions, filterBlindRankings, filterSacrifices, filmInCollection, filmMatchesFilters,
-    dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle,
+    dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle, ambienceFor,
     cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms,
     normalizeFilmTitle, matchFragmentGuess, searchCatalogTitles, questionFilmKeys,
     memoryTypes, paletteScopes, fragmentScopes, sourceFilters, thematicCollections,
