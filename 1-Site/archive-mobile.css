@@ -743,3 +743,86 @@
     height: 10px;
   }
 }
+
+/* Ambient Score UI on phones: soft, compact, balanced single-row layout. */
+@media (max-width: 760px), (max-width: 932px) and (pointer: coarse) and (max-height: 500px) {
+  body[data-page="home"] .archive-hero .hero-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  body[data-page="home"] .hero-foot-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  body[data-page="home"] .hero-foot .hero-caption {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body[data-page="home"] .hero-score-pill {
+    height: 24px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: .61rem;
+    letter-spacing: .015em;
+  }
+  body[data-page="home"] .hero-score-pill .score-eq,
+  body[data-page="home"] .hero-score-pill .score-eq i {
+    height: 8px;
+  }
+  body[data-page="home"] .hero-score-credit {
+    display: none;
+  }
+
+  /* Film dossier slim score strip on phones */
+  #film-file-dialog .file-score-strip {
+    gap: 9px;
+    padding: 7px 0 8px;
+  }
+  #film-file-dialog .file-score-toggle {
+    width: 25px;
+    height: 25px;
+  }
+  #film-file-dialog .file-score-toggle svg {
+    width: 9px;
+    height: 9px;
+  }
+  #film-file-dialog .file-score-name {
+    font-size: .69rem;
+    line-height: 1.25;
+  }
+  #film-file-dialog .file-score-right {
+    gap: 5px;
+  }
+  #film-file-dialog .file-score-right .score-eq,
+  #film-file-dialog .file-score-right .score-eq i {
+    height: 8px;
+  }
+  #film-file-dialog .file-score-time {
+    font-size: .6rem;
+  }
+  #film-file-dialog .file-score-track {
+    margin: 4px 0 3px;
+  }
+  #film-file-dialog .file-score-rights {
+    font-size: .56rem;
+  }
+}
+
+@media (max-width: 370px) {
+  body[data-page="home"] .hero-score-pill {
+    height: 23px;
+    padding: 0 8px;
+    font-size: .58rem;
+  }
+  body[data-page="home"] .hero-foot .hero-caption {
+    font-size: .58rem;
+  }
+}

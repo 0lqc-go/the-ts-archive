@@ -761,6 +761,10 @@
     });
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
+      if (dialog === filmDialog && dialog.dataset.scoreSrc) {
+        window.ArchiveAudio?.stopFor(dialog.dataset.scoreSrc);
+        delete dialog.dataset.scoreSrc;
+      }
       const trigger = dialogTriggers.get(dialog);
       dialogTriggers.delete(dialog);
       const remaining = $('dialog[open]');
@@ -1639,6 +1643,28 @@
     const tallyMarkup = isCuratorFile
       ? `<p class="file-tally"><span>${esc(info.kind || 'Curator archive file')} · ${gallery.length} ${gallery.length === 1 ? 'still' : 'stills'}</span></p>`
       : `<p class="file-tally"><span class="file-tally-wide">${esc(winText)} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'honorable mention' : 'honorable mentions'}</span></span><span class="file-tally-narrow">${wins.length} ${wins.length === 1 ? 'win' : 'wins'} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'mention' : 'mentions'}</span></span></p>`;
+    const prevScoreSrc = filmDialog.dataset.scoreSrc || '';
+    const ambience = info.ambience?.src ? info.ambience : null;
+    if (prevScoreSrc && prevScoreSrc !== (ambience?.src || '')) {
+      window.ArchiveAudio?.stopFor(prevScoreSrc);
+    }
+    if (ambience) filmDialog.dataset.scoreSrc = ambience.src;
+    else delete filmDialog.dataset.scoreSrc;
+    const ambienceArt = movieArt.poster || dossierStill || '';
+    const scoreStripMarkup = ambience ? `<div class="file-score-strip" data-file-score>
+      <button type="button" class="file-score-toggle" data-archive-score data-score-src="${esc(ambience.src)}" data-score-loop-end="${esc(String(ambience.loopEnd || 0))}" data-score-title="${esc(ambience.title || 'Original Score')}" data-score-composer="${esc(ambience.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(ambience.title || 'Original Score')}${ambience.composer ? ` by ${esc(ambience.composer)}` : ''}">
+        <svg class="file-score-play" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 2.1v7.8L9.8 6 3 2.1Z"/></svg>
+        <svg class="file-score-pause" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2.2" width="2.4" height="7.6" rx=".6"/><rect x="7.1" y="2.2" width="2.4" height="7.6" rx=".6"/></svg>
+      </button>
+      <div class="file-score-body">
+        <div class="file-score-top">
+          <span class="file-score-name"><strong>${esc(ambience.title || 'Original Score')}</strong>${ambience.composer ? `<span class="file-score-sep"> · </span><span class="file-score-composer">${esc(ambience.composer)}</span>` : ''}</span>
+          <span class="file-score-right"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-time" data-score-time>∞</span></span>
+        </div>
+        <div class="file-score-track" aria-hidden="true"><span class="file-score-fill" data-score-fill></span></div>
+        ${ambience.rights ? `<p class="file-score-rights">${esc(ambience.rights)}</p>` : ''}
+      </div>
+    </div>` : '';
     filmDialog.dataset.film = slug;
     filmDialog.classList.toggle('file-has-backdrop',Boolean(dossierStill));
     filmDialog.classList.remove('file-scrolled','file-title-scrolled','ts-film-fitted');
@@ -1649,11 +1675,13 @@
         : `<div class="film-file-frame">${imageMarkup(dossierStill, true, '(min-width: 1971px) 1080px, (min-width: 1440px) 55vw, (min-width: 920px) 790px, 96vw', [16,9], true)}</div>` : ''}
       <div class="film-file-meta"><div class="file-poster">${dossierPoster(slug)}</div><div class="file-meta-copy"><h2 id="film-file-title" tabindex="-1">${esc(info.title)}</h2><p class="file-year">${esc(yearDisplay)}${directorNames.length ? ` · ${directorNames.map(name=>hasPerson(name) ? personLink(name,name,'person-link',editionId+'/'+slug) : esc(name)).join(' &amp; ')}` : ''}</p><div class="file-meta-bottom">${tallyMarkup}${dossierActions(slug,info,dossierStill)}</div></div></div>
       <div class="film-file-sections file-dossier-accordion">
+      ${scoreStripMarkup}
       ${wonAwardsSection(wins)}
       ${mentionsGroup}${dossierFrames(slug,gallery)}${groups.join('')}
       ${snubSection}${finalCreditSection}${connectionSection}
       ${!isCuratorFile && !wins.length && !mentionsGroup && !groups.length && !snubs.length ? '<p class="empty-index">No selections in this edition.</p>' : ''}</div>`;
     $('#film-file-content').scrollTop = 0;
+    window.ArchiveAudio?.syncUI();
     openDialog(filmDialog, '#film-file-title', trigger);
     fitFilmFileViewport();
     syncFilmFileBackdrop();
