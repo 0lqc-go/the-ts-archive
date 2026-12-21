@@ -1977,7 +1977,7 @@
       const slug = button.dataset.copyFilm;
       const hasScore = Boolean(film(slug)?.ambience?.src);
       const baseTitle = hasScore ? 'Copy film link with looping score' : 'Copy film link';
-      const url = new URL('awards.html?edition=' + encodeURIComponent(editionId) + '&film=' + encodeURIComponent(slug) + (hasScore ? '&score=1' : ''), location.href).href;
+      const url = new URL('f/' + encodeURIComponent(slug) + '/', location.href).href;
       navigator.clipboard?.writeText(url).catch(() => {});
       button.dataset.copied = 'true';
       button.title = 'Link copied';
