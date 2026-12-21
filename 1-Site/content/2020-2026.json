@@ -2113,7 +2113,8 @@
         }
       ],
       "ambience": {
-        "title": "Desert Chant",
+        "title": "Desert Chant — Humming",
+        "shortTitle": "Desert Chant",
         "composer": "Hans Zimmer",
         "src": "assets/audio/dune-part-three-desert-chant.m4a",
         "loopEnd": 58.941995,
