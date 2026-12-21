@@ -51,6 +51,7 @@ jobs:
               cp "$image" "$destination"
             fi
           done
+          python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 tools/build-share-pages.py --site-dir _site
           test -s _site/index.html
           test -s _site/404.html
