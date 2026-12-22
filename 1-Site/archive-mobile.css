@@ -807,7 +807,8 @@
   #film-file-dialog .file-score-tip strong {
     font-size: .67rem;
   }
-  #film-file-dialog .file-score-tip small {
+  #film-file-dialog .file-score-tip small,
+  #film-file-dialog .file-score-tip-clock {
     font-size: .56rem;
   }
 
@@ -821,6 +822,7 @@
   }
   .daily-score-pill {
     height: 24px;
+    max-width: 132px;
     padding: 0 9px;
     gap: 5px;
     font-size: .61rem;

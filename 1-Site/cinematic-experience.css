@@ -1554,6 +1554,7 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   align-items: center;
   gap: 7px;
   height: 28px;
+  max-width: 178px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid rgba(235, 228, 216, .18);
@@ -1567,6 +1568,11 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   white-space: nowrap;
   cursor: pointer;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+#film-file-dialog .file-score-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 #film-file-dialog .file-score-pill:is(:hover, :focus-visible) {
   color: var(--text);
@@ -1598,7 +1604,7 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   padding: 7px 11px;
   border-radius: 7px;
   border: 1px solid rgba(235, 228, 216, .15);
-  background: rgba(16, 17, 20, .9);
+  background: rgba(16, 17, 20, .92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 10px 26px rgba(0, 0, 0, .48);
@@ -1609,6 +1615,15 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   transform: translateY(4px);
   transition: opacity .22s ease, transform .22s ease;
 }
+/* Invisible hover bridge so pointer can glide smoothly from the pill onto the source link. */
+#film-file-dialog .file-score-tip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+}
 #film-file-dialog .file-score-tip strong {
   font: 500 .74rem/1.25 var(--body);
   color: var(--text);
@@ -1617,6 +1632,30 @@ body[data-page="home"] .hero-score-pill:focus-visible {
 #film-file-dialog .file-score-tip small {
   font: 400 .62rem/1.28 var(--body);
   color: rgba(235, 228, 216, .66);
+}
+#film-file-dialog .file-score-tip-head {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 8px;
+}
+#film-file-dialog .file-score-tip-clock {
+  font: 400 .62rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+  color: rgba(235, 228, 216, .58);
+}
+#film-file-dialog .file-score-wrap.is-playing .file-score-tip-clock {
+  color: var(--paper-accent);
+}
+.score-source-link {
+  color: var(--paper-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper-accent) 42%, transparent);
+  transition: color .16s ease, border-color .16s ease;
+}
+.score-source-link:is(:hover, :focus-visible) {
+  color: var(--text);
+  border-bottom-color: currentColor;
 }
 #film-file-dialog .file-score-armed-hint {
   display: none;
@@ -1630,15 +1669,16 @@ body[data-page="home"] .hero-score-pill:focus-visible {
 #film-file-dialog .file-score-wrap:is(:hover, :focus-within, .is-revealed, .is-armed) .file-score-tip {
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
 }
 @media (min-width: 681px) {
   #film-file-dialog .file-meta-bottom:has(.file-score-pill) .file-tally {
-    padding-inline-end: 132px;
+    padding-inline-end: 168px;
   }
 }
 @media (min-width: 681px) and (max-width: 760px) {
   #film-file-dialog .file-meta-bottom:has(.file-score-pill) .file-tally {
-    padding-inline-end: 204px;
+    padding-inline-end: 224px;
   }
 }
 
@@ -1663,6 +1703,7 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   align-items: center;
   gap: 7px;
   height: 27px;
+  max-width: 176px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid rgba(235, 228, 216, .16);
@@ -1673,6 +1714,11 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   white-space: nowrap;
   cursor: pointer;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.daily-score-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .daily-score-pill:is(:hover, :focus-visible) {
   color: var(--text);
@@ -1723,7 +1769,7 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   margin: 2px 0 0;
   font: 400 .61rem/1.3 var(--body);
   color: var(--muted);
-  opacity: .74;
+  opacity: .84;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

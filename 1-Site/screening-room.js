@@ -346,11 +346,15 @@
       // games, ballots, or both full editions. Use the build-time projection.
       let archive;
       try {
-        const preview = await site.read('content/home-daily.json');
+        const [preview] = await Promise.all([
+          site.read('content/home-daily.json'),
+          window.ArchiveAudio?.loadPreviews?.()
+        ]);
         archive = preview.archive;
         imageMedia = preview.media;
       } catch {
-        ({archive} = await getContext());
+        const [ctx] = await Promise.all([getContext(), window.ArchiveAudio?.loadPreviews?.()]);
+        archive = ctx.archive;
       }
       let lastDay, selectedOffset = 0, slots = [];
       const fmtDate = d => new Intl.DateTimeFormat('en', {timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(d);
@@ -393,23 +397,30 @@
         setRecentHint(active);
         const scoreSlot = section.querySelector('.daily-score-slot');
         if (scoreSlot) {
-          const ambience = data.ambienceFor?.(film) || null;
-          if (ambience?.src) {
-            const fullTitle = ambience.title || 'Original Score';
-            const shortLabel = ambience.shortTitle || fullTitle;
-            const creditLine = [ambience.composer, ambience.rights].filter(Boolean).join(' · ');
-            const titleMeta = [fullTitle, ambience.composer].filter(Boolean).join(' · ');
-            scoreSlot.innerHTML = `<div class="daily-score-strip" data-daily-score>
-              <button type="button" class="daily-score-pill" data-archive-score data-score-src="${esc(ambience.src)}" data-score-loop-end="${esc(String(ambience.loopEnd || 0))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(ambience.composer || '')}" data-score-film="${esc(film.title)}" data-score-art="${esc(ambience.art || film.poster || '')}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${ambience.composer ? ` by ${esc(ambience.composer)}` : ''} from ${esc(film.title)}" title="${esc([fullTitle, creditLine].filter(Boolean).join(' · '))}">
+          const score = window.ArchiveAudio?.scoreFor?.(film) || data.ambienceFor?.(film) || null;
+          if (score?.src) {
+            const isPreview = score.kind === 'preview';
+            const fullTitle = score.title || 'Original Score';
+            const shortLabel = score.shortTitle || fullTitle;
+            const titleMeta = [fullTitle, score.composer].filter(Boolean).join(' · ');
+            const idleClock = isPreview ? '0:30' : '∞';
+            const rightsMarkup = isPreview
+              ? `<p class="daily-score-rights">30s official preview${score.sourceUrl ? ` · <a class="score-source-link" href="${esc(score.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(score.sourceName || 'Apple Music')} ↗</a>` : ''}</p>`
+              : (score.rights ? `<p class="daily-score-rights">${esc(score.rights)}</p>` : '');
+            const tooltip = isPreview
+              ? `${titleMeta} · 30s preview via ${score.sourceName || 'Apple Music'}`
+              : [fullTitle, score.composer, score.rights].filter(Boolean).join(' · ');
+            scoreSlot.innerHTML = `<div class="daily-score-strip" data-daily-score data-score-kind="${isPreview ? 'preview' : 'loop'}">
+              <button type="button" class="daily-score-pill" data-archive-score data-score-kind="${isPreview ? 'preview' : 'loop'}" data-score-src="${esc(score.src)}" data-score-loop-end="${esc(String(score.loopEnd || 0))}" data-score-duration="${esc(String(score.duration || 0))}" data-score-track-id="${esc(String(score.trackId || ''))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(score.composer || '')}" data-score-film="${esc(film.title)}" data-score-art="${esc(score.art || film.poster || '')}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${score.composer ? ` by ${esc(score.composer)}` : ''} from ${esc(film.title)}" title="${esc(tooltip)}">
                 <span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="daily-score-label">${esc(shortLabel)}</span>
               </button>
               <div class="daily-score-meta">
                 <div class="daily-score-top">
                   <span class="daily-score-title">${esc(titleMeta)}</span>
-                  <span class="daily-score-time" data-score-time>∞</span>
+                  <span class="daily-score-time" data-score-time>${idleClock}</span>
                 </div>
-                ${ambience.rights ? `<p class="daily-score-rights">${esc(ambience.rights)}</p>` : ''}
+                ${rightsMarkup}
               </div>
               <span class="daily-score-progress" aria-hidden="true"><span class="daily-score-fill" data-score-fill></span></span>
             </div>`;

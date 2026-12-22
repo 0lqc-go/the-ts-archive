@@ -3,17 +3,58 @@
 
   const buffers = new Map();
   const loading = new Map();
+  let previewsMap = null;
+  let previewsPromise = null;
 
   let audioCtx = null;
   let gainNode = null;
   let sourceNode = null;
   let fallbackAudio = null;
-  let active = null; // { src, loopEnd, title, composer, film, art, startedAt, duration, loading }
+  let active = null; // { kind, src, loopEnd, duration, trackId, title, composer, film, art, startedAt, loading }
   let armedTrack = null;
   let gestureBound = false;
   let playVersion = 0;
   let tickTimer = null;
   const VOLUME = 0.78;
+
+  function loadPreviews() {
+    if (previewsMap) return Promise.resolve(previewsMap);
+    if (previewsPromise) return previewsPromise;
+    const reader = window.ArchiveSite?.read
+      ? window.ArchiveSite.read('content/score-previews.json')
+      : fetch(new URL('content/score-previews.json', location.href).href, { cache: 'no-cache' })
+          .then(res => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          });
+    previewsPromise = reader
+      .then(data => {
+        previewsMap = (data && typeof data === 'object' && data.films) ? data.films : {};
+        return previewsMap;
+      })
+      .catch(() => {
+        previewsMap = {};
+        return previewsMap;
+      });
+    return previewsPromise;
+  }
+
+  function scoreFor(slugOrFilm, info) {
+    const slug = typeof slugOrFilm === 'string' ? slugOrFilm : (slugOrFilm?.slug || '');
+    const directAmb = info?.ambience?.src ? info.ambience : null;
+    if (directAmb) {
+      return { kind: 'loop', ...directAmb };
+    }
+    const dailyAmb = slug ? window.ArchiveScreeningData?.ambienceFor?.(slug) : null;
+    if (dailyAmb?.src) {
+      return { kind: 'loop', ...dailyAmb };
+    }
+    const preview = slug && previewsMap ? previewsMap[slug] : null;
+    if (preview?.src) {
+      return { kind: 'preview', duration: 30, sourceName: 'Apple Music', ...preview };
+    }
+    return null;
+  }
 
   function ensureAudioSession() {
     try {
@@ -45,9 +86,13 @@
   function fadeElement(el, target, ms) {
     const from = el.volume;
     const t0 = performance.now();
+    const fadeId = (el._fadeId = (el._fadeId || 0) + 1);
     function step(now) {
+      if (el._fadeId !== fadeId) return;
       const p = Math.min(1, (now - t0) / ms);
-      el.volume = Math.max(0, Math.min(1, from + (target - from) * p));
+      try {
+        el.volume = Math.max(0, Math.min(1, from + (target - from) * p));
+      } catch {}
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -75,6 +120,14 @@
     return promise;
   }
 
+  function refreshApplePreviewUrl(trackId) {
+    if (!trackId) return Promise.resolve(null);
+    return fetch(`https://itunes.apple.com/lookup?id=${encodeURIComponent(trackId)}`)
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => data?.results?.[0]?.previewUrl || null)
+      .catch(() => null);
+  }
+
   function stopWebAudio() {
     const oldNode = sourceNode;
     const oldGain = gainNode;
@@ -97,6 +150,7 @@
     if (!fallbackAudio) return;
     const el = fallbackAudio;
     fallbackAudio = null;
+    el._stopped = true;
     fadeElement(el, 0, 260);
     setTimeout(() => {
       try { el.pause(); } catch {}
@@ -147,14 +201,16 @@
       window.addEventListener('touchstart', onFirstGesture, { capture: true, passive: true });
       window.addEventListener('keydown', onFirstGesture, { capture: true });
     }
-    // Pre-fetch the tiny loop file quietly while armed so first tap starts instantly.
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) {
-        if (!audioCtx) audioCtx = new Ctx();
-        loadBuffer(track.src).catch(() => {});
-      }
-    } catch {}
+    // Pre-fetch local loop file quietly while armed so first tap starts instantly.
+    if (track.kind !== 'preview') {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          if (!audioCtx) audioCtx = new Ctx();
+          loadBuffer(track.src).catch(() => {});
+        }
+      } catch {}
+    }
     syncUI();
   }
 
@@ -174,15 +230,37 @@
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
+  function formatShortClock(sec) {
+    const total = Math.max(0, Math.floor(sec));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
   function syncUI() {
     const src = active?.src || '';
     const armedSrc = armedTrack?.src || '';
     const isLoading = Boolean(active?.loading);
-    const elapsed = active && !isLoading ? (performance.now() - active.startedAt) / 1000 : 0;
-    const dur = active?.duration || active?.loopEnd || 58.94;
-    const pct = active && !isLoading && dur > 0 ? ((elapsed % dur) / dur) * 100 : 0;
+    const isPreviewActive = active?.kind === 'preview';
+    let elapsed = 0;
+    let dur = active?.duration || active?.loopEnd || (isPreviewActive ? 30 : 58.94);
+    if (active && !isLoading) {
+      if (isPreviewActive && fallbackAudio) {
+        elapsed = fallbackAudio.currentTime || 0;
+        if (Number.isFinite(fallbackAudio.duration) && fallbackAudio.duration > 1) {
+          dur = fallbackAudio.duration;
+          active.duration = dur;
+        }
+      } else {
+        elapsed = (performance.now() - active.startedAt) / 1000;
+      }
+    }
+    const pct = active && !isLoading && dur > 0
+      ? (isPreviewActive ? Math.min(100, (elapsed / dur) * 100) : ((elapsed % dur) / dur) * 100)
+      : 0;
 
     document.querySelectorAll('[data-archive-score]').forEach(btn => {
+      const btnKind = btn.dataset.scoreKind === 'preview' ? 'preview' : 'loop';
       const match = Boolean(src) && btn.dataset.scoreSrc === src;
       const armed = !match && Boolean(armedSrc) && btn.dataset.scoreSrc === armedSrc;
       btn.setAttribute('aria-pressed', String(match));
@@ -195,7 +273,15 @@
         container.classList.toggle('is-loading', match && isLoading);
         container.classList.toggle('is-armed', armed);
         const timeEl = container.querySelector('[data-score-time]');
-        if (timeEl) timeEl.textContent = match ? (isLoading ? '…' : formatClock(elapsed)) : '∞';
+        if (timeEl) {
+          if (match) {
+            if (isLoading) timeEl.textContent = '…';
+            else if (isPreviewActive) timeEl.textContent = `${formatShortClock(elapsed)} / ${formatShortClock(dur)}`;
+            else timeEl.textContent = formatClock(elapsed);
+          } else {
+            timeEl.textContent = btnKind === 'preview' ? '0:30' : '∞';
+          }
+        }
         const fillEl = container.querySelector('[data-score-fill]');
         if (fillEl) fillEl.style.width = match ? `${pct.toFixed(2)}%` : '0%';
       }
@@ -204,7 +290,7 @@
 
   function startTicker() {
     if (tickTimer) return;
-    tickTimer = setInterval(syncUI, 350);
+    tickTimer = setInterval(syncUI, 280);
   }
 
   function stopTicker() {
@@ -231,26 +317,120 @@
     if (active?.src === src) stop();
   }
 
+  async function startPreview(track, version, { fromAuto = false, retried = false } = {}) {
+    const el = new Audio();
+    el.loop = false;
+    el.preload = 'auto';
+    el.volume = 0.01;
+    el.src = track.src;
+    fallbackAudio = el;
+
+    el.addEventListener('timeupdate', () => {
+      if (el._stopped || el !== fallbackAudio) return;
+      if (Number.isFinite(el.duration) && el.duration > 3) {
+        const rem = el.duration - el.currentTime;
+        if (rem <= 1.35 && !el._fadingOut) {
+          el._fadingOut = true;
+          fadeElement(el, 0.001, Math.max(250, rem * 950));
+        }
+      }
+    });
+    el.addEventListener('ended', () => {
+      if (el._stopped || el !== fallbackAudio) return;
+      fallbackAudio = null;
+      const prev = active;
+      active = null;
+      stopTicker();
+      setMediaSession(prev, false);
+      syncUI();
+    });
+
+    try {
+      const playPromise = el.play();
+      if (fromAuto) {
+        await Promise.race([
+          playPromise,
+          new Promise((_, reject) => setTimeout(() => reject(new Error('AutoplayTimeout')), 1200))
+        ]);
+      } else {
+        await playPromise;
+      }
+      if (version !== playVersion || !active) {
+        el.pause();
+        return false;
+      }
+      fadeElement(el, VOLUME, 450);
+      active.startedAt = performance.now();
+      active.duration = (Number.isFinite(el.duration) && el.duration > 1) ? el.duration : (Number(track.duration) || 30);
+      active.loading = false;
+      setMediaSession(active, true);
+      startTicker();
+      syncUI();
+      return true;
+    } catch (err) {
+      try { el.pause(); } catch {}
+      if (fallbackAudio === el) fallbackAudio = null;
+      if (version !== playVersion || !active) return false;
+
+      // Self-heal stale previewUrl once via official iTunes lookup by trackId.
+      const isAutoplayBlocked = err?.name === 'NotAllowedError' || err?.message === 'AutoplayTimeout';
+      if (!isAutoplayBlocked && !retried && track.trackId) {
+        const freshUrl = await refreshApplePreviewUrl(track.trackId);
+        if (version !== playVersion || !active) return false;
+        if (freshUrl && freshUrl !== track.src) {
+          const oldSrc = track.src;
+          track.src = freshUrl;
+          active.src = freshUrl;
+          if (previewsMap) {
+            for (const entry of Object.values(previewsMap)) {
+              if (entry && entry.trackId === track.trackId) entry.src = freshUrl;
+            }
+          }
+          document.querySelectorAll('[data-archive-score]').forEach(btn => {
+            if (btn.dataset.scoreSrc === oldSrc) btn.dataset.scoreSrc = freshUrl;
+          });
+          return startPreview(track, version, { fromAuto, retried: true });
+        }
+      }
+
+      active = null;
+      stopTicker();
+      if (fromAuto) {
+        armForGesture(track);
+      } else {
+        syncUI();
+      }
+      return false;
+    }
+  }
+
   async function start(track, { fromAuto = false } = {}) {
     if (!track?.src) return false;
     clearArmed();
     const version = ++playVersion;
+    const kind = track.kind === 'preview' ? 'preview' : 'loop';
     ensureAudioSession();
     stopWebAudio();
     stopFallback();
 
     active = {
+      kind,
       src: track.src,
       loopEnd: Number(track.loopEnd) || 0,
+      duration: Number(track.duration) || Number(track.loopEnd) || (kind === 'preview' ? 30 : 0),
+      trackId: track.trackId || '',
       title: track.title || '',
       composer: track.composer || '',
       film: track.film || '',
       art: track.art || '',
       startedAt: performance.now(),
-      duration: Number(track.loopEnd) || 0,
       loading: true
     };
     syncUI();
+
+    if (kind === 'preview') {
+      return startPreview({ ...track, kind }, version, { fromAuto });
+    }
 
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -352,8 +532,11 @@
 
   function readTrack(btn) {
     return {
+      kind: btn.dataset.scoreKind === 'preview' ? 'preview' : 'loop',
       src: btn.dataset.scoreSrc || '',
       loopEnd: Number(btn.dataset.scoreLoopEnd) || 0,
+      duration: Number(btn.dataset.scoreDuration) || 0,
+      trackId: btn.dataset.scoreTrackId || '',
       title: btn.dataset.scoreTitle || '',
       composer: btn.dataset.scoreComposer || '',
       film: btn.dataset.scoreFilm || '',
@@ -366,7 +549,8 @@
     if (!wrap) return;
     wrap.classList.add('is-revealed');
     clearTimeout(wrap._revealTimer);
-    wrap._revealTimer = setTimeout(() => wrap.classList.remove('is-revealed'), 2800);
+    const ms = btn.dataset.scoreKind === 'preview' ? 4200 : 2800;
+    wrap._revealTimer = setTimeout(() => wrap.classList.remove('is-revealed'), ms);
   }
 
   function toggle(track, triggerBtn) {
@@ -389,6 +573,8 @@
   window.addEventListener('pagehide', () => stop());
 
   window.ArchiveAudio = Object.freeze({
+    loadPreviews,
+    scoreFor,
     toggle,
     start,
     autoStart,

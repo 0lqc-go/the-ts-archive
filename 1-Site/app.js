@@ -5,6 +5,7 @@
   // Fetch a known requested edition concurrently with the small catalogue.
   const earlyArchive=['2010-2019','2020-2026'].includes(requestedEdition)
     ? site.read(`content/${requestedEdition}.json`).catch(()=>null) : null;
+  const earlyScorePreviews = window.ArchiveAudio?.loadPreviews?.();
   const catalog = await site.catalog();
   const editionId = site.params.get('edition') ?? catalog.featuredEdition;
   const selected = catalog.editions.find(item => item.id === editionId);
@@ -12,6 +13,7 @@
   const theme = window.ArchiveTheme;
   theme.apply(document.body.dataset.page, selected.id);
   const archive = (earlyArchive && await earlyArchive) || await site.read(selected.content);
+  await earlyScorePreviews;
   const explore = window.ArchiveExplore;
   const rhythmAwards = new Set(['best-picture','best-scene','best-cinematography']);
   const exploreEngine = explore.createEngine(catalog, {edition: selected, archive});
@@ -1452,18 +1454,27 @@
   }
 
   function dossierActions(slug, info, ambienceArt = '') {
-    const ambience = info.ambience?.src ? info.ambience : null;
+    const score = window.ArchiveAudio?.scoreFor?.(slug, info) || (info.ambience?.src ? { kind: 'loop', ...info.ambience } : null);
     let scoreControl = '';
-    if (ambience) {
-      const fullTitle = ambience.title || 'Original Score';
-      const shortLabel = ambience.shortTitle || fullTitle;
-      const rightsShort = String(ambience.rights || '').replace(/^Score excerpt\s*·\s*/i, '');
-      const subLine = [ambience.composer, rightsShort].filter(Boolean).join(' · ');
-      const fullCredit = [fullTitle, subLine].filter(Boolean).join(' · ');
-      scoreControl = `<div class="file-score-wrap" data-file-score><button type="button" class="file-score-pill" data-archive-score data-score-src="${esc(ambience.src)}" data-score-loop-end="${esc(String(ambience.loopEnd || 0))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(ambience.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${ambience.composer ? ` by ${esc(ambience.composer)}` : ''}" title="${esc(fullCredit)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-label">${esc(shortLabel)}</span></button><span class="file-score-tip" role="tooltip"><strong>${esc(fullTitle)}</strong>${subLine ? `<small>${esc(subLine)}</small>` : ''}<small class="file-score-armed-hint">Tap anywhere to play</small></span></div>`;
+    if (score?.src) {
+      const isPreview = score.kind === 'preview';
+      const fullTitle = score.title || 'Original Score';
+      const shortLabel = score.shortTitle || fullTitle;
+      const rightsShort = String(score.rights || '').replace(/^Score excerpt\s*·\s*/i, '');
+      const subLine = [score.composer, rightsShort].filter(Boolean).join(' · ');
+      const fullCredit = isPreview
+        ? [fullTitle, score.composer, `30s preview via ${score.sourceName || 'Apple Music'}`].filter(Boolean).join(' · ')
+        : [fullTitle, subLine].filter(Boolean).join(' · ');
+      const tipHead = isPreview
+        ? `<span class="file-score-tip-head"><strong>${esc(fullTitle)}</strong><span class="file-score-tip-clock" data-score-time>0:30</span></span>`
+        : `<strong>${esc(fullTitle)}</strong>`;
+      const tipSub = isPreview
+        ? `<small>${score.composer ? `${esc(score.composer)} · ` : ''}30s preview${score.sourceUrl ? ` · <a class="score-source-link" href="${esc(score.sourceUrl)}" ${external}>${esc(score.sourceName || 'Apple Music')} ↗</a>` : ''}</small>`
+        : (subLine ? `<small>${esc(subLine)}</small>` : '');
+      scoreControl = `<div class="file-score-wrap" data-file-score data-score-kind="${isPreview ? 'preview' : 'loop'}"><button type="button" class="file-score-pill" data-archive-score data-score-kind="${isPreview ? 'preview' : 'loop'}" data-score-src="${esc(score.src)}" data-score-loop-end="${esc(String(score.loopEnd || 0))}" data-score-duration="${esc(String(score.duration || 0))}" data-score-track-id="${esc(String(score.trackId || ''))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(score.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${score.composer ? ` by ${esc(score.composer)}` : ''}" title="${esc(fullCredit)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-label">${esc(shortLabel)}</span></button><span class="file-score-tip" role="tooltip">${tipHead}${tipSub}<small class="file-score-armed-hint">Tap anywhere to play</small></span></div>`;
     }
     const letterboxd = `<a class="file-action file-letterboxd file-letterboxd-icon" href="${esc(info.url)}" ${external} aria-label="View ${esc(info.title)} on Letterboxd" title="View on Letterboxd"><svg viewBox="0 0 26 12" width="25" height="12" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg></a>`;
-    const copyTitle = ambience ? 'Copy film link with looping score' : 'Copy film link';
+    const copyTitle = info.ambience?.src ? 'Copy film link with looping score' : 'Copy film link';
     const copyLink = `<button type="button" class="file-action file-copy-link" data-copy-film="${esc(slug)}" aria-label="${esc(copyTitle)} for ${esc(info.title)}" title="${esc(copyTitle)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>`;
     return `<div class="file-meta-actions">${scoreControl}${letterboxd}${copyLink}</div>`;
   }
@@ -1656,11 +1667,11 @@
       ? `<p class="file-tally"><span>${esc(info.kind || 'Curator archive file')} · ${gallery.length} ${gallery.length === 1 ? 'still' : 'stills'}</span></p>`
       : `<p class="file-tally"><span class="file-tally-wide">${esc(winText)} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'honorable mention' : 'honorable mentions'}</span></span><span class="file-tally-narrow">${wins.length} ${wins.length === 1 ? 'win' : 'wins'} <span class="file-mention-count">· ${mentions.length} ${mentions.length === 1 ? 'mention' : 'mentions'}</span></span></p>`;
     const prevScoreSrc = filmDialog.dataset.scoreSrc || '';
-    const ambience = info.ambience?.src ? info.ambience : null;
-    if (prevScoreSrc && prevScoreSrc !== (ambience?.src || '')) {
+    const score = window.ArchiveAudio?.scoreFor?.(slug, info) || (info.ambience?.src ? { kind: 'loop', ...info.ambience } : null);
+    if (prevScoreSrc && prevScoreSrc !== (score?.src || '')) {
       window.ArchiveAudio?.stopFor(prevScoreSrc);
     }
-    if (ambience) filmDialog.dataset.scoreSrc = ambience.src;
+    if (score?.src) filmDialog.dataset.scoreSrc = score.src;
     else delete filmDialog.dataset.scoreSrc;
     const ambienceArt = movieArt.poster || dossierStill || '';
     filmDialog.dataset.film = slug;
@@ -1682,12 +1693,15 @@
     openDialog(filmDialog, '#film-file-title', trigger);
     fitFilmFileViewport();
     syncFilmFileBackdrop();
-    if (ambience && autoScore) {
+    if (score?.src && autoScore) {
       window.ArchiveAudio?.autoStart({
-        src: ambience.src,
-        loopEnd: ambience.loopEnd,
-        title: ambience.title || 'Original Score',
-        composer: ambience.composer || '',
+        kind: score.kind || 'loop',
+        src: score.src,
+        loopEnd: score.loopEnd,
+        duration: score.duration,
+        trackId: score.trackId,
+        title: score.title || 'Original Score',
+        composer: score.composer || '',
         film: info.title,
         art: ambienceArt
       });
