@@ -3,6 +3,8 @@
 
   const buffers = new Map();
   const loading = new Map();
+  const rawBuffers = new Map();
+  const rawLoading = new Map();
   let previewsMap = null;
   let previewsPromise = null;
 
@@ -13,6 +15,7 @@
   let active = null; // { kind, src, loopEnd, duration, trackId, title, composer, film, art, startedAt, loading }
   let armedTrack = null;
   let gestureBound = false;
+  let touchStartPos = null;
   let playVersion = 0;
   let tickTimer = null;
   const VOLUME = 0.78;
@@ -98,15 +101,32 @@
     requestAnimationFrame(step);
   }
 
-  function loadBuffer(src) {
-    if (buffers.has(src)) return Promise.resolve(buffers.get(src));
-    if (loading.has(src)) return loading.get(src);
+  function prefetchRaw(src) {
+    if (rawBuffers.has(src)) return Promise.resolve(rawBuffers.get(src));
+    if (rawLoading.has(src)) return rawLoading.get(src);
     const promise = fetch(src)
       .then(res => {
         if (!res.ok) throw new Error('Audio HTTP ' + res.status);
         return res.arrayBuffer();
       })
-      .then(arr => audioCtx.decodeAudioData(arr))
+      .then(arr => {
+        rawBuffers.set(src, arr);
+        rawLoading.delete(src);
+        return arr;
+      })
+      .catch(err => {
+        rawLoading.delete(src);
+        throw err;
+      });
+    rawLoading.set(src, promise);
+    return promise;
+  }
+
+  function loadBuffer(src) {
+    if (buffers.has(src)) return Promise.resolve(buffers.get(src));
+    if (loading.has(src)) return loading.get(src);
+    const promise = prefetchRaw(src)
+      .then(arr => audioCtx.decodeAudioData(arr.slice(0)))
       .then(decoded => {
         buffers.set(src, decoded);
         loading.delete(src);
@@ -118,6 +138,20 @@
       });
     loading.set(src, promise);
     return promise;
+  }
+
+  function unlockWebAudioSync() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      const silent = audioCtx.createBuffer(1, 1, 22050);
+      const node = audioCtx.createBufferSource();
+      node.buffer = silent;
+      node.connect(audioCtx.destination);
+      node.start(0);
+    } catch {}
   }
 
   function refreshApplePreviewUrl(trackId) {
@@ -157,9 +191,17 @@
     }, 280);
   }
 
+  function onTouchStart(event) {
+    const t = event.touches?.[0];
+    touchStartPos = t && event.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+  }
+
   function unbindGestureUnlock() {
     if (!gestureBound) return;
     gestureBound = false;
+    touchStartPos = null;
+    window.removeEventListener('touchstart', onTouchStart, true);
+    window.removeEventListener('touchend', onFirstGesture, true);
     window.removeEventListener('pointerdown', onFirstGesture, true);
     window.removeEventListener('click', onFirstGesture, true);
     window.removeEventListener('keydown', onFirstGesture, true);
@@ -173,6 +215,15 @@
   function onFirstGesture(event) {
     if (!armedTrack) { unbindGestureUnlock(); return; }
     if (event.type === 'pointerdown' && event.pointerType === 'touch') return;
+    if (event.type === 'touchend') {
+      const t = event.changedTouches?.[0];
+      const startPos = touchStartPos;
+      touchStartPos = null;
+      if (t && startPos && Math.hypot(t.clientX - startPos.x, t.clientY - startPos.y) > 12) {
+        // Ignore scroll/swipe gestures so armed playback stays ready for the first tap.
+        return;
+      }
+    }
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('.dialog-close') || target?.id === 'film-file-dialog') {
       clearArmed();
@@ -196,27 +247,24 @@
       return;
     }
     const track = armedTrack;
+    if (track.kind !== 'preview') unlockWebAudioSync();
     clearArmed();
-    start(track, { fromAuto: true });
+    start(track, { fromGesture: true });
   }
 
   function armForGesture(track) {
     armedTrack = track;
     if (!gestureBound) {
       gestureBound = true;
+      window.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
+      window.addEventListener('touchend', onFirstGesture, { capture: true, passive: true });
       window.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
       window.addEventListener('click', onFirstGesture, { capture: true, passive: true });
       window.addEventListener('keydown', onFirstGesture, { capture: true });
     }
-    // Pre-fetch local loop file quietly while armed so first tap starts instantly.
+    // Pre-fetch raw audio bytes quietly while armed (without blocking on a suspended AudioContext).
     if (track.kind !== 'preview') {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) {
-          if (!audioCtx) audioCtx = new Ctx();
-          loadBuffer(track.src).catch(() => {});
-        }
-      } catch {}
+      prefetchRaw(track.src).catch(() => {});
     }
     syncUI();
   }
@@ -324,7 +372,7 @@
     if (active?.src === src) stop();
   }
 
-  async function startPreview(track, version, { fromAuto = false, retried = false } = {}) {
+  async function startPreview(track, version, { fromAuto = false, fromGesture = false, retried = false } = {}) {
     const el = new Audio();
     el.loop = false;
     el.preload = 'auto';
@@ -396,13 +444,13 @@
           document.querySelectorAll('[data-archive-score]').forEach(btn => {
             if (btn.dataset.scoreSrc === oldSrc) btn.dataset.scoreSrc = freshUrl;
           });
-          return startPreview(track, version, { fromAuto, retried: true });
+          return startPreview(track, version, { fromAuto, fromGesture, retried: true });
         }
       }
 
       active = null;
       stopTicker();
-      if (fromAuto) {
+      if (fromAuto || (fromGesture && isAutoplayBlocked)) {
         armForGesture(track);
       } else {
         syncUI();
@@ -411,7 +459,7 @@
     }
   }
 
-  async function start(track, { fromAuto = false } = {}) {
+  async function start(track, { fromAuto = false, fromGesture = false } = {}) {
     if (!track?.src) return false;
     clearArmed();
     try {
@@ -439,7 +487,7 @@
     syncUI();
 
     if (kind === 'preview') {
-      return startPreview({ ...track, kind }, version, { fromAuto });
+      return startPreview({ ...track, kind }, version, { fromAuto, fromGesture });
     }
 
     try {
@@ -448,9 +496,9 @@
       if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === 'suspended') {
         const resumePromise = audioCtx.resume().catch(() => {});
-        await (fromAuto ? raceTimeout(resumePromise, 180) : resumePromise);
+        await (fromAuto ? raceTimeout(resumePromise, 180) : raceTimeout(resumePromise, 1500));
       }
-      if (fromAuto && audioCtx.state !== 'running') {
+      if ((fromAuto || fromGesture) && audioCtx.state !== 'running') {
         throw new Error('AutoplayBlocked');
       }
 
@@ -458,9 +506,9 @@
       if (version !== playVersion || !active) return false;
       if (audioCtx.state === 'suspended') {
         const resumePromise = audioCtx.resume().catch(() => {});
-        await (fromAuto ? raceTimeout(resumePromise, 180) : resumePromise);
+        await (fromAuto ? raceTimeout(resumePromise, 180) : raceTimeout(resumePromise, 1500));
       }
-      if (fromAuto && audioCtx.state !== 'running') {
+      if ((fromAuto || fromGesture) && audioCtx.state !== 'running') {
         throw new Error('AutoplayBlocked');
       }
 
@@ -521,7 +569,7 @@
         fallbackAudio = null;
         active = null;
         stopTicker();
-        if (fromAuto) {
+        if (fromAuto || fromGesture) {
           armForGesture(track);
         } else {
           syncUI();
@@ -578,6 +626,7 @@
       stop();
       clearReveal(triggerBtn);
     } else {
+      if (track.kind !== 'preview') unlockWebAudioSync();
       start(track);
       if (triggerBtn) flashReveal(triggerBtn);
     }
