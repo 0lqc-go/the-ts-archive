@@ -407,6 +407,9 @@
   async function start(track, { fromAuto = false } = {}) {
     if (!track?.src) return false;
     clearArmed();
+    try {
+      if (window.parent && window.parent !== window) window.parent.ArchiveAudio?.stop?.();
+    } catch {}
     const version = ++playVersion;
     const kind = track.kind === 'preview' ? 'preview' : 'loop';
     ensureAudioSession();
@@ -544,19 +547,29 @@
     };
   }
 
+  const canHover = () => window.matchMedia?.('(hover: hover)').matches;
+
+  function clearReveal(btn) {
+    const wrap = btn?.closest('.file-score-wrap');
+    if (!wrap) return;
+    clearTimeout(wrap._revealTimer);
+    wrap.classList.remove('is-revealed');
+  }
+
   function flashReveal(btn) {
+    if (canHover()) return;
     const wrap = btn.closest('.file-score-wrap');
     if (!wrap) return;
     wrap.classList.add('is-revealed');
     clearTimeout(wrap._revealTimer);
-    const ms = btn.dataset.scoreKind === 'preview' ? 4200 : 2800;
-    wrap._revealTimer = setTimeout(() => wrap.classList.remove('is-revealed'), ms);
+    wrap._revealTimer = setTimeout(() => wrap.classList.remove('is-revealed'), 2000);
   }
 
   function toggle(track, triggerBtn) {
     if (!track?.src) return;
     if (active && active.src === track.src) {
       stop();
+      clearReveal(triggerBtn);
     } else {
       start(track);
       if (triggerBtn) flashReveal(triggerBtn);

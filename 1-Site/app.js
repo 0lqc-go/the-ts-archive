@@ -720,6 +720,10 @@
       if (visitActive && continuity.returnToOrigin()) {
         // Keep the detail visible until the parent completes its short fade.
         // The source journey or index never leaves its original document.
+        if (dialog === filmDialog && dialog.dataset.scoreSrc) {
+          window.ArchiveAudio?.stopFor(dialog.dataset.scoreSrc);
+          delete dialog.dataset.scoreSrc;
+        }
         visitActive=false;
         if(!continuity.embedded)dialog.close();
         return;
@@ -1460,21 +1464,11 @@
       const isPreview = score.kind === 'preview';
       const fullTitle = score.title || 'Original Score';
       const shortLabel = score.shortTitle || fullTitle;
-      const rightsShort = String(score.rights || '').replace(/^Score excerpt\s*·\s*/i, '');
-      const subLine = [score.composer, rightsShort].filter(Boolean).join(' · ');
-      const fullCredit = isPreview
-        ? [fullTitle, score.composer, `30s preview via ${score.sourceName || 'Apple Music'}`].filter(Boolean).join(' · ')
-        : [fullTitle, subLine].filter(Boolean).join(' · ');
-      const tipHead = isPreview
-        ? `<span class="file-score-tip-head"><strong>${esc(fullTitle)}</strong><span class="file-score-tip-clock" data-score-time>0:30</span></span>`
-        : `<strong>${esc(fullTitle)}</strong>`;
-      const tipSub = isPreview
-        ? `<small>${score.composer ? `${esc(score.composer)} · ` : ''}30s preview${score.sourceUrl ? ` · <a class="score-source-link" href="${esc(score.sourceUrl)}" ${external}>${esc(score.sourceName || 'Apple Music')} ↗</a>` : ''}</small>`
-        : (subLine ? `<small>${esc(subLine)}</small>` : '');
-      scoreControl = `<div class="file-score-wrap" data-file-score data-score-kind="${isPreview ? 'preview' : 'loop'}"><button type="button" class="file-score-pill" data-archive-score data-score-kind="${isPreview ? 'preview' : 'loop'}" data-score-src="${esc(score.src)}" data-score-loop-end="${esc(String(score.loopEnd || 0))}" data-score-duration="${esc(String(score.duration || 0))}" data-score-track-id="${esc(String(score.trackId || ''))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(score.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${score.composer ? ` by ${esc(score.composer)}` : ''}" title="${esc(fullCredit)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-label">${esc(shortLabel)}</span></button><span class="file-score-tip" role="tooltip">${tipHead}${tipSub}<small class="file-score-armed-hint">Tap anywhere to play</small></span></div>`;
+      const ariaTitle = `${fullTitle}${score.composer ? ` by ${score.composer}` : ''}`;
+      scoreControl = `<div class="file-score-wrap" data-file-score data-score-kind="${isPreview ? 'preview' : 'loop'}"><button type="button" class="file-score-pill" data-archive-score data-score-kind="${isPreview ? 'preview' : 'loop'}" data-score-src="${esc(score.src)}" data-score-loop-end="${esc(String(score.loopEnd || 0))}" data-score-duration="${esc(String(score.duration || 0))}" data-score-track-id="${esc(String(score.trackId || ''))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(score.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(ariaTitle)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-label">${esc(shortLabel)}</span></button><span class="file-score-tip" role="tooltip"><strong>${esc(fullTitle)}</strong>${score.composer ? `<span class="file-score-tip-sep" aria-hidden="true">·</span><small>${esc(score.composer)}</small>` : ''}</span></div>`;
     }
     const letterboxd = `<a class="file-action file-letterboxd file-letterboxd-icon" href="${esc(info.url)}" ${external} aria-label="View ${esc(info.title)} on Letterboxd" title="View on Letterboxd"><svg viewBox="0 0 26 12" width="25" height="12" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg></a>`;
-    const copyTitle = info.ambience?.src ? 'Copy film link with looping score' : 'Copy film link';
+    const copyTitle = score?.src ? 'Copy film link with score' : 'Copy film link';
     const copyLink = `<button type="button" class="file-action file-copy-link" data-copy-film="${esc(slug)}" aria-label="${esc(copyTitle)} for ${esc(info.title)}" title="${esc(copyTitle)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>`;
     return `<div class="file-meta-actions">${scoreControl}${letterboxd}${copyLink}</div>`;
   }
@@ -1626,7 +1620,7 @@
     openDialog(personDialog, '#person-title', trigger);
   }
 
-  function openFilmFile(slug, trigger, restoring = false, autoScore = false) {
+  function openFilmFile(slug, trigger, restoring = false, autoScore = true) {
     if (!filmDialog || !film(slug)) return;
     if (!restoring) suspendDossier(trigger);
     const info = film(slug);
@@ -1989,8 +1983,8 @@
     if (button.matches('[data-copy-award]')) { copyAwardLink(button); return; }
     if (button.matches('[data-copy-film]')) {
       const slug = button.dataset.copyFilm;
-      const hasScore = Boolean(film(slug)?.ambience?.src);
-      const baseTitle = hasScore ? 'Copy film link with looping score' : 'Copy film link';
+      const hasScore = Boolean(window.ArchiveAudio?.scoreFor?.(slug, film(slug))?.src);
+      const baseTitle = hasScore ? 'Copy film link with score' : 'Copy film link';
       const url = new URL('f/' + encodeURIComponent(slug) + '/', location.href).href;
       navigator.clipboard?.writeText(url).catch(() => {});
       button.dataset.copied = 'true';
@@ -2098,6 +2092,7 @@
     // originating journey/index lives untouched in the parent document.
     function resetLayer() {
       visitActive=false;dossierStack.length=0;
+      window.ArchiveAudio?.stop?.();
       cancelSceneChange();stopAdjacentPreload();ceremonySession=null;indexReturnAward=null;indexScrollTop=0;
       clearTimeout(copyNoticeTimer);
       for (const dialog of [frameDialog,filmDialog,personDialog,awardDialog,indexDialog]) {
@@ -2115,7 +2110,7 @@
       const query=target.searchParams;
       const directAward=awardsById.get(query.get('award'));
       const directFilm=query.get('film'),directPerson=query.get('artist');
-      const directScore=query.get('score')==='1';
+      const directScore=query.get('score')!=='0';
       visitActive=true;
       if (directAward) openAward(directAward.number-1,globalSearchButton,false,true);
       else if(directFilm&&film(directFilm))openFilmFile(directFilm,globalSearchButton,true,directScore);
@@ -2226,7 +2221,7 @@
   else {
     const directFilm = site.params.get('film');
     const directPerson = site.params.get('artist');
-    const directScore = site.params.get('score') === '1';
+    const directScore = site.params.get('score') !== '0';
     if (directFilm && film(directFilm)) requestAnimationFrame(() => openFilmFile(directFilm, globalSearchButton, false, directScore));
     else if (directPerson && people.has(directPerson)) requestAnimationFrame(() => openPersonFile(directPerson, globalSearchButton));
   }

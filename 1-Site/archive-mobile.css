@@ -799,17 +799,22 @@
   #film-file-dialog .file-score-tip {
     right: -54px;
     bottom: calc(100% + 48px);
-    width: max-content;
     max-width: min(304px, calc(100dvw - 44px));
-    padding: 6px 10px;
-    white-space: normal;
+    padding: 4px 10px;
+    gap: 5px;
+    overflow: hidden;
   }
   #film-file-dialog .file-score-tip strong {
-    font-size: .67rem;
+    font-size: .64rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  #film-file-dialog .file-score-tip small,
-  #film-file-dialog .file-score-tip-clock {
-    font-size: .56rem;
+  #film-file-dialog .file-score-tip small {
+    font-size: .59rem;
+    flex: none;
+    max-width: 44%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Frame of the Day ambient score row on phones */

@@ -289,6 +289,12 @@ def build_share_pages(site_dir: Path, base_url: str) -> None:
         raise FileNotFoundError(f"Missing catalog at {catalog_path}")
 
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    previews_path = site_dir / "content" / "score-previews.json"
+    score_previews = (
+        json.loads(previews_path.read_text(encoding="utf-8")).get("films") or {}
+        if previews_path.is_file()
+        else {}
+    )
     og_dir = site_dir / "assets" / "og"
     share_root = site_dir / "f"
     og_dir.mkdir(parents=True, exist_ok=True)
@@ -345,7 +351,7 @@ def build_share_pages(site_dir: Path, base_url: str) -> None:
             gallery_count = len(galleries.get(slug) or [])
             description = build_description(slug, info, ed_title, awards, gallery_count)
 
-            has_score = bool((info.get("ambience") or {}).get("src"))
+            has_score = bool((info.get("ambience") or {}).get("src") or (score_previews.get(slug) or {}).get("src"))
             score_q = "&score=1" if has_score else ""
             target_rel = f"../../awards.html?edition={quote(ed_id)}&film={quote(slug)}{score_q}"
             share_url = f"{base_url}/f/{quote(slug)}/"
