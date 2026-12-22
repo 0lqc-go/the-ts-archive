@@ -885,3 +885,36 @@
     font-size: .58rem;
   }
 }
+
+/* Touch-only whisper: the browser blocks sound until the first tap, so gently say so once. */
+@media (hover: none) and (max-width: 900px) {
+  #film-file-dialog .file-score-wrap.is-armed::after {
+    content: "Tap anywhere for the score";
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 48px);
+    z-index: 6;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(235, 228, 216, .11);
+    background: rgba(16, 17, 20, .52);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .34);
+    color: rgba(235, 228, 216, .78);
+    font: 400 .62rem/1.2 var(--body);
+    letter-spacing: .02em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    animation: tsScoreHint 5.2s ease .9s 1 both;
+  }
+}
+@keyframes tsScoreHint {
+  0% { opacity: 0; transform: translateY(3px); }
+  12%, 78% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #film-file-dialog .file-score-wrap.is-armed::after { animation-duration: 5.2s; transform: none; }
+}
