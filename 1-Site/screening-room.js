@@ -359,11 +359,51 @@
       let lastDay, selectedOffset = 0, slots = [];
       const fmtDate = d => new Intl.DateTimeFormat('en', {timeZone:'Asia/Baghdad',day:'numeric',month:'short'}).format(d);
       const slotHint = slot => `${slot.offset === 0 ? 'Today' : slot.dateLabel} · ${slot.film.title}`;
-      function setRecentHint(slot) {
-        const activeEl = section.querySelector('.daily-recent-active');
-        if (activeEl && slot) activeEl.textContent = slotHint(slot);
+      function buildScoreTrack(film, score) {
+        if (!score?.src) return null;
+        const fullTitle = score.title || 'Original Score';
+        return {
+          kind: score.kind === 'preview' ? 'preview' : 'loop',
+          src: score.src,
+          loopEnd: Number(score.loopEnd) || 0,
+          duration: Number(score.duration) || 0,
+          trackId: score.trackId || '',
+          title: fullTitle,
+          shortTitle: score.shortTitle || fullTitle,
+          composer: score.composer || '',
+          film: film.title || '',
+          art: score.art || film.poster || ''
+        };
       }
-      function paintStage(animate = false) {
+      function tipMarkup(track) {
+        return `<strong>${esc(track.title)}</strong>${track.composer ? `<span class="score-tip-sep" aria-hidden="true">·</span><small>${esc(track.composer)}</small>` : ''}`;
+      }
+      function syncHeroScore(track) {
+        const wrap = document.querySelector('body[data-page="home"] .hero-score-wrap');
+        if (!wrap) return;
+        const btn = wrap.querySelector('.hero-score-pill');
+        const label = wrap.querySelector('.hero-score-label');
+        const tip = wrap.querySelector('.hero-score-tip');
+        if (!track?.src || !btn) {
+          wrap.hidden = true;
+          return;
+        }
+        btn.dataset.scoreKind = track.kind;
+        btn.dataset.scoreSrc = track.src;
+        btn.dataset.scoreLoopEnd = String(track.loopEnd || 0);
+        btn.dataset.scoreDuration = String(track.duration || 0);
+        btn.dataset.scoreTrackId = String(track.trackId || '');
+        btn.dataset.scoreTitle = track.title;
+        btn.dataset.scoreComposer = track.composer;
+        btn.dataset.scoreFilm = track.film;
+        btn.dataset.scoreArt = track.art;
+        const ariaTitle = `${track.title}${track.composer ? ` by ${track.composer}` : ''}${track.film ? ` from ${track.film}` : ''}`;
+        btn.setAttribute('aria-label', `Play ${ariaTitle}`);
+        if (label) label.textContent = track.shortTitle;
+        if (tip) tip.innerHTML = tipMarkup(track);
+        wrap.hidden = false;
+      }
+      function paintStage(animate = false, { autoScore = false, fromUser = false } = {}) {
         const active = slots.find(s => s.offset === selectedOffset) || slots[0];
         if (!active) return;
         const {film, frame, dateLabel, dateISO, offset} = active;
@@ -394,41 +434,33 @@
         section.querySelectorAll('.daily-recent-item').forEach(btn => {
           btn.setAttribute('aria-pressed', String(Number(btn.dataset.dailyOffset) === offset));
         });
-        setRecentHint(active);
-        const scoreSlot = section.querySelector('.daily-score-slot');
+        const score = window.ArchiveAudio?.scoreFor?.(film) || data.ambienceFor?.(film) || null;
+        const track = buildScoreTrack(film, score);
+        const scoreSlot = section.querySelector('[data-daily-score-slot]');
         if (scoreSlot) {
-          const score = window.ArchiveAudio?.scoreFor?.(film) || data.ambienceFor?.(film) || null;
-          if (score?.src) {
-            const isPreview = score.kind === 'preview';
-            const fullTitle = score.title || 'Original Score';
-            const shortLabel = score.shortTitle || fullTitle;
-            const titleMeta = [fullTitle, score.composer].filter(Boolean).join(' · ');
-            const idleClock = isPreview ? '0:30' : '∞';
-            const rightsMarkup = isPreview
-              ? `<p class="daily-score-rights">30s official preview${score.sourceUrl ? ` · <a class="score-source-link" href="${esc(score.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(score.sourceName || 'Apple Music')} ↗</a>` : ''}</p>`
-              : (score.rights ? `<p class="daily-score-rights">${esc(score.rights)}</p>` : '');
-            const tooltip = isPreview
-              ? `${titleMeta} · 30s preview via ${score.sourceName || 'Apple Music'}`
-              : [fullTitle, score.composer, score.rights].filter(Boolean).join(' · ');
-            scoreSlot.innerHTML = `<div class="daily-score-strip" data-daily-score data-score-kind="${isPreview ? 'preview' : 'loop'}">
-              <button type="button" class="daily-score-pill" data-archive-score data-score-kind="${isPreview ? 'preview' : 'loop'}" data-score-src="${esc(score.src)}" data-score-loop-end="${esc(String(score.loopEnd || 0))}" data-score-duration="${esc(String(score.duration || 0))}" data-score-track-id="${esc(String(score.trackId || ''))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(score.composer || '')}" data-score-film="${esc(film.title)}" data-score-art="${esc(score.art || film.poster || '')}" aria-pressed="false" aria-label="Play ${esc(fullTitle)}${score.composer ? ` by ${esc(score.composer)}` : ''} from ${esc(film.title)}" title="${esc(tooltip)}">
-                <span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="daily-score-label">${esc(shortLabel)}</span>
-              </button>
-              <div class="daily-score-meta">
-                <div class="daily-score-top">
-                  <span class="daily-score-title">${esc(titleMeta)}</span>
-                  <span class="daily-score-time" data-score-time>${idleClock}</span>
-                </div>
-                ${rightsMarkup}
-              </div>
-              <span class="daily-score-progress" aria-hidden="true"><span class="daily-score-fill" data-score-fill></span></span>
-            </div>`;
+          if (track) {
+            const ariaTitle = `${track.title}${track.composer ? ` by ${track.composer}` : ''}${track.film ? ` from ${track.film}` : ''}`;
+            scoreSlot.dataset.scoreKind = track.kind;
+            scoreSlot.innerHTML = `<button type="button" class="daily-score-pill" data-archive-score data-score-kind="${esc(track.kind)}" data-score-src="${esc(track.src)}" data-score-loop-end="${esc(String(track.loopEnd || 0))}" data-score-duration="${esc(String(track.duration || 0))}" data-score-track-id="${esc(String(track.trackId || ''))}" data-score-title="${esc(track.title)}" data-score-composer="${esc(track.composer)}" data-score-film="${esc(track.film)}" data-score-art="${esc(track.art)}" aria-pressed="false" aria-label="Play ${esc(ariaTitle)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="daily-score-label">${esc(track.shortTitle)}</span></button><span class="daily-score-tip" role="tooltip">${tipMarkup(track)}</span>`;
             scoreSlot.hidden = false;
-            window.ArchiveAudio?.syncUI();
           } else {
             scoreSlot.hidden = true;
             scoreSlot.replaceChildren();
+          }
+        }
+        syncHeroScore(track);
+        window.ArchiveAudio?.syncUI();
+        if (autoScore) {
+          if (track) {
+            if (fromUser) {
+              if (!window.ArchiveAudio?.isPlaying?.(track.src)) {
+                window.ArchiveAudio?.start?.(track);
+              }
+            } else {
+              window.ArchiveAudio?.autoStart?.(track);
+            }
+          } else {
+            window.ArchiveAudio?.stop?.();
           }
         }
       }
@@ -464,51 +496,48 @@
             <span class="daily-recent-thumb"><img ${pAttrs} width="${slot.frame.width}" height="${slot.frame.height}" alt="" loading="lazy" decoding="async"></span>
           </button>`;
         }).join('');
-        const recentMarkup = slots.length > 1
-          ? `<details class="daily-recent"><summary class="daily-recent-bar"><span class="daily-recent-title">Recent frames</span><span class="daily-recent-active"></span><svg class="daily-recent-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 4.25 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="daily-recent-strip" role="group" aria-label="Choose a recent daily frame">${recentButtons}</div></details>`
+        const recentToggle = slots.length > 1
+          ? `<button type="button" class="daily-recent-toggle" aria-expanded="false" aria-controls="daily-recent-strip"><span class="daily-recent-title">Recent frames</span><svg class="daily-recent-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 4.25 3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+          : '';
+        const recentStrip = slots.length > 1
+          ? `<div class="daily-recent-strip" id="daily-recent-strip" role="group" aria-label="Choose a recent daily frame" hidden>${recentButtons}</div>`
           : '';
         section.innerHTML = `<div class="screening-daily-heading"><div class="screening-daily-head-left"><span class="screening-daily-label">Frame of the day</span><button type="button" class="screening-daily-reset" hidden>Back to today ↺</button></div><time></time></div>
-          <a class="screening-daily-card"></a>${recentMarkup}<div class="daily-score-slot" hidden></div>`;
-        paintStage(false);
+          <a class="screening-daily-card"></a>
+          <div class="daily-recent" data-daily-recent>
+            <div class="daily-recent-bar">${recentToggle}<div class="daily-score-wrap" data-daily-score-slot hidden></div></div>
+            ${recentStrip}
+          </div>`;
+        paintStage(false, { autoScore: true });
       }
       section.addEventListener('click', event => {
+        const toggleBtn = event.target.closest('.daily-recent-toggle');
+        if (toggleBtn) {
+          const recentBox = toggleBtn.closest('.daily-recent');
+          const strip = section.querySelector('.daily-recent-strip');
+          if (recentBox && strip) {
+            const nextOpen = strip.hidden;
+            strip.hidden = !nextOpen;
+            recentBox.classList.toggle('is-open', nextOpen);
+            toggleBtn.setAttribute('aria-expanded', String(nextOpen));
+          }
+          return;
+        }
         const slotBtn = event.target.closest('.daily-recent-item');
         if (slotBtn) {
           const next = Number(slotBtn.dataset.dailyOffset);
           if (Number.isInteger(next) && next !== selectedOffset) {
             selectedOffset = next;
-            paintStage(true);
+            paintStage(true, { autoScore: true, fromUser: true });
           }
           return;
         }
         if (event.target.closest('.screening-daily-reset')) {
           if (selectedOffset !== 0) {
             selectedOffset = 0;
-            paintStage(true);
+            paintStage(true, { autoScore: true, fromUser: true });
           }
         }
-      });
-      section.addEventListener('pointerover', event => {
-        const slotBtn = event.target.closest('.daily-recent-item');
-        if (!slotBtn) return;
-        const hovered = slots.find(s => s.offset === Number(slotBtn.dataset.dailyOffset));
-        if (hovered) setRecentHint(hovered);
-      });
-      section.addEventListener('pointerout', event => {
-        if (!event.target.closest('.daily-recent-strip')) return;
-        if (event.relatedTarget && event.relatedTarget.closest?.('.daily-recent-strip')) return;
-        setRecentHint(slots.find(s => s.offset === selectedOffset) || slots[0]);
-      });
-      section.addEventListener('focusin', event => {
-        const slotBtn = event.target.closest('.daily-recent-item');
-        if (!slotBtn) return;
-        const focused = slots.find(s => s.offset === Number(slotBtn.dataset.dailyOffset));
-        if (focused) setRecentHint(focused);
-      });
-      section.addEventListener('focusout', event => {
-        if (!event.target.closest('.daily-recent-strip')) return;
-        if (event.relatedTarget && event.relatedTarget.closest?.('.daily-recent-strip')) return;
-        setRecentHint(slots.find(s => s.offset === selectedOffset) || slots[0]);
       });
       draw();
       window.addEventListener('focus', draw);
@@ -4482,15 +4511,7 @@
   }
 
   if (document.body.dataset.page === 'home') {
-    const load = () => initDaily();
-    const daily=$('#screening-daily');
-    // Fetch the lightweight daily rotation when the reader approaches.
-    if(daily&&(location.hash==='#screening-room'||location.hash==='#screening-daily'))load();
-    else if(daily&&'IntersectionObserver' in window){
-      const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:'500px'});
-      observer.observe(daily);
-    } else if ('requestIdleCallback' in window) requestIdleCallback(load,{timeout:1500});
-    else setTimeout(load,50);
+    if ($('#screening-daily')) initDaily();
   } else if (document.body.dataset.page === 'screening') {
     if(!window.ArchiveScreeningLanding?.active){
       $('#screening-play').hidden=false;

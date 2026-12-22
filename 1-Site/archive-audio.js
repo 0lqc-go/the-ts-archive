@@ -161,7 +161,7 @@
     if (!gestureBound) return;
     gestureBound = false;
     window.removeEventListener('pointerdown', onFirstGesture, true);
-    window.removeEventListener('touchstart', onFirstGesture, true);
+    window.removeEventListener('click', onFirstGesture, true);
     window.removeEventListener('keydown', onFirstGesture, true);
   }
 
@@ -172,15 +172,22 @@
 
   function onFirstGesture(event) {
     if (!armedTrack) { unbindGestureUnlock(); return; }
+    if (event.type === 'pointerdown' && event.pointerType === 'touch') return;
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('.dialog-close') || target?.id === 'film-file-dialog') {
       clearArmed();
       syncUI();
       return;
     }
-    if (target?.closest('[data-archive-score]')) {
-      // Let the normal click toggle handle it cleanly.
+    if (target?.closest('[data-archive-score], .daily-recent-item, .screening-daily-reset')) {
+      // Let the target control's own click handler start or toggle the right track directly.
       clearArmed();
+      return;
+    }
+    if (target?.closest('a[href*="awards.html"], [data-home-discover]')) {
+      // Opening a film dossier will start that film's own score directly.
+      clearArmed();
+      syncUI();
       return;
     }
     if (event.type === 'keydown' && event.key === 'Escape') {
@@ -190,7 +197,7 @@
     }
     const track = armedTrack;
     clearArmed();
-    start(track);
+    start(track, { fromAuto: true });
   }
 
   function armForGesture(track) {
@@ -198,7 +205,7 @@
     if (!gestureBound) {
       gestureBound = true;
       window.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
-      window.addEventListener('touchstart', onFirstGesture, { capture: true, passive: true });
+      window.addEventListener('click', onFirstGesture, { capture: true, passive: true });
       window.addEventListener('keydown', onFirstGesture, { capture: true });
     }
     // Pre-fetch local loop file quietly while armed so first tap starts instantly.
@@ -267,7 +274,7 @@
       btn.classList.toggle('is-playing', match && !isLoading);
       btn.classList.toggle('is-loading', match && isLoading);
       btn.classList.toggle('is-armed', armed);
-      const container = btn.closest('.file-score-wrap, .daily-score-strip, .hero-foot-meta');
+      const container = btn.closest('.file-score-wrap, .daily-score-wrap, .hero-score-wrap');
       if (container) {
         container.classList.toggle('is-playing', match && !isLoading);
         container.classList.toggle('is-loading', match && isLoading);
@@ -550,7 +557,7 @@
   const canHover = () => window.matchMedia?.('(hover: hover)').matches;
 
   function clearReveal(btn) {
-    const wrap = btn?.closest('.file-score-wrap');
+    const wrap = btn?.closest('.file-score-wrap, .daily-score-wrap, .hero-score-wrap');
     if (!wrap) return;
     clearTimeout(wrap._revealTimer);
     wrap.classList.remove('is-revealed');
@@ -558,7 +565,7 @@
 
   function flashReveal(btn) {
     if (canHover()) return;
-    const wrap = btn.closest('.file-score-wrap');
+    const wrap = btn.closest('.file-score-wrap, .daily-score-wrap, .hero-score-wrap');
     if (!wrap) return;
     wrap.classList.add('is-revealed');
     clearTimeout(wrap._revealTimer);
