@@ -704,13 +704,15 @@
     margin-top: 6px;
   }
   body[data-page="home"] .daily-recent-bar {
-    padding: 4px 0;
+    padding: 3px 0;
+    gap: 8px;
+  }
+  body[data-page="home"] .daily-recent-toggle {
+    padding: 3px 0;
+    gap: 5px;
   }
   body[data-page="home"] .daily-recent-title {
     font-size: .58rem;
-  }
-  body[data-page="home"] .daily-recent-active {
-    font-size: .63rem;
   }
 
   /* Slim footer quote harmony on phones */
@@ -768,6 +770,7 @@
   }
   body[data-page="home"] .hero-score-pill {
     height: 24px;
+    max-width: 152px;
     padding: 0 9px;
     gap: 5px;
     font-size: .61rem;
@@ -777,8 +780,26 @@
   body[data-page="home"] .hero-score-pill .score-eq i {
     height: 8px;
   }
-  body[data-page="home"] .hero-score-credit {
-    display: none;
+  body[data-page="home"] .hero-score-tip,
+  .daily-score-tip {
+    max-width: min(304px, calc(100dvw - 36px));
+    padding: 4px 10px;
+    gap: 5px;
+    overflow: hidden;
+  }
+  body[data-page="home"] .hero-score-tip strong,
+  .daily-score-tip strong {
+    font-size: .64rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body[data-page="home"] .hero-score-tip small,
+  .daily-score-tip small {
+    font-size: .59rem;
+    flex: none;
+    max-width: 44%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Film dossier frosted score pill beside Letterboxd & Copy Link on phones */
@@ -817,17 +838,10 @@
     text-overflow: ellipsis;
   }
 
-  /* Frame of the Day ambient score row on phones */
-  .daily-score-slot {
-    margin-top: 6px;
-  }
-  .daily-score-strip {
-    gap: 9px;
-    padding: 7px 0 7px;
-  }
+  /* Frame of the Day inline score pill on phones */
   .daily-score-pill {
     height: 24px;
-    max-width: 132px;
+    max-width: 152px;
     padding: 0 9px;
     gap: 5px;
     font-size: .61rem;
@@ -837,15 +851,15 @@
   .daily-score-pill .score-eq i {
     height: 8px;
   }
-  .daily-score-title {
-    font-size: .65rem;
-    line-height: 1.25;
+  .daily-score-tip {
+    right: 0;
+    top: auto;
+    bottom: calc(100% + 36px);
+    transform: translateY(3px);
   }
-  .daily-score-time {
-    font-size: .58rem;
-  }
-  .daily-score-rights {
-    font-size: .54rem;
+  .daily-score-pill:focus-visible + .daily-score-tip,
+  .daily-score-wrap.is-revealed .daily-score-tip {
+    transform: translateY(0);
   }
 }
 
@@ -863,6 +877,7 @@
   body[data-page="home"] .hero-score-pill,
   .daily-score-pill {
     height: 23px;
+    max-width: 138px;
     padding: 0 8px;
     font-size: .58rem;
   }

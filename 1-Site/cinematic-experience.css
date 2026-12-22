@@ -853,25 +853,40 @@ body[data-page="home"] .home-threads-card h2 {
 .screening-daily-card.daily-stage-swap img {
   animation: ts-daily-swap .28s ease-out both;
 }
-/* Collapsible 1-line small Recent frames directly beneath the Frame of the Day image */
+/* Collapsible 1-line Recent frames bar with inline score pill directly beneath Frame of the Day */
 .daily-recent {
   margin-top: 10px;
   min-width: 0;
 }
 .daily-recent-bar {
-  list-style: none;
-  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 0;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  min-width: 0;
+}
+.daily-recent-toggle {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--muted);
+  cursor: pointer;
   user-select: none;
+  flex-shrink: 0;
   transition: color .16s ease;
 }
-.daily-recent-bar::-webkit-details-marker { display: none; }
-.daily-recent-bar:is(:hover, :focus-visible) {
+.daily-recent-toggle:is(:hover, :focus-visible) {
   color: var(--text);
+}
+.daily-recent-toggle:focus-visible {
+  outline: 2px solid var(--paper-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 .daily-recent-title {
   font: 500 .66rem/1.2 var(--body);
@@ -879,24 +894,15 @@ body[data-page="home"] .home-threads-card h2 {
   text-transform: uppercase;
   flex-shrink: 0;
 }
-.daily-recent-active {
-  margin-inline-start: auto;
-  font: 400 .7rem/1.2 var(--body);
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: end;
-}
 .daily-recent-chevron {
   flex-shrink: 0;
   opacity: .72;
   transition: transform .2s ease, opacity .16s ease;
 }
-.daily-recent-bar:is(:hover, :focus-visible) .daily-recent-chevron {
+.daily-recent-toggle:is(:hover, :focus-visible) .daily-recent-chevron {
   opacity: 1;
 }
-.daily-recent[open] .daily-recent-chevron {
+.daily-recent.is-open .daily-recent-chevron {
   transform: rotate(180deg);
 }
 .daily-recent-strip {
@@ -904,6 +910,9 @@ body[data-page="home"] .home-threads-card h2 {
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
   padding-top: 7px;
+}
+.daily-recent-strip[hidden] {
+  display: none !important;
 }
 .daily-recent-item {
   appearance: none;
@@ -1468,7 +1477,7 @@ footer.site-footer-slim p.site-footer-quote {
 .is-playing .score-eq i:nth-child(3) { animation: tsScoreEq 1.3s ease-in-out .3s infinite; }
 .is-loading .score-eq i { opacity: .45; }
 
-/* Homepage Hero Pill (Option 3) */
+/* Homepage Hero Pill */
 body[data-page="home"] .hero-foot-meta {
   display: inline-flex;
   align-items: center;
@@ -1481,25 +1490,9 @@ body[data-page="home"] .hero-score-wrap {
   align-items: center;
   flex: none;
 }
-body[data-page="home"] .hero-score-credit {
-  position: absolute;
-  right: 2px;
-  bottom: calc(100% + 7px);
-  font: 400 .62rem/1.2 var(--body);
-  letter-spacing: .02em;
-  text-transform: none;
-  color: rgba(235, 228, 216, .66);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(3px);
-  transition: opacity .26s ease, transform .26s ease;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, .7);
-}
-body[data-page="home"] .hero-score-wrap:is(:hover, :focus-within) .hero-score-credit,
-body[data-page="home"] .hero-foot-meta.is-playing .hero-score-credit {
-  opacity: 1;
-  transform: translateY(0);
+body[data-page="home"] .hero-score-wrap[hidden],
+.daily-score-wrap[hidden] {
+  display: none !important;
 }
 body[data-page="home"] .hero-score-pill {
   appearance: none;
@@ -1507,6 +1500,7 @@ body[data-page="home"] .hero-score-pill {
   align-items: center;
   gap: 7px;
   height: 28px;
+  max-width: 186px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid rgba(235, 228, 216, .18);
@@ -1521,6 +1515,11 @@ body[data-page="home"] .hero-score-pill {
   cursor: pointer;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
+body[data-page="home"] .hero-score-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 body[data-page="home"] .hero-score-pill:is(:hover, :focus-visible) {
   color: var(--text);
   border-color: rgba(192, 179, 161, .52);
@@ -1530,6 +1529,12 @@ body[data-page="home"] .hero-score-pill.is-playing {
   color: var(--text);
   border-color: rgba(192, 179, 161, .64);
   background: rgba(28, 26, 23, .78);
+}
+body[data-page="home"] .hero-score-pill.is-armed {
+  color: var(--text);
+  border-color: rgba(192, 179, 161, .58);
+  background: rgba(28, 26, 23, .72);
+  animation: tsScoreArmedPulse 2.2s ease-in-out infinite;
 }
 body[data-page="home"] .hero-score-pill:focus-visible {
   outline: 2px solid var(--paper-accent);
@@ -1594,7 +1599,11 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   outline: 2px solid var(--paper-accent);
   outline-offset: 2px;
 }
-#film-file-dialog .file-score-tip {
+
+/* Unified Frosted Hover-Only Score Tooltip (Dossier, Hero & Frame of the Day) */
+#film-file-dialog .file-score-tip,
+body[data-page="home"] .hero-score-tip,
+.daily-score-tip {
   position: absolute;
   right: 0;
   bottom: calc(100% + 9px);
@@ -1615,39 +1624,52 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   transform: translateY(3px);
   transition: opacity .22s ease, transform .22s ease;
 }
-#film-file-dialog .file-score-tip strong {
+#film-file-dialog .file-score-tip strong,
+body[data-page="home"] .hero-score-tip strong,
+.daily-score-tip strong {
   font: 500 .7rem/1.2 var(--body);
   color: rgba(242, 237, 228, .94);
   letter-spacing: .01em;
 }
-#film-file-dialog .file-score-tip-sep {
+#film-file-dialog .file-score-tip-sep,
+.score-tip-sep {
   font: 400 .66rem/1 var(--body);
   color: rgba(235, 228, 216, .4);
 }
-#film-file-dialog .file-score-tip small {
+#film-file-dialog .file-score-tip small,
+body[data-page="home"] .hero-score-tip small,
+.daily-score-tip small {
   font: 400 .66rem/1.2 var(--body);
   color: rgba(235, 228, 216, .66);
 }
-.score-source-link {
-  color: var(--paper-accent);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--paper-accent) 42%, transparent);
-  transition: color .16s ease, border-color .16s ease;
-}
-.score-source-link:is(:hover, :focus-visible) {
-  color: var(--text);
-  border-bottom-color: currentColor;
-}
 @media (hover: hover) {
-  #film-file-dialog .file-score-wrap:hover .file-score-tip {
+  #film-file-dialog .file-score-wrap:hover .file-score-tip,
+  body[data-page="home"] .hero-score-wrap:hover .hero-score-tip {
     opacity: 1;
     transform: translateY(0);
   }
+  .daily-score-wrap:hover .daily-score-tip {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
 }
 #film-file-dialog .file-score-pill:focus-visible + .file-score-tip,
-#film-file-dialog .file-score-wrap.is-revealed .file-score-tip {
+#film-file-dialog .file-score-wrap.is-revealed .file-score-tip,
+body[data-page="home"] .hero-score-pill:focus-visible + .hero-score-tip,
+body[data-page="home"] .hero-score-wrap.is-revealed .hero-score-tip {
   opacity: 1;
   transform: translateY(0);
+}
+.daily-score-tip {
+  right: calc(100% + 10px);
+  top: 50%;
+  bottom: auto;
+  transform: translate(4px, -50%);
+}
+.daily-score-pill:focus-visible + .daily-score-tip,
+.daily-score-wrap.is-revealed .daily-score-tip {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 @media (min-width: 681px) {
   #film-file-dialog .file-meta-bottom:has(.file-score-pill) .file-tally {
@@ -1660,19 +1682,13 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   }
 }
 
-/* Frame of the Day Minimalist Ambient Score Row */
-.daily-score-slot {
-  margin-top: 8px;
-}
-.daily-score-strip {
+/* Frame of the Day Inline Score Pill (right side of Recent frames bar) */
+.daily-score-wrap {
   position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0 8px;
-  border-top: 1px solid var(--hairline);
-  min-width: 0;
+  flex: none;
+  margin-inline-start: auto;
 }
 .daily-score-pill {
   appearance: none;
@@ -1681,7 +1697,7 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   align-items: center;
   gap: 7px;
   height: 27px;
-  max-width: 176px;
+  max-width: 196px;
   padding: 0 11px;
   border-radius: 999px;
   border: 1px solid rgba(235, 228, 216, .16);
@@ -1708,71 +1724,22 @@ body[data-page="home"] .hero-score-pill:focus-visible {
   border-color: rgba(192, 179, 161, .62);
   background: rgba(192, 179, 161, .11);
 }
+.daily-score-pill.is-armed {
+  color: var(--text);
+  border-color: rgba(192, 179, 161, .56);
+  background: rgba(192, 179, 161, .08);
+  animation: tsScoreArmedPulse 2.2s ease-in-out infinite;
+}
 .daily-score-pill:focus-visible {
   outline: 2px solid var(--paper-accent);
   outline-offset: 2px;
 }
-.daily-score-meta {
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: end;
-}
-.daily-score-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: 8px;
-  min-width: 0;
-}
-.daily-score-title {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font: 400 .73rem/1.3 var(--body);
-  color: var(--text-subtle);
-}
-.daily-score-time {
-  flex: none;
-  font: 400 .66rem/1 var(--body);
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  min-width: 2.2em;
-  text-align: end;
-}
-.daily-score-strip.is-playing .daily-score-time {
-  color: var(--paper-accent);
-}
-.daily-score-rights {
-  margin: 2px 0 0;
-  font: 400 .61rem/1.3 var(--body);
-  color: var(--muted);
-  opacity: .84;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.daily-score-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: rgba(235, 228, 216, .07);
-  overflow: hidden;
-  pointer-events: none;
-}
-.daily-score-fill {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: var(--paper-accent);
-  transition: width .35s linear;
-}
 @media (prefers-reduced-motion: reduce) {
   .is-playing .score-eq i { animation: none !important; transform: scaleY(.72); }
-  #film-file-dialog .file-score-pill.is-armed { animation: none !important; }
-  body[data-page="home"] .hero-score-credit,
+  #film-file-dialog .file-score-pill.is-armed,
+  body[data-page="home"] .hero-score-pill.is-armed,
+  .daily-score-pill.is-armed { animation: none !important; }
   #film-file-dialog .file-score-tip,
-  .daily-score-fill { transition: none !important; }
+  body[data-page="home"] .hero-score-tip,
+  .daily-score-tip { transition: none !important; }
 }

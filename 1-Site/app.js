@@ -1699,6 +1699,10 @@
         film: info.title,
         art: ambienceArt
       });
+    } else {
+      try {
+        if (window.parent && window.parent !== window) window.parent.ArchiveAudio?.stop?.();
+      } catch {}
     }
     if (movieArt.poster && canWarmArtwork() && frameDialog) {
       const button=$('.file-poster-enlarge',filmDialog);
