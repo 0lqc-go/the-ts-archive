@@ -365,6 +365,7 @@
         return {
           kind: score.kind === 'preview' ? 'preview' : 'loop',
           src: score.src,
+          loopStart: Number(score.loopStart) || 0,
           loopEnd: Number(score.loopEnd) || 0,
           duration: Number(score.duration) || 0,
           trackId: score.trackId || '',
@@ -390,6 +391,7 @@
         }
         btn.dataset.scoreKind = track.kind;
         btn.dataset.scoreSrc = track.src;
+        btn.dataset.scoreLoopStart = String(track.loopStart || 0);
         btn.dataset.scoreLoopEnd = String(track.loopEnd || 0);
         btn.dataset.scoreDuration = String(track.duration || 0);
         btn.dataset.scoreTrackId = String(track.trackId || '');
@@ -443,7 +445,7 @@
           if (track) {
             const ariaTitle = `${track.title}${track.composer ? ` by ${track.composer}` : ''}${track.film ? ` from ${track.film}` : ''}`;
             scoreSlot.dataset.scoreKind = track.kind;
-            scoreSlot.innerHTML = `<button type="button" class="daily-score-pill" data-archive-score data-score-kind="${esc(track.kind)}" data-score-src="${esc(track.src)}" data-score-loop-end="${esc(String(track.loopEnd || 0))}" data-score-duration="${esc(String(track.duration || 0))}" data-score-track-id="${esc(String(track.trackId || ''))}" data-score-title="${esc(track.title)}" data-score-composer="${esc(track.composer)}" data-score-film="${esc(track.film)}" data-score-art="${esc(track.art)}" aria-pressed="false" aria-label="Play ${esc(ariaTitle)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="daily-score-label">${esc(track.shortTitle)}</span></button><span class="daily-score-tip" role="tooltip">${tipMarkup(track)}</span>`;
+            scoreSlot.innerHTML = `<button type="button" class="daily-score-pill" data-archive-score data-score-kind="${esc(track.kind)}" data-score-src="${esc(track.src)}" data-score-loop-start="${esc(String(track.loopStart || 0))}" data-score-loop-end="${esc(String(track.loopEnd || 0))}" data-score-duration="${esc(String(track.duration || 0))}" data-score-track-id="${esc(String(track.trackId || ''))}" data-score-title="${esc(track.title)}" data-score-composer="${esc(track.composer)}" data-score-film="${esc(track.film)}" data-score-art="${esc(track.art)}" aria-pressed="false" aria-label="Play ${esc(ariaTitle)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="daily-score-label">${esc(track.shortTitle)}</span></button><span class="daily-score-tip" role="tooltip">${tipMarkup(track)}</span>`;
             scoreSlot.hidden = false;
           } else {
             scoreSlot.hidden = true;
@@ -468,9 +470,14 @@
       }
       function draw() {
         const realNow = new Date();
-        // Early-release Dec 19 frame on Dec 18 (Baghdad) only while preserving Dec 18 in Recent frames.
-        const now = data.dailyDateKey(realNow) === '2026-12-18'
-          ? new Date(Date.parse('2026-12-19T12:00:00+03:00'))
+        const realDayKey = data.dailyDateKey(realNow);
+        // Early-release curated frames when requested ahead of Baghdad midnight while preserving the prior day in Recent frames.
+        const earlyReleaseDays = {
+          '2026-12-18': '2026-12-19T12:00:00+03:00',
+          '2026-12-23': '2026-12-24T12:00:00+03:00'
+        };
+        const now = earlyReleaseDays[realDayKey]
+          ? new Date(Date.parse(earlyReleaseDays[realDayKey]))
           : realNow;
         const current = data.dailyFrame(archive, now);
         if (!current || current.day === lastDay) return;

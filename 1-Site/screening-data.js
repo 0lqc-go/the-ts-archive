@@ -2112,6 +2112,16 @@
   }
 
   const filmAmbience = {
+    'dune-part-two': {
+      title: 'A Time of Quiet',
+      shortTitle: 'A Time of Quiet',
+      composer: 'Hans Zimmer',
+      src: 'assets/audio/dune-part-two-quiet.m4a',
+      loopStart: 4.8,
+      loopEnd: 96.832494,
+      art: 'assets/films/dune-part-two-poster.webp',
+      rights: 'Score excerpt · © Warner Bros. / Legendary / WaterTower Music'
+    },
     'dune-part-three': {
       title: 'Desert Chant — Humming',
       shortTitle: 'Desert Chant',
