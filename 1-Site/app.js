@@ -1465,7 +1465,7 @@
       const fullTitle = score.title || 'Original Score';
       const shortLabel = score.shortTitle || fullTitle;
       const ariaTitle = `${fullTitle}${score.composer ? ` by ${score.composer}` : ''}`;
-      scoreControl = `<div class="file-score-wrap" data-file-score data-score-kind="${isPreview ? 'preview' : 'loop'}"><button type="button" class="file-score-pill" data-archive-score data-score-kind="${isPreview ? 'preview' : 'loop'}" data-score-src="${esc(score.src)}" data-score-loop-end="${esc(String(score.loopEnd || 0))}" data-score-duration="${esc(String(score.duration || 0))}" data-score-track-id="${esc(String(score.trackId || ''))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(score.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(ariaTitle)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-label">${esc(shortLabel)}</span></button><span class="file-score-tip" role="tooltip"><strong>${esc(fullTitle)}</strong>${score.composer ? `<span class="file-score-tip-sep" aria-hidden="true">·</span><small>${esc(score.composer)}</small>` : ''}</span></div>`;
+      scoreControl = `<div class="file-score-wrap" data-file-score data-score-kind="${isPreview ? 'preview' : 'loop'}"><button type="button" class="file-score-pill" data-archive-score data-score-kind="${isPreview ? 'preview' : 'loop'}" data-score-src="${esc(score.src)}" data-score-loop-start="${esc(String(score.loopStart || 0))}" data-score-loop-end="${esc(String(score.loopEnd || 0))}" data-score-duration="${esc(String(score.duration || 0))}" data-score-track-id="${esc(String(score.trackId || ''))}" data-score-title="${esc(fullTitle)}" data-score-composer="${esc(score.composer || '')}" data-score-film="${esc(info.title)}" data-score-art="${esc(ambienceArt)}" aria-pressed="false" aria-label="Play ${esc(ariaTitle)}"><span class="score-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-score-label">${esc(shortLabel)}</span></button><span class="file-score-tip" role="tooltip"><strong>${esc(fullTitle)}</strong>${score.composer ? `<span class="file-score-tip-sep" aria-hidden="true">·</span><small>${esc(score.composer)}</small>` : ''}</span></div>`;
     }
     const letterboxd = `<a class="file-action file-letterboxd file-letterboxd-icon" href="${esc(info.url)}" ${external} aria-label="View ${esc(info.title)} on Letterboxd" title="View on Letterboxd"><svg viewBox="0 0 26 12" width="25" height="12" aria-hidden="true"><circle cx="5" cy="6" r="4.8" fill="#dc985e"/><circle cx="13" cy="6" r="4.8" fill="#60bd88"/><circle cx="21" cy="6" r="4.8" fill="#6cb5d0"/><path fill="#e5e2d8" d="M9 3.35a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Zm8 0a4.8 4.8 0 0 1 0 5.3 4.8 4.8 0 0 1 0-5.3Z"/></svg></a>`;
     const copyTitle = score?.src ? 'Copy film link with score' : 'Copy film link';
@@ -1691,6 +1691,7 @@
       window.ArchiveAudio?.autoStart({
         kind: score.kind || 'loop',
         src: score.src,
+        loopStart: score.loopStart,
         loopEnd: score.loopEnd,
         duration: score.duration,
         trackId: score.trackId,

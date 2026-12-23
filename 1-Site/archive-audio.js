@@ -12,7 +12,7 @@
   let gainNode = null;
   let sourceNode = null;
   let fallbackAudio = null;
-  let active = null; // { kind, src, loopEnd, duration, trackId, title, composer, film, art, startedAt, loading }
+  let active = null; // { kind, src, loopStart, loopEnd, duration, trackId, title, composer, film, art, startedAt, loading }
   let armedTrack = null;
   let gestureBound = false;
   let touchStartPos = null;
@@ -310,9 +310,18 @@
         elapsed = (performance.now() - active.startedAt) / 1000;
       }
     }
-    const pct = active && !isLoading && dur > 0
-      ? (isPreviewActive ? Math.min(100, (elapsed / dur) * 100) : ((elapsed % dur) / dur) * 100)
-      : 0;
+    let pct = 0;
+    if (active && !isLoading && dur > 0) {
+      if (isPreviewActive) {
+        pct = Math.min(100, (elapsed / dur) * 100);
+      } else {
+        const ls = active.loopStart > 0 && active.loopStart < dur ? active.loopStart : 0;
+        const pos = ls > 0 && elapsed >= dur
+          ? ls + ((elapsed - ls) % (dur - ls))
+          : (ls > 0 ? elapsed : (elapsed % dur));
+        pct = (pos / dur) * 100;
+      }
+    }
 
     document.querySelectorAll('[data-archive-score]').forEach(btn => {
       const btnKind = btn.dataset.scoreKind === 'preview' ? 'preview' : 'loop';
@@ -474,6 +483,7 @@
     active = {
       kind,
       src: track.src,
+      loopStart: Math.max(0, Number(track.loopStart) || 0),
       loopEnd: Number(track.loopEnd) || 0,
       duration: Number(track.duration) || Number(track.loopEnd) || (kind === 'preview' ? 30 : 0),
       trackId: track.trackId || '',
@@ -513,6 +523,7 @@
       }
 
       const loopEnd = active.loopEnd > 0 ? Math.min(active.loopEnd, buf.duration) : buf.duration;
+      const loopStart = active.loopStart > 0 && active.loopStart < loopEnd ? active.loopStart : 0;
       gainNode = audioCtx.createGain();
       gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
       gainNode.gain.linearRampToValueAtTime(VOLUME, audioCtx.currentTime + 0.95);
@@ -521,11 +532,13 @@
       sourceNode = audioCtx.createBufferSource();
       sourceNode.buffer = buf;
       sourceNode.loop = true;
-      sourceNode.loopStart = 0;
+      sourceNode.loopStart = loopStart;
       sourceNode.loopEnd = loopEnd;
       sourceNode.connect(gainNode);
       sourceNode.start(0);
 
+      active.loopStart = loopStart;
+      active.loopEnd = loopEnd;
       active.duration = loopEnd;
       active.startedAt = performance.now();
       active.loading = false;
@@ -541,6 +554,17 @@
         el.preload = 'auto';
         el.volume = 0.01;
         fallbackAudio = el;
+        const fbLoopEnd = active.loopEnd > 0 ? active.loopEnd : 0;
+        const fbLoopStart = active.loopStart > 0 && (!fbLoopEnd || active.loopStart < fbLoopEnd) ? active.loopStart : 0;
+        if (fbLoopStart > 0 || fbLoopEnd > 0) {
+          el.addEventListener('timeupdate', () => {
+            if (el._stopped || el !== fallbackAudio) return;
+            const end = fbLoopEnd > 0 ? fbLoopEnd : (Number.isFinite(el.duration) ? el.duration - 0.15 : 0);
+            if (end > fbLoopStart && el.currentTime >= end) {
+              try { el.currentTime = fbLoopStart; } catch {}
+            }
+          });
+        }
         const playPromise = el.play();
         if (fromAuto) {
           await Promise.race([
@@ -556,7 +580,7 @@
         }
         fadeElement(el, VOLUME, 850);
         active.startedAt = performance.now();
-        active.duration = el.duration || active.loopEnd || 58.94;
+        active.duration = fbLoopEnd || el.duration || 58.94;
         active.loading = false;
         setMediaSession(active, true);
         startTicker();
@@ -592,6 +616,7 @@
     return {
       kind: btn.dataset.scoreKind === 'preview' ? 'preview' : 'loop',
       src: btn.dataset.scoreSrc || '',
+      loopStart: Number(btn.dataset.scoreLoopStart) || 0,
       loopEnd: Number(btn.dataset.scoreLoopEnd) || 0,
       duration: Number(btn.dataset.scoreDuration) || 0,
       trackId: btn.dataset.scoreTrackId || '',

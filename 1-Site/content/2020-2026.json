@@ -1712,7 +1712,16 @@
     "dune-part-two": {
       "title": "Dune: Part Two",
       "year": 2024,
-      "url": "https://letterboxd.com/film/dune-part-two/"
+      "url": "https://letterboxd.com/film/dune-part-two/",
+      "ambience": {
+        "title": "A Time of Quiet",
+        "shortTitle": "A Time of Quiet",
+        "composer": "Hans Zimmer",
+        "src": "assets/audio/dune-part-two-quiet.m4a",
+        "loopStart": 4.8,
+        "loopEnd": 96.832494,
+        "rights": "Score excerpt · © Warner Bros. / Legendary / WaterTower Music"
+      }
     },
     "elvis-2022": {
       "title": "Elvis",
