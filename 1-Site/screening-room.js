@@ -406,7 +406,7 @@
       function paintStage(animate = false, { autoScore = false, fromUser = false } = {}) {
         const active = slots.find(s => s.offset === selectedOffset) || slots[0];
         if (!active) return;
-        const {film, frame, dateLabel, dateISO, offset} = active;
+        const {film, frame, dateLabel, dateISO, offset, scoreFilm} = active;
         const credit = frame.credit ? ` data-photo-credit="${esc(frame.credit)}"` : '';
         const sizes = '(max-width: 760px) 96vw, (max-width: 960px) 88vw, 52vw';
         const attrs = frame.variants ? asset.attributes({sizes:{[frame.path]:[frame.width,frame.height]},variants:{[frame.path]:frame.variants}},frame.path,sizes,1280) : imageAttrs(frame.path,sizes,1280);
@@ -434,8 +434,10 @@
         section.querySelectorAll('.daily-recent-item').forEach(btn => {
           btn.setAttribute('aria-pressed', String(Number(btn.dataset.dailyOffset) === offset));
         });
-        const score = window.ArchiveAudio?.scoreFor?.(film) || data.ambienceFor?.(film) || null;
-        const track = buildScoreTrack(film, score);
+        // A curated day may borrow another film's score (e.g. a frame paired with Humming).
+        const scoreSource = scoreFilm || film;
+        const score = window.ArchiveAudio?.scoreFor?.(scoreSource) || data.ambienceFor?.(scoreSource) || null;
+        const track = buildScoreTrack(scoreSource, score);
         const scoreSlot = section.querySelector('[data-daily-score-slot]');
         if (scoreSlot) {
           if (track) {
@@ -484,7 +486,8 @@
             dateLabel: fmtDate(d),
             dateISO: data.dailyDateKey(d),
             film: item.film,
-            frame: item.frame
+            frame: item.frame,
+            scoreFilm: item.scoreFilm
           });
         }
         const recentButtons = slots.map(slot => {
