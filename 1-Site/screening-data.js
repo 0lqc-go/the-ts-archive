@@ -1488,12 +1488,18 @@
         credit:'Film still provided by the curator'
       }
     },
-    '2026-12-23': {edition:'2020-2026', film:'dune-part-two', frame:{
+    '2026-12-23': {edition:'2010-2019', film:'the-souvenir', scoreFilm:{slug:'dune-part-three', title:'Dune: Part Three'}, frame:{
+      path:'assets/films/the-souvenir-daily-20261223.webp', width:3840, height:2214,
+      variants:[[640,360],[960,554],[1280,738],[1920,1107],[2560,1476]].map(([width,height])=>({src:'assets/films/responsive/the-souvenir-daily-20261223-'+width+'w.webp',width,height})).concat([{src:'assets/films/the-souvenir-daily-20261223.webp',width:3840,height:2214}]),
+      label:'Julie and Anthony at the candlelit dinner table',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-24': {edition:'2020-2026', film:'dune-part-two', frame:{
       path:'assets/films/dune-part-two-daily-20261219.webp', width:1525, height:858,
       label:'Paul and Chani on the dune crest',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-24': {
+    '2026-12-25': {
       externalFilm:{key:'daily/nicholas-britell', slug:'nicholas-britell', title:'Nicholas Britell', year:'Composer', href:'screening-room.html?mode=threads&person=nicholasbritell', external:false},
       frame:{
         path:'assets/films/nicholas-britell-daily-20261210.jpg', width:259, height:194,
@@ -1501,7 +1507,7 @@
         credit:'Photo provided by the curator'
       }
     },
-    '2026-12-25': {
+    '2026-12-26': {
       externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
       frame:{
         path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,
@@ -1522,7 +1528,7 @@
         ? archive.filmList?.find(item => item.key === `${selection.edition}/${selection.film}`)
         : null);
       const frame = selection.frame ?? entry?.frame;
-      if (film && frame) return {film, frame, day:ordinal};
+      if (film && frame) return {film, frame, day:ordinal, scoreFilm:selection.scoreFilm};
     }
     // One film per day before the cycle repeats; each film may supply another
     // still on the next cycle. The result is deterministic across reloads.

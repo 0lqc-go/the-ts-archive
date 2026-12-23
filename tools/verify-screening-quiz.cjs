@@ -203,15 +203,15 @@ const decSchedule=[
   ['2026-12-13','all-of-a-sudden-2026'],['2026-12-14','mother-mary-2026'],['2026-12-15','la-la-land'],
   ['2026-12-16','blade-runner-2049'],['2026-12-17','dune-part-two'],['2026-12-18','dune-part-two'],
   ['2026-12-19','dune-part-three'],['2026-12-20','dune-part-three'],['2026-12-21','dune-part-three'],
-  ['2026-12-22','dune-part-three'],['2026-12-23','dune-part-two'],['2026-12-24','nicholas-britell'],
-  ['2026-12-25','a-short-film-about-love']
+  ['2026-12-22','dune-part-three'],['2026-12-23','the-souvenir'],['2026-12-24','dune-part-two'],
+  ['2026-12-25','nicholas-britell'],['2026-12-26','a-short-film-about-love']
 ];
 for(const [d,slug] of decSchedule){
   const item=data.dailyFrame(archive,new Date(d+'T00:00:00+03:00'));
   assert.equal(item.film.slug,slug,d);
   assert.ok(!item.film.external,d);
 }
-assert.ok(!data.dailyFrame(archive,new Date('2026-12-26T00:00:00+03:00')).film.external);
+assert.ok(!data.dailyFrame(archive,new Date('2026-12-27T00:00:00+03:00')).film.external);
 const multiBatch = data.drawQuizQuestions(archive, 'palette', {scope: 'archive', length: 15, history: {}});
 assert.equal(multiBatch.length, 15, '3-player palette match must draw 15 unique questions');
 assert.equal(new Set(multiBatch.map(q => q.key)).size, 15);
