@@ -1,10 +1,31 @@
 (() => {
   'use strict';
 
+  // Same-origin continuity dossier iframes share the parent page's audio engine so
+  // a tap in the parent unlocks playback immediately across slow mobile iframe loads
+  // and keeps the daily score playing seamlessly when opening its own film card.
+  try {
+    if (window.parent && window.parent !== window && window.parent.location.origin === location.origin) {
+      const parentAudio = window.parent.ArchiveAudio;
+      if (parentAudio && typeof parentAudio._attachFrame === 'function') {
+        parentAudio._attachFrame(window);
+        window.addEventListener('pagehide', () => {
+          try { parentAudio._detachFrame?.(window); } catch {}
+        });
+        window.ArchiveAudio = parentAudio;
+        return;
+      }
+    }
+  } catch {}
+
   const buffers = new Map();
   const loading = new Map();
   const rawBuffers = new Map();
   const rawLoading = new Map();
+  const attachedFrames = new Set();
+  const boundGestureWindows = new Set();
+  const boundEarlyWindows = new Set();
+  const boundPendingWindows = new Set();
   let previewsMap = null;
   let previewsPromise = null;
 
@@ -18,9 +39,39 @@
   let touchStartPos = null;
   let earlyUnlockBound = false;
   let earlyTouchStartPos = null;
+  let pendingUnlockBound = false;
   let playVersion = 0;
   let tickTimer = null;
   const VOLUME = 0.78;
+
+  function asElement(node) {
+    return node && typeof node.closest === 'function' ? node : null;
+  }
+
+  function liveFrames() {
+    for (const win of attachedFrames) {
+      try {
+        if (win.closed || !win.document) attachedFrames.delete(win);
+      } catch {
+        attachedFrames.delete(win);
+      }
+    }
+    return [...attachedFrames];
+  }
+
+  function allWindows() {
+    return [window, ...liveFrames()];
+  }
+
+  function allDocuments() {
+    const docs = [document];
+    for (const win of liveFrames()) {
+      try {
+        if (win.document) docs.push(win.document);
+      } catch {}
+    }
+    return docs;
+  }
 
   function loadPreviews() {
     if (previewsMap) return Promise.resolve(previewsMap);
@@ -147,7 +198,9 @@
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+        audioCtx.resume().catch(() => {});
+      }
       const silent = audioCtx.createBuffer(1, 1, 22050);
       const node = audioCtx.createBufferSource();
       node.buffer = silent;
@@ -198,20 +251,79 @@
     touchStartPos = t && event.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
   }
 
+  function bindGestureOnWindow(win) {
+    if (boundGestureWindows.has(win)) return;
+    boundGestureWindows.add(win);
+    try {
+      win.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
+      win.addEventListener('touchend', onFirstGesture, { capture: true, passive: true });
+      win.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
+      win.addEventListener('click', onFirstGesture, { capture: true, passive: true });
+      win.addEventListener('keydown', onFirstGesture, { capture: true });
+    } catch {}
+  }
+
+  function unbindGestureOnWindow(win) {
+    if (!boundGestureWindows.has(win)) return;
+    boundGestureWindows.delete(win);
+    try {
+      win.removeEventListener('touchstart', onTouchStart, true);
+      win.removeEventListener('touchend', onFirstGesture, true);
+      win.removeEventListener('pointerdown', onFirstGesture, true);
+      win.removeEventListener('click', onFirstGesture, true);
+      win.removeEventListener('keydown', onFirstGesture, true);
+    } catch {}
+  }
+
   function unbindGestureUnlock() {
     if (!gestureBound) return;
     gestureBound = false;
     touchStartPos = null;
-    window.removeEventListener('touchstart', onTouchStart, true);
-    window.removeEventListener('touchend', onFirstGesture, true);
-    window.removeEventListener('pointerdown', onFirstGesture, true);
-    window.removeEventListener('click', onFirstGesture, true);
-    window.removeEventListener('keydown', onFirstGesture, true);
+    for (const win of [...boundGestureWindows]) unbindGestureOnWindow(win);
   }
 
   function clearArmed() {
     armedTrack = null;
     unbindGestureUnlock();
+  }
+
+  function onPendingUnlock() {
+    if (!active?.loading || (audioCtx && audioCtx.state === 'running')) {
+      unbindPendingUnlock();
+      return;
+    }
+    unlockWebAudioSync();
+    if (audioCtx?.state === 'running') unbindPendingUnlock();
+  }
+
+  function bindPendingOnWindow(win) {
+    if (boundPendingWindows.has(win)) return;
+    boundPendingWindows.add(win);
+    try {
+      win.addEventListener('pointerup', onPendingUnlock, { capture: true, passive: true });
+      win.addEventListener('click', onPendingUnlock, { capture: true, passive: true });
+    } catch {}
+  }
+
+  function unbindPendingOnWindow(win) {
+    if (!boundPendingWindows.has(win)) return;
+    boundPendingWindows.delete(win);
+    try {
+      win.removeEventListener('pointerup', onPendingUnlock, true);
+      win.removeEventListener('click', onPendingUnlock, true);
+    } catch {}
+  }
+
+  function bindPendingUnlock() {
+    if (pendingUnlockBound) return;
+    pendingUnlockBound = true;
+    for (const win of allWindows()) bindPendingOnWindow(win);
+  }
+
+  function unbindPendingUnlock() {
+    if (!pendingUnlockBound) return;
+    pendingUnlockBound = false;
+    for (const win of [...boundPendingWindows]) unbindPendingOnWindow(win);
   }
 
   function onFirstGesture(event) {
@@ -226,7 +338,7 @@
         return;
       }
     }
-    const target = event.target instanceof Element ? event.target : null;
+    const target = asElement(event.target);
     if (target?.closest('.dialog-close') || target?.id === 'film-file-dialog') {
       clearArmed();
       syncUI();
@@ -234,11 +346,13 @@
     }
     if (target?.closest('[data-archive-score], .daily-recent-item, .screening-daily-reset')) {
       // Let the target control's own click handler start or toggle the right track directly.
+      unlockWebAudioSync();
       clearArmed();
       return;
     }
     if (target?.closest('a[href*="awards.html"], [data-home-discover]')) {
-      // Opening a film dossier will start that film's own score directly.
+      // Unlock audio synchronously on the card tap so the opened film dossier can play immediately.
+      unlockWebAudioSync();
       clearArmed();
       syncUI();
       return;
@@ -249,7 +363,13 @@
       return;
     }
     const track = armedTrack;
-    if (track.kind !== 'preview') unlockWebAudioSync();
+    if (track.kind !== 'preview') {
+      unlockWebAudioSync();
+      // Keep a synthetic-click safety net active if touchend has not transitioned state to running yet.
+      if (event.type === 'touchend' && (!audioCtx || audioCtx.state !== 'running')) {
+        bindPendingUnlock();
+      }
+    }
     clearArmed();
     start(track, { fromGesture: true });
   }
@@ -259,19 +379,39 @@
     earlyTouchStartPos = t && event.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
   }
 
+  function bindEarlyOnWindow(win) {
+    if (boundEarlyWindows.has(win)) return;
+    boundEarlyWindows.add(win);
+    try {
+      win.addEventListener('touchstart', onEarlyTouchStart, { capture: true, passive: true });
+      win.addEventListener('touchend', onEarlyGesture, { capture: true, passive: true });
+      win.addEventListener('pointerdown', onEarlyGesture, { capture: true, passive: true });
+      win.addEventListener('click', onEarlyGesture, { capture: true, passive: true });
+      win.addEventListener('keydown', onEarlyGesture, { capture: true });
+    } catch {}
+  }
+
+  function unbindEarlyOnWindow(win) {
+    if (!boundEarlyWindows.has(win)) return;
+    boundEarlyWindows.delete(win);
+    try {
+      win.removeEventListener('touchstart', onEarlyTouchStart, true);
+      win.removeEventListener('touchend', onEarlyGesture, true);
+      win.removeEventListener('pointerdown', onEarlyGesture, true);
+      win.removeEventListener('click', onEarlyGesture, true);
+      win.removeEventListener('keydown', onEarlyGesture, true);
+    } catch {}
+  }
+
   function unbindEarlyUnlock() {
     if (!earlyUnlockBound) return;
     earlyUnlockBound = false;
     earlyTouchStartPos = null;
-    window.removeEventListener('touchstart', onEarlyTouchStart, true);
-    window.removeEventListener('touchend', onEarlyGesture, true);
-    window.removeEventListener('pointerdown', onEarlyGesture, true);
-    window.removeEventListener('click', onEarlyGesture, true);
-    window.removeEventListener('keydown', onEarlyGesture, true);
+    for (const win of [...boundEarlyWindows]) unbindEarlyOnWindow(win);
   }
 
   function onEarlyGesture(event) {
-    if (armedTrack || (audioCtx && audioCtx.state === 'running')) {
+    if (armedTrack) {
       unbindEarlyUnlock();
       return;
     }
@@ -283,11 +423,25 @@
       if (t && startPos && Math.hypot(t.clientX - startPos.x, t.clientY - startPos.y) > 12) return;
     }
     if (event.type === 'keydown' && event.key === 'Escape') return;
-    const target = event.target instanceof Element ? event.target : null;
-    if (target?.closest('.dialog-close, a[href*="awards.html"], [data-home-discover]') || target?.id === 'film-file-dialog') {
+    const target = asElement(event.target);
+    if (target?.closest('.dialog-close') || target?.id === 'film-file-dialog') {
       return;
     }
+    // Always unlock WebAudio synchronously on the first real tap/click, even when tapping a film card.
     unlockWebAudioSync();
+    if (target?.closest('[data-archive-score], .daily-recent-item, .screening-daily-reset, a[href*="awards.html"], [data-home-discover]')) {
+      return;
+    }
+    // If a cold autoStart is currently stalling/failing, immediately promote it to a gesture-backed start.
+    if (active && active.fromAuto && active.loading) {
+      const pending = { ...active };
+      if (event.type === 'touchend' && pending.kind !== 'preview' && (!audioCtx || audioCtx.state !== 'running')) {
+        bindPendingUnlock();
+      }
+      unbindEarlyUnlock();
+      start(pending, { fromGesture: true });
+      return;
+    }
     if (audioCtx) {
       if (audioCtx.state === 'running') {
         unbindEarlyUnlock();
@@ -303,11 +457,7 @@
     // Pre-unlock WebAudio on any early tap/click while JSON data is still loading.
     if (!earlyUnlockBound) {
       earlyUnlockBound = true;
-      window.addEventListener('touchstart', onEarlyTouchStart, { capture: true, passive: true });
-      window.addEventListener('touchend', onEarlyGesture, { capture: true, passive: true });
-      window.addEventListener('pointerdown', onEarlyGesture, { capture: true, passive: true });
-      window.addEventListener('click', onEarlyGesture, { capture: true, passive: true });
-      window.addEventListener('keydown', onEarlyGesture, { capture: true });
+      for (const win of allWindows()) bindEarlyOnWindow(win);
     }
     // Start downloading curated loop audio in parallel with JSON data on entry.
     try {
@@ -327,14 +477,11 @@
 
   function armForGesture(track) {
     unbindEarlyUnlock();
+    unbindPendingUnlock();
     armedTrack = track;
     if (!gestureBound) {
       gestureBound = true;
-      window.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
-      window.addEventListener('touchend', onFirstGesture, { capture: true, passive: true });
-      window.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
-      window.addEventListener('click', onFirstGesture, { capture: true, passive: true });
-      window.addEventListener('keydown', onFirstGesture, { capture: true });
+      for (const win of allWindows()) bindGestureOnWindow(win);
     }
     // Pre-fetch raw audio bytes quietly while armed (without blocking on a suspended AudioContext).
     if (track.kind !== 'preview') {
@@ -397,33 +544,35 @@
       }
     }
 
-    document.querySelectorAll('[data-archive-score]').forEach(btn => {
-      const btnKind = btn.dataset.scoreKind === 'preview' ? 'preview' : 'loop';
-      const match = Boolean(src) && btn.dataset.scoreSrc === src;
-      const armed = !match && Boolean(armedSrc) && btn.dataset.scoreSrc === armedSrc;
-      btn.setAttribute('aria-pressed', String(match));
-      btn.classList.toggle('is-playing', match && !isLoading);
-      btn.classList.toggle('is-loading', match && isLoading);
-      btn.classList.toggle('is-armed', armed);
-      const container = btn.closest('.file-score-wrap, .daily-score-wrap, .hero-score-wrap');
-      if (container) {
-        container.classList.toggle('is-playing', match && !isLoading);
-        container.classList.toggle('is-loading', match && isLoading);
-        container.classList.toggle('is-armed', armed);
-        const timeEl = container.querySelector('[data-score-time]');
-        if (timeEl) {
-          if (match) {
-            if (isLoading) timeEl.textContent = '…';
-            else if (isPreviewActive) timeEl.textContent = `${formatShortClock(elapsed)} / ${formatShortClock(dur)}`;
-            else timeEl.textContent = formatClock(elapsed);
-          } else {
-            timeEl.textContent = btnKind === 'preview' ? '0:30' : '∞';
+    for (const doc of allDocuments()) {
+      doc.querySelectorAll('[data-archive-score]').forEach(btn => {
+        const btnKind = btn.dataset.scoreKind === 'preview' ? 'preview' : 'loop';
+        const match = Boolean(src) && btn.dataset.scoreSrc === src;
+        const armed = !match && Boolean(armedSrc) && btn.dataset.scoreSrc === armedSrc;
+        btn.setAttribute('aria-pressed', String(match));
+        btn.classList.toggle('is-playing', match && !isLoading);
+        btn.classList.toggle('is-loading', match && isLoading);
+        btn.classList.toggle('is-armed', armed);
+        const container = btn.closest('.file-score-wrap, .daily-score-wrap, .hero-score-wrap');
+        if (container) {
+          container.classList.toggle('is-playing', match && !isLoading);
+          container.classList.toggle('is-loading', match && isLoading);
+          container.classList.toggle('is-armed', armed);
+          const timeEl = container.querySelector('[data-score-time]');
+          if (timeEl) {
+            if (match) {
+              if (isLoading) timeEl.textContent = '…';
+              else if (isPreviewActive) timeEl.textContent = `${formatShortClock(elapsed)} / ${formatShortClock(dur)}`;
+              else timeEl.textContent = formatClock(elapsed);
+            } else {
+              timeEl.textContent = btnKind === 'preview' ? '0:30' : '∞';
+            }
           }
+          const fillEl = container.querySelector('[data-score-fill]');
+          if (fillEl) fillEl.style.width = match ? `${pct.toFixed(2)}%` : '0%';
         }
-        const fillEl = container.querySelector('[data-score-fill]');
-        if (fillEl) fillEl.style.width = match ? `${pct.toFixed(2)}%` : '0%';
-      }
-    });
+      });
+    }
   }
 
   function startTicker() {
@@ -440,6 +589,7 @@
   function stop() {
     playVersion++;
     clearArmed();
+    unbindPendingUnlock();
     const prev = active;
     active = null;
     stopTicker();
@@ -488,7 +638,7 @@
       if (fromAuto) {
         await Promise.race([
           playPromise,
-          new Promise((_, reject) => setTimeout(() => reject(new Error('AutoplayTimeout')), 1200))
+          new Promise((_, reject) => setTimeout(() => reject(new Error('AutoplayTimeout')), 750))
         ]);
       } else {
         await playPromise;
@@ -501,6 +651,7 @@
       active.startedAt = performance.now();
       active.duration = (Number.isFinite(el.duration) && el.duration > 1) ? el.duration : (Number(track.duration) || 30);
       active.loading = false;
+      active.fromAuto = false;
       setMediaSession(active, true);
       startTicker();
       syncUI();
@@ -524,9 +675,11 @@
               if (entry && entry.trackId === track.trackId) entry.src = freshUrl;
             }
           }
-          document.querySelectorAll('[data-archive-score]').forEach(btn => {
-            if (btn.dataset.scoreSrc === oldSrc) btn.dataset.scoreSrc = freshUrl;
-          });
+          for (const doc of allDocuments()) {
+            doc.querySelectorAll('[data-archive-score]').forEach(btn => {
+              if (btn.dataset.scoreSrc === oldSrc) btn.dataset.scoreSrc = freshUrl;
+            });
+          }
           return startPreview(track, version, { fromAuto, fromGesture, retried: true });
         }
       }
@@ -542,11 +695,13 @@
     }
   }
 
-  async function start(track, { fromAuto = false, fromGesture = false } = {}) {
+  async function start(track, { fromAuto = false, fromGesture = false, _retried = false } = {}) {
     if (!track?.src) return false;
     clearArmed();
     try {
-      if (window.parent && window.parent !== window) window.parent.ArchiveAudio?.stop?.();
+      if (window.parent && window.parent !== window && window.parent.ArchiveAudio !== window.ArchiveAudio) {
+        window.parent.ArchiveAudio?.stop?.();
+      }
     } catch {}
     const version = ++playVersion;
     const kind = track.kind === 'preview' ? 'preview' : 'loop';
@@ -579,25 +734,28 @@
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) throw new Error('No WebAudio');
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') {
+      if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
         const resumePromise = audioCtx.resume().catch(() => {});
-        await (fromAuto ? raceTimeout(resumePromise, 420) : raceTimeout(resumePromise, 1500));
+        await (fromAuto ? raceTimeout(resumePromise, 240) : raceTimeout(resumePromise, 1500));
       }
-      if ((fromAuto || fromGesture) && audioCtx.state !== 'running') {
+      if (version !== playVersion || !active) return false;
+      if (audioCtx.state !== 'running') {
         throw new Error('AutoplayBlocked');
       }
 
       const buf = await loadBuffer(track.src);
       if (version !== playVersion || !active) return false;
-      if (audioCtx.state === 'suspended') {
+      if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
         const resumePromise = audioCtx.resume().catch(() => {});
-        await (fromAuto ? raceTimeout(resumePromise, 420) : raceTimeout(resumePromise, 1500));
+        await (fromAuto ? raceTimeout(resumePromise, 240) : raceTimeout(resumePromise, 1500));
       }
-      if ((fromAuto || fromGesture) && audioCtx.state !== 'running') {
+      if (version !== playVersion || !active) return false;
+      if (audioCtx.state !== 'running') {
         throw new Error('AutoplayBlocked');
       }
 
       unbindEarlyUnlock();
+      unbindPendingUnlock();
       const loopEnd = active.loopEnd > 0 ? Math.min(active.loopEnd, buf.duration) : buf.duration;
       const loopStart = active.loopStart > 0 && active.loopStart < loopEnd ? active.loopStart : 0;
       gainNode = audioCtx.createGain();
@@ -625,6 +783,10 @@
       return true;
     } catch {
       if (version !== playVersion || !active) return false;
+      // If a user gesture unlocked WebAudio while the previous step was failing, retry WebAudio immediately.
+      if (!_retried && audioCtx?.state === 'running') {
+        return start(track, { fromGesture: true, _retried: true });
+      }
       try {
         const el = new Audio(track.src);
         el.loop = true;
@@ -646,7 +808,7 @@
         if (fromAuto) {
           await Promise.race([
             playPromise,
-            new Promise((_, reject) => setTimeout(() => reject(new Error('AutoplayTimeout')), 1200))
+            new Promise((_, reject) => setTimeout(() => reject(new Error('AutoplayTimeout')), 550))
           ]);
         } else {
           await playPromise;
@@ -655,6 +817,8 @@
           el.pause();
           return false;
         }
+        unbindEarlyUnlock();
+        unbindPendingUnlock();
         fadeElement(el, VOLUME, 520);
         active.startedAt = performance.now();
         active.duration = fbLoopEnd || el.duration || 58.94;
@@ -669,8 +833,13 @@
           try { fallbackAudio.pause(); } catch {}
         }
         fallbackAudio = null;
+        if (version !== playVersion) return false;
+        if (!_retried && audioCtx?.state === 'running') {
+          return start(track, { fromGesture: true, _retried: true });
+        }
         active = null;
         stopTicker();
+        unbindPendingUnlock();
         if (fromAuto || fromGesture) {
           armForGesture(track);
         } else {
@@ -741,13 +910,38 @@
     }
   }
 
-  document.addEventListener('click', event => {
-    const btn = event.target.closest('[data-archive-score]');
+  function onScoreButtonClick(event) {
+    const target = asElement(event.target);
+    const btn = target?.closest('[data-archive-score]');
     if (!btn) return;
     event.preventDefault();
     toggle(readTrack(btn), btn);
-  });
+  }
 
+  function _attachFrame(frameWin) {
+    if (!frameWin || frameWin === window || attachedFrames.has(frameWin)) return;
+    attachedFrames.add(frameWin);
+    try {
+      frameWin.document?.addEventListener('click', onScoreButtonClick);
+    } catch {}
+    if (gestureBound) bindGestureOnWindow(frameWin);
+    if (earlyUnlockBound) bindEarlyOnWindow(frameWin);
+    if (pendingUnlockBound) bindPendingOnWindow(frameWin);
+    syncUI();
+  }
+
+  function _detachFrame(frameWin) {
+    if (!frameWin || !attachedFrames.has(frameWin)) return;
+    attachedFrames.delete(frameWin);
+    try {
+      frameWin.document?.removeEventListener('click', onScoreButtonClick);
+    } catch {}
+    unbindGestureOnWindow(frameWin);
+    unbindEarlyOnWindow(frameWin);
+    unbindPendingOnWindow(frameWin);
+  }
+
+  document.addEventListener('click', onScoreButtonClick);
   window.addEventListener('pagehide', () => stop());
   bootEarlyAudio();
 
@@ -761,6 +955,8 @@
     stopFor,
     syncUI,
     isPlaying: src => Boolean(active && !active.loading && (!src || active.src === src)),
-    isArmed: src => Boolean(armedTrack && (!src || armedTrack.src === src))
+    isArmed: src => Boolean(armedTrack && (!src || armedTrack.src === src)),
+    _attachFrame,
+    _detachFrame
   });
 })();
