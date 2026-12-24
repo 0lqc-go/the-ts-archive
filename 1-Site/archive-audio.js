@@ -12,10 +12,12 @@
   let gainNode = null;
   let sourceNode = null;
   let fallbackAudio = null;
-  let active = null; // { kind, src, loopStart, loopEnd, duration, trackId, title, composer, film, art, startedAt, loading }
+  let active = null; // { kind, src, loopStart, loopEnd, duration, trackId, title, composer, film, art, startedAt, loading, fromAuto }
   let armedTrack = null;
   let gestureBound = false;
   let touchStartPos = null;
+  let earlyUnlockBound = false;
+  let earlyTouchStartPos = null;
   let playVersion = 0;
   let tickTimer = null;
   const VOLUME = 0.78;
@@ -252,7 +254,79 @@
     start(track, { fromGesture: true });
   }
 
+  function onEarlyTouchStart(event) {
+    const t = event.touches?.[0];
+    earlyTouchStartPos = t && event.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+  }
+
+  function unbindEarlyUnlock() {
+    if (!earlyUnlockBound) return;
+    earlyUnlockBound = false;
+    earlyTouchStartPos = null;
+    window.removeEventListener('touchstart', onEarlyTouchStart, true);
+    window.removeEventListener('touchend', onEarlyGesture, true);
+    window.removeEventListener('pointerdown', onEarlyGesture, true);
+    window.removeEventListener('click', onEarlyGesture, true);
+    window.removeEventListener('keydown', onEarlyGesture, true);
+  }
+
+  function onEarlyGesture(event) {
+    if (armedTrack || (audioCtx && audioCtx.state === 'running')) {
+      unbindEarlyUnlock();
+      return;
+    }
+    if (event.type === 'pointerdown' && event.pointerType === 'touch') return;
+    if (event.type === 'touchend') {
+      const t = event.changedTouches?.[0];
+      const startPos = earlyTouchStartPos;
+      earlyTouchStartPos = null;
+      if (t && startPos && Math.hypot(t.clientX - startPos.x, t.clientY - startPos.y) > 12) return;
+    }
+    if (event.type === 'keydown' && event.key === 'Escape') return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('.dialog-close, a[href*="awards.html"], [data-home-discover]') || target?.id === 'film-file-dialog') {
+      return;
+    }
+    unlockWebAudioSync();
+    if (audioCtx) {
+      if (audioCtx.state === 'running') {
+        unbindEarlyUnlock();
+      } else {
+        audioCtx.addEventListener('statechange', () => {
+          if (audioCtx?.state === 'running') unbindEarlyUnlock();
+        }, { once: true });
+      }
+    }
+  }
+
+  function bootEarlyAudio() {
+    // Pre-unlock WebAudio on any early tap/click while JSON data is still loading.
+    if (!earlyUnlockBound) {
+      earlyUnlockBound = true;
+      window.addEventListener('touchstart', onEarlyTouchStart, { capture: true, passive: true });
+      window.addEventListener('touchend', onEarlyGesture, { capture: true, passive: true });
+      window.addEventListener('pointerdown', onEarlyGesture, { capture: true, passive: true });
+      window.addEventListener('click', onEarlyGesture, { capture: true, passive: true });
+      window.addEventListener('keydown', onEarlyGesture, { capture: true });
+    }
+    // Start downloading curated loop audio in parallel with JSON data on entry.
+    try {
+      const sd = window.ArchiveScreeningData;
+      if (!sd) return;
+      const params = new URLSearchParams(location.search);
+      const filmSlug = params.get('film');
+      if (filmSlug && params.get('score') !== '0') {
+        const amb = sd.ambienceFor?.(filmSlug);
+        if (amb?.src) prefetchRaw(amb.src).catch(() => {});
+      } else if (document.body?.dataset.page === 'home') {
+        const amb = sd.dailyAmbienceFor?.();
+        if (amb?.src) prefetchRaw(amb.src).catch(() => {});
+      }
+    } catch {}
+  }
+
   function armForGesture(track) {
+    unbindEarlyUnlock();
     armedTrack = track;
     if (!gestureBound) {
       gestureBound = true;
@@ -492,7 +566,8 @@
       film: track.film || '',
       art: track.art || '',
       startedAt: performance.now(),
-      loading: true
+      loading: true,
+      fromAuto: Boolean(fromAuto)
     };
     syncUI();
 
@@ -506,7 +581,7 @@
       if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === 'suspended') {
         const resumePromise = audioCtx.resume().catch(() => {});
-        await (fromAuto ? raceTimeout(resumePromise, 180) : raceTimeout(resumePromise, 1500));
+        await (fromAuto ? raceTimeout(resumePromise, 420) : raceTimeout(resumePromise, 1500));
       }
       if ((fromAuto || fromGesture) && audioCtx.state !== 'running') {
         throw new Error('AutoplayBlocked');
@@ -516,17 +591,18 @@
       if (version !== playVersion || !active) return false;
       if (audioCtx.state === 'suspended') {
         const resumePromise = audioCtx.resume().catch(() => {});
-        await (fromAuto ? raceTimeout(resumePromise, 180) : raceTimeout(resumePromise, 1500));
+        await (fromAuto ? raceTimeout(resumePromise, 420) : raceTimeout(resumePromise, 1500));
       }
       if ((fromAuto || fromGesture) && audioCtx.state !== 'running') {
         throw new Error('AutoplayBlocked');
       }
 
+      unbindEarlyUnlock();
       const loopEnd = active.loopEnd > 0 ? Math.min(active.loopEnd, buf.duration) : buf.duration;
       const loopStart = active.loopStart > 0 && active.loopStart < loopEnd ? active.loopStart : 0;
       gainNode = audioCtx.createGain();
       gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-      gainNode.gain.linearRampToValueAtTime(VOLUME, audioCtx.currentTime + 0.95);
+      gainNode.gain.linearRampToValueAtTime(VOLUME, audioCtx.currentTime + 0.45);
       gainNode.connect(audioCtx.destination);
 
       sourceNode = audioCtx.createBufferSource();
@@ -542,6 +618,7 @@
       active.duration = loopEnd;
       active.startedAt = performance.now();
       active.loading = false;
+      active.fromAuto = false;
       setMediaSession(active, true);
       startTicker();
       syncUI();
@@ -578,10 +655,11 @@
           el.pause();
           return false;
         }
-        fadeElement(el, VOLUME, 850);
+        fadeElement(el, VOLUME, 520);
         active.startedAt = performance.now();
         active.duration = fbLoopEnd || el.duration || 58.94;
         active.loading = false;
+        active.fromAuto = false;
         setMediaSession(active, true);
         startTicker();
         syncUI();
@@ -648,6 +726,12 @@
   function toggle(track, triggerBtn) {
     if (!track?.src) return;
     if (active && active.src === track.src) {
+      if (active.loading) {
+        if (track.kind !== 'preview') unlockWebAudioSync();
+        if (active.fromAuto) start(track);
+        if (triggerBtn) flashReveal(triggerBtn);
+        return;
+      }
       stop();
       clearReveal(triggerBtn);
     } else {
@@ -665,6 +749,7 @@
   });
 
   window.addEventListener('pagehide', () => stop());
+  bootEarlyAudio();
 
   window.ArchiveAudio = Object.freeze({
     loadPreviews,
