@@ -1499,7 +1499,31 @@
       label:'Paul and Chani on the dune crest',
       credit:'Film still provided by the curator'
     }},
-    '2026-12-25': {
+    '2026-12-25': {edition:'2020-2026', film:'dune-part-two', frame:{
+      path:'assets/films/dune-part-two-daily-20261225.webp', width:1344, height:756,
+      variants:[[640,360],[960,540],[1280,720]].map(([width,height])=>({src:'assets/films/responsive/dune-part-two-daily-20261225-'+width+'w.webp',width,height})).concat([{src:'assets/films/dune-part-two-daily-20261225.webp',width:1344,height:756}]),
+      label:'Lady Jessica walking into the golden desert sunrise',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-26': {edition:'2020-2026', film:'dune-part-two', frame:{
+      path:'assets/films/dune-part-two-daily-20261226.webp', width:1600, height:900,
+      variants:[[640,360],[960,540],[1280,720]].map(([width,height])=>({src:'assets/films/responsive/dune-part-two-daily-20261226-'+width+'w.webp',width,height})).concat([{src:'assets/films/dune-part-two-daily-20261226.webp',width:1600,height:900}]),
+      label:'Paul and Chani against the pale Arrakis sky',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-27': {edition:'2020-2026', film:'dune-part-two', frame:{
+      path:'assets/films/dune-part-two-daily-20261227.webp', width:1914, height:801,
+      variants:[[640,268],[960,402],[1280,536]].map(([width,height])=>({src:'assets/films/responsive/dune-part-two-daily-20261227-'+width+'w.webp',width,height})).concat([{src:'assets/films/dune-part-two-daily-20261227.webp',width:1914,height:801}]),
+      label:'Reverend Mother Jessica among the Fremen',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-28': {edition:'2020-2026', film:'dune-part-two', frame:{
+      path:'assets/films/dune-part-two-daily-20261228.webp', width:2041, height:1045,
+      variants:[[640,328],[960,492],[1280,655],[1920,983]].map(([width,height])=>({src:'assets/films/responsive/dune-part-two-daily-20261228-'+width+'w.webp',width,height})).concat([{src:'assets/films/dune-part-two-daily-20261228.webp',width:2041,height:1045}]),
+      label:'Paul and Chani on the ridge at dusk',
+      credit:'Film still provided by the curator'
+    }},
+    '2026-12-29': {
       externalFilm:{key:'2010-2019/a-short-film-about-love', slug:'a-short-film-about-love', title:'A Short Film About Love', year:1988, href:'awards.html?edition=2010-2019&film=a-short-film-about-love', external:false},
       frame:{
         path:'assets/films/a-short-film-about-love-red-cover.jpg', width:1024, height:576,
