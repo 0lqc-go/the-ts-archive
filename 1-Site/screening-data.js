@@ -2161,12 +2161,23 @@
     const slug = typeof film === 'string' ? film : film.slug;
     return slug ? (filmAmbience[slug] || null) : null;
   }
+  function dailyAmbienceFor(date = new Date()) {
+    const realKey = dailyDateKey(date);
+    const earlyRelease = {
+      '2026-12-18': '2026-12-19',
+      '2026-12-23': '2026-12-24'
+    };
+    const sel = dailyCuratorSelections[earlyRelease[realKey] || realKey];
+    if (!sel) return null;
+    const slug = sel.scoreFilm?.slug || sel.externalFilm?.slug || sel.film || '';
+    return slug ? ambienceFor(slug) : null;
+  }
 
   const API = {
     makeArchive, makeQuiz, drawQuizQuestions, drawFragmentsQuestions, drawCinemaNightQuestions,
     cinemaNightMaxRounds, cinemaNightCycle, finalCutMaxWager, drawFinalCutQuestions, drawTiebreakerQuestion,
     quizPool, gameFilterOptions, filterBlindRankings, filterSacrifices, filmInCollection, filmMatchesFilters,
-    dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle, ambienceFor,
+    dailyFrame, dailyDateKey, dailyQuiz, nextGamePuzzle, ambienceFor, dailyAmbienceFor,
     cleanBallot, ballotSummary, cleanMatchupRound, matchupSummary, connectionFilms,
     normalizeFilmTitle, matchFragmentGuess, searchCatalogTitles, questionFilmKeys,
     memoryTypes, paletteScopes, fragmentScopes, sourceFilters, thematicCollections,

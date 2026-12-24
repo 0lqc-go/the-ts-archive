@@ -108,6 +108,7 @@
     dialog.setAttribute('aria-label','Archive details');
     const frame=document.createElement('iframe');
     frame.className='archive-detail-frame'; frame.title='Archive details';
+    frame.allow='autoplay';
     frame.referrerPolicy='same-origin';
     // This URL identifies an edition shell, not a specific film. Keeping the
     // iframe in its original DOM position retains parsed code and data.
