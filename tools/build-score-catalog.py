@@ -78,6 +78,7 @@ FILM_HINTS: dict[str, tuple[str, list[str], list[str], list[str]]] = {
     "f1-2025": ("Hans Zimmer F1", ["hans zimmer"], ["f1", "apex", "sonny", "driving"], ["f1"]),
     "all-of-a-sudden-2026": ("Samuel Andreyev", ["samuel andreyev"], ["sudden", "theme"], ["all of a sudden"]),
     "mother-mary-2026": ("Mother Mary Daniel Hart", ["daniel hart", "jack antonoff", "charli", "fka twigs"], ["mother mary", "mary"], ["mother mary"]),
+    "the-only-living-pickpocket-in-new-york": ("The Only Living Pickpocket in New York Gary Lionelli", ["gary lionelli"], ["back to the bronx", "the last payphone", "pickpocket"], ["only living pickpocket"]),
 
     # --- 2010-2019 ---
     "1917": ("The Night Window Thomas Newman 1917", ["thomas newman"], ["night window", "sixteen hundred men", "1917"], ["1917"]),

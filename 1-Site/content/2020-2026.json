@@ -2129,6 +2129,64 @@
         "loopEnd": 58.941995,
         "rights": "Score excerpt · © Warner Bros. / Legendary / WaterTower Music"
       }
+    },
+    "the-only-living-pickpocket-in-new-york": {
+      "title": "The Only Living Pickpocket in New York",
+      "year": 2026,
+      "url": "https://letterboxd.com/film/the-only-living-pickpocket-in-new-york/",
+      "kind": "Curator archive file",
+      "director": "Noah Segan",
+      "credits": [
+        {
+          "role": "Director",
+          "names": [
+            "Noah Segan"
+          ]
+        },
+        {
+          "role": "Screenplay",
+          "names": [
+            "Noah Segan"
+          ]
+        },
+        {
+          "role": "Cast",
+          "names": [
+            "John Turturro",
+            "Giancarlo Esposito",
+            "Will Price",
+            "Tatiana Maslany",
+            "Victoria Moroles",
+            "Karina Arroyave",
+            "Steve Buscemi",
+            "Jamie Lee Curtis"
+          ]
+        },
+        {
+          "role": "Cinematography",
+          "names": [
+            "Sam Levy"
+          ]
+        },
+        {
+          "role": "Production Design",
+          "names": [
+            "Rocío Giménez"
+          ]
+        },
+        {
+          "role": "Editing",
+          "names": [
+            "Hilda Rasula"
+          ]
+        },
+        {
+          "role": "Original Score",
+          "names": [
+            "Gary Lionelli"
+          ]
+        }
+      ]
     }
   },
   "media": {
@@ -2447,6 +2505,11 @@
         "backdrop": "assets/films/dune-part-three-daily-20261219.webp",
         "dossierCover": "assets/films/dune-part-three-daily-20261219.webp",
         "shelfPoster": "assets/films/dune-part-three-poster.webp"
+      },
+      "the-only-living-pickpocket-in-new-york": {
+        "poster": "assets/films/the-only-living-pickpocket-in-new-york-poster.webp",
+        "backdrop": "assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp",
+        "dossierCover": "assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp"
       }
     },
     "sizes": {
@@ -8517,6 +8580,530 @@
       "assets/films/responsive/dune-part-three-shelf-poster-320w.webp": [
         320,
         480
+      ],
+      "assets/films/the-only-living-pickpocket-in-new-york-poster.webp": [
+        1934,
+        2866
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-128w.webp": [
+        128,
+        190
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-176w.webp": [
+        176,
+        261
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-320w.webp": [
+        320,
+        474
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-480w.webp": [
+        480,
+        711
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-640w.webp": [
+        640,
+        948
+      ],
+      "assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp": [
+        2559,
+        1374
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-daily-20270102-320w.webp": [
+        320,
+        172
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-640w.webp": [
+        640,
+        344
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-960w.webp": [
+        960,
+        515
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-1280w.webp": [
+        1280,
+        687
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-1920w.webp": [
+        1920,
+        1031
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-01.webp": [
+        3840,
+        2160
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-01-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-1920w.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-02.webp": [
+        3200,
+        1800
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-02-320w.webp": [
+        320,
+        180
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-640w.webp": [
+        640,
+        360
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-960w.webp": [
+        960,
+        540
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-1280w.webp": [
+        1280,
+        720
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-1920w.webp": [
+        1920,
+        1080
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-03.webp": [
+        2347,
+        1266
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-03-320w.webp": [
+        320,
+        173
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-640w.webp": [
+        640,
+        345
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-960w.webp": [
+        960,
+        518
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-1280w.webp": [
+        1280,
+        690
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-1920w.webp": [
+        1920,
+        1036
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-04.webp": [
+        2559,
+        1384
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-04-320w.webp": [
+        320,
+        173
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-640w.webp": [
+        640,
+        346
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-960w.webp": [
+        960,
+        519
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-1280w.webp": [
+        1280,
+        692
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-1920w.webp": [
+        1920,
+        1038
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-05.webp": [
+        2559,
+        1384
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-05-320w.webp": [
+        320,
+        173
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-640w.webp": [
+        640,
+        346
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-960w.webp": [
+        960,
+        519
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-1280w.webp": [
+        1280,
+        692
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-1920w.webp": [
+        1920,
+        1038
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-06.webp": [
+        2460,
+        1270
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-06-320w.webp": [
+        320,
+        165
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-640w.webp": [
+        640,
+        330
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-960w.webp": [
+        960,
+        496
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-1280w.webp": [
+        1280,
+        661
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-1920w.webp": [
+        1920,
+        991
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-07.webp": [
+        2344,
+        1269
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-07-320w.webp": [
+        320,
+        173
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-640w.webp": [
+        640,
+        346
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-960w.webp": [
+        960,
+        520
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-1280w.webp": [
+        1280,
+        693
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-1920w.webp": [
+        1920,
+        1039
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-08.webp": [
+        2346,
+        1270
+      ],
+      "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-08-320w.webp": [
+        320,
+        173
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-640w.webp": [
+        640,
+        346
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-960w.webp": [
+        960,
+        520
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-1280w.webp": [
+        1280,
+        693
+      ],
+      "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-1920w.webp": [
+        1920,
+        1039
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-22.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-22-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-22-640w.webp": [
+        640,
+        425
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-22-960w.webp": [
+        960,
+        638
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-22-1280w.webp": [
+        1280,
+        851
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-22-1920w.webp": [
+        1920,
+        1276
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-23.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-23-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-23-640w.webp": [
+        640,
+        425
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-23-960w.webp": [
+        960,
+        638
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-23-1280w.webp": [
+        1280,
+        851
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-23-1920w.webp": [
+        1920,
+        1276
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-24.webp": [
+        2162,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-24-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-24-640w.webp": [
+        640,
+        426
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-24-960w.webp": [
+        960,
+        639
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-24-1280w.webp": [
+        1280,
+        851
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-24-1920w.webp": [
+        1920,
+        1277
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-25.webp": [
+        2161,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-25-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-25-640w.webp": [
+        640,
+        426
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-25-960w.webp": [
+        960,
+        639
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-25-1280w.webp": [
+        1280,
+        852
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-25-1920w.webp": [
+        1920,
+        1278
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-26.webp": [
+        2162,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-26-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-26-640w.webp": [
+        640,
+        426
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-26-960w.webp": [
+        960,
+        639
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-26-1280w.webp": [
+        1280,
+        851
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-26-1920w.webp": [
+        1920,
+        1277
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-27.webp": [
+        2163,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-27-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-27-640w.webp": [
+        640,
+        425
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-27-960w.webp": [
+        960,
+        638
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-27-1280w.webp": [
+        1280,
+        851
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-27-1920w.webp": [
+        1920,
+        1276
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-28.webp": [
+        2163,
+        1435
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-28-320w.webp": [
+        320,
+        212
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-28-640w.webp": [
+        640,
+        425
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-28-960w.webp": [
+        960,
+        637
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-28-1280w.webp": [
+        1280,
+        849
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-28-1920w.webp": [
+        1920,
+        1274
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-29.webp": [
+        2162,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-29-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-29-640w.webp": [
+        640,
+        426
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-29-960w.webp": [
+        960,
+        639
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-29-1280w.webp": [
+        1280,
+        851
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-29-1920w.webp": [
+        1920,
+        1277
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-30.webp": [
+        2162,
+        1435
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-30-320w.webp": [
+        320,
+        212
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-30-640w.webp": [
+        640,
+        425
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-30-960w.webp": [
+        960,
+        637
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-30-1280w.webp": [
+        1280,
+        850
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-30-1920w.webp": [
+        1920,
+        1274
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-31.webp": [
+        2162,
+        1438
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-31-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-31-640w.webp": [
+        640,
+        426
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-31-960w.webp": [
+        960,
+        639
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-31-1280w.webp": [
+        1280,
+        851
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-31-1920w.webp": [
+        1920,
+        1277
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-32.webp": [
+        2158,
+        1432
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-32-320w.webp": [
+        320,
+        212
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-32-640w.webp": [
+        640,
+        425
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-32-960w.webp": [
+        960,
+        637
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-32-1280w.webp": [
+        1280,
+        849
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-32-1920w.webp": [
+        1920,
+        1274
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-33.webp": [
+        1900,
+        1264
+      ],
+      "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-33-320w.webp": [
+        320,
+        213
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-33-640w.webp": [
+        640,
+        426
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-33-960w.webp": [
+        960,
+        639
+      ],
+      "assets/films/responsive/all-of-a-sudden-2026-still-33-1280w.webp": [
+        1280,
+        852
       ]
     },
     "variants": {
@@ -16042,6 +16629,574 @@
           "width": 682,
           "height": 1024
         }
+      ],
+      "assets/films/the-only-living-pickpocket-in-new-york-poster.webp": [
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-128w.webp",
+          "width": 128
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-176w.webp",
+          "width": 176
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-480w.webp",
+          "width": 480
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-poster-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/the-only-living-pickpocket-in-new-york-poster.webp",
+          "width": 1934
+        }
+      ],
+      "assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-daily-20270102-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-01.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-01-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-01-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-01.webp",
+          "width": 3840
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-02.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-02-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-02-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-02.webp",
+          "width": 3200
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-03.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-03-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-03-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-03.webp",
+          "width": 2347
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-04.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-04-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-04-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-04.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-05.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-05-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-05-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-05.webp",
+          "width": 2559
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-06.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-06-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-06-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-06.webp",
+          "width": 2460
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-07.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-07-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-07-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-07.webp",
+          "width": 2344
+        }
+      ],
+      "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-08.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-08-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/the-only-living-pickpocket-in-new-york-still-08-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-08.webp",
+          "width": 2346
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-22.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-22-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-22-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-22-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-22-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-22-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-22.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-23.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-23-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-23-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-23-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-23-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-23-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-23.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-24.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-24-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-24-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-24-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-24-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-24-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-24.webp",
+          "width": 2162
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-25.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-25-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-25-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-25-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-25-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-25-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-25.webp",
+          "width": 2161
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-26.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-26-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-26-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-26-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-26-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-26-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-26.webp",
+          "width": 2162
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-27.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-27-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-27-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-27-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-27-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-27-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-27.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-28.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-28-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-28-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-28-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-28-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-28-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-28.webp",
+          "width": 2163
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-29.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-29-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-29-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-29-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-29-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-29-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-29.webp",
+          "width": 2162
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-30.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-30-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-30-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-30-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-30-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-30-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-30.webp",
+          "width": 2162
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-31.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-31-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-31-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-31-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-31-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-31-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-31.webp",
+          "width": 2162
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-32.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-32-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-32-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-32-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-32-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-32-1920w.webp",
+          "width": 1920
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-32.webp",
+          "width": 2158
+        }
+      ],
+      "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-33.webp": [
+        {
+          "src": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-33-320w.webp",
+          "width": 320
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-33-640w.webp",
+          "width": 640
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-33-960w.webp",
+          "width": 960
+        },
+        {
+          "src": "assets/films/responsive/all-of-a-sudden-2026-still-33-1280w.webp",
+          "width": 1280
+        },
+        {
+          "src": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-33.webp",
+          "width": 1900
+        }
       ]
     }
   },
@@ -18733,6 +19888,78 @@
         "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-21-320w.webp",
         "label": "Mari smiling in the warm living room",
         "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-22.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-22-320w.webp",
+        "label": "The workshop circle beneath the park awning",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-23.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-23-320w.webp",
+        "label": "Late-night messages on the phone screen",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-24.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-24-320w.webp",
+        "label": "Resting together on the park lawn",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-25.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-25-320w.webp",
+        "label": "Afternoon stillness under the canopy",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-26.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-26-320w.webp",
+        "label": "Mari leaning into quiet support in the garden",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-27.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-27-320w.webp",
+        "label": "Amber leaf shadows across the bedroom wall",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-28.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-28-320w.webp",
+        "label": "The red suitcase in the dim doorway",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-29.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-29-320w.webp",
+        "label": "Marie-Lou at Mari's bedside in twilight",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-30.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-30-320w.webp",
+        "label": "Gentle hands in the quiet room",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-31.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-31-320w.webp",
+        "label": "The iron gate in deep night",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-32.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-32-320w.webp",
+        "label": "Along the river promenade at blue hour",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/all-of-a-sudden-2026/all-of-a-sudden-2026-still-33.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/all-of-a-sudden-2026-still-33-320w.webp",
+        "label": "Marie-Lou speaking with the microphone by the window",
+        "credit": "Film still provided by the curator"
       }
     ],
     "mother-mary-2026": [
@@ -18929,6 +20156,62 @@
       {
         "path": "assets/gallery/2020-2026/dune-part-three/dune-part-three-still-18.webp",
         "thumbnail": "assets/gallery/2020-2026/thumbs/dune-part-three-still-18-320w.webp",
+        "credit": "Film still provided by the curator"
+      }
+    ],
+    "the-only-living-pickpocket-in-new-york": [
+      {
+        "path": "assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-daily-20270102-320w.webp",
+        "label": "Lower Manhattan skyline at dusk",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-01.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-01-320w.webp",
+        "label": "Harry under the Chinatown lanterns",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-02.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-02-320w.webp",
+        "label": "Walking down Pell Street",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-03.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-03-320w.webp",
+        "label": "Harry on the elevated subway platform",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-04.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-04-320w.webp",
+        "label": "Strolling past spring blossoms",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-05.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-05-320w.webp",
+        "label": "Gold dress watch on the counter",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-06.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-06-320w.webp",
+        "label": "Station wagon seen through bare branches",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-07.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-07-320w.webp",
+        "label": "Through the autumn leaves along the block",
+        "credit": "Film still provided by the curator"
+      },
+      {
+        "path": "assets/gallery/2020-2026/the-only-living-pickpocket-in-new-york/the-only-living-pickpocket-in-new-york-still-08.webp",
+        "thumbnail": "assets/gallery/2020-2026/thumbs/the-only-living-pickpocket-in-new-york-still-08-320w.webp",
+        "label": "Black SUV crossing toward the bridge",
         "credit": "Film still provided by the curator"
       }
     ]
