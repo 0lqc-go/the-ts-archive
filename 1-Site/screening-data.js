@@ -1530,6 +1530,15 @@
         label:'Tomek and Magda by the red glass window',
         credit:'Film still provided by the curator'
       }
+    },
+    '2027-01-02': {
+      externalFilm:{key:'2020-2026/the-only-living-pickpocket-in-new-york', slug:'the-only-living-pickpocket-in-new-york', title:'The Only Living Pickpocket in New York', year:2026, href:'awards.html?edition=2020-2026&film=the-only-living-pickpocket-in-new-york', external:false},
+      frame:{
+        path:'assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp', width:2559, height:1374,
+        variants:[[640,344],[960,515],[1280,687],[1920,1031]].map(([width,height])=>({src:'assets/films/responsive/the-only-living-pickpocket-in-new-york-daily-20270102-'+width+'w.webp',width,height})).concat([{src:'assets/films/the-only-living-pickpocket-in-new-york-daily-20270102.webp',width:2559,height:1374}]),
+        label:'Lower Manhattan skyline at dusk',
+        credit:'Film still provided by the curator'
+      }
     }
   };
 

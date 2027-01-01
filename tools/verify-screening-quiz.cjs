@@ -205,7 +205,8 @@ const decSchedule=[
   ['2026-12-19','dune-part-three'],['2026-12-20','dune-part-three'],['2026-12-21','dune-part-three'],
   ['2026-12-22','dune-part-three'],['2026-12-23','the-souvenir'],['2026-12-24','dune-part-two'],
   ['2026-12-25','dune-part-two'],['2026-12-26','dune-part-two'],['2026-12-27','dune-part-two'],
-  ['2026-12-28','dune-part-two'],['2026-12-29','a-short-film-about-love']
+  ['2026-12-28','dune-part-two'],['2026-12-29','a-short-film-about-love'],
+  ['2027-01-02','the-only-living-pickpocket-in-new-york']
 ];
 for(const [d,slug] of decSchedule){
   const item=data.dailyFrame(archive,new Date(d+'T00:00:00+03:00'));
